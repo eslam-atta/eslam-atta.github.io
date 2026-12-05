@@ -120,8 +120,9 @@ html[data-lang="ar"] .hero h1{letter-spacing:0}
 .btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
 .btn-ghost{border-color:var(--line-2);color:var(--text)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent-2);background:var(--accent-soft)}
-.ico{width:20px;height:20px;flex:0 0 auto}
+.ico{width:26px;height:26px;flex:0 0 auto;object-fit:contain}
 .ico-btn{width:18px;height:18px}
+.ico-link{width:16px;height:16px}
 html[data-lang="ar"] .ico-btn{transform:scaleX(-1)}
 .hero-facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:38px;padding-top:24px;border-top:1px solid var(--line-soft)}
 .hero-facts dt{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
@@ -189,9 +190,9 @@ html[data-lang="ar"] .ico-link{transform:scaleX(-1)}
 .card p{color:var(--muted);font-size:.93rem}
 .card-tall{min-height:100%}
 .card-ico{
-  display:inline-grid;place-items:center;width:46px;height:46px;margin-bottom:16px;
-  border-radius:11px;background:var(--accent-soft);color:var(--accent);
-  border:1px solid rgba(242,167,27,.22);
+  display:inline-grid;place-items:center;width:48px;height:48px;margin-bottom:16px;
+  border-radius:12px;background:linear-gradient(180deg,#182231,#101923);
+  border:1px solid var(--line-2);
 }
 .note{margin-top:28px;font-size:.86rem;color:var(--dim)}
 
@@ -328,15 +329,15 @@ body.pat-circuit .hero{
 }
 
 /* ---------- section icons ---------- */
-.nav-ico{width:16px;height:16px;margin-inline-end:7px;opacity:.9;vertical-align:-3px}
+.nav-ico{width:18px;height:18px;margin-inline-end:7px;vertical-align:-4px;object-fit:contain}
 .nav-link.is-active .nav-ico{opacity:1;color:var(--accent)}
 .eyebrow-ico{display:inline-flex;vertical-align:-3px;margin-inline-end:7px;color:var(--accent)}
-.eb-ico{width:16px;height:16px}
-.h2-ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--accent-soft);border:1px solid rgba(242,167,27,.22);color:var(--accent);margin-inline-end:12px;vertical-align:-7px}
-.h2-ico-svg{width:19px;height:19px}
+.eb-ico{width:18px;height:18px;vertical-align:-4px;object-fit:contain}
+.h2-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(180deg,#182231,#101923);border:1px solid var(--line-2);margin-inline-end:12px;vertical-align:-9px}
+.h2-ico-svg{width:22px;height:22px;object-fit:contain}
 .page-head-inner{display:flex;gap:22px;align-items:flex-start}
-.head-ico{display:grid;place-items:center;width:64px;height:64px;flex:0 0 auto;border-radius:16px;background:var(--accent-soft);border:1px solid rgba(242,167,27,.3);color:var(--accent);box-shadow:0 0 0 6px rgba(242,167,27,.04)}
-.head-ico-svg{width:30px;height:30px}
+.head-ico{display:grid;place-items:center;width:72px;height:72px;flex:0 0 auto;border-radius:18px;background:linear-gradient(180deg,#182231,#0f1620);border:1px solid var(--line-2);box-shadow:0 0 0 6px rgba(242,167,27,.05)}
+.head-ico-svg{width:38px;height:38px;object-fit:contain}
 .page-head-copy{min-width:0}
 
 /* ---------- work sample ---------- */
@@ -353,9 +354,9 @@ body.pat-circuit .hero{
 }
 @media (max-width:560px){
   .page-head-inner{gap:14px}
-  .head-ico{width:52px;height:52px;border-radius:13px}
-  .head-ico-svg{width:24px;height:24px}
+  .head-ico{width:58px;height:58px;border-radius:14px}
+  .head-ico-svg{width:30px;height:30px}
   .h2-ico{width:30px;height:30px;margin-inline-end:9px}
   .h2-ico-svg{width:17px;height:17px}
-  .nav-ico{width:14px;height:14px;margin-inline-end:5px;opacity:.9;vertical-align:-2px}
+  .nav-ico{width:16px;height:16px;margin-inline-end:5px;vertical-align:-3px}
 }
