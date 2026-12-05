@@ -191,8 +191,8 @@ html[data-lang="ar"] .ico-link{transform:scaleX(-1)}
 .card-tall{min-height:100%}
 .card-ico{
   display:inline-grid;place-items:center;width:48px;height:48px;margin-bottom:16px;
-  border-radius:12px;background:linear-gradient(180deg,#182231,#101923);
-  border:1px solid var(--line-2);
+  border-radius:12px;background:linear-gradient(180deg,#f5f8fb,#dde5ee);
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 2px 6px rgba(0,0,0,.3);
 }
 .note{margin-top:28px;font-size:.86rem;color:var(--dim)}
 
@@ -333,10 +333,10 @@ body.pat-circuit .hero{
 .nav-link.is-active .nav-ico{opacity:1;color:var(--accent)}
 .eyebrow-ico{display:inline-flex;vertical-align:-3px;margin-inline-end:7px;color:var(--accent)}
 .eb-ico{width:18px;height:18px;vertical-align:-4px;object-fit:contain}
-.h2-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(180deg,#182231,#101923);border:1px solid var(--line-2);margin-inline-end:12px;vertical-align:-9px}
+.h2-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(180deg,#f5f8fb,#dde5ee);border:1px solid rgba(255,255,255,.18);box-shadow:0 2px 6px rgba(0,0,0,.35);margin-inline-end:12px;vertical-align:-9px}
 .h2-ico-svg{width:22px;height:22px;object-fit:contain}
 .page-head-inner{display:flex;gap:22px;align-items:flex-start}
-.head-ico{display:grid;place-items:center;width:72px;height:72px;flex:0 0 auto;border-radius:18px;background:linear-gradient(180deg,#182231,#0f1620);border:1px solid var(--line-2);box-shadow:0 0 0 6px rgba(242,167,27,.05)}
+.head-ico{display:grid;place-items:center;width:72px;height:72px;flex:0 0 auto;border-radius:18px;background:linear-gradient(180deg,#f7fafc,#e2e9f1);border:1px solid rgba(255,255,255,.2);box-shadow:0 6px 16px rgba(0,0,0,.35),0 0 0 6px rgba(242,167,27,.05)}
 .head-ico-svg{width:38px;height:38px;object-fit:contain}
 .page-head-copy{min-width:0}
 
