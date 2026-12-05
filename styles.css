@@ -328,7 +328,7 @@ body.pat-circuit .hero{
 }
 
 /* ---------- section icons ---------- */
-.nav-ico{width:15px;height:15px;margin-inline-end:7px;opacity:.75;vertical-align:-2px}
+.nav-ico{width:16px;height:16px;margin-inline-end:7px;opacity:.9;vertical-align:-3px}
 .nav-link.is-active .nav-ico{opacity:1;color:var(--accent)}
 .eyebrow-ico{display:inline-flex;vertical-align:-3px;margin-inline-end:7px;color:var(--accent)}
 .eb-ico{width:16px;height:16px}
@@ -357,5 +357,5 @@ body.pat-circuit .hero{
   .head-ico-svg{width:24px;height:24px}
   .h2-ico{width:30px;height:30px;margin-inline-end:9px}
   .h2-ico-svg{width:17px;height:17px}
-  .nav-ico{display:none}
+  .nav-ico{width:14px;height:14px;margin-inline-end:5px;opacity:.9;vertical-align:-2px}
 }
