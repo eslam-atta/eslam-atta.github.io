@@ -306,15 +306,15 @@ body.pat-pylons{--page-pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org
 body.pat-signal{--page-pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><g fill='none' stroke='%23f2a71b' stroke-opacity='.38' stroke-width='1.1'><circle cx='160' cy='160' r='28'/><circle cx='160' cy='160' r='62'/><circle cx='160' cy='160' r='96'/><circle cx='160' cy='160' r='130'/></g><g fill='%23f2a71b' fill-opacity='.55'><circle cx='160' cy='160' r='4'/></g></svg>");--pat-size:320px}
 
 body[class*="pat-"] .page-head{
-  background-image:radial-gradient(700px 320px at 80% -30%,rgba(242,167,27,.10),transparent 70%),var(--page-pat);
-  background-size:auto,var(--pat-size);
-  background-repeat:no-repeat,repeat;
+  background-image:radial-gradient(700px 320px at 80% -30%,rgba(242,167,27,.10),transparent 70%),linear-gradient(rgba(12,17,24,.82),rgba(12,17,24,.9)),var(--page-pat);
+  background-size:auto,auto,var(--pat-size);
+  background-repeat:no-repeat,no-repeat,repeat;
   background-color:var(--bg);
 }
 body.pat-circuit .hero{
-  background-image:radial-gradient(900px 420px at 78% -10%,rgba(242,167,27,.10),transparent 70%),var(--page-pat);
-  background-size:auto,var(--pat-size);
-  background-repeat:no-repeat,repeat;
+  background-image:radial-gradient(900px 420px at 78% -10%,rgba(242,167,27,.10),transparent 70%),linear-gradient(rgba(12,17,24,.80),rgba(12,17,24,.9)),var(--page-pat);
+  background-size:auto,auto,var(--pat-size);
+  background-repeat:no-repeat,no-repeat,repeat;
 }
 .pat-soft{
   background-image:linear-gradient(rgba(12,17,24,.93),rgba(12,17,24,.93)),var(--page-pat);
