@@ -340,16 +340,16 @@ body.pat-circuit .hero{
 .page-head-copy{min-width:0}
 
 /* ---------- work sample ---------- */
-.feature{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px;align-items:center;margin-bottom:34px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
-.feature-media{border-radius:12px;overflow:hidden;background:#0a0f15;border:1px solid var(--line-2)}
-.feature-media img{width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center;display:block}
+.feature{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:32px;align-items:center;margin-bottom:34px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.feature-media{aspect-ratio:3/4;max-height:470px;border-radius:12px;overflow:hidden;background:#0a0f15;border:1px solid var(--line-2)}
+.feature-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .feature-copy h2{font-size:1.3rem;margin-bottom:10px}
 .feature-copy p{color:var(--muted);font-size:.95rem}
 .feature-copy .eyebrow{margin-bottom:10px}
 
 @media (max-width:820px){
   .feature{grid-template-columns:1fr;padding:16px;gap:18px}
-  .feature-media img{max-height:420px}
+  .feature-media{max-height:430px;max-width:320px;justify-self:center;width:100%}
 }
 @media (max-width:560px){
   .page-head-inner{gap:14px}
