@@ -283,6 +283,7 @@ html[data-lang="ar"] .contact-label{letter-spacing:0;text-transform:none;font-si
 }
 /* ---------- line icons (inline SVG, replaces the emoji PNGs) ---------- */
 .h2-ico,.head-ico,.card-ico{color:#1a2431}
+.nav-ico{display:block}
 
 @media (max-width:820px){
   .header-inner{flex-wrap:wrap;gap:14px;padding-block:12px;min-height:0}
