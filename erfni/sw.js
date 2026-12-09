@@ -1,5 +1,5 @@
 /* عرفني — العمل بدون إنترنت */
-var CACHE = 'erfni-v4';
+var CACHE = 'erfni-v5';
 var ASSETS = [
   './',
   'index.html',
