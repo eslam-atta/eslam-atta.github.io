@@ -508,13 +508,13 @@ button{font-family:inherit;cursor:pointer}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .sechead h2.go{
     background-image:linear-gradient(100deg,#ece6db 0%,#ece6db 41%,#fff9ea 48%,#efd39b 53%,#ece6db 61%,#ece6db 100%);
-    background-size:320% 100%;background-position:180% 0;
+    background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat;
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent;
     animation:shine 1.15s cubic-bezier(.35,.6,.35,1) forwards;
   }
 }
-@keyframes shine{0%{background-position:180% 0}100%{background-position:-80% 0}}
+@keyframes shine{0%{background-position:100% 0}100%{background-position:0% 0}}
 
 .skcard{border:1px solid rgba(198,146,63,.16);border-radius:16px;padding:15px 14px;background:rgba(255,255,255,.014)}
 .sk{background:linear-gradient(100deg,rgba(255,255,255,.045) 18%,rgba(201,154,74,.16) 42%,rgba(255,255,255,.045) 66%);background-size:220% 100%;animation:skmove 1.25s linear infinite;border-radius:9px}
