@@ -482,7 +482,7 @@ body.inner .ded-hero{display:none}
   <button class="install-x" id="installX" aria-label="إغلاق">✕</button>
 </div>
 
-<script src="catalog.js?v=20261210c"></script>
+<script src="catalog.js?v=20261210d"></script>
 <script>
 (function(){
   'use strict';
@@ -752,6 +752,8 @@ body.inner .ded-hero{display:none}
   var CARS = null, CARS_STATE = {q: '', brand: '', sort: 'brand', pricedOnly: false, shown: 40};
   var CAR_AR = {"Alfa Romeo": "ألفا روميو", "Arcfox": "أركفوكس", "Audi": "أودي", "Avatr": "أفاتر", "BAIC": "بايك", "BAW": "باو", "BMW": "بي إم دبليو", "BYD": "بي واي دي", "Cadillac": "كاديلاك", "Changan": "شانجان", "Chery": "شيري", "Chevrolet": "شيفروليه", "Citroen": "ستروين", "Cupra": "كوبرا", "DFSK": "دي إف إس كي", "DS": "دي إس", "Deepal": "ديبال", "Dongfeng": "دونغ فينج", "Dongfeng Aeolus": "دونغ فينج إيولوس", "EXEED": "إكسيد", "Fiat": "فيات", "Forthing": "فورثينج", "GAC": "جي إيه سي", "Geely": "جيلي", "Genesis": "جينيسيس", "Haval": "هافال", "Hongqi": "هونغتشي", "Hyundai": "هيونداي", "IM Motors": "آي إم موتورز", "JAC": "جاك", "JMC": "جي إم سي", "Jaecoo": "جايكو", "Jeep": "جيب", "Jetour": "جيتور", "KGM": "كيه جي إم", "Kaiyi": "كايي", "Kia": "كيا", "Lexus": "لكزس", "Li Auto": "لي أوتو", "M-Hero": "إم هيرو", "MG": "إم جي", "MINI": "ميني", "Mazda": "مازدا", "Mercedes": "مرسيدس", "Mitsubishi": "ميتسوبيشي", "Nissan": "نيسان", "Opel": "أوبل", "Peugeot": "بيجو", "Porsche": "بورش", "Proton": "بروتون", "ROX": "روكس", "Range Rover": "رينج روفر", "Rehigh": "ريهيج", "Rely": "ريلي", "Renault": "رينو", "Riddara": "ريدارا", "SEAT": "سيات", "Sandstorm": "ساندستورم", "Shineray": "شاينراي", "Skoda": "سكودا", "Smart": "سمارت", "Soueast": "سوإيست", "Suzuki": "سوزوكي", "Toyota": "تويوتا", "Volkswagen": "فولكس فاجن", "Volvo": "فولفو", "Voyah": "فوياه", "Xpeng": "إكس بينج", "Zeekr": "زيكر", "iCAUR": "آي كور"};
   function carAr(b){ return CAR_AR[b] || b; }
+  var CAR_MODEL_AR = {"320i": "320 آي", "520i": "520 آي", "A5": "إيه 5", "A6": "إيه 6", "Actyon": "اكتيون", "Adamas": "ادمس", "Aion Y": "ايوني", "Alto": "التو", "Arona": "ارونة", "Arrizo 5": "أريزو 5", "Arrizo 8": "أريزو 8", "Attrage": "اتترجي", "Austral": "أسترال", "Baleno": "بلينو", "Bayon": "بيون", "Boarding": "بوردينج", "Boreal": "بوريل", "Box": "بوكس", "C180": "سي 180", "C200": "سي 200", "CS35 PLUS": "سي إس 35 بلس", "Camry": "كمري", "Captiva": "كبتيفة", "Captiva EV": "كبتيفيف", "Carnival": "كرنيفل", "Cityray": "سيتي راي", "Coolray": "كولري", "Cooper Countryman": "كوبر كنتريمان", "Corolla": "كورولا", "Corsa": "كورسة", "Cross Land": "كروسسلند", "Cyberster": "كيبيرستير", "Dashing": "دشينج", "Destinator": "ديستينتور", "Dolphin Surf": "دولفينسورف", "Dream": "دريم", "Duster": "دوستير", "Dzire": "دزيري", "E-Ulysee": "يوليسي", "E200": "إي 200", "EADO": "يدو", "EMPOW": "يمبوو", "EMZOOM": "إم زوم", "EQE SUV": "يقيسوف", "EQS SUV": "يقسسوف", "ES": "يس", "ET": "يت", "EX5": "إي إكس 5", "Eado Plus": "يدوبلوس", "Eclipse": "إكليبس", "Elantra AD": "إلنترا AD", "Electrified G80": "جي 80 كهربائي", "Emgrand": "يمجرند", "Escalade IQ": "يسكلدييق", "Escalade IQL": "يسكلدييقل", "FJ Cruiser": "فجكرويسير", "Formentor": "فورمينتور", "Fortuner": "فورتشنر", "Free": "فري", "Frontera": "فرونتيرة", "GT": "جت", "GX": "جكس", "Giulia": "جوليا", "Golf": "جولف", "Grand Cherokee": "جرندتشيروكي", "Grand Land": "جرندلند", "HS": "إتش إس", "Hashtag 3": "هاشتاج 3", "Hiace": "هيكي", "Hilux": "هايلكس", "Huge Hybrid": "هوجيهيبريد", "Ibiza": "إيبيزا", "J7": "جي 7", "JOLION": "جوليون", "Jimny": "جيمني", "Juke": "جوكي", "Jumbo NPR": "جومبونبر", "K4": "كيه 4", "KAROQ": "كروق", "KOALA S": "كولس", "KODIAQ": "كودياك", "Kardian": "كردين", "LX": "لكس", "Land Cruiser Prado": "لندكرويسيربردو", "Land cruiser": "لندكرويسير", "Leon": "ليون", "Lyriq": "ليريق", "Macan": "مكن", "Mage": "مجي", "Magnite": "مجنيتي", "Megane": "ميجني", "Mokka": "موككة", "Monjaro": "مونجرو", "NQR": "نقر", "Navara": "نفرة", "ONE": "وني", "Octavia": "أوكتافيا", "One": "وني", "Optiq": "وبتيق", "Optra": "أوبترا", "Ousado": "اوسدو", "Outlander Sport": "أوتلاندر سبورت", "Passat": "باسات", "Patrol": "باترول", "Q3": "كيو 3", "Q7": "كيو 7", "Qashqai": "قشقاي", "RS e-tron GT": "رسيترونجت", "RX": "ركس", "RX5 Plus": "آر إكس 5 بلس", "RZ": "رز", "S 06": "إس 06", "Saga": "ساجا", "Santa Fe": "سنتفي", "Seltos": "سيلتوس", "Sentra": "سنترا", "Shine": "شيني", "Sorento": "سورينتو", "Spark EUV": "سبركيوف", "Sportage": "سبورتاج", "Spresso": "سبريسسو", "Staria": "سترية", "Starray": "سترري", "Stelvio": "ستيلفيو", "Sunny": "صني", "Superb": "سوبيرب", "Swift": "سويفت", "T-Roc": "تروك", "TFR": "تفر", "Taliant": "تلينت", "Tayron": "تيرون", "Terramar": "تيررمر", "Tiggo 4 PRO": "تيجو 4 برو", "Tiggo 7": "تيجو 7", "Tiggo 8": "تيجو 8", "Tiguan": "تيجوان", "Tipo": "تيبو", "Torres": "توريس", "Tucson": "توكسون", "U-Tour": "وتاور", "UNI-T": "ونيت", "UNI-V": "ونيف", "Urban Cruiser": "وربنكرويسير", "VX": "فكس", "Velar": "فيلر", "Venue": "فينوي", "Vistiq": "فيستيق", "X": "كس", "X-Trail": "إكس تريل", "X1": "إكس 1", "X3": "إكس 3", "X3 Pro": "إكس 3 برو", "X5": "إكس 5", "X7": "إكس 7", "Xpander": "إكسباندر", "ZS": "زد إس", "i 30": "آي 30"};
+  function carModelAr(m){ return CAR_MODEL_AR[m] || m; }
   function renderCars(s){
     var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
       '<div class="pt"><h2>' + esc(s.title) + '</h2><div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
@@ -812,7 +814,7 @@ body.inner .ded-hero{display:none}
     for (var i = 0; i < rows.length && i < show; i++){
       var c = rows[i];
       if (c.b !== lastBrand){ html += '<div class="cbrand">' + esc(carAr(c.b)) + ' <small>' + esc(c.b) + '</small></div>'; lastBrand = c.b; lastModel = ''; }
-      if (c.m !== lastModel){ html += '<div class="cmodel">' + esc(c.m) + '</div>'; lastModel = c.m; }
+      if (c.m !== lastModel){ html += '<div class="cmodel">' + esc(carModelAr(c.m)) + (carModelAr(c.m) !== c.m ? ' <small>' + esc(c.m) + '</small>' : '') + '</div>'; lastModel = c.m; }
       html += '<button class="citem" data-car="' + i + '">' +
         '<span class="ct">' + esc(c.y) + ' · ' + esc(c.t || 'الفئة الأساسية') + '</span>' +
         '<span class="cp' + (c.p == null ? ' na' : '') + '">' + (c.p == null ? 'السعر غير منشور رسميًا' : fmtNum(c.p) + ' ج.م') + '</span></button>';
@@ -825,14 +827,14 @@ body.inner .ded-hero{display:none}
     more.textContent = 'اعرض المزيد (' + Math.min(40, rows.length - show) + ' كمان)';
   }
   function openCar(c){
-    var h = '<div class="grab"></div><h3>' + esc(carAr(c.b) + ' ' + c.m) + '</h3>' +
+    var h = '<div class="grab"></div><h3>' + esc(carAr(c.b) + ' ' + carModelAr(c.m)) + '</h3>' +
       '<div class="ssub">' + esc(c.y) + ' · ' + esc(c.t || 'الفئة الأساسية') + '</div>';
     h += '<div class="blk"><div class="bh">السعر</div><div class="pgrid"><div class="pcell"><div class="pk">السعر المنشور رسميًا</div>' +
       (c.p == null ? '<div class="pval na">السعر غير منشور رسميًا</div>' : '<div class="pval">' + fmtNum(c.p) + ' ج.م</div>') +
       '</div></div></div>';
     var rows = '';
     function row(k,v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
-    row('الماركة', carAr(c.b) + ' — ' + c.b); row('الموديل', c.m); row('السنة', c.y); row('الفئة', c.t);
+    row('الماركة', carAr(c.b) + ' — ' + c.b); row('الموديل', carModelAr(c.m) + (carModelAr(c.m) !== c.m ? ' — ' + c.m : '')); row('السنة', c.y); row('الفئة', c.t);
     row('تاريخ التحقق', fmtDate(CARS.verified));
     h += '<div class="blk"><div class="bh">بيانات الفئة</div>' + rows + '</div>';
     if (c.p == null) h += '<div class="noprice">الفئة دي سعرها مش منشور رسميًا على المصدر. مفيش رقم متحقق منه، ومش هنكتب صفر ولا تخمين.</div>';
