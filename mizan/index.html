@@ -169,6 +169,28 @@ button{font-family:inherit;cursor:pointer}
 .search input::placeholder{color:#5c564d}
 .search::after{content:"⌕";position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-52%);color:var(--gold);font-size:19px;pointer-events:none}
 
+.pcfilters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;margin-top:16px;scrollbar-width:none}
+.pcfilters::-webkit-scrollbar{display:none}
+.chipf{white-space:nowrap;border:1px solid var(--line);background:rgba(198,146,63,.05);color:var(--mut);border-radius:999px;padding:6px 12px;font-size:12px;transition:.2s;font-family:inherit}
+.chipf:hover{border-color:var(--line2);color:var(--gold2)}
+.chipf.on{background:linear-gradient(160deg,#e3bc7a,#b8843a);color:#1a1206;border-color:transparent;font-weight:700}
+.pcCount{font-size:11px;color:var(--dim);margin:8px 0 2px}
+.crumb2{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.85}
+.badge.qa3da{color:#9db4c8;border-color:rgba(157,180,200,.34);background:rgba(157,180,200,.08)}
+.pchero{
+  display:block;position:relative;overflow:hidden;margin:0 0 14px;
+  border:1px solid var(--line2);border-radius:var(--rl);
+  background:linear-gradient(150deg,rgba(198,146,63,.16),rgba(198,146,63,.03) 55%,rgba(0,0,0,0));
+  padding:16px 16px 15px;
+}
+.pchero .ph{display:flex;align-items:center;gap:13px}
+.pchero .emw{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--gold2);background:radial-gradient(circle at 30% 20%,rgba(198,146,63,.22),transparent 72%);flex:0 0 auto}
+.pchero .emw svg{width:28px;height:28px}
+.pchero h3{font-family:var(--serif);font-size:18px;margin:0 0 3px;color:var(--gold2)}
+.pchero p{font-size:11.5px;color:var(--mut);margin:0;line-height:1.7}
+.pchero .pstats{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.pchero .pstats span{font-size:10.5px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:rgba(198,146,63,.06)}
+
 /* ---------- صفحة القسم ---------- */
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:12.5px;margin:18px 0 10px;transition:.25s}
 .back:hover{color:var(--gold2)}
@@ -442,6 +464,8 @@ var ICON = {
   speech: '<path d="M11 11h26a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H23l-9 8v-8h-3a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z"/><path d="M24 17v7"/><circle cx="24" cy="28" r="1.1" fill="currentColor" stroke="none"/>',
   procedure: '<g transform="rotate(-45 24 24)"><rect x="17" y="7" width="14" height="10" rx="2"/><path d="M24 17v20"/></g><path d="M14 41h20"/>',
   cases: '<path d="M8 15h11l3 4h18v19a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/><circle cx="27" cy="26" r="5"/><path d="M30.5 29.5l4 4"/>',
+  special: '<path d="M7 12h34v22a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"/><path d="M16 12V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M7 22h34"/>',
+  pc: '<path d="M10 7h22l6 7v27H10z"/><path d="M32 7v7h6"/><path d="M17 20h14M17 26h14M17 32h9"/>',
   misc: '<circle cx="24" cy="18" r="9"/><path d="M17.5 25.5L14.5 39l9.5-4.6L33.5 39l-3-13.5"/><path d="M24 14.5v4M24 21.2v.1"/>'
 };
 function em(id, cls){
@@ -449,6 +473,7 @@ function em(id, cls){
 }
 
 var SECTIONS = [
+  {id:'pc',        t:'قانون العقوبات',         d:'كل مواد القانون 58 لسنة 1937 مرتبة برقم المادة: جنايات، جنح، مخالفات، وقواعد عامة.', wide:true, hero:true},
   {id:'nafs',      t:'جرائم النفس',           d:'القتل بصوره، الشروع فيه، الضرب، والإيذاء.'},
   {id:'mal',       t:'جرائم المال',            d:'السرقة، النصب، خيانة الأمانة، والإتلاف.'},
   {id:'adab',      t:'جرائم العرض والآداب',    d:'الجرائم المتعلقة بالعرض والآداب العامة.'},
@@ -459,11 +484,13 @@ var SECTIONS = [
   {id:'speech',    t:'السب والقذف والتهديد',   d:'السب، القذف، والتهديد.'},
   {id:'misc',      t:'جرائم متفرقة',           d:'الخطف، البلطجة، الشيك بدون رصيد، البناء بدون ترخيص، وقواعد الشروع.'},
   {id:'procedure', t:'الإجراءات الجنائية',     d:'بلاغ ← نيابة ← محكمة، والتصرف الصحيح في كل مرحلة.', wide:true},
+  {id:'special',   t:'قوانين خاصة',            d:'المخدرات، الأسلحة، الإرهاب، الإنترنت، التموين، المرور، البناء، الطفل، الشيكات، الإفلاس، الضرائب، الجمارك، البيئة، العمل، المستهلك، غسل الأموال.', wide:true, hero:true},
+  {id:'laws',      t:'القوانين',               d:'كل قانون في التطبيق بعدد مواده وتاريخ التحقق.', wide:true},
   {id:'cases',     t:'الاستعلام عن القضية',    d:'سجّل قضيتك وتابع جلساتها بتذكير قبل الموعد.', wide:true}
 ];
 var SEC = {};
 SECTIONS.forEach(function(s){ SEC[s.id]=s; });
-var ARTICLE_SECTIONS = SECTIONS.filter(function(s){ return !s.wide; });
+var ARTICLE_SECTIONS = SECTIONS.filter(function(s){ return !s.wide && countFor(s.id); });
 
 /* ================= المصدر الرسمي ================= */
 var MOJ = {
@@ -531,7 +558,7 @@ function fmtDate(v){
 function clsBadge(c){
   var v = String(c||'').trim();
   if (!v) return '';
-  var k = /جناي/.test(v) ? 'jinaya' : (/جنح/.test(v) ? 'junha' : (/مخالف/.test(v) ? 'mukhalafa' : ''));
+  var k = /جناي/.test(v) ? 'jinaya' : (/جنح/.test(v) ? 'junha' : (/مخالف/.test(v) ? 'mukhalafa' : (/قواعد/.test(v) ? 'qa3da' : '')));
   return '<span class="badge '+k+'">'+esc(v)+'</span>';
 }
 function toast(msg){
@@ -626,7 +653,27 @@ function homeHTML(){
       '<div class="emw">'+em(s.id)+'</div>'+
       '<h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p></a>';
   }).join('');
-  var wide = SECTIONS.filter(function(s){ return s.wide; }).map(function(s, i){
+  var pcAll = DATA.articles.filter(function(a){ return a.law === PENAL_LAW; });
+  var pcCounts = {};
+  pcAll.forEach(function(a){ pcCounts[a.cls] = (pcCounts[a.cls]||0)+1; });
+  var pchero = pcAll.length ? '<a class="pchero reveal" href="#/s/pc">'+
+      '<div class="ph"><div class="emw">'+em('pc')+'</div>'+
+      '<div><h3>قانون العقوبات</h3><p>كل المواد السارية مرتبة برقم المادة، مع بحث وفلتر بالفئة.</p></div>'+
+      '<span class="arw" style="margin-inline-start:auto;color:var(--gold);opacity:.6;font-size:20px">‹</span></div>'+
+      '<div class="pstats"><span>'+pcAll.length+' مادة</span>'+
+        (pcCounts['جناية']?'<span>'+pcCounts['جناية']+' جناية</span>':'')+
+        (pcCounts['جنحة']?'<span>'+pcCounts['جنحة']+' جنحة</span>':'')+
+        (pcCounts['مخالفة']?'<span>'+pcCounts['مخالفة']+' مخالفة</span>':'')+
+        (pcCounts['قواعد عامة']?'<span>'+pcCounts['قواعد عامة']+' قواعد عامة</span>':'')+
+      '</div></a>' : '';
+  var spLaws = specialLaws();
+  var spTotal = spItems().length;
+  var sphero = spTotal ? '<a class="pchero reveal" href="#/s/special">'+
+      '<div class="ph"><div class="emw">'+em('special')+'</div>'+
+      '<div><h3>قوانين خاصة</h3><p>المواد ذات العقوبة في القوانين الخاصة، كل قانون بمجموعته.</p></div>'+
+      '<span class="arw" style="margin-inline-start:auto;color:var(--gold);opacity:.6;font-size:20px">‹</span></div>'+
+      '<div class="pstats"><span>'+spTotal+' مادة</span><span>'+spLaws.length+' قوانين</span></div></a>' : '';
+  var wide = SECTIONS.filter(function(s){ return s.wide && !s.hero && (s.id==='laws' || countFor(s.id)); }).map(function(s, i){
     return '<a class="card wide reveal" data-d="'+(0.18+i*0.06)+'" href="#/s/'+s.id+'">'+
       '<div class="emw">'+em(s.id)+'</div>'+
       '<div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p>'+
@@ -635,16 +682,21 @@ function homeHTML(){
   }).join('');
   return heroHTML()+noticeHTML()+
     '<div class="wrap">'+
+      pchero+
       '<div class="search"><input id="q" type="search" placeholder="دوّر على واقعة أو رقم مادة…" autocomplete="off" aria-label="بحث"></div>'+
       '<div id="results"></div>'+
       '<div class="sechead"><h2>الأقسام</h2><i></i><span style="font-size:10.5px;color:var(--dim)">'+esc(updatedLine())+'</span></div>'+
       '<div class="grid" id="grid">'+cards+'</div>'+
       '<div class="grid" style="margin-top:12px">'+wide+'</div>'+
+      (sphero?'<div class="grid" style="margin-top:12px">'+sphero+'</div>':'')+
     '</div>';
 }
 function sectionHTML(id){
   var s = SEC[id];
   if (!s) return '<div class="wrap"><p class="empty">القسم مش موجود.</p></div>';
+  if (id === 'pc') return pcHTML();
+  if (id === 'special') return specialHTML();
+  if (id === 'laws') return lawsHTML();
   if (id === 'procedure') return procedureHTML();
   if (id === 'cases') return casesHTML();
 
@@ -702,10 +754,12 @@ function articleHTML(id){
         (a.law ? '<span class="tag">'+esc(a.law)+'</span>' : '')+
         (a.cls ? clsBadge(a.cls) : '')+
       '</div>'+
+      ((a.book || a.bab) ? '<div class="crumb2">'+esc([a.book, a.bab].filter(Boolean).join(' — '))+'</div>' : '')+
     '</div>'+
     (a.text ? '<blockquote class="quote"><span class="lbl">نص المادة</span>'+esc(a.text).replace(/\n/g,'<br>')+'</blockquote>'
             : '<div class="empty" style="margin-top:16px"><h4>النص لسه ما اتوثّقش</h4><p>المادة دي متسجلة من غير نص منقول من المصدر، فهي مش بتتعرض.</p></div>')+
-    field('العقوبة المنصوصة', a.penalty)+
+    field('العقوبة المنصوصة', a.penalty || (a.cls === 'قواعد عامة' ? 'لا تقرر المادة عقوبة مستقلة (نص تعريفي أو قاعدة عامة)' : ''))+
+    ((a.basis && a.basis !== 'نص المادة') ? field('أساس التصنيف', a.basis) : '')+
     field('الإجراء الرسمي', a.procedure)+
     (a.notes ? field('ملاحظات', a.notes) : '')+
     srcLine+
@@ -725,6 +779,238 @@ function templateHTML(){
     '<p style="font-size:11px;color:var(--dim);margin-top:22px">المواد بتظهر بنفس الشكل ده أول ما ملف المواد المتحققة يتحمّل.</p>'+
   '</div>';
 }
+var PENAL_LAW = 'قانون العقوبات رقم 58 لسنة 1937';
+var PCFILTERS = [
+  {k:'all', t:'الكل'},
+  {k:'جناية', t:'جنايات'},
+  {k:'جنحة', t:'جنح'},
+  {k:'مخالفة', t:'مخالفات'},
+  {k:'قواعد عامة', t:'قواعد عامة'}
+];
+var pcState = {f:'all', q:'', n:30};
+function numKey(a){
+  var m = /^(\d+)/.exec(a.anum || a.article || '');
+  return m ? +m[1] : 9999;
+}
+function sufKey(a){ return (a.anum || a.article || '').replace(/^\d+/, ''); }
+function penalAll(){
+  return DATA.articles.filter(function(a){ return a.law === PENAL_LAW; })
+    .sort(function(x, y){
+      var d = numKey(x) - numKey(y);
+      if (d) return d;
+      var s1 = sufKey(x), s2 = sufKey(y);
+      return s1 < s2 ? -1 : (s1 > s2 ? 1 : 0);
+    });
+}
+function pcMatch(a){
+  if (pcState.f !== 'all' && a.cls !== pcState.f) return false;
+  var q = pcState.q;
+  if (!q) return true;
+  return ((a.anum || '') + ' ' + (a.article || '') + ' ' + (a.name || '')).toLowerCase().indexOf(q) > -1;
+}
+function pcRow(a, i){
+  var nm = a.name || '';
+  var short = nm.length > 120 ? nm.slice(0, 120) + '…' : nm;
+  return '<a class="row reveal" data-d="' + Math.min(i * 0.02, 0.3) + '" href="#/a/' + encodeURIComponent(a.id) + '">' +
+    '<div class="nm">' + esc(short) +
+      '<span class="no">مادة ' + esc(a.article) + (a.bab ? ' — ' + esc(a.bab) : '') + '</span>' +
+    '</div>' + clsBadge(a.cls) + '<span class="arw">‹</span></a>';
+}
+function pcRender(){
+  var list = $('pcList');
+  if (!list) return;
+  var hits = penalAll().filter(pcMatch);
+  var show = hits.slice(0, pcState.n);
+  list.innerHTML = show.map(pcRow).join('') ||
+    '<div class="empty" style="margin-top:14px"><h4>مفيش نتايج</h4><p>جرّب رقم مادة تاني أو غيّر الفئة.</p></div>';
+  var cnt = $('pcCount');
+  if (cnt) cnt.textContent = hits.length + ' مادة' + (pcState.q ? ' فيها "' + pcState.q + '"' : '') +
+    (hits.length > show.length ? ' — بيتعرض ' + show.length : '');
+  var more = $('pcMore');
+  if (more) more.style.display = hits.length > show.length ? '' : 'none';
+  var chips = document.querySelectorAll('[data-pcf]');
+  for (var i = 0; i < chips.length; i++){
+    chips[i].classList.toggle('on', chips[i].getAttribute('data-pcf') === pcState.f);
+  }
+}
+function pcHTML(){
+  var all = penalAll();
+  var counts = {};
+  all.forEach(function(a){ counts[a.cls] = (counts[a.cls] || 0) + 1; });
+  var chips = PCFILTERS.map(function(f){
+    var n = f.k === 'all' ? all.length : (counts[f.k] || 0);
+    return '<button class="chipf' + (pcState.f === f.k ? ' on' : '') + '" data-pcf="' + esc(f.k) + '">' +
+      esc(f.t) + ' <span style="opacity:.65">' + n + '</span></button>';
+  }).join('');
+  return '<div class="wrap">' +
+    '<a class="back" href="#/">‹ الأقسام</a>' +
+    '<div class="band"><div class="emw">' + em('pc') + '</div>' +
+      '<div><h1>قانون العقوبات</h1>' +
+      '<p>قانون العقوبات رقم 58 لسنة 1937 — كل المواد السارية مرتبة برقم المادة.</p>' +
+      '<div class="meta">' + all.length + ' مادة سارية · ' + (counts['جناية'] || 0) + ' جناية · ' +
+        (counts['جنحة'] || 0) + ' جنحة · ' + (counts['مخالفة'] || 0) + ' مخالفة · ' +
+        (counts['قواعد عامة'] || 0) + ' قاعدة عامة</div></div></div>' +
+    '<div class="pcfilters">' + chips + '</div>' +
+    '<div class="search" style="margin-top:12px"><input id="pcq" type="search" placeholder="رقم المادة أو كلمة من النص…" autocomplete="off" value="' + esc(pcState.q) + '" aria-label="بحث في قانون العقوبات"></div>' +
+    '<div class="pcCount" id="pcCount"></div>' +
+    '<div class="list" id="pcList"></div>' +
+    '<button class="btn wide" id="pcMore" style="margin-top:14px">عرض المزيد</button>' +
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">دليل مرجعي مش استشارة قانونية. النصوص منقولة من المصدر بتاريخ التحقق.</p>' +
+  '</div>';
+}
+function bindPc(){
+  var q = $('pcq');
+  if (!q) return;
+  var t = null;
+  q.addEventListener('input', function(){
+    clearTimeout(t);
+    var v = this.value.trim();
+    t = setTimeout(function(){ pcState.q = v; pcState.n = 30; pcRender(); }, 120);
+  });
+  var chips = document.querySelectorAll('[data-pcf]');
+  for (var i = 0; i < chips.length; i++){
+    chips[i].addEventListener('click', function(){
+      pcState.f = this.getAttribute('data-pcf');
+      pcState.n = 30;
+      pcRender();
+    });
+  }
+  var more = $('pcMore');
+  if (more) more.addEventListener('click', function(){
+    pcState.n += 30;
+    pcRender();
+  });
+  pcRender();
+}
+
+var spState = {law:'all', q:'', n:30};
+/* فهرس بحث واحد يتحمّل مرة واحدة */
+var IDX = [];
+function buildIndex(){
+  IDX = DATA.articles.map(function(a){
+    a.sk = ((a.anum||'')+' '+(a.article||'')+' '+(a.name||'')+' '+(a.law||'')+' '+(a.group||'')).toLowerCase();
+    return a;
+  });
+}
+function specialAll(){
+  var seen = {}, out = [];
+  DATA.articles.forEach(function(a){
+    if (a.section !== 'special' && !(a.law && a.group && a.group !== '' && a.law !== PENAL_LAW && a.cls !== 'نص إجرائي')) return;
+    if (seen[a.law]) return;
+    seen[a.law] = 1; out.push(a.law);
+  });
+  return out;
+}
+function specialLaws(){
+  return (DATA.app && DATA.app.laws) ? DATA.app.laws : [];
+}
+function spItems(){
+  return DATA.articles.filter(function(a){ return a.section === 'special'; });
+}
+function spMatch(a){
+  if (spState.law !== 'all' && a.group !== spState.law) return false;
+  var q = spState.q;
+  if (!q) return true;
+  return (a.sk || '').indexOf(q) > -1;
+}
+function spRow(a, i){
+  var nm = a.name || '';
+  var short = nm.length > 110 ? nm.slice(0, 110) + '…' : nm;
+  return '<a class="row reveal" data-d="' + Math.min(i*0.02,0.3) + '" href="#/a/' + encodeURIComponent(a.id) + '">' +
+    '<div class="nm">' + esc(short) +
+      '<span class="no">مادة ' + esc(a.article) + ' — ' + esc(a.law) + '</span>' +
+    '</div>' + clsBadge(a.cls) + '<span class="arw">‹</span></a>';
+}
+function spRender(){
+  var list = $('spList');
+  if (!list) return;
+  var hits = spItems().filter(spMatch).sort(function(x,y){
+    if (x.law !== y.law) return x.law < y.law ? -1 : 1;
+    var nx = parseInt((x.anum||'0').replace(/[^\d]/g,'')||0,10), ny = parseInt((y.anum||'0').replace(/[^\d]/g,'')||0,10);
+    return nx - ny;
+  });
+  var show = hits.slice(0, spState.n);
+  list.innerHTML = show.map(spRow).join('') ||
+    '<div class="empty" style="margin-top:14px"><h4>مفيش نتايج</h4><p>جرّب كلمة تانية أو غيّر القانون.</p></div>';
+  var cnt = $('spCount');
+  if (cnt) cnt.textContent = hits.length + ' مادة' + (spState.q ? ' فيها "' + spState.q + '"' : '') +
+    (hits.length > show.length ? ' — بيتعرض ' + show.length : '');
+  var more = $('spMore');
+  if (more) more.style.display = hits.length > show.length ? '' : 'none';
+  var chips = document.querySelectorAll('[data-spl]');
+  for (var i=0;i<chips.length;i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-spl') === spState.law);
+}
+function specialHTML(){
+  var laws = specialLaws();
+  var total = spItems().length;
+  var chips = '<button class="chipf' + (spState.law==='all'?' on':'') + '" data-spl="all">الكل <span style="opacity:.65">' + total + '</span></button>' +
+    laws.map(function(l){
+      return '<button class="chipf' + (spState.law===l.key?' on':'') + '" data-spl="' + esc(l.key) + '">' +
+        esc(l.short) + ' <span style="opacity:.65">' + l.n + '</span></button>';
+    }).join('');
+  return '<div class="wrap">' +
+    '<a class="back" href="#/">‹ الأقسام</a>' +
+    '<div class="band"><div class="emw">' + em('special') + '</div>' +
+      '<div><h1>قوانين خاصة</h1>' +
+      '<p>المواد ذات العقوبة في القوانين الخاصة: المرور، التموين، الضرائب، الجمارك، البيئة، العمل، حماية المستهلك، وغسل الأموال.</p>' +
+      '<div class="meta">' + total + ' مادة في ' + laws.length + ' قوانين</div></div></div>' +
+    '<div class="pcfilters">' + chips + '</div>' +
+    '<div class="search" style="margin-top:12px"><input id="spq" type="search" placeholder="رقم مادة أو كلمة من النص أو اسم القانون…" autocomplete="off" value="' + esc(spState.q) + '" aria-label="بحث في القوانين الخاصة"></div>' +
+    '<div class="pcCount" id="spCount"></div>' +
+    '<div class="list" id="spList"></div>' +
+    '<button class="btn wide" id="spMore" style="margin-top:14px">عرض المزيد</button>' +
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">دليل مرجعي مش استشارة قانونية. النصوص منقولة من المصدر بتاريخ التحقق.</p>' +
+  '</div>';
+}
+function bindSp(){
+  var q = $('spq');
+  if (!q) return;
+  var t = null;
+  q.addEventListener('input', function(){
+    clearTimeout(t);
+    var v = this.value.trim();
+    t = setTimeout(function(){ spState.q = v; spState.n = 30; spRender(); }, 120);
+  });
+  var chips = document.querySelectorAll('[data-spl]');
+  for (var i=0;i<chips.length;i++){
+    chips[i].addEventListener('click', function(){
+      spState.law = this.getAttribute('data-spl');
+      spState.n = 30;
+      spRender();
+    });
+  }
+  var more = $('spMore');
+  if (more) more.addEventListener('click', function(){ spState.n += 30; spRender(); });
+  spRender();
+}
+
+
+function lawsHTML(){
+  var laws = specialLaws();
+  var rows = laws.map(function(l){
+    return '<a class="row reveal" href="#/s/special" data-law="'+esc(l.key)+'">'+
+      '<div class="nm">'+esc(l.law)+'<span class="no">'+l.n+' مادة'+
+        (l.verified?' — تحقق: '+esc(fmtDate(l.verified)):'')+'</span></div>'+
+      '<span class="arw">‹</span></a>';
+  }).join('');
+  return '<div class="wrap">'+
+    '<a class="back" href="#/">‹ الأقسام</a>'+
+    '<div class="band"><div class="emw">'+em('special')+'</div>'+
+      '<div><h1>القوانين</h1><p>كل قانون بعدد مواده وتاريخ التحقق من النص.</p>'+
+      '<div class="meta">'+laws.length+' قانون — '+laws.reduce(function(t,l){return t+l.n;},0)+' مادة</div></div></div>'+
+    '<div class="list">'+rows+'</div>'+
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">دليل مرجعي مش استشارة قانونية. النصوص منقولة من المصدر بتاريخ التحقق.</p>'+
+  '</div>';
+}
+function bindLaws(){
+  var rows = document.querySelectorAll('[data-law]');
+  for (var i=0;i<rows.length;i++){
+    rows[i].addEventListener('click', function(){
+      spState.law = this.getAttribute('data-law'); spState.q=''; spState.n=30;
+    });
+  }
+}
+
 var PGROUPS = [
   {id:'balagh',  t:'البلاغ والشكوى', d:'إزاي البلاغ أو الشكوى بيفتح الدعوى الجنائية.'},
   {id:'niyaba',  t:'سلطة النيابة في التحقيق', d:'صلاحيات النيابة العامة في التحقيق.'},
@@ -954,6 +1240,9 @@ function bindView(){
     render();
     toast('القضية اتحفظت');
   });
+  bindPc();
+  bindSp();
+  bindLaws();
   initDatePickers();
 
   var nb = $('notifyBtn');
@@ -973,7 +1262,7 @@ function bindView(){
     if (grid) grid.style.display = 'none';
     var q = v.toLowerCase();
     var hits = DATA.articles.filter(function(a){
-      return (a.name+' '+a.article+' '+(a.law||'')+' '+(a.text||'')).toLowerCase().indexOf(q) > -1;
+      return ((a.name||'')+' '+(a.anum||'')+' '+(a.article||'')+' '+(a.law||'')).toLowerCase().indexOf(q) > -1;
     }).slice(0, 40);
     if (!hits.length){
       res.innerHTML = '<div class="empty" style="margin-top:14px"><h4>مفيش نتايج</h4><p>جرّب كلمة تانية أو رقم مادة.</p></div>';
@@ -1064,7 +1353,7 @@ window.addEventListener('hashchange', render);
 
 fetch('data.json', {cache:'no-store'})
   .then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); })
-  .then(function(d){ DATA = normalize(d); render(); })
+  .then(function(d){ DATA = normalize(d); buildIndex(); render(); })
   .catch(function(){ render(); });
 
 render();
