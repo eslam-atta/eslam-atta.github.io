@@ -1,0 +1,37 @@
+name: Mizan file names
+on:
+  push:
+    paths:
+      - '.github/workflows/mizan-files.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename numbered uploads to canonical names
+        run: |
+          python3 - <<'PY'
+          import os, re
+          d = 'mizan'
+          best = {}
+          for f in os.listdir(d):
+              m = re.match(r'^(\d+)-(.+)$', f)
+              if not m:
+                  continue
+              n, base = int(m.group(1)), m.group(2)
+              if base not in best or n > best[base][0]:
+                  best[base] = (n, f)
+          for base in best:
+              n, f = best[base]
+              os.replace(os.path.join(d, f), os.path.join(d, base))
+              print('renamed', f, '->', base)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mizan
+          if git diff --staged --quiet; then echo "nothing to do"; else git commit -m "Normalize mizan file names"; git push; fi
