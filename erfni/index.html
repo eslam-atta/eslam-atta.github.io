@@ -708,6 +708,8 @@ body.inner .ded-hero{display:none}
     row('المصنع', it.factory);
     row('مندوب التوزيع', it.rep);
     row('الحجم / العبوة', it.pack || it.unit);
+    if (it.store) row('المتجر', it.store);
+    if (it.year) row('السنة', it.year);
     if (it.org) row('الجهة', it.org);
     if (it.address) row('العنوان', it.address);
     if (it.note) row('ملاحظة', it.note);
