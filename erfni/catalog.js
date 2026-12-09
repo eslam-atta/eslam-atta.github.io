@@ -70,6 +70,7 @@
     injectCss();
     var view = $('view');
     if (!view) return;
+    if (s.id === 'supermarket') return renderGrocery(s, sub ? decodeURIComponent(sub) : '', view);
     if (!sub) return renderTiles(s, view);
     return renderType(s, decodeURIComponent(sub), view);
   }
@@ -179,7 +180,7 @@
       var r = rows[i];
       html += '<button class="citem" data-cat="' + i + '">' +
         '<span class="ct">' + esc(r.name) +
-        '<small class="catmeta">' + esc(r.brand || '—') + (r.store ? ' · ' + esc(r.store) : '') +
+        '<small class="catmeta">' + esc(brandOf(r) || '—') + (r.store ? ' · ' + esc(r.store) : '') +
         (r.stock ? '' : ' · غير متوفر حاليًا') + '</small></span>' +
         '<span class="catprice">' + (r.price == null ? 'السعر غير منشور' : fmtNum(r.price) + ' ج.م') + '</span></button>';
     }
@@ -191,17 +192,22 @@
     more.textContent = 'اعرض المزيد (' + Math.min(40, rows.length - show) + ' كمان)';
   }
 
+  function brandOf(r){
+    var b = (r && r.brand) || '';
+    return b === 'غير محدد' ? '' : b;
+  }
+
   function open(r){
     if (!r) return;
     var h = '<div class="grab"></div><h3>' + esc(r.name) + '</h3>' +
-      '<div class="ssub">' + esc(r.brand || '') + (r.model && r.model !== r.name ? ' · ' + esc(r.model) : '') + '</div>';
+      '<div class="ssub">' + esc(brandOf(r)) + (r.model && r.model !== r.name ? ' · ' + esc(r.model) : '') + '</div>';
     h += '<div class="blk"><div class="bh">السعر</div><div class="pgrid"><div class="pcell">' +
       '<div class="pk">' + esc(r.store || 'المتجر') + '</div>' +
       (r.price != null ? '<div class="pval">' + fmtNum(r.price) + ' ج.م</div>' : '<div class="pval na">السعر غير منشور</div>') +
       '</div></div></div>';
     var rows = '';
     function row(k, v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
-    row('الماركة', r.brand); row('الموديل', r.model); row('المتجر', r.store);
+    row('الماركة', brandOf(r)); row('الموديل', r.model); row('المتجر', r.store);
     row('التوفر', r.stock ? 'متوفر على الصفحة' : 'غير متوفر حاليًا');
     row('تاريخ التحقق', fmtDate(r.verified));
     h += '<div class="blk"><div class="bh">بيانات المنتج</div>' + rows + '</div>';
@@ -220,6 +226,172 @@
     sh.innerHTML = h;
     $('sheetWrap').hidden = false;
     document.body.style.overflow = 'hidden';
+    $('sheetClose').addEventListener('click', function(){ if (H().closeSheet) H().closeSheet(); });
+    sh.scrollTop = 0;
+  }
+
+
+  /* ---------- السلع: 6 مجموعات، كل مجموعة ملفات بتتحمّل عند الفتح ---------- */
+  var GIDX = null, GCACHE = {}, GST = {q:'', sub:'', sort:'cheap', min:'', max:'', shown:40}, GCUR = null;
+
+  function loadGroceryIndex(cb){
+    if (GIDX) return cb(GIDX);
+    fetch('grocery-index.json', {cache: 'no-store'}).then(function(r){ return r.json(); })
+      .then(function(j){ GIDX = j; cb(j); }).catch(function(){ cb(null); });
+  }
+  function decodeGrocery(doc){
+    var d = doc.d || {}, pre = doc.pre || [];
+    return (doc.rows || []).map(function(r){
+      return {name: r[0] || '', brand: (d.brand || [])[r[1]] || '', size: (d.size || [])[r[2]] || '',
+              price: (r[3] == null || r[3] < 0) ? null : r[3], store: (d.store || [])[r[4]] || '',
+              url: (pre[0] || '') + (r[5] || ''), sub: (d.sub || [])[r[6]] || '', group: (d.grp || [])[r[7]] || '',
+              verified: doc.v, src: doc.src};
+    });
+  }
+  function loadGroceryFiles(files, cb){
+    var out = [], left = files.length, failed = false;
+    if (!left) return cb([]);
+    files.forEach(function(f){
+      if (GCACHE[f]) { out = out.concat(GCACHE[f]); if (--left === 0) cb(out); return; }
+      fetch(f, {cache: 'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.json(); })
+        .then(function(j){ var rows = decodeGrocery(j); GCACHE[f] = rows; out = out.concat(rows); if (--left === 0) cb(out); })
+        .catch(function(){ failed = true; if (--left === 0) cb(failed ? null : out); });
+    });
+  }
+
+  function renderGrocery(s, sub, view){
+    if (!sub){
+      view.innerHTML = head(s, '') + '<div class="note">' + esc(s.intro || '') + '</div>' +
+        '<div id="gBox"><div class="empty">بيتم تحميل فهرس السلع…</div></div>';
+      var back = view.querySelector('[data-go="__back"]');
+      if (back) back.addEventListener('click', function(){ if (history.length > 1) history.back(); else location.hash = '#/'; });
+      loadGroceryIndex(function(j){
+        var box = $('gBox');
+        if (!box) return;
+        if (!j){ box.innerHTML = '<div class="empty">مش قادر أجيب فهرس السلع دلوقتي. جرّب تحديث الصفحة.</div>'; return; }
+        var g = {}, order = [];
+        j.forEach(function(e){
+          if (!g[e.group]) { g[e.group] = {count: 0, subs: {}}; order.push(e.group); }
+          g[e.group].count += e.count;
+          (e.subs || []).forEach(function(x){ g[e.group].subs[x] = 1; });
+        });
+        var total = 0; order.forEach(function(k){ total += g[k].count; });
+        var html = '<div class="ccount"><b>' + fmtNum(total) + '</b> صنف · ' + order.length + ' مجموعة · آخر تحقق ' + fmtDate((j[0] || {}).v || '2026-12-09') + '</div><div class="cattiles">';
+        order.forEach(function(k){
+          html += '<button class="cattile" data-grp="' + esc(k) + '"><b>' + esc(k) + '</b><small>' + fmtNum(g[k].count) + ' صنف</small>' +
+                  '<small>' + Object.keys(g[k].subs).length + ' قسم فرعي</small></button>';
+        });
+        html += '</div>';
+        box.innerHTML = html;
+        box.querySelectorAll('[data-grp]').forEach(function(b){
+          b.addEventListener('click', function(){ location.hash = '#/s/' + s.id + '/' + encodeURIComponent(b.getAttribute('data-grp')); });
+        });
+      });
+      return;
+    }
+
+    GST = {q: '', sub: '', sort: 'cheap', min: '', max: '', shown: 40};
+    GCUR = null;
+    view.innerHTML = head(s, sub) +
+      '<div class="cctrls">' +
+      '<input id="gQ" type="search" placeholder="دوّر بالاسم أو الماركة…" autocomplete="off">' +
+      '<select id="gSub"><option value="">كل الأقسام</option></select>' +
+      '<select id="gSort"><option value="cheap">الأرخص أولًا</option><option value="pricey">الأغلى أولًا</option><option value="name">الاسم</option></select>' +
+      '<input id="gMin" type="number" inputmode="numeric" placeholder="أقل سعر">' +
+      '<input id="gMax" type="number" inputmode="numeric" placeholder="أعلى سعر">' +
+      '</div><div id="gCount" class="ccount"></div>' +
+      '<div id="gList" class="carlist"><div class="empty">بيتم تحميل ' + esc(sub) + '…</div></div>' +
+      '<button class="morebtn" id="gMore" hidden>اعرض المزيد</button>';
+
+    var gb = $('catBack');
+    if (gb) gb.addEventListener('click', function(){ location.hash = '#/s/' + s.id; });
+    var t = $('catTitle'); if (t) t.textContent = sub;
+
+    loadGroceryIndex(function(j){
+      if (!j) return;
+      var files = j.filter(function(e){ return e.group === sub; }).map(function(e){ return e.file; });
+      var subs = {}, tot = 0;
+      j.filter(function(e){ return e.group === sub; }).forEach(function(e){
+        tot += e.count; (e.subs || []).forEach(function(x){ subs[x] = 1; });
+      });
+      var o = '<option value="">كل الأقسام (' + fmtNum(tot) + ')</option>';
+      Object.keys(subs).sort(function(a, b){ return a.localeCompare(b, 'ar'); }).forEach(function(k){ o += '<option value="' + esc(k) + '">' + esc(k) + '</option>'; });
+      if ($('gSub')) $('gSub').innerHTML = o;
+      loadGroceryFiles(files, function(rows){
+        if (!rows){
+          $('gList').innerHTML = '<div class="empty">بيانات المجموعة دي لسه بتترفع. جرّب تحديث الصفحة بعد شوية.</div>';
+          return;
+        }
+        GCUR = rows;
+        gPaint();
+      });
+    });
+
+    if ($('gQ')) $('gQ').addEventListener('input', function(e){ GST.q = e.target.value.trim(); GST.shown = 40; gPaint(); });
+    if ($('gSub')) $('gSub').addEventListener('change', function(e){ GST.sub = e.target.value; GST.shown = 40; gPaint(); });
+    if ($('gSort')) $('gSort').addEventListener('change', function(e){ GST.sort = e.target.value; GST.shown = 40; gPaint(); });
+    if ($('gMin')) $('gMin').addEventListener('input', function(e){ GST.min = e.target.value; GST.shown = 40; gPaint(); });
+    if ($('gMax')) $('gMax').addEventListener('input', function(e){ GST.max = e.target.value; GST.shown = 40; gPaint(); });
+    if ($('gMore')) $('gMore').addEventListener('click', function(){ GST.shown += 40; gPaint(); });
+  }
+
+  function gFiltered(){
+    var q = GST.q.toLowerCase();
+    var lo = GST.min === '' ? null : Number(GST.min), hi = GST.max === '' ? null : Number(GST.max);
+    var rows = (GCUR || []).filter(function(r){
+      if (GST.sub && r.sub !== GST.sub) return false;
+      if (lo != null && !isNaN(lo) && (r.price == null || r.price < lo)) return false;
+      if (hi != null && !isNaN(hi) && (r.price == null || r.price > hi)) return false;
+      if (!q) return true;
+      return ((r.name || '') + ' ' + (r.brand || '') + ' ' + (r.sub || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    if (GST.sort === 'cheap') rows.sort(function(a, b){ return (a.price == null ? 1e12 : a.price) - (b.price == null ? 1e12 : b.price); });
+    else if (GST.sort === 'pricey') rows.sort(function(a, b){ return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price); });
+    else rows.sort(function(a, b){ return (a.name || '').localeCompare(b.name || '', 'ar'); });
+    return rows;
+  }
+
+  function gPaint(){
+    if (!GCUR) return;
+    var rows = gFiltered(), box = $('gList'), cnt = $('gCount'), more = $('gMore');
+    if (!box) return;
+    cnt.innerHTML = '<b>' + fmtNum(rows.length) + '</b> صنف · كلهم بسعر منشور على صفحة كارفور · آخر تحقق ' + fmtDate((GCUR[0] || {}).verified || '');
+    if (!rows.length){ box.innerHTML = '<div class="empty">مفيش نتايج بالفلتر ده.</div>'; more.hidden = true; return; }
+    var show = GST.shown, html = '', lastSub = '';
+    for (var i = 0; i < rows.length && i < show; i++){
+      var r = rows[i];
+      if (r.sub !== lastSub){ html += '<div class="cbrand">' + esc(r.sub || 'غير مصنف') + '</div>'; lastSub = r.sub; }
+      var meta = [];
+      if (brandOf(r)) meta.push(brandOf(r));
+      if (r.size) meta.push(r.size);
+      if (r.store) meta.push(r.store);
+      html += '<button class="citem" data-g="' + i + '">' +
+        '<span class="ct">' + esc(r.name) + '<small class="catmeta">' + esc(meta.join(' · ')) + '</small></span>' +
+        '<span class="catprice">' + (r.price == null ? 'السعر غير منشور' : fmtNum(r.price) + ' ج.م') + '</span></button>';
+    }
+    box.innerHTML = html;
+    box.querySelectorAll('[data-g]').forEach(function(b){
+      b.addEventListener('click', function(){ gOpen(rows[parseInt(b.getAttribute('data-g'), 10)]); });
+    });
+    more.hidden = rows.length <= show;
+    more.textContent = 'اعرض المزيد (' + Math.min(40, rows.length - show) + ' كمان)';
+  }
+
+  function gOpen(r){
+    if (!r) return;
+    var h = '<div class="grab"></div><h3>' + esc(r.name) + '</h3><div class="ssub">' + esc(r.group) + ' · ' + esc(r.sub) + '</div>';
+    h += '<div class="blk"><div class="bh">السعر</div><div class="pgrid"><div class="pcell"><div class="pk">' + esc(r.store || 'المتجر') + '</div>' +
+      (r.price != null ? '<div class="pval">' + fmtNum(r.price) + ' ج.م</div>' : '<div class="pval na">السعر غير منشور</div>') + '</div></div></div>';
+    var rows = '';
+    function row(k, v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
+    if (brandOf(r)) row('الماركة', brandOf(r));
+    row('الحجم', r.size); row('القسم', r.sub); row('المجموعة', r.group); row('المتجر', r.store);
+    row('تاريخ التحقق', fmtDate(r.verified));
+    h += '<div class="blk"><div class="bh">بيانات الصنف</div>' + rows + '</div>';
+    if (r.url) h += '<div class="srcbox">المصدر: ' + esc(r.src || '') + '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.url) + '</a></div>';
+    h += '<button class="closebtn" id="sheetClose">قفل</button>';
+    var sh = $('sheet');
+    sh.innerHTML = h; $('sheetWrap').hidden = false; document.body.style.overflow = 'hidden';
     $('sheetClose').addEventListener('click', function(){ if (H().closeSheet) H().closeSheet(); });
     sh.scrollTop = 0;
   }
