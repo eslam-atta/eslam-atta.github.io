@@ -705,14 +705,16 @@ function notifyTick(){
 /* ================= العرض ================= */
 function heroHTML(){
   return ''+
-  '<section class="hero hero-photo" id="heroSec">'+
-    '<div class="hero-bg" id="heroBg"><img src="hero.jpg?v=3" alt="المستشار علي عبدة ال عطاي في قاعة المحكمة" width="600" height="800"></div>'+
-    '<div class="hero-veil" id="heroVeil"></div>'+
-    '<div class="hero-inner">'+
-      '<h1>المستشار علي عبدة ال عطاي</h1>'+
-      '<p class="role">أسد المحاكم</p>'+
+  '<section class="hero" id="heroSec" style="position:relative;width:100vw;max-width:100vw;height:100svh;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0;margin:0">'+
+    '<div class="hero-bg" id="heroBg" style="position:absolute;inset:0;overflow:hidden">'+
+      '<img src="hero.jpg?v=4" alt="المستشار علي عبدة ال عطاي في قاعة المحكمة" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:saturate(.85) contrast(1.05) brightness(.8) sepia(.08)">'+
+    '</div>'+
+    '<div class="hero-veil" id="heroVeil" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.22) 20%,rgba(0,0,0,0) 44%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.9) 88%,#080706 100%);box-shadow:inset 0 0 150px 46px rgba(140,96,32,.30);pointer-events:none"></div>'+
+    '<div class="hero-inner" style="position:relative;z-index:2;padding:0 20px 34px;text-align:center;max-width:760px;margin:0 auto">'+
+      '<h1 style="font-size:clamp(24px,6.2vw,40px);line-height:1.35;margin:0;text-shadow:0 2px 20px rgba(0,0,0,.95),0 0 48px rgba(0,0,0,.85),0 0 90px rgba(201,154,74,.18)">المستشار علي عبدة ال عطاي</h1>'+
+      '<p class="role" style="letter-spacing:4px;color:#e9c98a;margin:10px 0 0;text-shadow:0 2px 14px rgba(0,0,0,.9)">أسد المحاكم</p>'+
       '<div class="orn"><i></i><span>◆</span><i></i></div>'+
-      '<p class="lead">نصوص المواد وعقوباتها والإجراء الرسمي لكل واقعة — من المصدر، بتاريخ التحقق، في مكان واحد.</p>'+
+      '<p class="lead" style="margin:12px auto 0;max-width:560px;text-shadow:0 1px 12px rgba(0,0,0,.85)">نصوص المواد وعقوباتها والإجراء الرسمي لكل واقعة — من المصدر، بتاريخ التحقق، في مكان واحد.</p>'+
     '</div>'+
   '</section>';
 }
@@ -1329,7 +1331,7 @@ function mountListen(parts){
   var band = wrap.querySelector('.band');
   if (band && !band.querySelector('.bandph')){
     var im = document.createElement('img');
-    im.src = 'hero.jpg?v=3'; im.className = 'bandph'; im.alt = 'المستشار علي عبدة ال عطاي';
+    im.src = 'hero.jpg?v=4'; im.className = 'bandph'; im.alt = 'المستشار علي عبدة ال عطاي';
     band.appendChild(im);
   }
   MizanListen.mount(wrap, sectionQueue(id), id);
