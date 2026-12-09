@@ -432,7 +432,8 @@ td b{color:#fff}
 /* =================== تثبيت التطبيق =================== */
 .install-pill{
   position:fixed;left:50%;transform:translateX(-50%);
-  bottom:calc(78px + env(safe-area-inset-bottom));z-index:70;
+  bottom:calc(78px + var(--safe));z-index:70;
+  transition:bottom .25s ease;
   display:flex;align-items:center;gap:8px;
   padding:11px 20px;border-radius:999px;border:1px solid rgba(255,214,102,.75);
   background:linear-gradient(180deg,#ffc72e,#ffb703);color:#231803;
@@ -446,6 +447,7 @@ td b{color:#fff}
   .install-pill{animation:ipIn .45s ease-out both}
   @keyframes ipIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 }
+.install-pill.bar-up{bottom:calc(152px + var(--safe))}
 
 /* ============ رسم المشاهد ============ */
 .s-txt{fill:#93a4c9;font-family:'Tajawal',system-ui,sans-serif;font-size:9px;font-weight:700}
@@ -2549,6 +2551,13 @@ iron: `
     document.body.style.overflow = 'hidden';
   }
 
+  var bar = document.getElementById('audiobar');
+  if (bar && pill && window.MutationObserver) {
+    new MutationObserver(function () {
+      pill.classList.toggle('bar-up', !bar.hidden);
+    }).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
   if (pill) {
     pill.addEventListener('click', function () {
       if (deferred) {
@@ -2581,4 +2590,4 @@ iron: `
 
 </script>
 </body>
-</html>
+              </html>
