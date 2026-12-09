@@ -1326,12 +1326,12 @@ const PRESETS = [
 
 /* ------------------------- الشرح الصوتي ------------------------- */
 const AUDIO = {
-  intro: 'audio/intro.mp3',
-  safety: 'audio/safety.mp3',
-  faults: 'audio/faults.mp3',
-  appliances: 'audio/appliances.mp3',
-  camera: 'audio/camera.mp3',
-  planner: 'audio/planner.mp3'
+  intro: 'audio/intro.b64',
+  safety: 'audio/safety.b64',
+  faults: 'audio/faults.b64',
+  appliances: 'audio/appliances.b64',
+  camera: 'audio/camera.b64',
+  planner: 'audio/planner.b64'
 };
 
 </script>
@@ -1804,18 +1804,35 @@ iron: `
     speechSynthesis.speak(u);
   }
 
+  var audioURLs = {};
+
+  function playBlob(url, key, label) {
+    audioEl = new Audio(url);
+    audioEl.onended = hideBar;
+    audioEl.onerror = function () { audioEl = null; speak(SECTION_SCRIPTS[key], label); };
+    var p = audioEl.play();
+    if (p && p.catch) p.catch(function () { audioEl = null; speak(SECTION_SCRIPTS[key], label); });
+  }
+
   function playSection(key) {
     var src = AUDIO[key];
     var label = { intro: 'المقدمة', safety: 'الأمان', faults: 'شرح الأعطال', appliances: 'شرح الأجهزة', camera: 'شرح الكاميرا', planner: 'شرح المساحات' }[key] || 'بيتشرح…';
     if (!src) { speak(SECTION_SCRIPTS[key], label); return; }
     stopAll();
-    audioEl = new Audio(src);
-    audioEl.preload = 'auto';
-    audioEl.onended = hideBar;
-    audioEl.onerror = function () { audioEl = null; speak(SECTION_SCRIPTS[key], label); };
     bar(label);
-    var p = audioEl.play();
-    if (p && p.catch) p.catch(function () { audioEl = null; speak(SECTION_SCRIPTS[key], label); });
+    if (audioURLs[key]) { playBlob(audioURLs[key], key, label); return; }
+    if (!window.fetch || !window.atob || !window.Blob) { speak(SECTION_SCRIPTS[key], label); return; }
+    fetch(src).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text();
+    }).then(function (txt) {
+      var bin = atob(txt.replace(/\s+/g, ''));
+      var buf = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+      audioURLs[key] = url;
+      playBlob(url, key, label);
+    }).catch(function () { speak(SECTION_SCRIPTS[key], label); });
   }
 
   $('#abStop').addEventListener('click', stopAll);
@@ -2455,4 +2472,4 @@ iron: `
 
 </script>
 </body>
-</html>
+    </html>
