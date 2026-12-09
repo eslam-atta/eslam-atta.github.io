@@ -1,0 +1,43 @@
+{
+  "id": "/erfni/",
+  "name": "عرفني — دليل الأسعار والأماكن",
+  "short_name": "عرفني",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "دليل أسعار وأماكن وأرقام لكل حاجة محتاجها: سوبر ماركت، منتجات بترولية، سجائر، ذهب ومعادن، عملات، مواصلات وأرقام طوارئ. كل سعر بتاريخ تحققه ومصدره.",
+  "start_url": "/erfni/",
+  "scope": "/erfni/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#fbf7f1",
+  "theme_color": "#fbf7f1",
+  "categories": [
+    "shopping",
+    "utilities",
+    "reference"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
