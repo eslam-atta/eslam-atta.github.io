@@ -482,7 +482,7 @@ body.inner .ded-hero{display:none}
   <button class="install-x" id="installX" aria-label="إغلاق">✕</button>
 </div>
 
-<script src="catalog.js?v=20261209b"></script>
+<script src="catalog.js?v=20261210a"></script>
 <script>
 (function(){
   'use strict';
@@ -1019,7 +1019,7 @@ body.inner .ded-hero{display:none}
     if (sl > 0){ sub = id.slice(sl + 1); id = id.slice(0, sl); }
     var s = findSection(id);
     if (!s) { location.hash = '#/'; return; }
-    if (window.ErfniCatalog && (id === 'appliances' || id === 'phones')) return window.ErfniCatalog.render(s, sub);
+    if (window.ErfniCatalog && (id === 'appliances' || id === 'phones' || id === 'supermarket')) return window.ErfniCatalog.render(s, sub);
     if (id === 'currency') return renderCurrency(s);
     if (id === 'cars') return renderCars(s);
     if (id === 'transport') return renderTrains(s);
