@@ -1086,50 +1086,568 @@
    "id": "appliances",
    "title": "الأجهزة الكهربائية",
    "icon": "plug",
-   "blurb": "تلاجة · غسالة · بوتاجاز · تكييف · سخان",
-   "status": "pending",
+   "blurb": "تلاجة · غسالة · تكييف · ميكروويف · غسالة أطباق",
+   "status": "ready",
    "updated": "2026-12-09",
-   "intro": "القسم ده لسه فاضي عن قصد. أسعار الأجهزة بتختلف بالموديل والمواصفات والمحل والعرض، ومفيش قائمة رسمية موحّدة تنشرها جهة موثوقة نقدر نعتمد عليها. أي رقم نحطه دلوقتي هيبقى تخمين، والتخمين في السعر أسوأ من إننا نقول لسه.",
-   "groups": [],
-   "todo_fields": [
-    "اسم الجهاز والموديل",
-    "الشركة والمصنع",
-    "سعر الجملة وسعر الوحدة",
-    "تاريخ التحقق",
-    "المصدر أو صورة العرض"
+   "intro": "أسعار منشورة على صفحات المنتجات في بي تك يوم 9 ديسمبر 2026، والسعر هو الظاهر على الصفحة في يوم التحقق. بي تك بتبيع جزء من الأجهزة دي من تجار خارجيين على المنصة، واسم البائع مكتوب في بيانات كل صنف لو موجود. السعر في الفرع أو في عرض تاني ممكن يختلف.",
+   "groups": [
+    {
+     "title": "أسعار منشورة — بي تك",
+     "source": {
+      "name": "بي تك — صفحات المنتجات (تحقق 9 ديسمبر 2026)",
+      "url": "https://btech.com/"
+     },
+     "verified": "2026-12-09",
+     "note": "مرتب بالأكثر استخدامًا الأول. كل صنف في صفحته: السعر، المتجر، البائع لو موجود، وتاريخ التحقق.",
+     "items": [
+      {
+       "name": "ثلاجة توشيبا نوفروست بفريزر علوي 351 لتر فضي",
+       "retail": 30500,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Toshiba",
+       "pack": "GR-EFV45-SL",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/toshiba-refrigerator-no-frost-351l-gr-efv45-sl"
+       },
+       "note": "سعر معروض في المتجر · السعر الظاهر على صفحة المنتج. يُباع على بي تك من تاجر خارجي (Radio. Talaat)."
+      },
+      {
+       "name": "ثلاجة إل جي نوفروست بفريزر علوي 401 لتر فضي",
+       "retail": 31499,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "LG",
+       "pack": "GTF402SVAN",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/lg-no-frost-refrigerator-401liters-inveter-silver-gtf402svan"
+       },
+       "note": "سعر معروض في المتجر · يُباع من بي تك مباشرة."
+      },
+      {
+       "name": "ثلاجة شارب نوفروست 396 لتر إنفرتر فضي",
+       "retail": 41929,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Sharp",
+       "pack": "SJ-GV48G-SL",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/sharp-no-frost-refrigerator-396l-inverter-silver-sj-gv48g-sl"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (Radio. Talaat)."
+      },
+      {
+       "name": "ثلاجة توشيبا نوفروست 535 لتر إنفرتر رمادي",
+       "retail": 41777,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Toshiba",
+       "pack": "GR-RT702WE-PMN(06)",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/toshiba-no-frost-refrigerator-535-liters-inverter-morandi-grey-gr-rt702we-pmn-06"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (Radio. Talaat)."
+      },
+      {
+       "name": "ثلاجة بيكو نوفروست بفريزر علوي 400 لتر فضي",
+       "retail": 19830,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Beko",
+       "pack": "RDNE400K02DXIEG",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/ar/p/beko-nofrost-top-freezer-refrigerator-400-liter-silver-rdne400k02dxieg"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (ar-electrice)."
+      },
+      {
+       "name": "غسالة أطباق بيكو ديجيتال 13 فرد فضي",
+       "retail": 16490,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Beko",
+       "pack": "DVN05322ST",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/beko-digital-dishwasher-13-persons-silver-dvn05322st"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (ar-electrice)."
+      },
+      {
+       "name": "غسالة أطباق زانوسي 13 فرد أبيض",
+       "retail": 24999,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Zanussi",
+       "pack": "ZDF22002XA",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/ar/p/zanussi-freestanding-dishwasher-13-persons-white-zdf22002xa"
+       },
+       "note": "سعر معروض في المتجر · يُباع من بي تك مباشرة، ضمان 5 سنوات."
+      },
+      {
+       "name": "غسالة توشيبا أوتوماتيك تحميل أمامي 8 كجم إنفرتر رمادي",
+       "retail": 20199,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Toshiba",
+       "pack": "TW-BK90GF4EG(MK)",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/toshiba-automatic-washing-machine-8kg-inverter-motor-grey-tw-bk90gf4egmk"
+       },
+       "note": "سعر معروض في المتجر · يُباع من بي تك مباشرة."
+      },
+      {
+       "name": "غسالة إل جي تحميل أمامي 8 كجم إنفرتر أسود",
+       "retail": 22990,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "LG",
+       "pack": "F4Y2TYG6X",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/lg-front-load-inverter-washing-machine-8kg-black-f4y2tyg6x"
+       },
+       "note": "سعر معروض في المتجر · السعر الظاهر على صفحة المنتج على بي تك."
+      },
+      {
+       "name": "تكييف كاريير أوبتيماكس برو سبليت 1.5 حصان بارد وساخن",
+       "retail": 29017,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Carrier",
+       "pack": "QHCT12N-708F",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/carrier-optimax-pro-split-air-conditioner-15-hp-cooling-heating-qhct12n-708f"
+       },
+       "note": "سعر معروض في المتجر · يُباع من بي تك مباشرة."
+      },
+      {
+       "name": "تكييف كاريير سبليت 1.5 حصان بارد فقط",
+       "retail": 25999,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Carrier",
+       "pack": "KHCT12N-708",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/carrier-ac-1-5hp-khct12n-708"
+       },
+       "note": "سعر معروض في المتجر · يُباع من بي تك مباشرة."
+      },
+      {
+       "name": "ميكروويف إل جي سولو 20 لتر 700 وات فضي",
+       "retail": 6350,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "LG",
+       "pack": "MS2044V",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/lg-solo-microwave-20-liter-700-watt-silver-ms2044v"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (Delta Sons)."
+      }
+     ]
+    }
    ]
   },
   {
    "id": "cars",
    "title": "السيارات وقطع الغيار",
    "icon": "car",
-   "blurb": "أسعار السيارات الزيرو وقطع الغيار الشائعة",
-   "status": "pending",
+   "blurb": "أسعار السيارات الزيرو من الوكلاء — وقطع الغيار لسه",
+   "status": "partial",
    "updated": "2026-12-09",
-   "intro": "الأسعار هنا متغيرة جدًا (فئات، أوكازيون، أسعار الوكيل) وقطع الغيار بتختلف بالموديل وسنة الصنع. محتاجين قوائم من الوكلاء أو من محلات قطع غيار موثوقة، ومعاها تاريخ التحقق. لحد ما ده يحصل، القسم بيفضل فاضي بصراحة.",
-   "groups": [],
-   "todo_fields": [
-    "الماركة والموديل وسنة الصنع",
-    "اسم القطعة",
-    "الشركة والمصنع",
-    "سعر الجملة وسعر الوحدة",
-    "تاريخ التحقق والمصدر"
+   "intro": "أسعار السيارات الزيرو منشورة على منصة كونتاكت كارز يوم 9 ديسمبر 2026، وهي أسعار الفئات الرسمية. الأسعار بتتغير مع الأوكازيونات وأسعار الوكيل، فاعتبرها سعر يوم التحقق مش سعر نهائي.",
+   "groups": [
+    {
+     "title": "أسعار رسمية — كونتاكت كارز",
+     "source": {
+      "name": "كونتاكت كارز — صفحات الموديلات (تحقق 9 ديسمبر 2026)",
+      "url": "https://contactcars.com/"
+     },
+     "verified": "2026-12-09",
+     "note": "مرتب بالأكثر انتشارًا الأول. كل موديل في صفحته: الماركة، الموديل، السنة، الفئة، والسعر.",
+     "items": [
+      {
+       "name": "تويوتا كورولا 2027 أكتيف",
+       "retail": 1280000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "Toyota",
+       "pack": "Corolla 2027 Active",
+       "store": "Contact Cars",
+       "year": "2027",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/toyota"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي» في قائمة أسعار تويوتا المحدثة يوميًا. متوسط سعر السوق 1,360,000 وغير مستخدم هنا."
+      },
+      {
+       "name": "تويوتا كورولا 2027 كمفورت",
+       "retail": 1380000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "Toyota",
+       "pack": "Corolla 2027 Comfort",
+       "store": "Contact Cars",
+       "year": "2027",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/toyota"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 1,660,000 وغير مستخدم."
+      },
+      {
+       "name": "تويوتا كورولا 2027 سمارت",
+       "retail": 1480000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "Toyota",
+       "pack": "Corolla 2027 Smart",
+       "store": "Contact Cars",
+       "year": "2027",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/toyota"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 1,600,000 وغير مستخدم."
+      },
+      {
+       "name": "تويوتا اوربان كروزر 2026 أوتوماتيك أكتيف",
+       "retail": 1430000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "Toyota",
+       "pack": "Urban Cruiser 2026 1.5 A/T Active",
+       "store": "Contact Cars",
+       "year": "2026",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/toyota"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي»."
+      },
+      {
+       "name": "نيسان صني 2026 مانيوال",
+       "retail": 645000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "Nissan",
+       "pack": "Sunny 2026 1.5 M/T",
+       "store": "Contact Cars",
+       "year": "2026",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/nissan"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 740,000 وغير مستخدم."
+      },
+      {
+       "name": "نيسان صني 2026 أوتوماتيك بلس",
+       "retail": 765000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "Nissan",
+       "pack": "Sunny 2026 1.5 A/T Plus",
+       "store": "Contact Cars",
+       "year": "2026",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/nissan"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي»."
+      },
+      {
+       "name": "نيسان صني 2026 أوتوماتيك سوبر صالون",
+       "retail": 795000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "Nissan",
+       "pack": "Sunny 2026 1.5 A/T Super Saloon",
+       "store": "Contact Cars",
+       "year": "2026",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/nissan"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي»."
+      },
+      {
+       "name": "نيسان سنترا 2025 أوتوماتيك هاي لاين",
+       "retail": 1099000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "Nissan",
+       "pack": "Sentra 2025 1.6 A/T Highline",
+       "store": "Contact Cars",
+       "year": "2025",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/nissan"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي»."
+      },
+      {
+       "name": "هيونداي أكسنت RB 2026 GL",
+       "retail": 800000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "Hyundai",
+       "pack": "Accent RB 2026 GL",
+       "store": "Contact Cars",
+       "year": "2026",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/hyundai"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي»."
+      },
+      {
+       "name": "إم جي 5 2027 كمفورت",
+       "retail": 889000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "MG",
+       "pack": "MG5 2027 Comfort",
+       "store": "Contact Cars",
+       "year": "2027",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/mg"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 920,000 وغير مستخدم."
+      },
+      {
+       "name": "إم جي 5 2027 لاكشري",
+       "retail": 989990,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "MG",
+       "pack": "MG5 2027 Luxury",
+       "store": "Contact Cars",
+       "year": "2027",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/mg"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 1,020,000 وغير مستخدم."
+      },
+      {
+       "name": "شيري تيجو 4 برو 2027 كمفورت",
+       "retail": 899000,
+       "unit": "سيارة",
+       "verified": "2026-12-09",
+       "company": "Chery",
+       "pack": "Tiggo 4 Pro 2027 Comfort",
+       "store": "Contact Cars",
+       "year": "2027",
+       "source": {
+        "name": "Contact Cars — صفحة المنتج",
+        "url": "https://www.contactcars.com/ar/new-cars/chery"
+       },
+       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 1,000,000 وغير مستخدم."
+      }
+     ]
+    },
+    {
+     "title": "قطع الغيار",
+     "source": null,
+     "verified": "2026-12-09",
+     "note": "قطع الغيار لسه ما اتسعّرت. أسعارها بتختلف بالموديل وسنة الصنع ومحل القطعة، ومفيش قائمة متحققة عندنا لسه — ومش هنكتب رقم من عندنا.",
+     "items": []
+    }
    ]
   },
   {
    "id": "phones",
    "title": "الموبايلات وقطعها",
    "icon": "phone",
-   "blurb": "أسعار الموبايلات الجديدة وقطع الغيار (شاشة، بطارية)",
-   "status": "pending",
+   "blurb": "أسعار موبايلات جديدة منشورة — وقطع الغيار لسه",
+   "status": "partial",
    "updated": "2026-12-09",
-   "intro": "أسعار الموبايلات في مصر بتتغير مع سعر الدولار وبأسعار الوكيل، ومفيش مصدر رسمي بينشر قائمة أسعار. هنحط الأسعار لما نتأكد منها من صفحة الوكيل أو من محل بسعر مكتوب وتاريخ.",
-   "groups": [],
-   "todo_fields": [
-    "الماركة والموديل والذاكرة",
-    "السعر الرسمي من الوكيل",
-    "القطعة وسعرها",
-    "تاريخ التحقق والمصدر"
+   "intro": "أسعار الموبايلات دي منشورة على صفحات المنتجات في بي تك يوم 9 ديسمبر 2026، بنسخة الذاكرة والرام المكتوبة في اسم الصنف. سعر الوكيل أو المحل التاني ممكن يختلف.",
+   "groups": [
+    {
+     "title": "أسعار منشورة — بي تك",
+     "source": {
+      "name": "بي تك — صفحات المنتجات (تحقق 9 ديسمبر 2026)",
+      "url": "https://btech.com/"
+     },
+     "verified": "2026-12-09",
+     "note": "مرتب بالأكثر انتشارًا الأول: آيفون، سامسونج، شاومي، هونر، إنفينكس.",
+     "items": [
+      {
+       "name": "أبل آيفون 16 - 128 جيجا",
+       "retail": 72999,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Apple",
+       "pack": "iPhone 16 128GB",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/apple-iphone-16-128gb-5g-white"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (Salem Group)."
+      },
+      {
+       "name": "سامسونج جالاكسي A56 - 256 جيجا / 8 جيجا رام",
+       "retail": 37000,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Samsung",
+       "pack": "SM-A566B (A56 5G 256GB)",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/samsung-galaxy-a56-256gb-8gb-ram-5g-dual-sim-light-grey"
+       },
+       "note": "سعر معروض في المتجر · السعر الظاهر على صفحة المنتج على بي تك."
+      },
+      {
+       "name": "سامسونج جالاكسي A17 - 128 جيجا / 6 جيجا رام",
+       "retail": 14999,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Samsung",
+       "pack": "Galaxy A17 128GB",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/samsung-galaxy-a17-128gb-6gb-ram-4g-dual-sim-black"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (Best Electronics)."
+      },
+      {
+       "name": "سامسونج جالاكسي A07 - 128 جيجا / 6 جيجا رام",
+       "retail": 12419,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Samsung",
+       "pack": "Galaxy A07 128GB",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/ba7338f2-0084-4d9b-b80b-3664df6ac7dc"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (Samsung Upper Egypt)."
+      },
+      {
+       "name": "شاومي ريدمي نوت 14 برو بلس - 256 جيجا / 12 جيجا رام",
+       "retail": 25499,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Xiaomi",
+       "pack": "Redmi Note 14 Pro+ 256GB",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/xiaomi-redmi-note-14-pro-plus-256gb-12gb-4g-dual-sim-blue"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (VOOC)."
+      },
+      {
+       "name": "شاومي ريدمي 15C - 256 جيجا / 8 جيجا رام",
+       "retail": 13299,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Xiaomi",
+       "pack": "Redmi 15C 256GB",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/xiaomi-redmi-15c-256gb-8gb-ram-4g-dual-sim-midnight-gray"
+       },
+       "note": "سعر معروض في المتجر · السعر الظاهر على صفحة المنتج على بي تك."
+      },
+      {
+       "name": "هونر X6c - 256 جيجا / 6 جيجا رام",
+       "retail": 15999,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Honor",
+       "pack": "X6c 256GB",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/honor-x6c-256gb-6gb-4g-dual-sim-midnight-black"
+       },
+       "note": "سعر معروض في المتجر · السعر الظاهر على صفحة المنتج على بي تك."
+      },
+      {
+       "name": "إنفينكس نوت 50s - 256 جيجا / 8 جيجا رام",
+       "retail": 21300,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Infinix",
+       "pack": "Note 50s 256GB",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/ec07de95-2e11-4309-a271-cfa43809e178"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (Elhashim Store)."
+      },
+      {
+       "name": "إنفينكس هوت 60 - 128 جيجا / 6 جيجا رام",
+       "retail": 11888,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Infinix",
+       "pack": "Hot 60 128GB",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/4cdbc351-bf18-448f-ae89-d466f588e4db"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (Elhashim Store)."
+      },
+      {
+       "name": "إنفينكس سمارت 10 - 128 جيجا / 4 جيجا رام",
+       "retail": 9755,
+       "unit": "قطعة",
+       "verified": "2026-12-09",
+       "company": "Infinix",
+       "pack": "Smart 10 128GB",
+       "store": "B.TECH",
+       "source": {
+        "name": "B.TECH — صفحة المنتج",
+        "url": "https://btech.com/en/p/infinix-smart-10-128gb-4gb-ram-4g-lte-dual-sim-iris-blue"
+       },
+       "note": "سعر معروض في المتجر · يُباع على بي تك من تاجر خارجي (Elhashim Store)."
+      }
+     ]
+    },
+    {
+     "title": "قطع غيار الموبايلات",
+     "source": null,
+     "verified": "2026-12-09",
+     "note": "أسعار الشاشات والبطاريات لسه ما اتسعّرت — محتاجة سعر متحقق من محل أو وكيل بتاريخ، ومش هنكتب رقم تقديري.",
+     "items": []
+    }
    ]
   },
   {
