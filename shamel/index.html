@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b16">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الشامل في الأعطال">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="الشامل في الأعطال - دليل مبسط لإصلاح أعطال الكهرباء في البيت بأمان، مع شرح صوتي بالمصري ومخططات متحركة وحاسبة مساحات.">
 <title>الشامل في الأعطال</title>
@@ -425,6 +429,24 @@ td b{color:#fff}
 .acc-head [data-icon]{width:18px;height:18px;color:var(--amber)}
 .sheet-sec h4 [data-icon]{width:16px;height:16px;color:var(--amber2)}
 
+/* =================== تثبيت التطبيق =================== */
+.install-pill{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(78px + env(safe-area-inset-bottom));z-index:70;
+  display:flex;align-items:center;gap:8px;
+  padding:11px 20px;border-radius:999px;border:1px solid rgba(255,214,102,.75);
+  background:linear-gradient(180deg,#ffc72e,#ffb703);color:#231803;
+  font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.15);
+}
+.install-pill .ip-ico{font-size:15px;line-height:1}
+.install-steps{margin:8px 18px 0 0;padding:0;line-height:2;font-size:14px;color:#d7e0f2}
+.install-steps li{margin-bottom:6px}
+@media (prefers-reduced-motion:no-preference){
+  .install-pill{animation:ipIn .45s ease-out both}
+  @keyframes ipIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+}
+
 /* ============ رسم المشاهد ============ */
 .s-txt{fill:#93a4c9;font-family:'Tajawal',system-ui,sans-serif;font-size:9px;font-weight:700}
 .stage [data-f]{transition:opacity .35s ease}
@@ -829,6 +851,10 @@ td b{color:#fff}
   </section>
 
 </main>
+
+<button class="install-pill" id="installBtn" hidden>
+  <span class="ip-ico">⬇</span><span>ثبّت التطبيق على شاشتك</span>
+</button>
 
 <!-- ================= BOTTOM NAV ================= -->
 <nav class="tabbar" id="tabbar">
@@ -2474,6 +2500,85 @@ iron: `
   renderRooms();
 })();
 
+/* ============================================================
+   تثبيت التطبيق على الشاشة الرئيسية + العمل بدون إنترنت
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var pill = document.getElementById('installBtn');
+  var deferred = null;
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true;
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function show() { if (pill && !standalone) pill.hidden = false; }
+  function hide() { if (pill) pill.hidden = true; }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    show();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    hide();
+  });
+  if (isIOS && !standalone) show();
+
+  function stepsSheet() {
+    var body = document.getElementById('sheetBody');
+    var sheet = document.getElementById('sheet');
+    if (!body || !sheet) return;
+    var html = isIOS
+      ? '<div class="sheet-sec"><h4>ثبّت التطبيق على شاشتك</h4>' +
+        '<ol class="install-steps">' +
+        '<li>اضغط زرار <b>المشاركة</b> في سفاري (المربع اللي فوق، فيه سهم لتحت).</li>' +
+        '<li>انزل في القائمة واختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>' +
+        '<li>اضغط <b>إضافة</b>. هتلاقي أيقونة التطبيق على شاشتك.</li>' +
+        '</ol></div>'
+      : '<div class="sheet-sec"><h4>ثبّت التطبيق على شاشتك</h4>' +
+        '<ol class="install-steps">' +
+        '<li>افتح قائمة المتصفح (⋮ أو ⋯).</li>' +
+        '<li>اختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</li>' +
+        '<li>أكد. هتلاقي أيقونة التطبيق على شاشتك.</li>' +
+        '</ol></div>';
+    body.innerHTML = html;
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  if (pill) {
+    pill.addEventListener('click', function () {
+      if (deferred) {
+        var d = deferred;
+        deferred = null;
+        d.prompt();
+        if (d.userChoice && d.userChoice.then) {
+          d.userChoice.then(function () { hide(); });
+        }
+        return;
+      }
+      stepsSheet();
+    });
+  }
+
+  /* ---------- خدمة العمل بدون إنترنت ---------- */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        if (reg.waiting && reg.waiting.postMessage) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      }).catch(function () {});
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (reloaded) return;
+        reloaded = true;
+      });
+    });
+  }
+})();
+
 </script>
 </body>
-                                       </html>
+</html>
