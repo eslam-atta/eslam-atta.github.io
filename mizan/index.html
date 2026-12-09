@@ -402,6 +402,18 @@ button{font-family:inherit;cursor:pointer}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .reveal{opacity:1}
 }
+
+.listenbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(196,148,74,.12),rgba(196,148,74,.04));border:1px solid rgba(196,148,74,.28);border-radius:14px;padding:12px 14px;margin:14px 0 6px}
+.listenbtn{background:linear-gradient(135deg,#c4944a,#a97b34);color:#12100c;border:0;border-radius:11px;padding:12px 20px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(196,148,74,.22)}
+.listenbtn.on{background:#2b2620;color:#e9c98a;border:1px solid rgba(196,148,74,.5)}
+.lnmeta{display:flex;flex-direction:column;gap:2px;min-width:120px}
+.lnhint{font-size:11px;color:var(--dim)}
+.lnstatus{font-size:11.5px;color:#e9c98a;font-weight:700}
+.lnctrls{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+.lnb{background:transparent;color:var(--mut);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:7px 10px;font:inherit;font-size:11.5px;cursor:pointer}
+.lnb:hover{border-color:rgba(196,148,74,.55);color:#e9c98a}
+.row.playing{border-color:rgba(196,148,74,.85)!important;background:rgba(196,148,74,.10)!important;box-shadow:0 0 0 1px rgba(196,148,74,.35) inset}
+@media(max-width:520px){.listenbtn{width:100%;justify-content:center}.lnctrls{width:100%;margin:0}}
 </style>
 </head>
 <body>
@@ -490,7 +502,7 @@ var SECTIONS = [
 ];
 var SEC = {};
 SECTIONS.forEach(function(s){ SEC[s.id]=s; });
-var ARTICLE_SECTIONS = SECTIONS.filter(function(s){ return !s.wide && countFor(s.id); });
+var ARTICLE_SECTIONS = SECTIONS.filter(function(s){ return !s.wide; });
 
 /* ================= المصدر الرسمي ================= */
 var MOJ = {
@@ -568,6 +580,7 @@ function toast(msg){
   toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2600);
 }
 function countFor(sec){
+  if (!window.DATA || !DATA.articles) return 0;
   return DATA.articles.filter(function(a){ return a.section === sec; }).length;
 }
 function updatedLine(){
@@ -1011,6 +1024,188 @@ function bindLaws(){
   }
 }
 
+/* ================= استماع للقسم كامل ================= */
+/* قابل لإعادة الاستخدام: MizanListen.mount(containerEl, items, opts) */
+var MizanListen = (function(){
+  var q = [], i = 0, playing = false, paused = false, secId = null, silent = null, ready = false;
+  var supported = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+
+  function $(id){ return document.getElementById(id); }
+  function arVoice(){
+    var vs = [];
+    try { vs = window.speechSynthesis.getVoices() || []; } catch(e){}
+    for (var k=0;k<vs.length;k++){ if (/^ar[-_]?EG/i.test(vs[k].lang)) return vs[k]; }
+    for (var j=0;j<vs.length;j++){ if (/^ar/i.test(vs[j].lang)) return vs[j]; }
+    return null;
+  }
+  function rowFor(a){
+    var h = 'a[href="#/a/' + encodeURIComponent(a.id) + '"]';
+    return document.querySelector(h);
+  }
+  function highlight(a){
+    var on = document.querySelectorAll('.row.playing');
+    for (var k=0;k<on.length;k++) on[k].classList.remove('playing');
+    var r = rowFor(a);
+    if (r){ r.classList.add('playing'); try { r.scrollIntoView({block:'center', behavior:'smooth'}); } catch(e){} }
+  }
+  function label(a){
+    var t = (a.name ? a.name + '. ' : '') + (a.article ? 'المادة ' + a.article + '. ' : '') + (a.text || '');
+    if (a.penalty) t += '. العقوبة المنصوصة. ' + a.penalty;
+    return t;
+  }
+  function status(m){ var s = $('lnStatus'); if (s) s.textContent = m || ''; }
+  function setBtn(){
+    var b = $('lnPlay'); if (!b) return;
+    b.textContent = playing && !paused ? '⏸ شغّال' : '🔊 استمع';
+    b.classList.toggle('on', playing && !paused);
+    var pb = $('lnPause'); if (pb) pb.textContent = paused ? 'تكملة' : 'وقف';
+  }
+  function keepAlive(on){
+    try {
+      if (on){
+        if (!silent){
+          silent = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=');
+          silent.loop = true; silent.volume = 0.001;
+        }
+        var p = silent.play(); if (p && p.catch) p.catch(function(){});
+      } else if (silent){ silent.pause(); }
+    } catch(e){}
+  }
+  function media(on){
+    if (!('mediaSession' in navigator)) return;
+    try {
+      if (on && q[i]){
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'الميزان — مادة ' + (q[i].article || ''),
+          artist: (SEC[secId] ? SEC[secId].t : 'القسم'),
+          album: 'الميزان'
+        });
+        navigator.mediaSession.playbackState = 'playing';
+      } else {
+        navigator.mediaSession.playbackState = 'none';
+      }
+    } catch(e){}
+  }
+  function speak(){
+    if (!supported) return;
+    if (i >= q.length){ stop(true); status('خلص القسم — ' + q.length + ' مادة.'); return; }
+    var a = q[i];
+    highlight(a);
+    status('بيقرأ مادة ' + (a.article || '') + ' — ' + (i+1) + ' من ' + q.length);
+    var u = new SpeechSynthesisUtterance(label(a));
+    u.lang = 'ar-EG';
+    u.rate = 0.95;
+    var v = arVoice(); if (v) u.voice = v;
+    u.onend = function(){ if (!playing || paused) return; i++; speak(); };
+    u.onerror = function(){ if (!playing || paused) return; i++; speak(); };
+    try { window.speechSynthesis.speak(u); } catch(e){ stop(true); status('النطق مش متاح على الجهاز ده.'); }
+  }
+  function play(){
+    if (!supported){ status('المتصفح ده مش بيدعم النطق.'); return; }
+    if (!q.length){ status('مفيش مواد في القسم.'); return; }
+    if (paused && playing){ try { window.speechSynthesis.resume(); } catch(e){} paused = false; setBtn(); status('كمّل القراءة.'); return; }
+    if (playing) return;
+    playing = true; paused = false; setBtn(); keepAlive(true); media(true);
+    try { window.speechSynthesis.cancel(); } catch(e){}
+    speak();
+  }
+  function pause(){
+    if (!playing) return;
+    if (paused){ try { window.speechSynthesis.resume(); } catch(e){} paused = false; status('كمّل القراءة.'); }
+    else { try { window.speechSynthesis.pause(); } catch(e){} paused = true; status('القراءة واقفة.'); }
+    setBtn();
+  }
+  function stop(silentEnd){
+    playing = false; paused = false;
+    try { window.speechSynthesis.cancel(); } catch(e){}
+    keepAlive(false); media(false);
+    var on = document.querySelectorAll('.row.playing');
+    for (var k=0;k<on.length;k++) on[k].classList.remove('playing');
+    setBtn();
+    if (!silentEnd) status('القراءة اتوقفت.');
+  }
+  function step(d){
+    if (!q.length) return;
+    var wasPlaying = playing;
+    i = Math.max(0, Math.min(q.length - 1, i + d));
+    try { window.speechSynthesis.cancel(); } catch(e){}
+    if (wasPlaying){ playing = true; paused = false; setBtn(); speak(); }
+    else { highlight(q[i]); status('مادة ' + (q[i].article || '') + ' — ' + (i+1) + ' من ' + q.length); }
+  }
+  function barHTML(){
+    return '<div class="listenbar" id="listenbar">' +
+      '<button class="listenbtn" id="lnPlay" aria-pressed="false">🔊 استمع</button>' +
+      '<div class="lnmeta"><span class="lnhint">يقرأ القسم كامل</span>' +
+        '<span class="lnstatus" id="lnStatus"></span></div>' +
+      '<div class="lnctrls">' +
+        '<button class="lnb" id="lnPrev">المادة اللي قبلها</button>' +
+        '<button class="lnb" id="lnPause">وقف</button>' +
+        '<button class="lnb" id="lnNext">المادة اللي بعدها</button>' +
+        '<button class="lnb" id="lnStop">إيقاف</button>' +
+      '</div></div>';
+  }
+  function mount(container, items, id){
+    if (!container) return;
+    secId = id || null;
+    q = items || []; i = 0;
+    stop(true); status('');
+    var box = document.createElement('div');
+    box.innerHTML = barHTML();
+    var bar = box.firstChild;
+    var back = container.querySelector('.back');
+    if (back && back.nextSibling) container.insertBefore(bar, back.nextSibling);
+    else container.insertBefore(bar, container.firstChild);
+    if (!supported){
+      var b = $('lnPlay');
+      if (b){ b.disabled = true; b.textContent = 'النطق مش متاح'; }
+      status('المتصفح ده مش بيدعم النطق العربي. جرّب Chrome أو Safari.');
+    }
+    $('lnPlay').addEventListener('click', play);
+    $('lnPause').addEventListener('click', pause);
+    $('lnStop').addEventListener('click', function(){ stop(false); });
+    $('lnNext').addEventListener('click', function(){ step(1); });
+    $('lnPrev').addEventListener('click', function(){ step(-1); });
+    if (!ready && supported){
+      ready = true;
+      try { window.speechSynthesis.onvoiceschanged = function(){}; } catch(e){}
+      if ('mediaSession' in navigator){
+        try {
+          navigator.mediaSession.setActionHandler('play', play);
+          navigator.mediaSession.setActionHandler('pause', pause);
+          navigator.mediaSession.setActionHandler('stop', function(){ stop(false); });
+          navigator.mediaSession.setActionHandler('nexttrack', function(){ step(1); });
+          navigator.mediaSession.setActionHandler('previoustrack', function(){ step(-1); });
+        } catch(e){}
+      }
+    }
+    setBtn();
+  }
+  window.addEventListener('beforeunload', function(){ try { window.speechSynthesis.cancel(); } catch(e){} });
+  return { mount: mount, stop: function(){ stop(false); }, isPlaying: function(){ return playing; } };
+})();
+
+function sectionQueue(id){
+  if (id === 'pc') return penalAll();
+  if (id === 'special'){
+    var laws = specialLaws(), ord = {};
+    laws.forEach(function(l, k){ ord[l.key] = k; });
+    return spItems().slice().sort(function(x, y){
+      var d = (ord[x.group] || 0) - (ord[y.group] || 0);
+      if (d) return d;
+      return numKey(x) - numKey(y);
+    });
+  }
+  return DATA.articles.filter(function(a){ return a.section === id; });
+}
+function mountListen(parts){
+  if (!parts || parts[0] !== 's') return;
+  var id = parts[1];
+  if (!id || id === 'cases' || !SEC[id]) return;
+  var wrap = document.querySelector('#app .wrap');
+  if (!wrap) return;
+  MizanListen.mount(wrap, sectionQueue(id), id);
+}
+
 var PGROUPS = [
   {id:'balagh',  t:'البلاغ والشكوى', d:'إزاي البلاغ أو الشكوى بيفتح الدعوى الجنائية.'},
   {id:'niyaba',  t:'سلطة النيابة في التحقيق', d:'صلاحيات النيابة العامة في التحقيق.'},
@@ -1202,6 +1397,7 @@ function render(){
   app.classList.add('enter');
   revealAll();
   bindView();
+  mountListen(parts);
   if (!state.route || state.route !== h) window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
   state.route = h;
 }
