@@ -377,10 +377,25 @@ body.inner .ded-hero{display:none}
 .rc{font-weight:800;font-size:12.5px;color:#8a5620;background:rgba(169,112,42,.1);border:1px solid rgba(169,112,42,.24);border-radius:8px;padding:2px 7px;min-width:46px;text-align:center}
 .rn{flex:1 1 auto;font-size:13.5px;font-weight:700;color:#2b2318;display:flex;flex-direction:column;line-height:1.35}
 .rn small{font-size:11px;font-weight:500;color:#9b8a72}
+.rn .rsub{font-size:10.5px;color:#a3947c;margin-top:1px}
 .rp{font-weight:800;color:#2b2318;white-space:nowrap}
 .rp small{font-weight:600;color:#9b8a72}
 .roff{font-size:10.5px;font-weight:800;color:#0e6f66;background:rgba(14,111,102,.1);border:1px solid rgba(14,111,102,.28);border-radius:999px;padding:1px 7px}
 .morebtn{display:block;width:100%;margin:12px 0 0;padding:11px;border-radius:12px;background:#fff;border:1px solid var(--line);color:#8a5620;font-weight:800;font-size:13px}
+
+/* ===== كتالوج العربيات ===== */
+.cctrls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.cctrls input,.cctrls select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:13.5px;color:#2b2318;outline:none}
+.cctrls input{grid-column:1/-1}
+.cchk{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#7d6a52}
+.ccount{font-size:12px;color:#7d6a52;margin:0 0 10px}
+.carlist{display:flex;flex-direction:column;gap:6px}
+.cbrand{font-size:14px;font-weight:800;color:#8a5620;margin:12px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.cmodel{font-size:12.5px;font-weight:700;color:#2b2318;margin:6px 0 2px;opacity:.85}
+.citem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:right;color:#2b2318}
+.citem .ct{font-size:13px;font-weight:600}
+.citem .cp{font-size:13px;font-weight:800;color:#8a5620;white-space:nowrap}
+.citem .cp.na{font-weight:600;color:#9b8a72;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -637,29 +652,51 @@ body.inner .ded-hero{display:none}
     var box = $('ratesBox'), head = $('ratesHead');
     if (!box) return;
     function paint(rates, dateStr, live, src){
-      var official = (DATA && DATA.currency_official) || [];
+      var OFF = (DATA && DATA.currency_official) || null;
+      var MKT = (DATA && DATA.currency_market) || null;
+      var offMap = {}, mktMap = {};
+      if (OFF && OFF.rates) OFF.rates.forEach(function(r){ offMap[r.code] = r; });
+      if (MKT && MKT.rates) MKT.rates.forEach(function(r){ mktMap[r.code] = r; });
       var codes = [];
-      official.forEach(function(c){ if (rates[c] && codes.indexOf(c) < 0) codes.push(c); });
+      if (OFF && OFF.rates) OFF.rates.forEach(function(r){ if (codes.indexOf(r.code) < 0) codes.push(r.code); });
+      if (MKT && MKT.rates) MKT.rates.forEach(function(r){ if (codes.indexOf(r.code) < 0) codes.push(r.code); });
       CUR_ORDER.forEach(function(c){ if (rates[c] && codes.indexOf(c) < 0) codes.push(c); });
       Object.keys(rates).forEach(function(c){ if (codes.indexOf(c) < 0) codes.push(c); });
+
       var shown = 0, rows = '';
       codes.forEach(function(code){
-        var p = egpPerUnit(rates, code);
-        if (p == null) return;
-        var nm = CUR_NAMES[code] || [code, code];
-        var isOff = official.indexOf(code) >= 0;
+        var o = offMap[code], m = mktMap[code];
+        var nm = CUR_NAMES[code] || [ (o && o.name_ar) || code, (o && o.name_en) || code ];
+        var price, badge = '', sub = '';
+        if (o && o.sell_egp != null){
+          price = o.sell_egp; badge = 'البنك المركزي';
+          sub = 'شراء ' + fmtEgp(o.buy_egp) + ' · بيع ' + fmtEgp(o.sell_egp) +
+                ' · ' + fmtDate(OFF.verified_date);
+          if (code === 'JPY') sub = 'لكل 100 ين · ' + sub;
+        } else if (m && m.sell_egp != null){
+          price = m.sell_egp; badge = 'سوق متوسط';
+          sub = 'شراء ' + fmtEgp(m.buy_egp) + ' · بيع ' + fmtEgp(m.sell_egp) + ' · ' + fmtDate(MKT.verified_date);
+          if (code === 'JPY') sub = 'لكل 100 ين · ' + sub;
+        } else {
+          price = egpPerUnit(rates, code);
+          sub = 'سعر السوق الآن';
+        }
+        if (price == null) return;
         shown++;
         rows += '<div class="rrow' + (shown > 24 ? ' extra' : '') + '">' +
           '<span class="rc" dir="ltr">' + esc(code) + '</span>' +
-          '<span class="rn">' + esc(nm[0]) + '<small dir="ltr">' + esc(nm[1]) + '</small></span>' +
-          (isOff ? '<span class="roff">رسمي</span>' : '') +
-          '<span class="rp">' + fmtEgp(p) + ' <small>ج.م</small></span></div>';
+          '<span class="rn">' + esc(nm[0]) + '<small dir="ltr">' + esc(nm[1]) + '</small>' +
+          (sub ? '<small class="rsub">' + esc(sub) + '</small>' : '') + '</span>' +
+          (badge ? '<span class="roff">' + esc(badge) + '</span>' : '') +
+          '<span class="rp">' + fmtEgp(price) + ' <small>ج.م</small></span></div>';
       });
       box.innerHTML = rows;
       head.innerHTML = (live
-          ? 'أسعار لايف · آخر تحديث من المصدر: ' + esc(dateStr || '—')
+          ? 'أسعار السوق لايف · آخر تحديث من المصدر: ' + esc(dateStr || '—')
           : 'المصدر مش متاح دلوقتي — دي نسخة محفوظة بتاريخ ' + esc(dateStr || '—')) +
-        '<div class="rnote">السعر معناه: وحدة واحدة من العملة بكام جنيه مصري. المصدر: ' + esc(src || '—') + '</div>';
+        '<div class="rnote">سعر البنك المركزي الرسمي متحقق منه يوم ' +
+        esc((OFF && OFF.verified_date) || '—') + ' من ' + esc((OFF && OFF.source) || 'البنك المركزي') +
+        ' · السعر معناه وحدة واحدة من العملة بكام جنيه مصري. المصدر اللايف: ' + esc(src || '—') + '</div>';
       var more = $('ratesMore');
       if (more && shown > 24){
         more.hidden = false;
@@ -682,10 +719,106 @@ body.inner .ded-hero{display:none}
       });
   }
 
+
+  /* ---------- السيارات: كتالوج بفلتر وبحث ---------- */
+  var CARS = null, CARS_STATE = {q: '', brand: '', sort: 'brand', pricedOnly: false, shown: 40};
+  function renderCars(s){
+    var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
+      '<div class="pt"><h2>' + esc(s.title) + '</h2><div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
+    html += '<div class="note">' + esc(s.intro) + '</div>';
+    html += '<div class="cctrls">' +
+      '<input id="carQ" type="search" placeholder="دوّر على ماركة أو موديل أو فئة…" autocomplete="off">' +
+      '<select id="carBrand"><option value="">كل الماركات</option></select>' +
+      '<select id="carSort"><option value="brand">ترتيب: ماركة</option><option value="cheap">الأرخص أولًا</option><option value="pricey">الأغلى أولًا</option></select>' +
+      '<label class="cchk"><input type="checkbox" id="carPriced"> اللي له سعر منشور بس</label>' +
+      '</div>';
+    html += '<div id="carsCount" class="ccount"></div>';
+    html += '<div id="carsList" class="carlist"><div class="empty">بيتم تحميل الكتالوج…</div></div>';
+    html += '<button class="morebtn" id="carsMore" hidden>اعرض المزيد</button>';
+    $('view').innerHTML = html;
+    bind($('view'), s.id);
+    if (CARS) { fillBrands(); paintCars(); }
+    else {
+      fetch('cars.json', {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+        CARS = j; fillBrands(); paintCars();
+      }).catch(function(){
+        $('carsList').innerHTML = '<div class="empty">مش قادر أجيب كتالوج العربيات دلوقتي. جرّب زرار التحديث أو افتح الصفحة تاني.</div>';
+      });
+    }
+    $('carQ').addEventListener('input', function(e){ CARS_STATE.q = e.target.value.trim(); CARS_STATE.shown = 40; paintCars(); });
+    $('carBrand').addEventListener('change', function(e){ CARS_STATE.brand = e.target.value; CARS_STATE.shown = 40; paintCars(); });
+    $('carSort').addEventListener('change', function(e){ CARS_STATE.sort = e.target.value; paintCars(); });
+    $('carPriced').addEventListener('change', function(e){ CARS_STATE.pricedOnly = e.target.checked; CARS_STATE.shown = 40; paintCars(); });
+    $('carsMore').addEventListener('click', function(){ CARS_STATE.shown += 40; paintCars(); });
+  }
+  function fillBrands(){
+    var sel = $('carBrand'); if (!sel || !CARS) return;
+    var seen = {}, out = '<option value="">كل الماركات</option>';
+    CARS.cars.forEach(function(c){ if (!seen[c.b]) { seen[c.b] = 1; out += '<option value="' + esc(c.b) + '">' + esc(c.b) + '</option>'; } });
+    sel.innerHTML = out;
+  }
+  function carRows(){
+    if (!CARS) return [];
+    var q = CARS_STATE.q.toLowerCase();
+    var rows = CARS.cars.filter(function(c){
+      if (CARS_STATE.brand && c.b !== CARS_STATE.brand) return false;
+      if (CARS_STATE.pricedOnly && c.p == null) return false;
+      if (!q) return true;
+      return (c.b + ' ' + c.m + ' ' + c.y + ' ' + c.t).toLowerCase().indexOf(q) >= 0;
+    });
+    if (CARS_STATE.sort === 'cheap') rows = rows.slice().sort(function(a,b){ return (a.p == null ? Infinity : a.p) - (b.p == null ? Infinity : b.p); });
+    else if (CARS_STATE.sort === 'pricey') rows = rows.slice().sort(function(a,b){ return (b.p == null ? -1 : b.p) - (a.p == null ? -1 : a.p); });
+    else rows = rows.slice().sort(function(a,b){ return (a.b + a.m + a.y + a.t).localeCompare(b.b + b.m + b.y + b.t, 'ar'); });
+    return rows;
+  }
+  function paintCars(){
+    var rows = carRows(), box = $('carsList'), cnt = $('carsCount'), more = $('carsMore');
+    if (!box) return;
+    var priced = rows.filter(function(c){ return c.p != null; }).length;
+    cnt.innerHTML = '<b>' + rows.length + '</b> فئة' + (rows.length ? ' · ' + priced + ' بسعر منشور · ' + (rows.length - priced) + ' من غير سعر منشور' : '') +
+      ' · آخر تحقق ' + fmtDate(CARS.verified);
+    if (!rows.length){ box.innerHTML = '<div class="empty">مفيش نتايج بالفلتر ده.</div>'; more.hidden = true; return; }
+    var show = CARS_STATE.shown, html = '', lastBrand = '', lastModel = '';
+    for (var i = 0; i < rows.length && i < show; i++){
+      var c = rows[i];
+      if (c.b !== lastBrand){ html += '<div class="cbrand">' + esc(c.b) + '</div>'; lastBrand = c.b; lastModel = ''; }
+      if (c.m !== lastModel){ html += '<div class="cmodel">' + esc(c.m) + '</div>'; lastModel = c.m; }
+      html += '<button class="citem" data-car="' + i + '">' +
+        '<span class="ct">' + esc(c.y) + ' · ' + esc(c.t || 'الفئة الأساسية') + '</span>' +
+        '<span class="cp' + (c.p == null ? ' na' : '') + '">' + (c.p == null ? 'السعر غير منشور رسميًا' : fmtNum(c.p) + ' ج.م') + '</span></button>';
+    }
+    box.innerHTML = html;
+    box.querySelectorAll('[data-car]').forEach(function(b){
+      b.addEventListener('click', function(){ openCar(rows[parseInt(b.getAttribute('data-car'), 10)]); });
+    });
+    more.hidden = rows.length <= show;
+    more.textContent = 'اعرض المزيد (' + Math.min(40, rows.length - show) + ' كمان)';
+  }
+  function openCar(c){
+    var h = '<div class="grab"></div><h3>' + esc(c.b + ' ' + c.m) + '</h3>' +
+      '<div class="ssub">' + esc(c.y) + ' · ' + esc(c.t || 'الفئة الأساسية') + '</div>';
+    h += '<div class="blk"><div class="bh">السعر</div><div class="pgrid"><div class="pcell"><div class="pk">السعر المنشور رسميًا</div>' +
+      (c.p == null ? '<div class="pval na">السعر غير منشور رسميًا</div>' : '<div class="pval">' + fmtNum(c.p) + ' ج.م</div>') +
+      '</div></div></div>';
+    var rows = '';
+    function row(k,v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
+    row('الماركة', c.b); row('الموديل', c.m); row('السنة', c.y); row('الفئة', c.t);
+    row('تاريخ التحقق', fmtDate(CARS.verified));
+    h += '<div class="blk"><div class="bh">بيانات الفئة</div>' + rows + '</div>';
+    if (c.p == null) h += '<div class="noprice">الفئة دي سعرها مش منشور رسميًا على المصدر. مفيش رقم متحقق منه، ومش هنكتب صفر ولا تخمين.</div>';
+    if (c.u) h += '<div class="srcbox">المصدر: ' + esc(CARS.source) + '<a href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.u) + '</a></div>';
+    h += '<button class="closebtn" id="sheetClose">قفل</button>';
+    var sh = $('sheet'); sh.innerHTML = h; $('sheetWrap').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('sheetClose').addEventListener('click', closeSheet);
+    sh.scrollTop = 0;
+  }
+
   function renderSection(id){
     var s = findSection(id);
     if (!s) { location.hash = '#/'; return; }
     if (id === 'currency') return renderCurrency(s);
+    if (id === 'cars') return renderCars(s);
     var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
       '<div class="pt"><h2>' + esc(s.title) + '</h2>' +
       '<div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
