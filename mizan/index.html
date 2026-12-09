@@ -1398,6 +1398,7 @@ function render(){
   revealAll();
   bindView();
   mountListen(parts);
+  revealAll();
   if (!state.route || state.route !== h) window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
   state.route = h;
 }
