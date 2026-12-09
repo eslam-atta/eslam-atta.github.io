@@ -30,12 +30,12 @@
 
   function loadIndex(cb){
     if (IDX) return cb(IDX);
-    fetch('catalog/index.json', {cache: 'no-store'}).then(function(r){ return r.json(); })
+    fetch('index.json', {cache: 'no-store'}).then(function(r){ return r.json(); })
       .then(function(j){ IDX = j; cb(j); }).catch(function(){ cb(null); });
   }
   function loadFile(file, cb){
     if (CACHE[file]) return cb(CACHE[file]);
-    fetch('catalog/' + file, {cache: 'no-store'}).then(function(r){
+    fetch(file, {cache: 'no-store'}).then(function(r){
       if (!r.ok) throw new Error('missing'); return r.json();
     }).then(function(j){ var rows = decode(j); CACHE[file] = rows; cb(rows); })
       .catch(function(){ cb(null); });
