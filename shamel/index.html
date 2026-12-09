@@ -431,33 +431,28 @@ td b{color:#fff}
 
 /* =================== تثبيت التطبيق =================== */
 .install-wrap{
-  position:fixed;left:50%;transform:translateX(-50%);
-  bottom:calc(78px + var(--safe));z-index:70;
-  display:flex;align-items:center;gap:8px;
-  transition:bottom .25s ease;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  margin:0 0 14px;
 }
 .install-wrap[hidden]{display:none}
-.install-wrap.bar-up{bottom:calc(152px + var(--safe))}
 .install-pill{
   display:flex;align-items:center;gap:8px;
   padding:11px 18px;border-radius:999px;border:1px solid rgba(255,214,102,.75);
   background:linear-gradient(180deg,#ffc72e,#ffb703);color:#231803;
   font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;
-  box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.15);
+  box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.15);
 }
 .install-pill .ip-ico{font-size:15px;line-height:1}
 .install-x{
-  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-  font-size:14px;line-height:1;background:rgba(9,14,28,.88);
-  border:1px solid rgba(255,255,255,.22);color:#cfd9ee;cursor:pointer;
-  backdrop-filter:blur(6px);
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;line-height:1;background:rgba(9,14,28,.85);
+  border:1px solid rgba(255,255,255,.2);color:#cfd9ee;cursor:pointer;
 }
-body.pill-on{padding-bottom:calc(152px + var(--safe))}
 .install-steps{margin:8px 18px 0 0;padding:0;line-height:2;font-size:14px;color:#d7e0f2}
 .install-steps li{margin-bottom:6px}
 @media (prefers-reduced-motion:no-preference){
-  .install-wrap{animation:ipIn .45s ease-out both}
-  @keyframes ipIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+  .install-wrap{animation:ipIn .4s ease-out both}
+  @keyframes ipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 }
 
 /* ============ رسم المشاهد ============ */
@@ -619,6 +614,11 @@ body.pill-on{padding-bottom:calc(152px + var(--safe))}
   <!-- ---------- HOME ---------- -->
   <section class="view" id="view-home">
     <div class="wrap">
+<div class="install-wrap" id="installWrap" hidden>
+  <button class="install-pill" id="installBtn"><span class="ip-ico">⬇</span><span>ثبّت التطبيق على شاشتك</span></button>
+  <button class="install-x" id="installX" aria-label="إغلاق">✕</button>
+</div>
+
       <div class="quick">
         <button class="qcard" data-go="faults">
           <span class="qic" data-icon="bolt"></span>
@@ -864,11 +864,6 @@ body.pill-on{padding-bottom:calc(152px + var(--safe))}
   </section>
 
 </main>
-
-<div class="install-wrap" id="installWrap" hidden>
-  <button class="install-pill" id="installBtn"><span class="ip-ico">⬇</span><span>ثبّت التطبيق على شاشتك</span></button>
-  <button class="install-x" id="installX" aria-label="إغلاق">✕</button>
-</div>
 
 <!-- ================= BOTTOM NAV ================= -->
 <nav class="tabbar" id="tabbar">
@@ -2535,12 +2530,10 @@ iron: `
   function show() {
     if (!wrap || standalone || dismissed) return;
     wrap.hidden = false;
-    document.body.classList.add('pill-on');
   }
   function hide() {
     if (!wrap) return;
     wrap.hidden = true;
-    document.body.classList.remove('pill-on');
   }
 
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -2572,13 +2565,6 @@ iron: `
     });
   }
   if (isIOS && !standalone) show();
-
-  var bar = document.getElementById('audiobar');
-  if (bar && wrap && window.MutationObserver) {
-    new MutationObserver(function () {
-      wrap.classList.toggle('bar-up', !bar.hidden);
-    }).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
-  }
 
   if (pill) {
     pill.addEventListener('click', function () {
