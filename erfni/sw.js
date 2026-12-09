@@ -1,11 +1,12 @@
 /* عرفني — العمل بدون إنترنت */
-var CACHE = 'erfni-v2';
+var CACHE = 'erfni-v3';
 var ASSETS = [
   './',
   'index.html',
   'data.json',
+  'cars.json',
+  'schools.json',
   'app.webmanifest',
-  'icon-192.png',
   'icon.svg'
 ];
 
@@ -40,7 +41,7 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf(scope) !== 0) return;
 
   /* البيانات: الشبكة الأول وبعدين النسخة المحفوظة، عشان التحديث يظهر بسرعة */
-  if (url.pathname.indexOf('data.json') !== -1) {
+  if (url.pathname.indexOf('.json') !== -1) {
     e.respondWith(
       fetch(req).then(function (r) {
         if (r && r.ok) {
@@ -49,7 +50,7 @@ self.addEventListener('fetch', function (e) {
         }
         return r;
       }).catch(function () {
-        return caches.match('data.json');
+        return caches.match(req);
       })
     );
     return;
