@@ -430,24 +430,35 @@ td b{color:#fff}
 .sheet-sec h4 [data-icon]{width:16px;height:16px;color:var(--amber2)}
 
 /* =================== تثبيت التطبيق =================== */
-.install-pill{
+.install-wrap{
   position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(78px + var(--safe));z-index:70;
-  transition:bottom .25s ease;
   display:flex;align-items:center;gap:8px;
-  padding:11px 20px;border-radius:999px;border:1px solid rgba(255,214,102,.75);
+  transition:bottom .25s ease;
+}
+.install-wrap[hidden]{display:none}
+.install-wrap.bar-up{bottom:calc(152px + var(--safe))}
+.install-pill{
+  display:flex;align-items:center;gap:8px;
+  padding:11px 18px;border-radius:999px;border:1px solid rgba(255,214,102,.75);
   background:linear-gradient(180deg,#ffc72e,#ffb703);color:#231803;
   font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;
   box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.15);
 }
 .install-pill .ip-ico{font-size:15px;line-height:1}
+.install-x{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-size:14px;line-height:1;background:rgba(9,14,28,.88);
+  border:1px solid rgba(255,255,255,.22);color:#cfd9ee;cursor:pointer;
+  backdrop-filter:blur(6px);
+}
+body.pill-on{padding-bottom:calc(152px + var(--safe))}
 .install-steps{margin:8px 18px 0 0;padding:0;line-height:2;font-size:14px;color:#d7e0f2}
 .install-steps li{margin-bottom:6px}
 @media (prefers-reduced-motion:no-preference){
-  .install-pill{animation:ipIn .45s ease-out both}
+  .install-wrap{animation:ipIn .45s ease-out both}
   @keyframes ipIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 }
-.install-pill.bar-up{bottom:calc(152px + var(--safe))}
 
 /* ============ رسم المشاهد ============ */
 .s-txt{fill:#93a4c9;font-family:'Tajawal',system-ui,sans-serif;font-size:9px;font-weight:700}
@@ -854,9 +865,10 @@ td b{color:#fff}
 
 </main>
 
-<button class="install-pill" id="installBtn" hidden>
-  <span class="ip-ico">⬇</span><span>ثبّت التطبيق على شاشتك</span>
-</button>
+<div class="install-wrap" id="installWrap" hidden>
+  <button class="install-pill" id="installBtn"><span class="ip-ico">⬇</span><span>ثبّت التطبيق على شاشتك</span></button>
+  <button class="install-x" id="installX" aria-label="إغلاق">✕</button>
+</div>
 
 <!-- ================= BOTTOM NAV ================= -->
 <nav class="tabbar" id="tabbar">
@@ -2508,15 +2520,28 @@ iron: `
 (function () {
   'use strict';
 
+  var wrap = document.getElementById('installWrap');
   var pill = document.getElementById('installBtn');
+  var closeX = document.getElementById('installX');
   var deferred = null;
+  var DISMISS_KEY = 'shamel_install_dismissed';
+  var dismissed = false;
+  try { dismissed = localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { dismissed = false; }
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
     window.navigator.standalone === true;
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-  function show() { if (pill && !standalone) pill.hidden = false; }
-  function hide() { if (pill) pill.hidden = true; }
+  function show() {
+    if (!wrap || standalone || dismissed) return;
+    wrap.hidden = false;
+    document.body.classList.add('pill-on');
+  }
+  function hide() {
+    if (!wrap) return;
+    wrap.hidden = true;
+    document.body.classList.remove('pill-on');
+  }
 
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
@@ -2525,36 +2550,33 @@ iron: `
   });
   window.addEventListener('appinstalled', function () {
     deferred = null;
+    dismissed = true;
+    try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
     hide();
   });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(display-mode: standalone)');
+    var onMode = function () {
+      standalone = mq.matches || window.navigator.standalone === true;
+      if (standalone) hide();
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onMode);
+  }
+  if (closeX) {
+    closeX.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      dismissed = true;
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (err) {}
+      hide();
+    });
+  }
   if (isIOS && !standalone) show();
 
-  function stepsSheet() {
-    var body = document.getElementById('sheetBody');
-    var sheet = document.getElementById('sheet');
-    if (!body || !sheet) return;
-    var html = isIOS
-      ? '<div class="sheet-sec"><h4>ثبّت التطبيق على شاشتك</h4>' +
-        '<ol class="install-steps">' +
-        '<li>اضغط زرار <b>المشاركة</b> في سفاري (المربع اللي فوق، فيه سهم لتحت).</li>' +
-        '<li>انزل في القائمة واختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>' +
-        '<li>اضغط <b>إضافة</b>. هتلاقي أيقونة التطبيق على شاشتك.</li>' +
-        '</ol></div>'
-      : '<div class="sheet-sec"><h4>ثبّت التطبيق على شاشتك</h4>' +
-        '<ol class="install-steps">' +
-        '<li>افتح قائمة المتصفح (⋮ أو ⋯).</li>' +
-        '<li>اختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</li>' +
-        '<li>أكد. هتلاقي أيقونة التطبيق على شاشتك.</li>' +
-        '</ol></div>';
-    body.innerHTML = html;
-    sheet.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-
   var bar = document.getElementById('audiobar');
-  if (bar && pill && window.MutationObserver) {
+  if (bar && wrap && window.MutationObserver) {
     new MutationObserver(function () {
-      pill.classList.toggle('bar-up', !bar.hidden);
+      wrap.classList.toggle('bar-up', !bar.hidden);
     }).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
   }
 
@@ -2590,4 +2612,4 @@ iron: `
 
 </script>
 </body>
-              </html>
+  </html>
