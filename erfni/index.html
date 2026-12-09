@@ -367,7 +367,6 @@ body.inner .ded-hero{display:none}
 .dh-ph .ph-t{opacity:.85;line-height:1.5}
 .dh-name{font-size:14.5px;font-weight:800;color:#2b2318;text-align:center;line-height:1.45}
 .dh-role{font-size:11.5px;color:#7d6a52;text-align:center}
-.dh-line{max-width:520px;margin:14px auto 0;text-align:center;font-size:12.5px;line-height:1.85;color:#7d6a52}
 </style>
 </head>
 <body>
@@ -396,7 +395,6 @@ body.inner .ded-hero{display:none}
 <section class="ded-hero wrap" id="dedPeople">
   <div class="dh-head">الإهداء</div>
   <div class="dh-grid" id="dhGrid"></div>
-  <p class="dh-line" id="dedLine"></p>
 </section>
 
 <main class="wrap" id="app">
@@ -809,7 +807,6 @@ body.inner .ded-hero{display:none}
                '</figcaption></figure>';
       }).join('');
     }
-    var dl = $('dedLine'); if (dl && app.dedication) dl.textContent = app.dedication;
   }
 
   function applyChrome(){
