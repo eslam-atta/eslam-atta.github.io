@@ -168,7 +168,7 @@
       var seen = {}, o = '<option value="">كل الماركات</option>';
       rows.forEach(function(r){ if (r.brand && !seen[r.brand]) { seen[r.brand] = 1; } });
       Object.keys(seen).sort(function(a, b){ return a.localeCompare(b, 'ar'); }).forEach(function(b){
-        o += '<option value="' + esc(b) + '">' + esc(b) + '</option>';
+        o += '<option value="' + esc(b) + '">' + esc(brandAr(b)) + (brandAr(b) !== b ? ' — ' + esc(b) : '') + '</option>';
       });
       $('catBrand').innerHTML = o;
       paint();
@@ -213,7 +213,7 @@
       var r = rows[i];
       html += '<button class="citem" data-cat="' + i + '">' +
         '<span class="ct">' + esc(r.name) +
-        '<small class="catmeta">' + esc(brandOf(r) || '—') + (r.store ? ' · ' + esc(r.store) : '') +
+        '<small class="catmeta">' + esc(brandShow(r) || '—') + (r.store ? ' · ' + esc(r.store) : '') +
         (r.stock ? '' : ' · غير متوفر حاليًا') + '</small></span>' +
         '<span class="catprice">' + (r.price == null ? 'السعر غير منشور' : fmtNum(r.price) + ' ج.م') + '</span></button>';
     }
@@ -225,6 +225,9 @@
     more.textContent = 'اعرض المزيد (' + Math.min(40, rows.length - show) + ' كمان)';
   }
 
+  var BR_AR = {"ATA": "إيه تي إيه", "AUX": "أوكس", "Action": "أكشن", "Akai": "أكاي", "Alaska": "ألاسكا", "All Call": "أول كول", "Apple": "آبل", "Ariston": "أريستون", "Armadillo": "أرماديلو", "Arshia": "أرشيا", "Atlantic": "أتلانتيك", "Aura": "أورا", "Beko": "بيكو", "Black & Decker": "بلاك أند ديكر", "Bosch": "بوش", "Brandt": "برانت", "Braun": "براون", "Brefix": "بريفيكس", "Candy": "كاندي", "Carrier": "كاريير", "Castle": "كاسل", "Catel": "كاتيل", "Celtal": "سيلتال", "Chitel": "شيتل", "Cometel": "كوميتل", "Condor": "كوندور", "DSP": "دي إس بي", "Danta": "دانطة", "DeLonghi": "ديلونجي", "Digit": "ديجيت", "Dinex": "دينكس", "Dream": "دريم", "Ecomatic": "إيكوماتيك", "Eisberg": "أيزبرج", "Elba": "إلبا", "Electrostar": "إلكتروستار", "First Cook": "فيرست كوك", "Free Air": "فري إير", "Fresh": "فريش", "Galanz": "جالانز", "General Electric": "جنرال إلكتريك", "Global Electronics": "جلوبال إلكترونيكس", "Gold": "جولد", "Gorenje": "جورينيه", "Gozal": "جوزال", "HMD": "إتش إم دي", "Haier": "هاير", "Hamburg": "هامبورج", "Heller": "هيلر", "Hisense": "هايسنس", "Hitachi": "هيتاشي", "Home": "هوم", "Honor": "هونر", "Hoover": "هوفر", "Hop": "هوب", "Huawei": "هواوي", "Ideal": "أيديال", "Indesit": "إنديزيت", "Infinix": "إنفينيكس", "JAC": "جاك", "Karcher": "كارشر", "Kelvinator": "كلفيناتور", "Kenwood": "كينوود", "Kiriazi": "كريازي", "Kisag": "كيساج", "Kislekt": "كيسلكت", "Koldair": "كولدير", "LG": "إل جي", "La Germania": "لا جيرمانيا", "Lava": "لافا", "Levohn": "ليفون", "Luma": "لوما", "Micromax": "مايكروماكس", "Midea": "ميديا", "Mienta": "مينتا", "Moulinex": "مولينكس", "National": "ناشونال", "Ninja": "نينجا", "Nokia": "نوكيا", "Noor": "نور", "Nothing": "ناثينج", "Novagas": "نوفاجاز", "Ocean": "أوشن", "Olympic": "أوليمبيك", "Oppo": "أوبو", "Oraimo": "أورايمو", "Orca": "أوركا", "Osha": "أوشا", "Panasonic": "باناسونيك", "Passap": "باساب", "Penguin": "بنجوين", "Philips": "فيليبس", "Pluto": "بلوتو", "Premium": "بريميوم", "Purity": "بيوريتي", "RAF": "راف", "Real Tech": "ريال تك", "Realme": "ريلمي", "Relamon": "ريلامون", "Rovo": "روفو", "Royal": "رويال", "Royal Gas": "رويال جاز", "S Smart": "إس سمارت", "SM": "إس إم", "Samsung": "سامسونج", "Sharp": "شارب", "Smart": "سمارت", "Sokany": "سوكاني", "Sonai": "سوناي", "Sonifer": "سونيفر", "Sonlian": "سونليان", "Star": "ستار", "Sylvee": "سيلفي", "Tank": "تانك", "Techno Fire": "تكنو فاير", "Techno Galaxy": "تكنو جالاكسي", "Techno Gas": "تكنو جاز", "Tecno": "تكنو", "Tefal": "تيفال", "Tornado": "تورنادو", "Toshiba": "توشيبا", "Touch": "تاتش", "Touch Alzenouki": "تاتش الزنوكي", "Trane": "ترين", "Ultra": "ألترا", "Union Gas": "يونيون جاز", "Unionaire": "يونيون إير", "Universal": "يونيفرسال", "Vivo": "فيفو", "W.Alaska": "دبليو ألاسكا", "WINNING": "ويننج", "Weber": "ويبر", "Whirlpool": "ويرلبول", "White Line": "وايت لاين", "White Point": "وايت بوينت", "White Whale": "وايت ويل", "Xiaomi": "شاومي", "ZTE": "زد تي إي", "Zahran": "زهران", "Zanussi": "زانوسي", "iDo": "آي دو", "itel": "آيتل"};
+  function brandAr(b){ return BR_AR[b] || b; }
+  function brandShow(r){ var b = brandOf(r); return b ? brandAr(b) : ''; }
   function brandOf(r){
     var b = (r && r.brand) || '';
     return b === 'غير محدد' ? '' : b;
@@ -233,14 +236,14 @@
   function open(r){
     if (!r) return;
     var h = '<div class="grab"></div><h3>' + esc(r.name) + '</h3>' +
-      '<div class="ssub">' + esc(brandOf(r)) + (r.model && r.model !== r.name ? ' · ' + esc(r.model) : '') + '</div>';
+      '<div class="ssub">' + esc(brandShow(r)) + (r.model && r.model !== r.name ? ' · ' + esc(r.model) : '') + '</div>';
     h += '<div class="blk"><div class="bh">السعر</div><div class="pgrid"><div class="pcell">' +
       '<div class="pk">' + esc(r.store || 'المتجر') + '</div>' +
       (r.price != null ? '<div class="pval">' + fmtNum(r.price) + ' ج.م</div>' : '<div class="pval na">السعر غير منشور</div>') +
       '</div></div></div>';
     var rows = '';
     function row(k, v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
-    row('الماركة', brandOf(r)); row('الموديل', r.model); row('المتجر', r.store);
+    row('الماركة', brandShow(r)); row('الموديل', r.model); row('المتجر', r.store);
     row('التوفر', r.stock ? 'متوفر على الصفحة' : 'غير متوفر حاليًا');
     row('تاريخ التحقق', fmtDate(r.verified));
     h += '<div class="blk"><div class="bh">بيانات المنتج</div>' + rows + '</div>';
@@ -395,7 +398,7 @@
       var r = rows[i];
       if (r.sub !== lastSub){ html += '<div class="cbrand">' + esc(r.sub || 'غير مصنف') + '</div>'; lastSub = r.sub; }
       var meta = [];
-      if (brandOf(r)) meta.push(brandOf(r));
+      if (brandShow(r)) meta.push(brandShow(r));
       if (r.size) meta.push(r.size);
       if (r.store) meta.push(r.store);
       html += '<button class="citem" data-g="' + i + '">' +
@@ -417,7 +420,7 @@
       (r.price != null ? '<div class="pval">' + fmtNum(r.price) + ' ج.م</div>' : '<div class="pval na">السعر غير منشور</div>') + '</div></div></div>';
     var rows = '';
     function row(k, v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
-    if (brandOf(r)) row('الماركة', brandOf(r));
+    if (brandShow(r)) row('الماركة', brandShow(r));
     if (r.name_en && r.name_en !== r.name) row('الاسم بالإنجليزي', r.name_en);
     row('الحجم', r.size); row('القسم', r.sub); row('المجموعة', r.group); row('المتجر', r.store);
     row('تاريخ التحقق', fmtDate(r.verified));
