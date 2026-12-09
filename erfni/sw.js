@@ -1,5 +1,5 @@
 /* عرفني — العمل بدون إنترنت */
-var CACHE = 'erfni-v3';
+var CACHE = 'erfni-v4';
 var ASSETS = [
   './',
   'index.html',
@@ -52,6 +52,19 @@ self.addEventListener('fetch', function (e) {
       }).catch(function () {
         return caches.match(req);
       })
+    );
+    return;
+  }
+
+  if (url.pathname.slice(-3) === '.js') {
+    e.respondWith(
+      fetch(req).then(function (r) {
+        if (r && r.ok) {
+          var cp = r.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, cp); });
+        }
+        return r;
+      }).catch(function () { return caches.match(req); })
     );
     return;
   }
