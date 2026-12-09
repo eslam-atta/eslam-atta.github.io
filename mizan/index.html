@@ -1657,13 +1657,14 @@ function render(){
   else if (parts[0] === 'template') html = templateHTML();
   else html = homeHTML();
 
-  var nav = !!(state.route && state.route !== h);
+  var nav = (state.route !== h);
   if (nav){ try { window.scrollTo(0,0); } catch(e){} }
   app.innerHTML = html;
   if (nav){
     var rels = app.querySelectorAll('.reveal');
     for (var rq=0; rq<rels.length; rq++){ rels[rq].style.animation='none'; rels[rq].style.opacity='1'; rels[rq].classList.add('in'); }
     app.style.animation='none';
+    try { window.scrollTo(0,0); if (window.requestAnimationFrame) requestAnimationFrame(function(){ window.scrollTo(0,0); }); } catch(e){}
   } else {
     app.classList.remove('enter');
     void app.offsetWidth;
