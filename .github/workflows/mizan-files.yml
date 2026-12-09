@@ -15,29 +15,31 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re
-          d = 'mizan'
+          root = 'mizan'
           best = {}
-          for f in os.listdir(d):
-              m = re.match(r'^(\d+)-(.+)$', f)
-              if not m:
-                  continue
-              n, base = int(m.group(1)), m.group(2)
-              if base not in best or n > best[base][0]:
-                  best[base] = (n, f)
-          for base in best:
-              n, f = best[base]
-              os.replace(os.path.join(d, f), os.path.join(d, base))
-              print('renamed', f, '->', base)
+          for dirpath, dirnames, filenames in os.walk(root):
+              for f in filenames:
+                  m = re.match(r'^(\d+)-(.+)$', f)
+                  if not m:
+                      continue
+                  n, base = int(m.group(1)), m.group(2)
+                  key = (dirpath, base)
+                  if key not in best or n > best[key][0]:
+                      best[key] = (n, f)
+          for (dirpath, base), (n, f) in best.items():
+              os.replace(os.path.join(dirpath, f), os.path.join(dirpath, base))
+              print('renamed', os.path.join(dirpath, f), '->', base)
           PY
       - name: Remove leftover numbered files and stray folders
         run: |
           python3 - <<'PY'
           import os, re
-          d = 'mizan'
-          for f in sorted(os.listdir(d)):
-              if re.match(r'^\d+-', f):
-                  os.remove(os.path.join(d, f))
-                  print('removed', f)
+          root = 'mizan'
+          for dirpath, dirnames, filenames in os.walk(root):
+              for f in sorted(filenames):
+                  if re.match(r'^\d+-', f):
+                      os.remove(os.path.join(dirpath, f))
+                      print('removed', os.path.join(dirpath, f))
           PY
           rm -rf .github/workflows/.github
       - name: Commit
