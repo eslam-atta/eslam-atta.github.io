@@ -171,7 +171,228 @@
    "ZWL": 0.492058
   }
  },
- "currency_official": [],
+ "currency_official": {
+  "source": "البنك المركزي المصري",
+  "source_url": "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates",
+  "verified_date": "2026-12-09",
+  "rate_type": "official",
+  "rates": [
+   {
+    "code": "USD",
+    "name_ar": "دولار أمريكي",
+    "name_en": "US Dollar",
+    "rate_type": "official",
+    "buy_egp": 54.0556,
+    "sell_egp": 54.1931
+   },
+   {
+    "code": "EUR",
+    "name_ar": "يورو",
+    "name_en": "Euro",
+    "rate_type": "official",
+    "buy_egp": 58.7638,
+    "sell_egp": 58.9242
+   },
+   {
+    "code": "GBP",
+    "name_ar": "جنيه إسترليني",
+    "name_en": "Pound Sterling",
+    "rate_type": "official",
+    "buy_egp": 70.4506,
+    "sell_egp": 70.6462
+   },
+   {
+    "code": "CAD",
+    "name_ar": "دولار كندي",
+    "name_en": "Canadian Dollar",
+    "rate_type": "official",
+    "buy_egp": 37.9257,
+    "sell_egp": 38.0249
+   },
+   {
+    "code": "DKK",
+    "name_ar": "كرونة دنماركية",
+    "name_en": "Danish Krone",
+    "rate_type": "official",
+    "buy_egp": 7.8619,
+    "sell_egp": 7.8832
+   },
+   {
+    "code": "NOK",
+    "name_ar": "كرونة نرويجية",
+    "name_en": "Norwegian Krone",
+    "rate_type": "official",
+    "buy_egp": 5.4803,
+    "sell_egp": 5.5009
+   },
+   {
+    "code": "SEK",
+    "name_ar": "كرونة سويدية",
+    "name_en": "Swedish Krona",
+    "rate_type": "official",
+    "buy_egp": 5.2233,
+    "sell_egp": 5.2391
+   },
+   {
+    "code": "CHF",
+    "name_ar": "فرنك سويسري",
+    "name_en": "Swiss Franc",
+    "rate_type": "official",
+    "buy_egp": 63.2229,
+    "sell_egp": 63.406
+   },
+   {
+    "code": "JPY",
+    "name_ar": "ين ياباني (100 وحدة)",
+    "name_en": "Japanese Yen (100 units)",
+    "rate_type": "official",
+    "buy_egp": 33.5166,
+    "sell_egp": 33.6061
+   },
+   {
+    "code": "SAR",
+    "name_ar": "ريال سعودي",
+    "name_en": "Saudi Riyal",
+    "rate_type": "official",
+    "buy_egp": 14.396,
+    "sell_egp": 14.4342
+   },
+   {
+    "code": "KWD",
+    "name_ar": "دينار كويتي",
+    "name_en": "Kuwaiti Dinar",
+    "rate_type": "official",
+    "buy_egp": 174.6827,
+    "sell_egp": 175.1839
+   },
+   {
+    "code": "AED",
+    "name_ar": "درهم إماراتي",
+    "name_en": "UAE Dirham",
+    "rate_type": "official",
+    "buy_egp": 14.7166,
+    "sell_egp": 14.7561
+   },
+   {
+    "code": "AUD",
+    "name_ar": "دولار أسترالي",
+    "name_en": "Australian Dollar",
+    "rate_type": "official",
+    "buy_egp": 35.5848,
+    "sell_egp": 35.6808
+   },
+   {
+    "code": "BHD",
+    "name_ar": "دينار بحريني",
+    "name_en": "Bahraini Dinar",
+    "rate_type": "official",
+    "buy_egp": 143.3531,
+    "sell_egp": 143.756
+   },
+   {
+    "code": "OMR",
+    "name_ar": "ريال عماني",
+    "name_en": "Omani Riyal",
+    "rate_type": "official",
+    "buy_egp": 140.3931,
+    "sell_egp": 140.7651
+   },
+   {
+    "code": "QAR",
+    "name_ar": "ريال قطري",
+    "name_en": "Qatari Riyal",
+    "rate_type": "official",
+    "buy_egp": 14.815,
+    "sell_egp": 14.9001
+   },
+   {
+    "code": "JOD",
+    "name_ar": "دينار أردني",
+    "name_en": "Jordanian Dinar",
+    "rate_type": "official",
+    "buy_egp": 76.1346,
+    "sell_egp": 76.544
+   },
+   {
+    "code": "CNY",
+    "name_ar": "يوان صيني",
+    "name_en": "Chinese Yuan",
+    "rate_type": "official",
+    "buy_egp": 8.0981,
+    "sell_egp": 8.1194
+   }
+  ]
+ },
+ "currency_market": {
+  "source": "البنك المركزي المصري",
+  "source_url": "https://www.cbe.org.eg/en/economic-research/statistics/exchange-rates",
+  "verified_date": "2026-12-09",
+  "rates": [
+   {
+    "code": "USD",
+    "name_ar": "دولار أمريكي",
+    "name_en": "US Dollar",
+    "buy_egp": 54.0711,
+    "sell_egp": 54.1711
+   },
+   {
+    "code": "EUR",
+    "name_ar": "يورو",
+    "name_en": "Euro",
+    "buy_egp": 58.678,
+    "sell_egp": 58.9002
+   },
+   {
+    "code": "GBP",
+    "name_ar": "جنيه إسترليني",
+    "name_en": "Pound Sterling",
+    "buy_egp": 70.3033,
+    "sell_egp": 70.6229
+   },
+   {
+    "code": "CHF",
+    "name_ar": "فرنك سويسري",
+    "name_en": "Swiss Franc",
+    "buy_egp": 63.1377,
+    "sell_egp": 63.4025
+   },
+   {
+    "code": "JPY",
+    "name_ar": "ين ياباني (100 وحدة)",
+    "name_en": "Japanese Yen (100 units)",
+    "buy_egp": 33.5179,
+    "sell_egp": 33.7095
+   },
+   {
+    "code": "SAR",
+    "name_ar": "ريال سعودي",
+    "name_en": "Saudi Riyal",
+    "buy_egp": 14.4017,
+    "sell_egp": 14.4322
+   },
+   {
+    "code": "KWD",
+    "name_ar": "دينار كويتي",
+    "name_en": "Kuwaiti Dinar",
+    "buy_egp": 174.7894,
+    "sell_egp": 175.0561
+   },
+   {
+    "code": "AED",
+    "name_ar": "درهم إماراتي",
+    "name_en": "UAE Dirham",
+    "buy_egp": 14.72,
+    "sell_egp": 14.7517
+   },
+   {
+    "code": "CNY",
+    "name_ar": "يوان صيني",
+    "name_en": "Chinese Yuan",
+    "buy_egp": 8.098,
+    "sell_egp": 8.1175
+   }
+  ]
+ },
  "app": {
   "name": "عرفني",
   "tagline": "كل حاجة بسعرها ومصدرها",
@@ -1420,209 +1641,11 @@
    "id": "cars",
    "title": "السيارات",
    "icon": "car",
-   "blurb": "أسعار السيارات الزيرو من الوكلاء والمنصات",
+   "blurb": "946 فئة من 70 ماركة — بأسعار رسمية منشورة",
    "status": "ready",
    "updated": "2026-12-09",
-   "intro": "أسعار السيارات الزيرو منشورة على منصة كونتاكت كارز يوم 9 ديسمبر 2026، وهي أسعار الفئات الرسمية. الأسعار بتتغير مع الأوكازيونات وأسعار الوكيل، فاعتبرها سعر يوم التحقق مش سعر نهائي.",
-   "groups": [
-    {
-     "title": "أسعار رسمية — كونتاكت كارز",
-     "source": {
-      "name": "كونتاكت كارز — صفحات الموديلات (تحقق 9 ديسمبر 2026)",
-      "url": "https://contactcars.com/"
-     },
-     "verified": "2026-12-09",
-     "note": "مرتب بالأكثر انتشارًا الأول. كل موديل في صفحته: الماركة، الموديل، السنة، الفئة، والسعر.",
-     "items": [
-      {
-       "name": "تويوتا كورولا 2027 أكتيف",
-       "retail": 1280000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "Toyota",
-       "model": "Corolla 2027 Active",
-       "store": "Contact Cars",
-       "year": "2027",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/toyota"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي» في قائمة أسعار تويوتا المحدثة يوميًا. متوسط سعر السوق 1,360,000 وغير مستخدم هنا."
-      },
-      {
-       "name": "تويوتا كورولا 2027 كمفورت",
-       "retail": 1380000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "Toyota",
-       "model": "Corolla 2027 Comfort",
-       "store": "Contact Cars",
-       "year": "2027",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/toyota"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 1,660,000 وغير مستخدم."
-      },
-      {
-       "name": "تويوتا كورولا 2027 سمارت",
-       "retail": 1480000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "Toyota",
-       "model": "Corolla 2027 Smart",
-       "store": "Contact Cars",
-       "year": "2027",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/toyota"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 1,600,000 وغير مستخدم."
-      },
-      {
-       "name": "تويوتا اوربان كروزر 2026 أوتوماتيك أكتيف",
-       "retail": 1430000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "Toyota",
-       "model": "Urban Cruiser 2026 1.5 A/T Active",
-       "store": "Contact Cars",
-       "year": "2026",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/toyota"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي»."
-      },
-      {
-       "name": "نيسان صني 2026 مانيوال",
-       "retail": 645000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "Nissan",
-       "model": "Sunny 2026 1.5 M/T",
-       "store": "Contact Cars",
-       "year": "2026",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/nissan"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 740,000 وغير مستخدم."
-      },
-      {
-       "name": "نيسان صني 2026 أوتوماتيك بلس",
-       "retail": 765000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "Nissan",
-       "model": "Sunny 2026 1.5 A/T Plus",
-       "store": "Contact Cars",
-       "year": "2026",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/nissan"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي»."
-      },
-      {
-       "name": "نيسان صني 2026 أوتوماتيك سوبر صالون",
-       "retail": 795000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "Nissan",
-       "model": "Sunny 2026 1.5 A/T Super Saloon",
-       "store": "Contact Cars",
-       "year": "2026",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/nissan"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي»."
-      },
-      {
-       "name": "نيسان سنترا 2025 أوتوماتيك هاي لاين",
-       "retail": 1099000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "Nissan",
-       "model": "Sentra 2025 1.6 A/T Highline",
-       "store": "Contact Cars",
-       "year": "2025",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/nissan"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي»."
-      },
-      {
-       "name": "هيونداي أكسنت RB 2026 GL",
-       "retail": 800000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "Hyundai",
-       "model": "Accent RB 2026 GL",
-       "store": "Contact Cars",
-       "year": "2026",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/hyundai"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي»."
-      },
-      {
-       "name": "إم جي 5 2027 كمفورت",
-       "retail": 889000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "MG",
-       "model": "MG5 2027 Comfort",
-       "store": "Contact Cars",
-       "year": "2027",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/mg"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 920,000 وغير مستخدم."
-      },
-      {
-       "name": "إم جي 5 2027 لاكشري",
-       "retail": 989990,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "MG",
-       "model": "MG5 2027 Luxury",
-       "store": "Contact Cars",
-       "year": "2027",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/mg"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 1,020,000 وغير مستخدم."
-      },
-      {
-       "name": "شيري تيجو 4 برو 2027 كمفورت",
-       "retail": 899000,
-       "unit": "سيارة",
-       "verified": "2026-12-09",
-       "company": "Chery",
-       "model": "Tiggo 4 Pro 2027 Comfort",
-       "store": "Contact Cars",
-       "year": "2027",
-       "source": {
-        "name": "Contact Cars — صفحة المنتج",
-        "url": "https://www.contactcars.com/ar/new-cars/chery"
-       },
-       "note": "سعر رسمي من الوكيل · عمود «السعر الرسمي». متوسط سعر السوق 1,000,000 وغير مستخدم."
-      }
-     ]
-    }
-   ],
-   "todo_fields": [
-    "الماركة والموديل والسنة",
-    "الفئة",
-    "السعر الرسمي",
-    "تاريخ التحقق والمصدر"
-   ]
+   "intro": "كتالوج السيارات الزيرو: 70 ماركة و347 موديل و946 فئة، بأسعار منشورة على كونتاكت كارز يوم 9 ديسمبر 2026. الفئات اللي سعرها مش منشور رسميًا مكتوب عليها كده بدل ما نحط صفر أو رقم تخمين. السعر الرسمي مش سعر نهائي — بيفرق بالأوكازيون وعروض الوكيل.",
+   "groups": []
   },
   {
    "id": "phones",
@@ -1808,4 +1831,4 @@
    ]
   }
  ]
-}
+ }
