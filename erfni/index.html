@@ -979,7 +979,7 @@ body.inner .ded-hero{display:none}
       if (x.st !== lastStage){ html += '<div class="cbrand">' + esc(x.st || 'غير محدد') + '</div>'; lastStage = x.st; }
       html += '<button class="citem schitem" data-sch="' + i + '">' +
         '<span class="ct">' + esc(x.n) +
-        '<small class="tsub">' + esc(x.v || '—') + (x.a && x.a !== x.v ? ' · ' + esc(x.a) : '') + '</small>' +
+        '<small class="tsub">' + esc(x.st || 'غير محدد') + ' · ' + esc(x.v || '—') + (x.a ? ' · ' + esc(x.a) : '') + '</small>' +
         (x.ph ? '<small class="tsub">☎ ' + esc(x.ph) + (x.phs === 'دليل' ? ' (من دليل غير متحقق)' : '') + '</small>' : '') +
         '</span>' +
         '<span class="cp' + (x.lat ? '' : ' na') + '">' + (x.lat ? 'الاتجاهات' : 'بدون إحداثيات') + '</span></button>';
