@@ -411,6 +411,25 @@ body.inner .ded-hero{display:none}
 .schitem .ct{font-size:13px}
 .schitem .cp.na{font-size:11px}
 </style>
+<style id="embStyles">.embcard{background:#fffdf8;border:1px solid #ecdfc9;border-radius:16px;padding:14px;margin:0 0 10px;box-shadow:0 6px 18px rgba(120,90,40,.06)}
+.embcard.embna{background:#fbf7f0;border-style:dashed}
+.embhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.embhead b{font-size:15.5px;color:#2b2318}
+.embtag{font-size:11px;padding:3px 8px;border-radius:999px;background:#eef7ee;color:#3c7a3c;border:1px solid #cfe6cf}
+.embtag.na{background:#fdf2e6;color:#a2641f;border-color:#f0dcc2}
+.embname{font-size:12.5px;color:#7d6a52;margin-bottom:8px;line-height:1.5}
+.embrow{display:flex;gap:8px;padding:5px 0;border-top:1px dashed #eee2cf;font-size:13px}
+.embrow .k{color:#a08a6d;min-width:58px;font-size:12px}
+.embrow .v{color:#2b2318;line-height:1.6;flex:1}
+.embacts{display:flex;flex-wrap:wrap;gap:6px}
+.embacts2{margin-top:10px}
+.embbtn{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid #e3d3b8;background:#fff;color:#8a5620;font-size:12.5px;text-decoration:none;font-weight:600}
+.embbtn.solid{background:linear-gradient(180deg,#c98c3f,#a9702a);color:#fff;border-color:transparent}
+.embnote{margin-top:9px;font-size:12px;color:#7d6a52;line-height:1.6;background:#f7f1e6;border-radius:10px;padding:8px 10px}
+.embsrc{margin-top:8px;font-size:11px;color:#9c8a72;word-break:break-all}
+.embsrc a{color:#8a5620}
+.embfoot{margin:14px 0 6px;font-size:11.5px;color:#9c8a72;text-align:center}
+</style>
 </head>
 <body>
 
@@ -555,6 +574,7 @@ body.inner .ded-hero{display:none}
     school:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 11v5c0 2 3 3 6 3s6-1 6-3v-5"/>',
     pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/>'
   };
+  ICONS.flag = '<path d="M5 21V4"/><path d="M5 4h11l-1.5 4L16 12H5"/>';
   function icon(name){
     var p = ICONS[name] || ICONS.pin;
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
@@ -754,6 +774,78 @@ body.inner .ded-hero{display:none}
   function carAr(b){ return CAR_AR[b] || b; }
   var CAR_MODEL_AR = {"320i": "320 آي", "520i": "520 آي", "A5": "إيه 5", "A6": "إيه 6", "Actyon": "اكتيون", "Adamas": "ادمس", "Aion Y": "ايوني", "Alto": "التو", "Arona": "ارونة", "Arrizo 5": "أريزو 5", "Arrizo 8": "أريزو 8", "Attrage": "اتترجي", "Austral": "أسترال", "Baleno": "بلينو", "Bayon": "بيون", "Boarding": "بوردينج", "Boreal": "بوريل", "Box": "بوكس", "C180": "سي 180", "C200": "سي 200", "CS35 PLUS": "سي إس 35 بلس", "Camry": "كمري", "Captiva": "كبتيفة", "Captiva EV": "كبتيفيف", "Carnival": "كرنيفل", "Cityray": "سيتي راي", "Coolray": "كولري", "Cooper Countryman": "كوبر كنتريمان", "Corolla": "كورولا", "Corsa": "كورسة", "Cross Land": "كروسسلند", "Cyberster": "كيبيرستير", "Dashing": "دشينج", "Destinator": "ديستينتور", "Dolphin Surf": "دولفينسورف", "Dream": "دريم", "Duster": "دوستير", "Dzire": "دزيري", "E-Ulysee": "يوليسي", "E200": "إي 200", "EADO": "يدو", "EMPOW": "يمبوو", "EMZOOM": "إم زوم", "EQE SUV": "يقيسوف", "EQS SUV": "يقسسوف", "ES": "يس", "ET": "يت", "EX5": "إي إكس 5", "Eado Plus": "يدوبلوس", "Eclipse": "إكليبس", "Elantra AD": "إلنترا AD", "Electrified G80": "جي 80 كهربائي", "Emgrand": "يمجرند", "Escalade IQ": "يسكلدييق", "Escalade IQL": "يسكلدييقل", "FJ Cruiser": "فجكرويسير", "Formentor": "فورمينتور", "Fortuner": "فورتشنر", "Free": "فري", "Frontera": "فرونتيرة", "GT": "جت", "GX": "جكس", "Giulia": "جوليا", "Golf": "جولف", "Grand Cherokee": "جرندتشيروكي", "Grand Land": "جرندلند", "HS": "إتش إس", "Hashtag 3": "هاشتاج 3", "Hiace": "هيكي", "Hilux": "هايلكس", "Huge Hybrid": "هوجيهيبريد", "Ibiza": "إيبيزا", "J7": "جي 7", "JOLION": "جوليون", "Jimny": "جيمني", "Juke": "جوكي", "Jumbo NPR": "جومبونبر", "K4": "كيه 4", "KAROQ": "كروق", "KOALA S": "كولس", "KODIAQ": "كودياك", "Kardian": "كردين", "LX": "لكس", "Land Cruiser Prado": "لندكرويسيربردو", "Land cruiser": "لندكرويسير", "Leon": "ليون", "Lyriq": "ليريق", "Macan": "مكن", "Mage": "مجي", "Magnite": "مجنيتي", "Megane": "ميجني", "Mokka": "موككة", "Monjaro": "مونجرو", "NQR": "نقر", "Navara": "نفرة", "ONE": "وني", "Octavia": "أوكتافيا", "One": "وني", "Optiq": "وبتيق", "Optra": "أوبترا", "Ousado": "اوسدو", "Outlander Sport": "أوتلاندر سبورت", "Passat": "باسات", "Patrol": "باترول", "Q3": "كيو 3", "Q7": "كيو 7", "Qashqai": "قشقاي", "RS e-tron GT": "رسيترونجت", "RX": "ركس", "RX5 Plus": "آر إكس 5 بلس", "RZ": "رز", "S 06": "إس 06", "Saga": "ساجا", "Santa Fe": "سنتفي", "Seltos": "سيلتوس", "Sentra": "سنترا", "Shine": "شيني", "Sorento": "سورينتو", "Spark EUV": "سبركيوف", "Sportage": "سبورتاج", "Spresso": "سبريسسو", "Staria": "سترية", "Starray": "سترري", "Stelvio": "ستيلفيو", "Sunny": "صني", "Superb": "سوبيرب", "Swift": "سويفت", "T-Roc": "تروك", "TFR": "تفر", "Taliant": "تلينت", "Tayron": "تيرون", "Terramar": "تيررمر", "Tiggo 4 PRO": "تيجو 4 برو", "Tiggo 7": "تيجو 7", "Tiggo 8": "تيجو 8", "Tiguan": "تيجوان", "Tipo": "تيبو", "Torres": "توريس", "Tucson": "توكسون", "U-Tour": "وتاور", "UNI-T": "ونيت", "UNI-V": "ونيف", "Urban Cruiser": "وربنكرويسير", "VX": "فكس", "Velar": "فيلر", "Venue": "فينوي", "Vistiq": "فيستيق", "X": "كس", "X-Trail": "إكس تريل", "X1": "إكس 1", "X3": "إكس 3", "X3 Pro": "إكس 3 برو", "X5": "إكس 5", "X7": "إكس 7", "Xpander": "إكسباندر", "ZS": "زد إس", "i 30": "آي 30"};
   function carModelAr(m){ return CAR_MODEL_AR[m] || m; }
+  /* ---------- السفارات العربية في القاهرة ---------- */
+  function embPhoneList(p){
+    if (!p) return [];
+    return String(p).split(/\s*-\s*|\s*\/\s*|\s*,\s*/).map(function(x){ return x.trim(); }).filter(function(x){ return x.replace(/\D/g,'').length >= 6; });
+  }
+  function embCard(e){
+    var ok = e.status === 'verified';
+    var h = '<div class="embcard' + (ok ? '' : ' embna') + '">';
+    h += '<div class="embhead"><b>' + esc(e.country_ar || '') + '</b>' +
+         (ok ? '<span class="embtag">متحقق</span>' : '<span class="embtag na">البيانات مش متاحة حاليًا</span>') + '</div>';
+    if (e.embassy_name_ar) h += '<div class="embname">' + esc(e.embassy_name_ar) + '</div>';
+    if (!ok){
+      if (e.notes_ar) h += '<div class="embnote">' + esc(e.notes_ar) + '</div>';
+      if (e.source_url && e.source_url.length){
+        h += '<div class="embsrc">المصدر اللي اتفحص: <a href="' + esc(e.source_url[0]) + '" target="_blank" rel="noopener">' + esc(e.source_url[0]) + '</a></div>';
+      }
+      h += '</div>';
+      return h;
+    }
+    if (e.address_ar) h += '<div class="embrow"><span class="k">العنوان</span><span class="v">' + esc(e.address_ar) + '</span></div>';
+    if (e.working_hours_ar) h += '<div class="embrow"><span class="k">المواعيد</span><span class="v">' + esc(e.working_hours_ar) + '</span></div>';
+    var phs = embPhoneList(e.phone);
+    if (phs.length){
+      h += '<div class="embrow"><span class="k">التليفون</span><span class="v embacts">';
+      phs.forEach(function(p){
+        var digits = p.replace(/[^\d+]/g,'');
+        h += '<a class="embbtn" href="tel:' + esc(digits) + '" dir="ltr">☎ ' + esc(p) + '</a>';
+      });
+      h += '</span></div>';
+    }
+    if (e.fax){
+      var fd = String(e.fax).replace(/[^\d+]/g,'');
+      h += '<div class="embrow"><span class="k">الفاكس</span><span class="v" dir="ltr">' + esc(e.fax) + '</span></div>';
+    }
+    h += '<div class="embacts embacts2">';
+    if (e.website) h += '<a class="embbtn solid" href="' + esc(e.website) + '" target="_blank" rel="noopener">الموقع الرسمي</a>';
+    if (e.address_ar) h += '<a class="embbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.address_ar + ' - ' + (e.country_ar || '') + ' سفارة القاهرة') + '">افتح في الخرائط</a>';
+    h += '</div>';
+    if (e.notes_ar) h += '<div class="embnote">' + esc(e.notes_ar) + '</div>';
+    if (e.source_url && e.source_url.length){
+      h += '<div class="embsrc">المصدر: <a href="' + esc(e.source_url[0]) + '" target="_blank" rel="noopener">' + esc(e.source_url[0]) + '</a></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function renderEmbassies(s){
+    var all = (DATA && DATA.embassies) || [];
+    var meta = (DATA && DATA.embassies_meta) || {};
+    var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
+      '<div class="pt"><h2>' + esc(s.title) + '</h2><div class="ps">' + all.filter(function(e){ return e.status === 'verified'; }).length +
+      ' سفارة بمصدر رسمي · ' + all.filter(function(e){ return e.status !== 'verified'; }).length + ' لسه بدون مصدر رسمي</div></div></div>';
+    html += '<div class="note">' + esc(s.intro) + '</div>';
+    html += '<div class="cctrls"><input id="embQ" type="search" placeholder="دوّر بالدولة…" autocomplete="off"></div>';
+    html += '<div id="embList"></div>';
+    html += '<div class="embfoot">بيانات منقولة من المواقع الرسمية للسفارات — آخر تحقق ' + fmtDate(meta.verified || '2026-12-10') + '</div>';
+    $('view').innerHTML = html;
+    var back = $('view').querySelector('[data-go="__back"]');
+    if (back) back.addEventListener('click', function(){ if (history.length > 1) history.back(); else location.hash = '#/'; });
+    function paint(){
+      var q = (($('embQ') && $('embQ').value) || '').trim();
+      var rows = all.filter(function(e){ return !q || (e.country_ar || '').indexOf(q) >= 0 || (e.embassy_name_ar || '').indexOf(q) >= 0; });
+      rows.sort(function(a, b){
+        var av = a.status === 'verified' ? 0 : 1, bv = b.status === 'verified' ? 0 : 1;
+        if (av !== bv) return av - bv;
+        return (a.country_ar || '').localeCompare(b.country_ar || '', 'ar');
+      });
+      $('embList').innerHTML = rows.map(embCard).join('') || '<div class="empty">مفيش نتايج بالبحث ده.</div>';
+    }
+    if ($('embQ')) $('embQ').addEventListener('input', paint);
+    paint();
+  }
+
   function renderCars(s){
     var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
       '<div class="pt"><h2>' + esc(s.title) + '</h2><div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
@@ -1040,6 +1132,7 @@ body.inner .ded-hero{display:none}
     if (window.ErfniCatalog && (id === 'appliances' || id === 'phones' || id === 'supermarket')) return window.ErfniCatalog.render(s, sub);
     if (id === 'currency') return renderCurrency(s);
     if (id === 'cars') return renderCars(s);
+    if (id === 'embassies') return renderEmbassies(s);
     if (id === 'transport') return renderTrains(s);
     if (id === 'schools') return renderSchools(s);
     var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
