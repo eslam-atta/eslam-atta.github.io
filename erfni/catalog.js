@@ -10,17 +10,50 @@
   function fmtNum(v){ return H().fmtNum ? H().fmtNum(v) : String(v); }
   function fmtDate(v){ return H().fmtDate ? H().fmtDate(v) : String(v); }
 
+
+  /* ---------- تعريب المتاجر والوحدات ---------- */
+  var STORE_AR = {
+    'Carrefour Egypt':'كارفور مصر', 'Carrefour':'كارفور', 'btech.com':'بي تك', 'B.TECH':'بي تك',
+    'rayashop.com':'راية شوب', 'Raya Shop':'راية شوب', 'Amazon.eg':'أمازون مصر',
+    'Jumia':'جُميا', 'Noon':'نون', '2B':'٢ بي', 'Elaraby':'العربي', 'Raya':'راية',
+    'Mobile Shop':'موبايل شوب', 'Smart Mobile':'سمارت موبايل', 'El-Badr':'البلد'
+  };
+  function storeAr(v){
+    var t = String(v || '').trim();
+    if (!t) return '';
+    if (STORE_AR[t]) return STORE_AR[t];
+    if (/[\u0600-\u06FF]/.test(t)) return t;
+    if (/\.(com|eg|net)$/i.test(t)) return t;
+    return t;
+  }
+  var UNIT_AR = {'g':'جم','gram':'جم','grams':'جم','gm':'جم','kg':'كجم','kgs':'كجم','kilogram':'كجم',
+    'ml':'مل','l':'لتر','lt':'لتر','liter':'لتر','litre':'لتر','cl':'سل','piece':'قطعة','pieces':'قطعة',
+    'pcs':'قطعة','pc':'قطعة','pack':'عبوة','packs':'عبوة','sachet':'كيس','sachets':'كيس','roll':'رول',
+    'rolls':'رول','tablet':'قرص','tablets':'قرص','capsule':'كبسولة','capsules':'كبسولة','sheet':'شريط',
+    'dozen':'دستة','bottle':'زجاجة','can':'علبة','box':'علبة','bag':'كيس','unit':'وحدة'};
+  function sizeAr(v){
+    var t = String(v || '').trim();
+    if (!t) return '';
+    return t.replace(/^([0-9.,]+)\s*([A-Za-z]+)$/g, function(m, n, u){
+      var k = UNIT_AR[u.toLowerCase()];
+      return k ? (n + ' ' + k) : m;
+    }).replace(/^([0-9.,]+)\s*x\s*([0-9.,]+)\s*([A-Za-z]+)$/g, function(m, a, b, u){
+      var k = UNIT_AR[u.toLowerCase()];
+      return k ? (a + ' × ' + b + ' ' + k) : m;
+    });
+  }
+
   /* شكل مضغوط: قاموس للماركات/الموديلات/المتاجر/الملاحظات، وصفوف على شكل مصفوفة */
   function decode(doc){
     var d = doc.d || {}, pre = doc.pre || [];
     return (doc.rows || []).map(function(r){
       var price = (r[3] == null || r[3] < 0) ? null : r[3];
       var other = (r[9] && r[9].length) ? r[9].map(function(o){
-        return {store: o[0] || '', url: o[1] >= 0 ? ((d.purl || [])[o[1]] || '') : '', price: o[2] > 0 ? o[2] : null};
+        return {store: storeAr(o[0] || ''), url: o[1] >= 0 ? ((d.purl || [])[o[1]] || '') : '', price: o[2] > 0 ? o[2] : null};
       }) : [];
       return {
         name: r[0] || '', brand: (d.brand || [])[r[1]] || '', model: (d.model || [])[r[2]] || '',
-        price: price, store: (d.store || [])[r[4]] || '',
+        price: price, store: storeAr((d.store || [])[r[4]] || ''),
         url: (r[5] >= 0 ? (pre[r[5]] || '') : '') + (((d.purl || [])[r[6]]) || ''),
         stock: !!r[7], notes: (d.note || [])[r[8]] || '', other: other,
         verified: doc.v, src: doc.src
@@ -242,8 +275,8 @@
   function decodeGrocery(doc){
     var d = doc.d || {}, pre = doc.pre || [];
     return (doc.rows || []).map(function(r){
-      return {name: r[0] || '', brand: (d.brand || [])[r[1]] || '', size: (d.size || [])[r[2]] || '',
-              price: (r[3] == null || r[3] < 0) ? null : r[3], store: (d.store || [])[r[4]] || '',
+      return {name: r[0] || '', name_en: (r.length > 8 && r[8]) ? r[8] : (r[0] || ''), brand: (d.brand || [])[r[1]] || '', size: sizeAr((d.size || [])[r[2]] || ''),
+              price: (r[3] == null || r[3] < 0) ? null : r[3], store: storeAr((d.store || [])[r[4]] || ''),
               url: (pre[0] || '') + (r[5] || ''), sub: (d.sub || [])[r[6]] || '', group: (d.grp || [])[r[7]] || '',
               verified: doc.v, src: doc.src};
     });
@@ -343,7 +376,7 @@
       if (lo != null && !isNaN(lo) && (r.price == null || r.price < lo)) return false;
       if (hi != null && !isNaN(hi) && (r.price == null || r.price > hi)) return false;
       if (!q) return true;
-      return ((r.name || '') + ' ' + (r.brand || '') + ' ' + (r.sub || '')).toLowerCase().indexOf(q) >= 0;
+      return ((r.name || '') + ' ' + (r.name_en || '') + ' ' + (r.brand || '') + ' ' + (r.sub || '')).toLowerCase().indexOf(q) >= 0;
     });
     if (GST.sort === 'cheap') rows.sort(function(a, b){ return (a.price == null ? 1e12 : a.price) - (b.price == null ? 1e12 : b.price); });
     else if (GST.sort === 'pricey') rows.sort(function(a, b){ return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price); });
@@ -385,6 +418,7 @@
     var rows = '';
     function row(k, v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
     if (brandOf(r)) row('الماركة', brandOf(r));
+    if (r.name_en && r.name_en !== r.name) row('الاسم بالإنجليزي', r.name_en);
     row('الحجم', r.size); row('القسم', r.sub); row('المجموعة', r.group); row('المتجر', r.store);
     row('تاريخ التحقق', fmtDate(r.verified));
     h += '<div class="blk"><div class="bh">بيانات الصنف</div>' + rows + '</div>';
