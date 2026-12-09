@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07101d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عرفني">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="عرفني — دليل أسعار وأماكن وأرقام لكل حاجة محتاجها في مصر: سوبر ماركت، بترول، سجائر، ذهب ومعادن، مواصلات، أرقام طوارئ. كل سعر بتاريخه ومصدره.">
+<title>عرفني</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07101d; --bg2:#0a1626; --card:#101d31; --card2:#152740; --line:#1e3450;
+  --txt:#e9eef8; --mut:#93a6c2; --gold:#e8b84b; --gold2:#ffd782;
+  --teal:#3fd0c9; --red:#f0657d; --green:#3ddc97; --r:18px;
+  --sh:0 14px 34px rgba(0,0,0,.42);
+  --safe: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(900px 460px at 88% -8%, #14294a 0%, transparent 62%) no-repeat,
+    radial-gradient(700px 400px at 0% 12%, #12283f 0%, transparent 58%) no-repeat,
+    var(--bg);
+  color:var(--txt); font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  line-height:1.75; font-size:16px; padding-bottom:calc(26px + var(--safe)); overflow-x:hidden;
+}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:800;letter-spacing:0}
+p{margin:0 0 10px}
+a{color:var(--gold2)}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+[hidden]{display:none !important}
+
+/* ===== شريط الإهداء ===== */
+.ribbon{
+  background:linear-gradient(90deg,#12233c,#1b3355 40%,#12233c);
+  border-bottom:1px solid rgba(232,184,75,.34);
+  padding:9px 14px; text-align:center;
+  font-size:12.5px; font-weight:700; line-height:1.85; color:var(--gold2);
+}
+
+/* ===== الهيدر ===== */
+.hero{position:relative;height:clamp(300px,42vh,400px);overflow:hidden;background:#08111f}
+.hero-photo{
+  position:absolute;inset:0;
+  background-image:url('photo.jpg');
+  background-size:cover;background-position:center 24%;background-repeat:no-repeat;
+  filter:brightness(1.40) contrast(1.05) saturate(1.04);
+}
+.hero-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to top,#07101d 0%,rgba(7,16,29,.84) 15%,rgba(7,16,29,.30) 34%,rgba(7,16,29,0) 56%,rgba(7,16,29,.18) 100%),
+    radial-gradient(130% 44% at 50% 108%,rgba(7,16,29,.94),rgba(7,16,29,.32) 46%,transparent 70%),
+    radial-gradient(120% 60% at 82% 0%,rgba(232,184,75,.12),transparent 62%);
+}
+.hero-top{position:absolute;top:0;right:0;left:0;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.badge{
+  font-size:12.5px;font-weight:700;background:rgba(8,17,31,.62);border:1px solid rgba(232,184,75,.45);
+  color:var(--gold2);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)
+}
+.hero-name{position:absolute;right:0;left:0;bottom:16px;padding:0 20px;display:flex;align-items:center;gap:12px}
+.hero-name .avatar{
+  width:52px;height:52px;border-radius:15px;overflow:hidden;flex:0 0 auto;
+  border:1.5px solid rgba(232,184,75,.6);box-shadow:0 6px 18px rgba(0,0,0,.55);
+  background:url('photo.jpg') center/cover no-repeat, #101d31;
+}
+.hero-name .nm{font-size:clamp(18px,5vw,24px);font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.hero-name .role{font-size:12.5px;color:var(--gold2);font-weight:600}
+
+/* ===== اسم التطبيق ===== */
+.brand{padding:16px 0 2px}
+.brand h1{
+  font-size:clamp(34px,11vw,52px);font-weight:800;text-align:center;margin-bottom:4px;
+  background:linear-gradient(100deg,#fff 18%,var(--gold2) 56%,var(--gold) 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand .sub{text-align:center;color:var(--mut);font-size:14px;margin-bottom:12px}
+
+/* ===== شريط التحديث ===== */
+.refreshbar{
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;margin:0 0 12px;flex-wrap:wrap
+}
+.refreshbar .ri{flex:1 1 150px;min-width:0}
+.refreshbar .rt{font-size:12px;color:var(--mut);line-height:1.5}
+.refreshbar .rt b{color:#dbe6f6;font-weight:700}
+.rbtn{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  padding:9px 14px;border-radius:11px;background:rgba(232,184,75,.14);
+  border:1px solid rgba(232,184,75,.42);color:var(--gold2);font-weight:800;font-size:12.5px
+}
+.rbtn:disabled{opacity:.6}
+.rbtn .sp{display:inline-block;width:12px;height:12px;border-radius:50%;
+  border:2px solid rgba(255,215,130,.35);border-top-color:var(--gold2);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== بطاقة المنهج ===== */
+.trust{
+  display:flex;gap:10px;align-items:flex-start;
+  background:linear-gradient(180deg,rgba(63,208,201,.09),rgba(16,29,49,.75));
+  border:1px solid rgba(63,208,201,.32);border-radius:14px;padding:12px 14px;margin:0 0 14px;
+  font-size:13px;color:#cfe6ea;line-height:1.75
+}
+.trust b{color:var(--teal)}
+.trust .ic{font-size:16px;line-height:1.5}
+
+/* ===== البحث ===== */
+.search{position:relative;margin:0 0 14px}
+.search input{
+  width:100%;padding:13px 44px 13px 16px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);color:var(--txt);font-family:inherit;font-size:15px;outline:none
+}
+.search input:focus{border-color:rgba(232,184,75,.65);box-shadow:0 0 0 3px rgba(232,184,75,.12)}
+.search .mag{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+
+/* ===== أرقام سريعة ===== */
+.quick{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.qbtn{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;
+  min-width:92px;padding:9px 12px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--txt)
+}
+.qbtn .qn{font-size:17px;font-weight:800;color:var(--gold2);letter-spacing:.4px}
+.qbtn .ql{font-size:11px;color:var(--mut)}
+
+/* ===== شبكة الأقسام ===== */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}
+.sec-head h2{font-size:17px;font-weight:800}
+.sec-head .cnt{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.scard{
+  position:relative;display:flex;flex-direction:column;gap:6px;text-align:right;
+  padding:14px 14px 12px;border-radius:var(--r);background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);box-shadow:var(--sh);color:var(--txt);min-height:114px
+}
+.scard:active{transform:scale(.985)}
+.scard .si{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(232,184,75,.12);border:1px solid rgba(232,184,75,.28);color:var(--gold2)}
+.scard .si svg{width:19px;height:19px}
+.scard b{font-size:14.5px;font-weight:800;line-height:1.4}
+.scard small{font-size:11.5px;color:var(--mut);line-height:1.5}
+.st{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px}
+.st.ready{background:rgba(61,220,151,.14);color:var(--green);border:1px solid rgba(61,220,151,.3)}
+.st.partial{background:rgba(232,184,75,.14);color:var(--gold2);border:1px solid rgba(232,184,75,.32)}
+.st.pending{background:rgba(147,166,194,.12);color:var(--mut);border:1px solid rgba(147,166,194,.26)}
+
+/* ===== صفحة القسم ===== */
+.pagehead{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.back{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:18px
+}
+.pagehead .pt{flex:1 1 auto;min-width:0}
+.pagehead h2{font-size:19px;font-weight:800}
+.pagehead .ps{font-size:12px;color:var(--mut)}
+.note{
+  background:linear-gradient(180deg,rgba(232,184,75,.10),rgba(16,29,49,.8));
+  border:1px solid rgba(232,184,75,.3);border-radius:14px;padding:12px 14px;margin:0 0 14px;
+  font-size:13px;line-height:1.85;color:#f0e2c2
+}
+.note.pend{background:linear-gradient(180deg,rgba(147,166,194,.09),rgba(16,29,49,.8));border-color:rgba(147,166,194,.28);color:#c6d2e4}
+.gtitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 8px}
+.gtitle h3{font-size:15px;font-weight:800;color:#fff}
+.gtitle .gv{font-size:11px;color:var(--mut);white-space:nowrap}
+.gnote{font-size:12px;color:var(--mut);margin:-2px 0 8px}
+.gsrc{font-size:11.5px;color:var(--mut);margin-top:6px}
+.gsrc a{color:var(--teal);word-break:break-all}
+
+/* ===== كارت الصنف ===== */
+.items{display:flex;flex-direction:column;gap:8px}
+.item{
+  border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--txt);
+  padding:10px 12px
+}
+.item .irow{display:flex;align-items:center;gap:10px;width:100%;text-align:right}
+.item .im{flex:1 1 auto;min-width:0}
+.item .inm{font-size:14.5px;font-weight:700;line-height:1.45}
+.item .isub{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:1px}
+.item .ip{flex:0 0 auto;text-align:left;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.item .pv{font-size:16px;font-weight:800;color:var(--gold2);white-space:nowrap}
+.item .pv .cu{font-size:10.5px;font-weight:600;color:var(--mut);margin-inline-start:2px}
+.item .pw{font-size:10.5px;color:var(--teal);white-space:nowrap}
+.item .np{font-size:11.5px;font-weight:700;color:var(--mut);background:rgba(147,166,194,.12);
+  border:1px dashed rgba(147,166,194,.34);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.iacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;text-decoration:none;
+  font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;
+  background:rgba(232,184,75,.12);border:1px solid rgba(232,184,75,.34);color:var(--gold2)
+}
+.chip.go{background:rgba(63,208,201,.12);border-color:rgba(63,208,201,.36);color:var(--teal)}
+.chip.page{background:rgba(147,166,194,.12);border-color:rgba(147,166,194,.32);color:#c6d2e4}
+.chip.call{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.34);color:var(--green)}
+
+/* ===== الشيت ===== */
+.sheetwrap{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.sheetwrap[hidden]{display:none}
+.sheetbg{position:absolute;inset:0;background:rgba(3,7,14,.66);backdrop-filter:blur(3px)}
+.sheet{
+  position:relative;width:100%;max-width:560px;max-height:88vh;overflow:auto;
+  background:linear-gradient(180deg,#132441,#0b1728);
+  border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:8px 18px calc(22px + var(--safe));box-shadow:0 -14px 40px rgba(0,0,0,.6);
+  animation:up .24s cubic-bezier(.2,.8,.3,1)
+}
+@keyframes up{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .grab{width:44px;height:4px;border-radius:99px;background:#2b4266;margin:6px auto 12px}
+.sheet h3{font-size:19px;font-weight:800;margin-bottom:2px}
+.sheet .ssub{font-size:12.5px;color:var(--mut);margin-bottom:12px}
+.blk{margin:14px 0 0}
+.blk .bh{font-size:12px;font-weight:800;color:var(--gold2);letter-spacing:.2px;margin-bottom:6px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pcell{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.pcell .pk{font-size:10.5px;color:var(--mut);line-height:1.4}
+.pcell .pval{font-size:16px;font-weight:800;color:var(--gold2);line-height:1.4}
+.pcell .pval.na{font-size:12.5px;color:var(--mut);font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(30,52,80,.9);font-size:13.5px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--mut);flex:0 0 auto}
+.kv .v{font-weight:700;color:#fff;text-align:left;word-break:break-word}
+.kv .v.na{color:#7d8ea8;font-weight:600}
+.kv .v.gold{color:var(--gold2);font-size:16px}
+.sheet .srcbox{background:rgba(63,208,201,.08);border:1px solid rgba(63,208,201,.28);border-radius:12px;
+  padding:10px 12px;margin-top:12px;font-size:12px;line-height:1.7;color:#cfe6ea;word-break:break-word}
+.sheet .srcbox a{display:block;margin-top:3px;font-size:11.5px;color:var(--teal);word-break:break-all}
+.sheet .actrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.sheet .actrow a,.sheet .actrow button{
+  flex:1 1 46%;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+  padding:12px;border-radius:13px;font-weight:800;font-size:13.5px;text-align:center
+}
+.abtn-main{background:linear-gradient(180deg,#ffd782,#e8b84b);color:#20180a}
+.abtn-go{background:rgba(63,208,201,.16);border:1px solid rgba(63,208,201,.45);color:var(--teal)}
+.abtn-page{background:var(--card);border:1px solid var(--line);color:#dbe6f6}
+.abtn-call{background:rgba(61,220,151,.16);border:1px solid rgba(61,220,151,.42);color:var(--green)}
+.sheet .closebtn{width:100%;margin-top:10px;padding:11px;border-radius:13px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13.5px}
+.noprice{margin-top:12px;padding:11px 13px;border-radius:12px;background:rgba(147,166,194,.1);
+  border:1px dashed rgba(147,166,194,.36);font-size:12.5px;color:#c6d2e4;line-height:1.7}
+
+/* ===== التوست ===== */
+.toast{position:fixed;bottom:calc(20px + var(--safe));right:50%;transform:translateX(50%);
+  background:#1b3355;border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:999px;
+  font-size:12.5px;z-index:120;box-shadow:var(--sh);max-width:88vw;text-align:center}
+
+/* ===== التثبيت ===== */
+.install-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--safe));z-index:70;display:flex;align-items:center;gap:8px}
+.install-wrap[hidden]{display:none}
+.install-pill{display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;
+  border:1px solid rgba(232,184,75,.75);background:linear-gradient(180deg,#ffd782,#e8b84b);
+  color:#20180a;font-weight:800;font-size:13.5px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.install-pill .ip-ico{font-size:15px;line-height:1}
+.install-x{width:32px;height:32px;border-radius:50%;background:rgba(11,23,40,.9);
+  border:1px solid var(--line);color:var(--mut);font-size:13px;display:grid;place-items:center}
+@media(prefers-reduced-motion:no-preference){.install-wrap{animation:ipIn .45s ease-out both}}
+@keyframes ipIn{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%)}}
+
+/* ===== الفوتر ===== */
+footer{margin:26px 0 10px;padding:18px 16px 26px;border-top:1px solid rgba(30,52,80,.85);text-align:center}
+footer .ded{font-size:12.5px;line-height:1.9;color:var(--gold2);font-weight:700;max-width:640px;margin:0 auto 10px}
+footer .meta{font-size:11.5px;color:var(--mut);line-height:1.9}
+footer .meta b{color:#c6d2e4}
+.empty{text-align:center;color:var(--mut);font-size:13px;padding:24px 10px}
+.todo-fields{list-style:none;padding:0;margin:10px 0 0}
+.todo-fields li{font-size:12.5px;color:#c6d2e4;padding:7px 11px;border-radius:10px;background:var(--card);
+  border:1px solid var(--line);margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div class="ribbon" id="ribbon">هدية لكل شعب نجع حمادي العريق من المهندس اسلام عطا فوزي والمستشار علي عبده ال عطاي بالقصر</div>
+
+<header class="hero">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-top"><span class="badge">دليل الأسعار والأماكن</span></div>
+  <div class="hero-name">
+    <div class="avatar" aria-hidden="true"></div>
+    <div>
+      <div class="nm" id="hName">مهندس / اسلام عطا فوزي</div>
+      <div class="role" id="hRole">عرفني · كل حاجة بسعرها ومصدرها</div>
+    </div>
+  </div>
+</header>
+
+<section class="brand wrap">
+  <h1>عرفني</h1>
+  <p class="sub" id="tagline">أسعار · أرقام طوارئ · مواصلات · أماكن وخدمات — كل رقم بتاريخه ومصدره</p>
+</section>
+
+<main class="wrap" id="app">
+  <div class="refreshbar">
+    <div class="ri">
+      <div class="rt">آخر تحديث للبيانات المنشورة: <b id="upd">—</b></div>
+      <div class="rt" id="checked">زرار التحديث بيجيب آخر نسخة منشورة من ملف البيانات، مش أسعار لحظية.</div>
+    </div>
+    <button class="rbtn" id="refreshBtn">↻ تحديث البيانات</button>
+  </div>
+
+  <div class="trust">
+    <span class="ic">🔎</span>
+    <div><b>مفيش رقم من غير تاريخ ومصدر.</b> كل سعر مكتوب جنبه اتأكدنا منه إمتى وجبناه منين، واللي لسه ما اتسعّرش مكتوب عليه كده. الأسعار مش لحظية، ومفيش تخمين.</div>
+  </div>
+
+  <div class="search">
+    <span class="mag">🔍</span>
+    <input id="q" type="search" placeholder="دوّر على صنف أو رقم… مثال: بنزين، أرز، 123" autocomplete="off">
+  </div>
+  <div class="quick" id="quick"></div>
+  <div id="view"><div class="empty">بيتم تحميل البيانات…</div></div>
+</main>
+
+<footer>
+  <div class="ded" id="ded"></div>
+  <div class="meta">
+    <div>آخر تحديث للبيانات: <b id="upd2">—</b></div>
+    <div>البيانات في ملف واحد (data.json) — بيتحدّث من غير ما نلمس التطبيق.</div>
+    <div>عرفني — دليل مبني على مصادر منشورة، مش بديل عن السؤال في المحل أو الجهة.</div>
+  </div>
+</footer>
+
+<div class="sheetwrap" id="sheetWrap" hidden>
+  <div class="sheetbg" id="sheetBg"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="install-wrap" id="installWrap" hidden>
+  <button class="install-pill" id="installBtn"><span class="ip-ico">⬇</span><span>ثبّت التطبيق على شاشتك</span></button>
+  <button class="install-x" id="installX" aria-label="إغلاق">✕</button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var DATA = null;
+  var NA = 'غير متوفر';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function fmtNum(v){
+    if (v == null || v === '') return '';
+    var n = Number(v);
+    if (isNaN(n)) return String(v);
+    var s = n.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function fmtDate(iso){
+    if (!iso) return '—';
+    var p = String(iso).slice(0,10).split('-');
+    if (p.length < 3) return iso;
+    return Number(p[2]) + ' ' + (MONTHS[Number(p[1]) - 1] || '') + ' ' + p[0];
+  }
+  function shortDate(iso){
+    if (!iso) return '';
+    var p = String(iso).slice(0,10).split('-');
+    if (p.length < 3) return iso;
+    return Number(p[2]) + ' ' + (MONTHS[Number(p[1]) - 1] || '').slice(0,5);
+  }
+  function toast(msg){
+    var t = document.createElement('div');
+    t.className = 'toast'; t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 3000);
+  }
+
+  /* ---------- أيقونات ---------- */
+  var ICONS = {
+    siren:'<path d="M12 3a6 6 0 0 0-6 6v6h12V9a6 6 0 0 0-6-6Z"/><path d="M4 19h16"/><path d="M2 9h1M21 9h1M5 5 4 4M19 5l1-1"/>',
+    fuel:'<path d="M4 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16"/><path d="M2 21h13"/><path d="M13 10h3a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V9l-3-3"/>',
+    cart:'<circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12h11L21 7H6"/>',
+    smoke:'<path d="M2 16h13v3H2z"/><path d="M15 16h3v3h-3z"/><path d="M7 12c2 0 2-2 4-2s2 2 4 2"/><path d="M7 8c2 0 2-2 4-2s2 2 4 2"/>',
+    gold:'<path d="M4 8h16l-2 10H6L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/>',
+    cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/>',
+    train:'<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><path d="M8 20l2-4M16 20l-2-4"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/>',
+    plug:'<path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v4"/>',
+    car:'<path d="M4 16v-3l2-5h12l2 5v3"/><rect x="2" y="16" width="20" height="4" rx="1.6"/><circle cx="7" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
+    phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/>',
+    factory:'<path d="M3 21V10l5 3V10l5 3V7l8 4v10z"/><path d="M3 21h18"/>',
+    school:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 11v5c0 2 3 3 6 3s6-1 6-3v-5"/>',
+    pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/>'
+  };
+  function icon(name){
+    var p = ICONS[name] || ICONS.pin;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+  }
+
+  var state = { q: '' };
+
+  function sections(){ return (DATA && DATA.sections) || []; }
+  function findSection(id){
+    for (var i = 0; i < sections().length; i++) if (sections()[i].id === id) return sections()[i];
+    return null;
+  }
+  function countItems(s){
+    var n = 0;
+    (s.groups || []).forEach(function(g){ n += (g.items || []).length; });
+    return n;
+  }
+  function statusLabel(st){
+    return st === 'ready' ? 'متاح' : st === 'partial' ? 'جزئي' : 'لسه فاضي';
+  }
+
+  /* ---------- سعر الصنف كنص مختصر ---------- */
+  function priceCell(it){
+    if (it.retail != null){
+      var html = '<span class="pv">' + fmtNum(it.retail) + '<span class="cu">ج.م</span></span>';
+      if (it.wholesale) html += '<span class="pw">جملة ' + esc(it.wholesale) + '</span>';
+      return html;
+    }
+    if (it.wholesale) return '<span class="pv" style="font-size:13px;color:var(--teal)">' + esc(it.wholesale) + '<span class="cu">ج.م جملة</span></span>';
+    if (it.value != null) return '<span class="pv">' + esc(it.value) + '</span>';
+    return '<span class="np">لسه ما اتسعّرش</span>';
+  }
+
+  /* ---------- أزرار الصنف ---------- */
+  function itemActions(s, it, gi, ii){
+    var h = '<div class="iacts">';
+    h += '<button class="chip" data-item="' + gi + '|' + ii + '" data-sec="' + esc(s.id) + '">بيانات المنتج ›</button>';
+    if (it.page) h += '<a class="chip page" href="' + esc(it.page.url) + '" target="_blank" rel="noopener">صفحة الجهة</a>';
+    if (it.geo && it.geo.dir) h += '<a class="chip go" href="' + esc(it.geo.dir) + '" target="_blank" rel="noopener">📍 الاتجاهات</a>';
+    if (it.tel && it.value) h += '<a class="chip call" href="tel:' + esc(it.value) + '">📞 اتصل</a>';
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- الرئيسية ---------- */
+  function renderHome(){
+    var ready = sections().filter(function(s){ return s.status === 'ready'; }).length;
+    var html = '';
+    html += '<div class="sec-head"><h2>الأقسام</h2><span class="cnt">' + sections().length +
+            ' قسم · ' + ready + ' جاهز بالكامل</span></div>';
+    html += '<div class="grid">';
+    sections().forEach(function(s){
+      html += '<button class="scard" data-go="' + esc(s.id) + '">' +
+        '<span class="st ' + esc(s.status) + '">' + statusLabel(s.status) + '</span>' +
+        '<span class="si">' + icon(s.icon) + '</span>' +
+        '<b>' + esc(s.title) + '</b><small>' + esc(s.blurb) + '</small></button>';
+    });
+    html += '</div>';
+    html += '<div class="sec-head" style="margin-top:22px"><h2>البيانات جاية منين</h2></div>' +
+      '<button class="item" data-go="about" style="width:100%"><div class="irow">' +
+      '<div class="im"><div class="inm">طريقة الشغل والمصادر</div>' +
+      '<div class="isub">ليه كل سعر له تاريخ، وليه أقسام لسه فاضية</div></div>' +
+      '<div class="ip"><span class="pv" style="font-size:13px">اعرف ›</span></div></div></button>';
+    $('view').innerHTML = html;
+    bind($('view'));
+  }
+
+  /* ---------- صفحة قسم ---------- */
+  function renderSection(id){
+    var s = findSection(id);
+    if (!s) { location.hash = '#/'; return; }
+    var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
+      '<div class="pt"><h2>' + esc(s.title) + '</h2>' +
+      '<div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
+    html += '<div class="note' + (s.status === 'pending' ? ' pend' : '') + '">' + esc(s.intro) + '</div>';
+
+    if (s.status === 'pending' || !(s.groups || []).length){
+      html += '<div class="empty">مفيش أسعار متحقق منها في القسم ده لحد الآن — وده مقصود.</div>';
+      if (s.todo_fields && s.todo_fields.length){
+        html += '<div class="gtitle"><h3>اللي بيتجمع عشان القسم يتفتح</h3></div><ul class="todo-fields">';
+        s.todo_fields.forEach(function(f){ html += '<li>' + esc(f) + '</li>'; });
+        html += '</ul>';
+      }
+      $('view').innerHTML = html; bind($('view')); return;
+    }
+
+    (s.groups || []).forEach(function(g, gi){
+      html += '<div class="gtitle"><h3>' + esc(g.title) + '</h3>' +
+        '<span class="gv">' + esc(shortDate(g.verified || s.updated)) + '</span></div>';
+      if (g.note) html += '<div class="gnote">' + esc(g.note) + '</div>';
+      html += '<div class="items">';
+      (g.items || []).forEach(function(it, ii){
+        var sub = [];
+        if (it.unit) sub.push(it.unit);
+        if (it.note) sub.push(it.note);
+        html += '<div class="item">' +
+          '<div class="irow">' +
+            '<div class="im"><div class="inm">' + esc(it.name) + '</div>' +
+            (sub.length ? '<div class="isub">' + esc(sub.join(' · ')) + '</div>' : '') + '</div>' +
+            '<div class="ip">' + priceCell(it) + '</div>' +
+          '</div>' + itemActions(s, it, gi, ii) + '</div>';
+      });
+      html += '</div>';
+      if (g.source){
+        html += '<div class="gsrc">المصدر: <a href="' + esc(g.source.url) + '" target="_blank" rel="noopener">' +
+                esc(g.source.name) + '</a></div>';
+      }
+    });
+
+    $('view').innerHTML = html;
+    bind($('view'), id);
+  }
+
+  /* ---------- صفحة المنهج ---------- */
+  function renderAbout(){
+    var m = (DATA.app && DATA.app.method) || [];
+    var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
+      '<div class="pt"><h2>طريقة الشغل والمصادر</h2><div class="ps">ليه التطبيق بيقول «لسه» بدل ما يخمّن</div></div></div>';
+    html += '<div class="note">الأسعار اللي بتتغير كل ثانية — زي أسعار السوبر ماركت والسجائر وقطع الغيار والموبايلات — مفيش جهة رسمية بتنشرها لحظة بلحظة. عشان كده عرفني بيقول السعر من إمتى ومن فين، ومبيكتبش رقم من دمّه.</div>';
+    html += '<div class="gtitle"><h3>القواعد</h3></div><div class="items">';
+    m.forEach(function(t, i){
+      html += '<div class="item"><div class="irow"><div class="im">' +
+        '<div class="inm" style="font-weight:600;font-size:13.5px">' + esc(t) + '</div></div>' +
+        '<span style="flex:0 0 auto;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;' +
+        'background:rgba(232,184,75,.12);border:1px solid rgba(232,184,75,.28);color:var(--gold2);font-weight:800;font-size:12px">' +
+        (i + 1) + '</span></div></div>';
+    });
+    html += '</div><div class="gtitle"><h3>حالة الأقسام</h3></div><div class="items">';
+    sections().forEach(function(s){
+      html += '<button class="item" data-go="' + esc(s.id) + '" style="width:100%"><div class="irow">' +
+        '<div class="im"><div class="inm">' + esc(s.title) + '</div>' +
+        '<div class="isub">' + (countItems(s) ? countItems(s) + ' بند متحقق' : 'لسه فاضي') +
+        ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div>' +
+        '<div class="ip"><span class="pv" style="font-size:12px">' + statusLabel(s.status) + '</span></div></div></button>';
+    });
+    html += '</div>';
+    $('view').innerHTML = html;
+    bind($('view'));
+  }
+
+  /* ---------- البحث ---------- */
+  function renderSearch(q){
+    var res = [];
+    sections().forEach(function(s){
+      (s.groups || []).forEach(function(g, gi){
+        (g.items || []).forEach(function(it, ii){
+          var hay = (it.name || '') + ' ' + (it.note || '') + ' ' + (it.value || '') + ' ' +
+                    (it.unit || '') + ' ' + (s.title || '');
+          if (hay.indexOf(q) !== -1) res.push({ s: s, it: it, gi: gi, ii: ii });
+        });
+      });
+    });
+    var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
+      '<div class="pt"><h2>نتيجة البحث</h2><div class="ps">' + esc(q) + ' · ' + res.length + ' نتيجة</div></div></div>';
+    if (!res.length){
+      html += '<div class="empty">مفيش حاجة بالاسم ده. جرّب كلمة تانية زي «أرز» أو «بنزين» أو «122».</div>';
+    } else {
+      html += '<div class="items">';
+      res.forEach(function(r){
+        html += '<div class="item"><div class="irow">' +
+          '<div class="im"><div class="inm">' + esc(r.it.name) + '</div>' +
+          '<div class="isub">' + esc(r.s.title) + (r.it.unit ? ' · ' + esc(r.it.unit) : '') + '</div></div>' +
+          '<div class="ip">' + priceCell(r.it) + '</div></div>' + itemActions(r.s, r.it, r.gi, r.ii) + '</div>';
+      });
+      html += '</div>';
+    }
+    $('view').innerHTML = html;
+    bind($('view'));
+  }
+
+  /* ---------- بيانات المنتج / التفاصيل ---------- */
+  function openItem(secId, gi, ii){
+    var s = findSection(secId);
+    if (!s) return;
+    var g = (s.groups || [])[gi]; if (!g) return;
+    var it = (g.items || [])[ii]; if (!it) return;
+    var src = it.source || g.source || null;
+    var ver = it.verified || g.verified || s.updated;
+
+    var h = '<div class="grab"></div>';
+    h += '<h3>' + esc(it.name) + '</h3>';
+    h += '<div class="ssub">' + esc(s.title) + (it.unit ? ' · الوحدة: ' + esc(it.unit) : '') + '</div>';
+
+    /* الأسعار جنب بعض */
+    h += '<div class="blk"><div class="bh">الأسعار</div><div class="pgrid">' +
+      '<div class="pcell"><div class="pk">سعر الوحدة / التجزئة</div>' +
+      (it.retail != null ? '<div class="pval">' + fmtNum(it.retail) + ' ج.م</div>' : '<div class="pval na">' + NA + '</div>') + '</div>' +
+      '<div class="pcell"><div class="pk">سعر الجملة</div>' +
+      (it.wholesale ? '<div class="pval">' + esc(it.wholesale) + ' ج.م</div>' : '<div class="pval na">' + NA + '</div>') + '</div>' +
+      '</div></div>';
+
+    /* بيانات المنتج */
+    var rows = '';
+    function row(k, v){
+      rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' +
+              (v ? esc(v) : NA) + '</span></div>';
+    }
+    row('الشركة', it.company);
+    row('المصنع', it.factory);
+    row('مندوب التوزيع', it.rep);
+    row('الحجم / العبوة', it.pack || it.unit);
+    if (it.org) row('الجهة', it.org);
+    if (it.address) row('العنوان', it.address);
+    if (it.note) row('ملاحظة', it.note);
+    if (it.extra) row('تفاصيل', it.extra);
+    if (it.value != null) row(it.tel ? 'الرقم' : 'القيمة', it.value);
+    row('تاريخ التحقق', fmtDate(ver));
+    h += '<div class="blk"><div class="bh">بيانات المنتج</div>' + rows + '</div>';
+
+    if (it.retail == null && !it.wholesale && it.value == null){
+      h += '<div class="noprice">الصنف ده لسه ما اتسعّرش. مفيش رقم متحقق منه، ومش هنكتب رقم من عندنا.</div>';
+    }
+
+    if (src){
+      h += '<div class="srcbox">المصدر: ' + esc(src.name) +
+           '<a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.url) + '</a></div>';
+    }
+
+    var acts = '';
+    if (it.page) acts += '<a class="abtn-page" href="' + esc(it.page.url) + '" target="_blank" rel="noopener">صفحة الجهة</a>';
+    if (it.geo && it.geo.dir) acts += '<a class="abtn-go" href="' + esc(it.geo.dir) + '" target="_blank" rel="noopener">📍 الاتجاهات</a>';
+    if (it.tel && it.value) acts += '<a class="abtn-call" href="tel:' + esc(it.value) + '">📞 اتصل بـ ' + esc(it.value) + '</a>';
+    if (acts) h += '<div class="actrow">' + acts + '</div>';
+
+    h += '<button class="closebtn" id="sheetClose">قفل</button>';
+
+    var sh = $('sheet');
+    sh.innerHTML = h;
+    $('sheetWrap').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('sheetClose').addEventListener('click', closeSheet);
+    sh.scrollTop = 0;
+  }
+  function closeSheet(){
+    $('sheetWrap').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------- ربط الأحداث ---------- */
+  function bind(root, secId){
+    root.querySelectorAll('[data-go]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var to = b.getAttribute('data-go');
+        if (to === '__back'){ if (history.length > 1) history.back(); else location.hash = '#/'; return; }
+        location.hash = '#/s/' + to;
+      });
+    });
+    root.querySelectorAll('[data-item]').forEach(function(b){
+      b.addEventListener('click', function(e){
+        e.preventDefault();
+        var sid = b.getAttribute('data-sec') || secId;
+        var parts = b.getAttribute('data-item').split('|');
+        if (parts.length === 2) openItem(sid, Number(parts[0]), Number(parts[1]));
+      });
+    });
+  }
+
+  /* ---------- التوجيه ---------- */
+  function route(){
+    if (!DATA) return;
+    var h = location.hash.replace(/^#\/?/, '');
+    window.scrollTo(0, 0);
+    if (state.q) return renderSearch(state.q);
+    if (h === 'about') return renderAbout();
+    if (h.indexOf('s/') === 0) return renderSection(h.slice(2));
+    renderHome();
+  }
+
+  function renderQuick(){
+    var nums = [['122','النجدة'],['123','الإسعاف'],['180','المطافئ'],['121','الكهرباء'],['129','الغاز'],['125','المياه']];
+    $('quick').innerHTML = nums.map(function(n){
+      return '<a class="qbtn" href="tel:' + n[0] + '"><span class="qn" dir="ltr">' + n[0] +
+             '</span><span class="ql">' + n[1] + '</span></a>';
+    }).join('');
+  }
+
+  /* ---------- تحميل البيانات + التحديث ---------- */
+  function applyChrome(){
+    var app = DATA.app || {};
+    if (app.dedication) $('ded').textContent = app.dedication;
+    if (app.author) $('hName').textContent = app.author;
+    if (app.role) $('hRole').textContent = app.role;
+    if (app.tagline) $('tagline').textContent = app.tagline;
+    $('upd').textContent = fmtDate(app.updated);
+    $('upd2').textContent = fmtDate(app.updated);
+    document.title = 'عرفني — ' + (app.tagline || '');
+  }
+  function stampChecked(){
+    var d = new Date();
+    var hh = d.getHours(), mm = d.getMinutes();
+    $('checked').textContent = 'اتأكدنا من آخر نسخة منشورة الساعة ' +
+      (hh < 10 ? '0' + hh : hh) + ':' + (mm < 10 ? '0' + mm : mm) +
+      '. ده تحديث للبيانات المنشورة، مش أسعار لحظية.';
+  }
+  function gotData(d){
+    DATA = d; applyChrome(); renderQuick(); stampChecked(); route();
+  }
+  function load(){
+    fetch('data.json', { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(gotData)
+      .catch(function(){
+        if (!window.caches) return fail();
+        caches.match('data.json').then(function(hit){
+          if (!hit) return fail();
+          hit.json().then(gotData).catch(fail);
+        }).catch(fail);
+      });
+  }
+  function fail(){
+    $('view').innerHTML = '<div class="empty">البيانات مش جاهزة على الجهاز دلوقتي. اتأكد من الإنترنت وجرّب تاني.' +
+      '<br><br><button class="closebtn" id="retry" style="max-width:220px;margin:0 auto">جرّب تاني</button></div>';
+    var r = $('retry');
+    if (r) r.addEventListener('click', function(){ location.reload(); });
+  }
+  function refresh(){
+    var b = $('refreshBtn');
+    if (!b || b.disabled) return;
+    var old = b.innerHTML;
+    b.disabled = true;
+    b.innerHTML = '<span class="sp"></span> بيجيب آخر نسخة…';
+    fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(d){
+        gotData(d);
+        toast('تم تحديث البيانات المنشورة — آخر تحديث ' + fmtDate((d.app || {}).updated));
+      })
+      .catch(function(){ toast('مش عارفين نجيب نسخة جديدة دلوقتي. اتأكد من الإنترنت وجرّب تاني.'); })
+      .then(function(){ b.disabled = false; b.innerHTML = old; });
+  }
+
+  /* ---------- الأحداث ---------- */
+  var qEl = $('q'), qTimer = null;
+  qEl.addEventListener('input', function(){
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function(){ state.q = qEl.value.trim(); route(); }, 180);
+  });
+  window.addEventListener('hashchange', function(){ route(); });
+  $('sheetBg').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
+  $('refreshBtn').addEventListener('click', refresh);
+
+  /* ---------- تثبيت التطبيق + العمل بدون إنترنت ---------- */
+  (function(){
+    var wrap = $('installWrap'), pill = $('installBtn'), closeX = $('installX');
+    var deferred = null, DISMISS_KEY = 'erfni_install_dismissed', dismissed = false;
+    try { dismissed = localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) {}
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    function show(){ if (wrap && !standalone && !dismissed) wrap.hidden = false; }
+    function hide(){ if (wrap) wrap.hidden = true; }
+    window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; show(); });
+    window.addEventListener('appinstalled', function(){
+      deferred = null; dismissed = true;
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+      hide();
+    });
+    if (window.matchMedia){
+      var mq = window.matchMedia('(display-mode: standalone)');
+      var onMode = function(){ standalone = mq.matches || window.navigator.standalone === true; if (standalone) hide(); };
+      if (mq.addEventListener) mq.addEventListener('change', onMode);
+    }
+    if (closeX) closeX.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      dismissed = true;
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (err) {}
+      hide();
+    });
+    if (isIOS && !standalone) show();
+    if (pill) pill.addEventListener('click', function(){
+      if (deferred){ deferred.prompt(); deferred = null; hide(); }
+      else toast(isIOS ? 'من سفاري: زرار المشاركة ← إضافة إلى الشاشة الرئيسية' : 'من قائمة المتصفح: تثبيت التطبيق');
+    });
+  })();
+
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
