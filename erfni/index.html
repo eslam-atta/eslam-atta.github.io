@@ -348,6 +348,24 @@ footer .meta b{color:#2b2318}
 .vrow .vn{font-weight:700}
 .vrow .vp{font-weight:800;color:#8a5620;white-space:nowrap}
 .vrow .vp.na{color:#9b8a72;font-weight:600}
+
+/* ===== الإهداء: صورتين جنب بعض ===== */
+.ded-hero{padding:6px 0 18px}
+body.inner .ded-hero{display:none}
+.dh-head{text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.5px;color:#a9702a;margin-bottom:12px}
+.dh-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:0 auto}
+.dh-card{margin:0;display:flex;flex-direction:column;align-items:center;gap:9px}
+.dh-ph{
+  width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(160deg,#f7ecd9,#fdf8ef);
+  border:3px solid rgba(169,112,42,.42);box-shadow:0 10px 24px rgba(96,74,42,.12);
+  color:#a9702a;font-size:12.5px;font-weight:700;text-align:center;padding:10px
+}
+.dh-ph img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.dh-ph .ph-t{opacity:.85;line-height:1.5}
+.dh-name{font-size:14.5px;font-weight:800;color:#2b2318;text-align:center;line-height:1.45}
+.dh-role{font-size:11.5px;color:#7d6a52;text-align:center}
+.dh-line{max-width:520px;margin:14px auto 0;text-align:center;font-size:12.5px;line-height:1.85;color:#7d6a52}
 </style>
 </head>
 <body>
@@ -371,6 +389,12 @@ footer .meta b{color:#2b2318}
 <section class="brand wrap">
   <h1>عرفني</h1>
   <p class="sub" id="tagline">أسعار · أرقام طوارئ · مواصلات · أماكن وخدمات — كل رقم بتاريخه ومصدره</p>
+</section>
+
+<section class="ded-hero wrap" id="dedPeople">
+  <div class="dh-head">الإهداء</div>
+  <div class="dh-grid" id="dhGrid"></div>
+  <p class="dh-line" id="dedLine"></p>
 </section>
 
 <main class="wrap" id="app">
@@ -763,6 +787,24 @@ footer .meta b{color:#2b2318}
   }
 
   /* ---------- تحميل البيانات + التحديث ---------- */
+  function renderPeople(){
+    var app = (DATA && DATA.app) || {};
+    var g = $('dhGrid'); if (!g) return;
+    var ppl = app.people || [];
+    if (ppl.length){
+      g.innerHTML = ppl.map(function(x){
+        var inner = x.img
+          ? '<img src="' + esc(x.img) + '" alt="' + esc(x.name) + '">'
+          : '<span class="ph-t">' + esc(x.ph || 'الصورة قريبًا') + '</span>';
+        return '<figure class="dh-card"><div class="dh-ph">' + inner + '</div><figcaption>' +
+               '<div class="dh-name">' + esc(x.name) + '</div>' +
+               (x.role ? '<div class="dh-role">' + esc(x.role) + '</div>' : '') +
+               '</figcaption></figure>';
+      }).join('');
+    }
+    var dl = $('dedLine'); if (dl && app.dedication) dl.textContent = app.dedication;
+  }
+
   function applyChrome(){
     var app = DATA.app || {};
     if (app.dedication) $('ded').textContent = app.dedication;
@@ -772,6 +814,7 @@ footer .meta b{color:#2b2318}
     $('upd').textContent = fmtDate(app.updated);
     $('upd2').textContent = fmtDate(app.updated);
     document.title = 'عرفني — ' + (app.tagline || '');
+    renderPeople();
   }
   function stampChecked(){
     var d = new Date();
