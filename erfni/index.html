@@ -52,12 +52,19 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 }
 
 /* ===== الهيدر ===== */
-.hero{position:relative;height:clamp(300px,42vh,400px);overflow:hidden;background:#08111f}
+.hero{position:relative;height:clamp(340px,48vh,450px);overflow:hidden;background:#08111f}
 .hero-photo{
   position:absolute;inset:0;
   background-image:var(--photo);
   background-size:cover;background-position:center 24%;background-repeat:no-repeat;
-  filter:brightness(1.40) contrast(1.05) saturate(1.04);
+  filter:blur(26px) brightness(.62) saturate(1.15);
+  transform:scale(1.15);
+}
+.hero-portrait{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:var(--photo);
+  background-size:contain;background-position:center 14%;background-repeat:no-repeat;
+  filter:brightness(1.06) contrast(1.03);
 }
 .hero-scrim{
   position:absolute;inset:0;pointer-events:none;
@@ -286,6 +293,7 @@ footer .meta b{color:#c6d2e4}
 
 <header class="hero">
   <div class="hero-photo" aria-hidden="true"></div>
+  <div class="hero-portrait" aria-hidden="true"></div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-top"><span class="badge">دليل الأسعار والأماكن</span></div>
   <div class="hero-name">
