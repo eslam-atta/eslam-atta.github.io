@@ -171,6 +171,639 @@
    "ZWL": 0.492058
   }
  },
+ "trains": {
+  "verified": "2026-12-09",
+  "source": "هيئة السكك الحديدية المصرية — الجدول الرسمي",
+  "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+  "booking": [
+   {
+    "name": "سكك حديد مصر — الحجز الإلكتروني الرسمي",
+    "url": "https://obs.enr.gov.eg/o-city/obs/enr/railway/ar/booktickets",
+    "notes": "بحث وتذاكر القاهرة ← نجع حمادي بالأسعار والدرجات المتاحة. الموقع بيقول إن الحجز أونلاين لمصري الجنسية فقط. نفس الأسعار اللي في الملف اتأكدت منه هنا بتاريخ 2026-12-09."
+   },
+   {
+    "name": "سكك حديد مصر — جدول القطارات الرسمي",
+    "url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "notes": "جدول الهيئة الرسمي: أرقام القطارات ومواعيد القيام والوصول والمقاعد المتاحة لكل درجة. منه اتأخذت المواعيد كلها."
+   },
+   {
+    "name": "قطارات النوم (أبلا ترينز)",
+    "url": "https://abelatrains.com/Home",
+    "notes": "اللينك الرسمي لقطارات النوم من موقع الهيئة. القاهرة ← أسوان، مش لاقي فيه خدمة لنجع حمادي كوجهة."
+   },
+   {
+    "name": "تطبيق الهيئة الرسمي",
+    "url": "https://play.google.com/store/apps/details?id=enr.transit.maf",
+    "notes": "تطبيق Egyptian National Railways على جوجل بلاي (ونسخة آيفون على آب ستور)."
+   }
+  ],
+  "list": [
+   {
+    "number": "1010",
+    "name": "قطار 1010 – ثالثة مكيفة",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "00:05",
+    "to": "نجع حمادي",
+    "arrival": "09:00",
+    "duration": "8س 55د",
+    "prices": [
+     {
+      "class": "ثالثة مكيفة",
+      "egp": 200
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "1902",
+    "name": "قطار 1902 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "00:20",
+    "to": "نجع حمادي",
+    "arrival": "08:15",
+    "duration": "7س 55د",
+    "prices": [
+     {
+      "class": "أولى مكيفة",
+      "egp": 360
+     },
+     {
+      "class": "ثانية مكيفة",
+      "egp": 250
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "3006",
+    "name": "قطار 3006 – ثالثة مكيفة",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "00:50",
+    "to": "نجع حمادي",
+    "arrival": "08:40",
+    "duration": "7س 50د",
+    "prices": [],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "معروض للبيع على خط أسوان بس؛ مفيش سعر منشور لنجع حمادي",
+    "status": "غير متاح للحجز أونلاين"
+   },
+   {
+    "number": "934",
+    "name": "قطار 934",
+    "type": "غير محدد",
+    "from": "القاهرة",
+    "departure": "01:10",
+    "to": "نجع حمادي",
+    "arrival": "09:15",
+    "duration": "8س 5د",
+    "prices": [],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "مش معروض للبيع أونلاين في تواريخ الفحص (كل الدرجات 0)",
+    "status": "غير متاح للحجز أونلاين"
+   },
+   {
+    "number": "974",
+    "name": "قطار 974 – ثالثة تهوية",
+    "type": "درجة ثالثة",
+    "from": "القاهرة",
+    "departure": "05:20",
+    "to": "نجع حمادي",
+    "arrival": "16:00",
+    "duration": "10س 40د",
+    "prices": [
+     {
+      "class": "ثالثة تهوية",
+      "egp": 105
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "1006",
+    "name": "قطار 1006 – ثالثة تهوية",
+    "type": "درجة ثالثة",
+    "from": "القاهرة",
+    "departure": "06:00",
+    "to": "نجع حمادي",
+    "arrival": "14:30",
+    "duration": "8س 30د",
+    "prices": [
+     {
+      "class": "ثالثة تهوية",
+      "egp": 105
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "980",
+    "name": "قطار 980 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "08:00",
+    "to": "نجع حمادي",
+    "arrival": "16:45",
+    "duration": "8س 45د",
+    "prices": [
+     {
+      "class": "أولى مكيفة",
+      "egp": 360
+     },
+     {
+      "class": "ثانية مكيفة",
+      "egp": 250
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "3008",
+    "name": "قطار 3008 – ثالثة مكيفة",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "08:40",
+    "to": "نجع حمادي",
+    "arrival": "17:20",
+    "duration": "8س 40د",
+    "prices": [],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "معروض للبيع على خط أسوان بس؛ مفيش سعر منشور لنجع حمادي",
+    "status": "غير متاح للحجز أونلاين"
+   },
+   {
+    "number": "80",
+    "name": "قطار 80 – ثالثة تهوية",
+    "type": "درجة ثالثة",
+    "from": "القاهرة",
+    "departure": "09:00",
+    "to": "نجع حمادي",
+    "arrival": "20:10",
+    "duration": "11س 10د",
+    "prices": [
+     {
+      "class": "ثالثة تهوية",
+      "egp": 105
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "1004",
+    "name": "قطار 1004 – ثالثة مكيفة",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "09:30",
+    "to": "نجع حمادي",
+    "arrival": "17:59",
+    "duration": "8س 29د",
+    "prices": [
+     {
+      "class": "ثالثة مكيفة",
+      "egp": 200
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "2010",
+    "name": "قطار 2010 – خاص",
+    "type": "VIP",
+    "from": "القاهرة",
+    "departure": "10:00",
+    "to": "نجع حمادي",
+    "arrival": "17:30",
+    "duration": "7س 30د",
+    "prices": [
+     {
+      "class": "أولى مكيفة",
+      "egp": 360
+     },
+     {
+      "class": "ثانية مكيفة",
+      "egp": 250
+     },
+     {
+      "class": "PRI VIP",
+      "egp": 500
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "158",
+    "name": "قطار 158",
+    "type": "غير محدد",
+    "from": "القاهرة",
+    "departure": "10:35",
+    "to": "نجع حمادي",
+    "arrival": "20:28",
+    "duration": "9س 53د",
+    "prices": [],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "مش معروض للبيع أونلاين في تواريخ الفحص (كل الدرجات 0)",
+    "status": "غير متاح للحجز أونلاين"
+   },
+   {
+    "number": "982",
+    "name": "قطار 982 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "12:00",
+    "to": "نجع حمادي",
+    "arrival": "20:50",
+    "duration": "8س 50د",
+    "prices": [
+     {
+      "class": "أولى مكيفة",
+      "egp": 360
+     },
+     {
+      "class": "ثانية مكيفة",
+      "egp": 250
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "160",
+    "name": "قطار 160 – ثالثة مكيفة",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "12:15",
+    "to": "نجع حمادي",
+    "arrival": "22:16",
+    "duration": "10س 1د",
+    "prices": [
+     {
+      "class": "ثالثة مكيفة",
+      "egp": 200
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "986",
+    "name": "قطار 986 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "14:00",
+    "to": "نجع حمادي",
+    "arrival": "22:50",
+    "duration": "8س 50د",
+    "prices": [
+     {
+      "class": "أولى مكيفة",
+      "egp": 360
+     },
+     {
+      "class": "ثانية مكيفة",
+      "egp": 250
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "992",
+    "name": "قطار 992 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "15:00",
+    "to": "نجع حمادي",
+    "arrival": "23:15",
+    "duration": "8س 15د",
+    "prices": [
+     {
+      "class": "أولى مكيفة",
+      "egp": 360
+     },
+     {
+      "class": "ثانية مكيفة",
+      "egp": 250
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "164",
+    "name": "قطار 164 – ثالثة تهوية",
+    "type": "درجة ثالثة",
+    "from": "القاهرة",
+    "departure": "15:30",
+    "to": "نجع حمادي",
+    "arrival": "00:45",
+    "duration": "9س 15د",
+    "prices": [],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "معروض للبيع على خط أسوان بس؛ مفيش سعر منشور لنجع حمادي",
+    "status": "غير متاح للحجز أونلاين"
+   },
+   {
+    "number": "2006",
+    "name": "قطار 2006 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "17:15",
+    "to": "نجع حمادي",
+    "arrival": "01:00",
+    "duration": "7س 45د",
+    "prices": [
+     {
+      "class": "ثانية مكيفة",
+      "egp": 325
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "خدمة أبو الهول: الثانية المكيفة بـ325 مش 250"
+   },
+   {
+    "number": "2012",
+    "name": "قطار 2012 – ثالثة مكيفة",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "17:30",
+    "to": "نجع حمادي",
+    "arrival": "01:24",
+    "duration": "7س 54د",
+    "prices": [
+     {
+      "class": "ثالثة مكيفة",
+      "egp": 200
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "188",
+    "name": "قطار 188 – ثالثة تهوية",
+    "type": "درجة ثالثة",
+    "from": "القاهرة",
+    "departure": "18:00",
+    "to": "نجع حمادي",
+    "arrival": "04:36",
+    "duration": "10س 36د",
+    "prices": [
+     {
+      "class": "ثالثة تهوية",
+      "egp": 105
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "1014",
+    "name": "قطار 1014 – ثالثة تهوية",
+    "type": "درجة ثالثة",
+    "from": "القاهرة",
+    "departure": "18:50",
+    "to": "نجع حمادي",
+    "arrival": "03:17",
+    "duration": "8س 27د",
+    "prices": [
+     {
+      "class": "ثالثة تهوية",
+      "egp": 105
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "988",
+    "name": "قطار 988 – ثالثة مكيفة",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "19:10",
+    "to": "نجع حمادي",
+    "arrival": "02:50",
+    "duration": "7س 40د",
+    "prices": [
+     {
+      "class": "ثالثة مكيفة",
+      "egp": 200
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "976",
+    "name": "قطار 976 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "20:00",
+    "to": "نجع حمادي",
+    "arrival": "04:25",
+    "duration": "8س 25د",
+    "prices": [
+     {
+      "class": "أولى مكيفة",
+      "egp": 360
+     },
+     {
+      "class": "ثانية مكيفة",
+      "egp": 250
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "1012",
+    "name": "قطار 1012 – ثالثة مكيفة",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "20:20",
+    "to": "نجع حمادي",
+    "arrival": "05:45",
+    "duration": "9س 25د",
+    "prices": [
+     {
+      "class": "ثالثة مكيفة",
+      "egp": 200
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "2014",
+    "name": "قطار 2014 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "21:00",
+    "to": "نجع حمادي",
+    "arrival": "04:50",
+    "duration": "7س 50د",
+    "prices": [
+     {
+      "class": "ثانية مكيفة",
+      "egp": 325
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "خدمة أبو الهول: الثانية المكيفة بـ325 مش 250"
+   },
+   {
+    "number": "88",
+    "name": "قطار 88 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "21:25",
+    "to": "نجع حمادي",
+    "arrival": "06:04",
+    "duration": "8س 39د",
+    "prices": [],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "معروض للبيع على خط أسوان بس؛ مفيش سعر منشور لنجع حمادي",
+    "status": "غير متاح للحجز أونلاين"
+   },
+   {
+    "number": "90",
+    "name": "قطار 90 – ثالثة تهوية",
+    "type": "درجة ثالثة",
+    "from": "القاهرة",
+    "departure": "22:10",
+    "to": "نجع حمادي",
+    "arrival": "07:46",
+    "duration": "9س 36د",
+    "prices": [
+     {
+      "class": "ثالثة تهوية",
+      "egp": 105
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   },
+   {
+    "number": "1092",
+    "name": "قطار 1092 – خاص",
+    "type": "VIP",
+    "from": "القاهرة",
+    "departure": "22:40",
+    "to": "نجع حمادي",
+    "arrival": "06:15",
+    "duration": "7س 35د",
+    "prices": [
+     {
+      "class": "PRI VIP",
+      "egp": 500
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "قطار بريميوم/نوم — بيظهر في جدول السبت، ومش في جدول الأربع"
+   },
+   {
+    "number": "2008",
+    "name": "قطار 2008 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "23:00",
+    "to": "نجع حمادي",
+    "arrival": "06:30",
+    "duration": "7س 30د",
+    "prices": [],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "معروض للبيع على خط أسوان بس؛ مفيش سعر منشور لنجع حمادي",
+    "status": "غير متاح للحجز أونلاين"
+   },
+   {
+    "number": "1008",
+    "name": "قطار 1008 – ثالثة تهوية",
+    "type": "درجة ثالثة",
+    "from": "القاهرة",
+    "departure": "23:15",
+    "to": "نجع حمادي",
+    "arrival": "07:25",
+    "duration": "8س 10د",
+    "prices": [],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09",
+    "note": "معروض للبيع على خط أسوان بس؛ مفيش سعر منشور لنجع حمادي",
+    "status": "غير متاح للحجز أونلاين"
+   },
+   {
+    "number": "996",
+    "name": "قطار 996 – خاص",
+    "type": "مكيف",
+    "from": "القاهرة",
+    "departure": "23:25",
+    "to": "نجع حمادي",
+    "arrival": "07:35",
+    "duration": "8س 10د",
+    "prices": [
+     {
+      "class": "أولى مكيفة",
+      "egp": 360
+     },
+     {
+      "class": "ثانية مكيفة",
+      "egp": 250
+     }
+    ],
+    "stops_nag_hammadi": true,
+    "source_url": "https://www.enr.gov.eg/Ar/TrainSchedule.aspx",
+    "verified_date": "2026-12-09"
+   }
+  ]
+ },
  "currency_official": {
   "source": "البنك المركزي المصري",
   "source_url": "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates",
@@ -1202,132 +1835,11 @@
    "id": "transport",
    "title": "المواصلات والحجز",
    "icon": "train",
-   "blurb": "قطارات بأسعار معلنة، وروابط الحجز الرسمية للطيران والأتوبيسات",
-   "status": "partial",
-   "updated": "2026-12-05",
-   "intro": "أسعار تذاكر القطارات معلنة وثابتة، فبنعرضها. أسعار الطيران والأتوبيسات بتتغير بالساعة ومبتنفعش تتكتب كسعر ثابت، فبنعرض مكان الحجز الرسمي واللي بتتحصل منه التذكرة في كل محافظة.",
-   "groups": [
-    {
-     "title": "قطار 992 فرنساوي — القاهرة ← نجع حمادي",
-     "source": {
-      "name": "ترانس توداي — مواعيد وأسعار قطار 992 القاهرة/نجع حمادي 5 ديسمبر 2026",
-      "url": "https://www.trans2day.com/"
-     },
-     "verified": "2026-12-05",
-     "note": "بيتحرك من القاهرة 3:00 عصرًا، ويوصل نجع حمادي 11:15 مساءً. التذاكر من شبابيك المحطة أو من موقع الهيئة.",
-     "items": [
-      {
-       "name": "درجة أولى مكيفة",
-       "retail": 360,
-       "unit": "تذكرة",
-       "note": "القاهرة ← نجع حمادي"
-      },
-      {
-       "name": "درجة ثانية مكيفة",
-       "retail": 250,
-       "unit": "تذكرة",
-       "note": "القاهرة ← نجع حمادي"
-      }
-     ]
-    },
-    {
-     "title": "باقي وجهات نفس القطار",
-     "source": {
-      "name": "ترانس توداي — مواعيد وأسعار قطار 992 القاهرة/نجع حمادي 5 ديسمبر 2026",
-      "url": "https://www.trans2day.com/"
-     },
-     "verified": "2026-12-05",
-     "items": [
-      {
-       "name": "القاهرة ← سوهاج (أولى)",
-       "retail": 330,
-       "unit": "تذكرة"
-      },
-      {
-       "name": "القاهرة ← سوهاج (ثانية)",
-       "retail": 230,
-       "unit": "تذكرة"
-      },
-      {
-       "name": "القاهرة ← أسيوط (أولى)",
-       "retail": 290,
-       "unit": "تذكرة"
-      },
-      {
-       "name": "القاهرة ← أسيوط (ثانية)",
-       "retail": 210,
-       "unit": "تذكرة"
-      },
-      {
-       "name": "القاهرة ← المنيا (أولى)",
-       "retail": 230,
-       "unit": "تذكرة"
-      },
-      {
-       "name": "القاهرة ← المنيا (ثانية)",
-       "retail": 170,
-       "unit": "تذكرة"
-      },
-      {
-       "name": "القاهرة ← بني سويف (أولى)",
-       "retail": 150,
-       "unit": "تذكرة"
-      },
-      {
-       "name": "القاهرة ← بني سويف (ثانية)",
-       "retail": 120,
-       "unit": "تذكرة"
-      }
-     ]
-    },
-    {
-     "title": "الحجز — منين تحجز",
-     "source": {
-      "name": "الهيئة القومية لسكك حديد مصر — الحجز والاستعلام",
-      "url": "https://enr.gov.eg/"
-     },
-     "verified": "2026-12-09",
-     "note": "كل الروابط دي اتفتحت واتأكدنا منها. أسعار الطيران والأتوبيسات بتظهر وقت الحجز نفسه، ومبنكتبهاش كسعر ثابت.",
-     "items": [
-      {
-       "value": "https://enr.gov.eg/",
-       "note": "بوابة حجز تذاكر الهيئة القومية لسكك حديد مصر",
-       "name": "حجز القطارات (الموقع الرسمي)",
-       "page": {
-        "name": "بوابة السكك الحديدية",
-        "url": "https://enr.gov.eg/"
-       }
-      },
-      {
-       "value": "https://www.egyptair.com/",
-       "note": "مصر للطيران — الحجز والتذاكر",
-       "name": "مصر للطيران",
-       "page": {
-        "name": "موقع مصر للطيران",
-        "url": "https://www.egyptair.com/en/Pages/Default.aspx"
-       }
-      },
-      {
-       "value": "https://go-bus.com/",
-       "note": "جو باص — أتوبيسات بين المحافظات",
-       "name": "جو باص",
-       "page": {
-        "name": "موقع جو باص",
-        "url": "https://go-bus.com/"
-       }
-      },
-      {
-       "value": "https://www.bluebus.com.eg/",
-       "note": "بلو باص — أتوبيسات بين المحافظات",
-       "name": "بلو باص",
-       "page": {
-        "name": "موقع بلو باص",
-        "url": "https://www.bluebus.com.eg/"
-       }
-      }
-     ]
-    }
-   ]
+   "blurb": "31 قطار على خط القاهرة – نجع حمادي بأسعارها وروابط الحجز الرسمية",
+   "status": "ready",
+   "updated": "2026-12-09",
+   "intro": "كل القطارات على خط القاهرة – نجع حمادي من الجدول الرسمي لهيئة السكك الحديدية، بمواعيد القيام والوصول والمدة وأسعار الدرجات المنشورة. اللي ملهوش سعر منشور مكتوب عليه «غير متاح للحجز أونلاين» بدل رقم مخترع. الحجز من موقع الهيئة الرسمي.",
+   "groups": []
   },
   {
    "id": "places",
@@ -1831,4 +2343,4 @@
    ]
   }
  ]
- }
+}
