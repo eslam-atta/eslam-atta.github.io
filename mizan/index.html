@@ -251,6 +251,27 @@ button{font-family:inherit;cursor:pointer}
 .tl-item li{font-size:13.5px;color:var(--mut);line-height:1.95;margin-bottom:2px}
 .tl-item li b{color:var(--txt);font-weight:600}
 
+.lawbar{
+  display:flex;gap:12px;align-items:flex-start;margin:18px 0 4px;
+  border:1px solid var(--line2);border-radius:16px;
+  background:linear-gradient(160deg,rgba(198,146,63,.15),rgba(198,146,63,.03));
+  padding:14px 15px;font-size:12.5px;line-height:1.9;color:#f2e5ca;
+}
+.lawbar svg{width:22px;height:22px;color:var(--gold2);flex:0 0 auto;margin-top:1px}
+.lawbar b{color:var(--gold2);font-weight:700}
+.lawbar details{margin-top:7px}
+.lawbar summary{font-size:11.5px;color:var(--gold);cursor:pointer;outline:none}
+.lawbar p{font-size:11.5px;color:var(--mut);margin:7px 0 0;line-height:1.95}
+.pgroup{margin-top:22px}
+.pghead{display:flex;align-items:center;gap:10px;margin-bottom:3px}
+.pghead h3{font-family:var(--serif);font-size:17.5px;margin:0;color:var(--txt)}
+.pgcount{margin-inline-start:auto;font-size:10.5px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:rgba(198,146,63,.06)}
+.pgdesc{font-size:11.5px;color:var(--dim);margin:0 0 9px}
+.cnt2{display:inline-block;margin-top:7px;font-size:10.5px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:rgba(198,146,63,.06)}
+.advice{margin-top:26px;border:1px dashed var(--line2);border-radius:16px;padding:14px 16px;background:rgba(198,146,63,.03)}
+.advice summary{font-family:var(--serif);font-size:16px;color:var(--gold2);cursor:pointer;outline:none}
+.advice .tl{margin-top:14px}
+
 /* ---------- القضايا ---------- */
 .form{border:1px solid var(--line);border-radius:var(--rl);background:linear-gradient(165deg,#15151b,#0e0e12);padding:16px;margin-top:14px}
 .form .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -608,7 +629,8 @@ function homeHTML(){
   var wide = SECTIONS.filter(function(s){ return s.wide; }).map(function(s, i){
     return '<a class="card wide reveal" data-d="'+(0.18+i*0.06)+'" href="#/s/'+s.id+'">'+
       '<div class="emw">'+em(s.id)+'</div>'+
-      '<div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p></div>'+
+      '<div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p>'+
+        (s.id==='procedure' && countFor('procedure') ? '<span class="cnt2">'+countFor('procedure')+' مادة موثّقة</span>' : '')+'</div>'+
       '<span class="arw">‹</span></a>';
   }).join('');
   return heroHTML()+noticeHTML()+
@@ -703,8 +725,49 @@ function templateHTML(){
     '<p style="font-size:11px;color:var(--dim);margin-top:22px">المواد بتظهر بنفس الشكل ده أول ما ملف المواد المتحققة يتحمّل.</p>'+
   '</div>';
 }
+var PGROUPS = [
+  {id:'balagh',  t:'البلاغ والشكوى', d:'إزاي البلاغ أو الشكوى بيفتح الدعوى الجنائية.'},
+  {id:'niyaba',  t:'سلطة النيابة في التحقيق', d:'صلاحيات النيابة العامة في التحقيق.'},
+  {id:'habs',    t:'الحبس الاحتياطي ومدده', d:'حالات الحبس الاحتياطي والمدد القصوى.'},
+  {id:'junah',   t:'استئناف الجنح', d:'استئناف أحكام الجنح ومواعيده.'},
+  {id:'jinayat', t:'استئناف الجنايات', d:'استئناف أحكام الجنايات.'},
+  {id:'naqd',    t:'الطعن بالنقض', d:'قانون حالات وإجراءات الطعن أمام محكمة النقض رقم 57 لسنة 1959.'}
+];
+function artRow(a, i){
+  return '<a class="row reveal" data-d="'+(i*0.03)+'" href="#/a/'+encodeURIComponent(a.id)+'">'+
+    '<div class="nm">'+esc(a.name)+
+      '<span class="no">مادة '+esc(a.article)+' — '+esc(a.law||'')+'</span>'+
+    '</div>'+
+    (a.cls ? clsBadge(a.cls) : '')+
+    '<span class="arw">‹</span></a>';
+}
 function procedureHTML(){
   var s = SEC.procedure;
+  var app = DATA.app || {};
+  var items = DATA.articles.filter(function(a){ return a.section === 'procedure'; });
+
+  var lawbar = '';
+  if (app.lawNotice){
+    lawbar = '<div class="lawbar">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>'+
+      '<div><b>'+esc(app.lawNotice)+'</b>'+
+      (app.lawNoticeDetail ? '<details><summary>تفاصيل الوضع القانوني</summary><p>'+esc(app.lawNoticeDetail)+'</p></details>' : '')+
+      '</div></div>';
+  }
+
+  var groups = PGROUPS.map(function(g){
+    var its = items.filter(function(a){ return a.group === g.id; });
+    if (!its.length) return '';
+    return '<div class="pgroup">'+
+      '<div class="pghead"><h3>'+esc(g.t)+'</h3><span class="pgcount">'+its.length+' مادة</span></div>'+
+      (g.d ? '<p class="pgdesc">'+esc(g.d)+'</p>' : '')+
+      '<div class="list">'+its.map(artRow).join('')+'</div></div>';
+  }).join('');
+
+  if (!items.length){
+    groups = '<div class="empty"><h4>المواد بتتوثّق</h4><p>مواد الإجراءات هتظهر هنا بنصها ومصدرها أول ما تُحمَّل.</p></div>';
+  }
+
   var stages = [
     {t:'البلاغ', sub:'قسم الشرطة',
      li:['بتقدّم البلاغ في أقرب قسم شرطة، أو في النيابة المختصة.',
@@ -722,20 +785,22 @@ function procedureHTML(){
          'تقدر تتابع الجلسة والرول من بوابة وزارة العدل.',
          'الحكم وطرق الطعن فيه بيتوقفوا على نوع الجريمة والحكم — راجع محاميك.']}
   ];
+
   return '<div class="wrap">'+
     '<a class="back" href="#/">‹ الأقسام</a>'+
     '<div class="band"><div class="emw">'+em('procedure')+'</div>'+
-      '<div><h1>'+esc(s.t)+'</h1><p>'+esc(s.d)+'</p><div class="meta">وصف عام للمسار — مش استشارة قانونية</div></div></div>'+
-    '<div class="gennote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>'+
-      '<span><b>وصف عام — مش نص قانوني.</b> الخطوات دي للاسترشاد بس، ومواد الإجراءات الموثقة هتتضاف هنا بنصها ومصدرها أول ما توصل.</span></div>'+
-    '<div class="tl">'+stages.map(function(st){
-      return '<div class="tl-item reveal"><h4>'+st.t+'</h4><div class="sub">'+st.sub+'</div><ul>'+
-        st.li.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>';
-    }).join('')+'</div>'+
-    '<div class="notice" style="padding:0;margin-top:20px"><div>'+
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>'+
-      '<span>الخطوات دي وصف عام للإجراء المتعارف عليه، ومش بديل عن محامي في واقعة بعينها. تفاصيل كل مرحلة بتختلف حسب نوع الجريمة والظروف.</span>'+
-    '</div></div>'+
+      '<div><h1>'+esc(s.t)+'</h1><p>'+esc(s.d)+'</p>'+
+      '<div class="meta">'+(items.length ? items.length+' مادة إجرائية موثّقة' : 'وصف عام للمسار — مش استشارة قانونية')+'</div></div></div>'+
+    lawbar+
+    groups+
+    '<details class="advice"><summary>ملخص استرشادي للخطوات (مش نص قانوني)</summary>'+
+      '<div class="tl">'+stages.map(function(st){
+        return '<div class="tl-item"><h4>'+st.t+'</h4><div class="sub">'+st.sub+'</div><ul>'+
+          st.li.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>';
+      }).join('')+'</div>'+
+      '<p style="font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.9">الملخص ده وصف عام للإجراء المتعارف عليه، ومش بديل عن نص المادة ولا عن محامي في واقعة بعينها.</p>'+
+    '</details>'+
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">دليل مرجعي مش استشارة قانونية. راجع محاميك قبل أي إجراء.</p>'+
   '</div>';
 }
 var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
