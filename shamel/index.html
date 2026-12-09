@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b16">
+<script>document.documentElement.className+=" anim";</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="الشامل في الأعطال">
@@ -455,6 +456,92 @@ td b{color:#fff}
   @keyframes ipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 }
 
+/* =================== صقل التصميم =================== */
+:root{--ease:cubic-bezier(.2,.8,.3,1)}
+
+/* خلفية متحركة بهدوء */
+.bg-fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-fx .fx{position:absolute;border-radius:50%;filter:blur(38px);opacity:.5;will-change:transform}
+.bg-fx .fx1{width:58vmax;height:58vmax;top:-22vmax;right:-18vmax;background:radial-gradient(circle,rgba(255,183,3,.16),transparent 62%);animation:drift1 34s var(--ease) infinite alternate}
+.bg-fx .fx2{width:52vmax;height:52vmax;bottom:-20vmax;left:-16vmax;background:radial-gradient(circle,rgba(76,201,240,.13),transparent 62%);animation:drift2 44s var(--ease) infinite alternate}
+.bg-fx .fx3{width:36vmax;height:36vmax;top:38%;left:22%;background:radial-gradient(circle,rgba(167,139,250,.10),transparent 62%);animation:drift3 56s var(--ease) infinite alternate}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-4vmax,5vmax,0) scale(1.12)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(5vmax,-4vmax,0) scale(1)}}
+@keyframes drift3{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6vmax,-6vmax,0) scale(1.14)}}
+body>header,body>main,body>.tabbar,.brand{position:relative;z-index:1}
+
+/* شاشة التحميل */
+.loader{
+  position:fixed;inset:0;z-index:300;display:grid;place-items:center;
+  background:radial-gradient(120% 80% at 70% 0%,#122043 0%,var(--bg) 62%);
+  transition:opacity .38s var(--ease),transform .38s var(--ease);
+}
+.loader.done{opacity:0;transform:scale(1.03);pointer-events:none}
+.ld-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 24px;width:min(340px,84vw)}
+.ld-logo{width:74px;height:74px;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,183,3,.35);animation:ldPulse 2.2s var(--ease) infinite alternate}
+.ld-logo svg{width:100%;height:100%;display:block}
+.ld-name{font-size:20px;font-weight:800;letter-spacing:.2px;margin-top:6px}
+.ld-sub{font-size:12.5px;color:var(--mut)}
+.ld-bar{width:100%;height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:12px}
+.ld-bar i{display:block;width:42%;height:100%;border-radius:99px;background:linear-gradient(90deg,transparent,var(--amber),var(--amber2));animation:ldSlide 1.15s var(--ease) infinite}
+.ld-sk{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.ld-sk span{height:12px;border-radius:99px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.ld-sk span:nth-child(2){width:78%}
+.ld-sk span:nth-child(3){width:56%}
+.ld-sk span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transform:translateX(-100%);animation:shimmer 1.4s var(--ease) infinite}
+@keyframes ldSlide{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes ldPulse{from{transform:scale(1)}to{transform:scale(1.05)}}
+
+/* عدادات */
+.stats{display:flex;gap:10px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+.stat{
+  min-width:96px;padding:9px 14px;border-radius:16px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,183,3,.12),rgba(255,183,3,.03));
+  border:1px solid rgba(255,183,3,.28);
+}
+.stat b{display:block;font-size:21px;font-weight:800;color:var(--amber2);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--mut)}
+
+/* ألوان نوع العطل */
+.card{--cat:var(--amber);--catbg:rgba(255,183,3,.12)}
+.card[data-cat="power"]{--cat:#ff5d7d;--catbg:rgba(255,93,125,.14)}
+.card[data-cat="socket"]{--cat:#4cc9f0;--catbg:rgba(76,201,240,.14)}
+.card[data-cat="light"]{--cat:#ffb703;--catbg:rgba(255,183,3,.14)}
+.card[data-cat="panel"]{--cat:#a78bfa;--catbg:rgba(167,139,250,.16)}
+.card[data-cat="app"]{--cat:#06d6a0;--catbg:rgba(6,214,160,.14)}
+.card::before{background:var(--cat);opacity:.9}
+.card .cico{background:var(--catbg);color:var(--cat)}
+.card .tag{background:var(--catbg);color:var(--cat);border-color:var(--cat)}
+.card .tag.red{background:rgba(239,71,111,.16);color:#ff8aa4;border-color:rgba(239,71,111,.4)}
+
+/* دخول متتالي + رفعة عند اللمس */
+.anim .card{opacity:0;transform:translate3d(0,14px,0);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.anim .card.in{opacity:1;transform:none}
+.card{transition:transform .18s var(--ease),border-color .18s ease}
+.card.in:active{transform:translate3d(0,-3px,0)}
+.qcard{transition:transform .18s var(--ease),border-color .18s ease}
+.qcard:active{transform:translate3d(0,-3px,0)}
+@media (hover:hover){
+  .card.in:hover{transform:translate3d(0,-2px,0);border-color:var(--cat)}
+  .qcard:hover{transform:translate3d(0,-2px,0);border-color:rgba(255,183,3,.45)}
+}
+
+/* بحث سريع */
+.search input{transition:border-color .18s ease,background .18s ease}
+.search input:focus{outline:none;border-color:rgba(255,183,3,.55);background:#101a33}
+.search-count{margin:-4px 0 10px;font-size:12.5px;color:var(--mut);min-height:18px}
+.search-count b{color:var(--amber2)}
+
+/* احترام تقليل الحركة */
+@media (prefers-reduced-motion:reduce){
+  .bg-fx .fx,.ld-logo,.ld-bar i,.ld-sk span::after{animation:none !important}
+  .loader{transition:none}
+  .anim .card{opacity:1;transform:none;transition:none}
+  .card.in:active,.qcard:active{transform:none}
+  .install-wrap{animation:none !important}
+}
+
 /* ============ رسم المشاهد ============ */
 .s-txt{fill:#93a4c9;font-family:'Tajawal',system-ui,sans-serif;font-size:9px;font-weight:700}
 .stage [data-f]{transition:opacity .35s ease}
@@ -557,6 +644,20 @@ td b{color:#fff}
 </head>
 <body>
 
+<div class="bg-fx" aria-hidden="true"><span class="fx fx1"></span><span class="fx fx2"></span><span class="fx fx3"></span></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-box">
+    <div class="ld-logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0d1526"/><path d="M36 8 18 36h12l-4 20 20-30H34z" fill="#ffb703"/></svg>
+    </div>
+    <div class="ld-name">الشامل في الأعطال</div>
+    <div class="ld-sub">فني كهرباء · اسلام عطا فوزي</div>
+    <div class="ld-bar"><i></i></div>
+    <div class="ld-sk"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
 <!-- ================= HERO ================= -->
 <header class="hero" id="hero">
   <div class="hero-fallback" aria-hidden="true">
@@ -605,6 +706,11 @@ td b{color:#fff}
   <div class="hero-actions">
     <button class="btn amber" data-go="faults">ابدأ من الأعطال</button>
     <button class="btn ghost" data-read-block="intro">🎧 اسمع المقدمة</button>
+  </div>
+  <div class="stats" id="homeStats">
+    <div class="stat"><b data-count="0">0</b><span>عطل مشروح</span></div>
+    <div class="stat"><b data-count="0">0</b><span>جهاز</span></div>
+    <div class="stat"><b data-count="0">0</b><span>قاعدة أمان</span></div>
   </div>
 </section>
 
@@ -684,6 +790,7 @@ td b{color:#fff}
         <input id="faultSearch" type="search" placeholder="دوّر على عطل… مثال: بريزة، كسر، نور" autocomplete="off">
       </div>
       <div class="chips" id="faultChips"></div>
+      <p class="search-count" id="faultCount"></p>
       <div class="grid" id="faultGrid"></div>
       <p class="empty" id="faultEmpty" hidden>مفيش عطل بالاسم ده. جرّب كلمة تانية.</p>
     </div>
@@ -1751,6 +1858,7 @@ iron: `
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ALL = FAULTS.concat(FAULTS_LIGHT, FAULTS_APP);
+  window.SHAMEL_COUNTS = { faults: ALL.length, apps: FAULTS_APP.length, safety: (typeof SAFETY !== 'undefined' ? SAFETY.length : 8) };
   var byId = {};
   ALL.forEach(function (f) { byId[f.id] = f; });
 
@@ -1909,14 +2017,26 @@ iron: `
     return '';
   }
   function card(f) {
-    return '<button class="card" data-fault="' + f.id + '">' +
+    return '<button class="card" data-cat="' + f.cat + '" data-fault="' + f.id + '">' +
       '<span class="cico" style="' + (f.hot ? 'background:rgba(239,71,111,.12);color:#ff8aa4' : '') + '">' + icon(f.icon) + '</span>' +
       '<span class="ctxt"><span class="ctitle">' + f.title + '</span>' +
       '<span class="cdesc">' + f.desc + '</span></span>' +
       '<span class="tag' + (f.hot ? ' red' : '') + '">' + (f.hot ? 'خطر' : catLabel(f.cat)) + '</span>' +
       '</button>';
   }
-  function renderGrid(el, list) { el.innerHTML = list.map(card).join(''); }
+  function arNum(n) {
+    var d = '٠١٢٣٤٥٦٧٨٩';
+    return String(n).replace(/[0-9]/g, function (c) { return d[+c]; });
+  }
+  function stagger(el) {
+    var kids = el.querySelectorAll('.card');
+    for (var i = 0; i < kids.length; i++) {
+      (function (k, idx) {
+        setTimeout(function () { k.classList.add('in'); }, Math.min(idx * 45, 320));
+      })(kids[i], i);
+    }
+  }
+  function renderGrid(el, list) { el.innerHTML = list.map(card).join(''); stagger(el); }
 
   /* الرئيسية */
   renderGrid($('#homeFaults'), ALL.filter(function (f) { return f.hot; }).slice(0, 6));
@@ -1963,6 +2083,8 @@ iron: `
     });
     renderGrid($('#faultGrid'), list);
     $('#faultEmpty').hidden = list.length > 0;
+    var fc = $('#faultCount');
+    if (fc) fc.innerHTML = list.length ? '<b>' + arNum(list.length) + '</b> نتيجة' : '';
   }
   renderFaultChips(); renderFaults();
   $('#faultChips').addEventListener('click', function (e) {
@@ -2596,6 +2718,64 @@ iron: `
   }
 })();
 
+/* ============================================================
+   صقل: شاشة التحميل + العدادات
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (c) { return AR[+c]; }); }
+
+  /* ---------- العدادات ---------- */
+  var counted = false;
+  function runCounters() {
+    if (counted) return;
+    counted = true;
+    var c = window.SHAMEL_COUNTS || { faults: 22, apps: 5, safety: 8 };
+    var targets = [c.faults, c.apps, c.safety];
+    var els = document.querySelectorAll('#homeStats b');
+    for (var i = 0; i < els.length; i++) {
+      (function (el, target) {
+        el.setAttribute('data-count', target);
+        if (reduce) { el.textContent = ar(target); return; }
+        var t0 = 0;
+        function tick(now) {
+          if (!t0) t0 = now;
+          var p = Math.min(1, (now - t0) / 900);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = ar(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })(els[i], targets[i] || 0);
+    }
+  }
+
+  /* ---------- شاشة التحميل ---------- */
+  var loader = document.getElementById('loader');
+  var done = false;
+  function hideLoader() {
+    if (done) return;
+    done = true;
+    if (loader) {
+      loader.classList.add('done');
+      setTimeout(function () { loader.style.display = 'none'; }, 430);
+    }
+    runCounters();
+  }
+  if (reduce) {
+    hideLoader();
+  } else {
+    var t0 = Date.now(), minShow = 300;
+    function afterLoad() { setTimeout(hideLoader, Math.max(0, minShow - (Date.now() - t0))); }
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad);
+    setTimeout(hideLoader, 2600);
+  }
+})();
+
 </script>
 </body>
-  </html>
+</html>
