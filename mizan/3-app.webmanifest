@@ -1,0 +1,21 @@
+{
+  "id": "/mizan/",
+  "name": "الميزان — دليل الجنح والجنايات",
+  "short_name": "الميزان",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "دليل قانوني مصري عن الجنح والجنايات: نصوص المواد وعقوباتها والإجراء الرسمي، مع متابعة قضيتك وجلساتها وتذكير قبل الموعد.",
+  "start_url": "/mizan/",
+  "scope": "/mizan/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "categories": ["education", "reference", "utilities"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
