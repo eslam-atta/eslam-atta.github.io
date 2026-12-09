@@ -387,7 +387,8 @@ body.inner .ded-hero{display:none}
 .cctrls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
 .cctrls input,.cctrls select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:13.5px;color:#2b2318;outline:none}
 .cctrls input{grid-column:1/-1}
-.cchk{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#7d6a52}
+.cchk{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;font-size:12.5px;color:#7d6a52;white-space:nowrap;cursor:pointer}
+.cchk input{width:auto !important;flex:0 0 auto;margin:0;padding:0;height:16px;width:16px !important;accent-color:#a9702a}
 .ccount{font-size:12px;color:#7d6a52;margin:0 0 10px}
 .carlist{display:flex;flex-direction:column;gap:6px}
 .cbrand{font-size:14px;font-weight:800;color:#8a5620;margin:12px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--line)}
