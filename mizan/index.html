@@ -40,6 +40,7 @@ body{
   -webkit-font-smoothing:antialiased;
   padding-bottom:calc(28px + var(--safe));
 }
+body.has-pill{padding-bottom:calc(104px + var(--safe))}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 ::selection{background:rgba(198,146,63,.28)}
@@ -919,8 +920,8 @@ function speakPage(){
     window.navigator.standalone === true;
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  function show(){ if (wrap && !standalone && !dismissed) wrap.hidden = false; }
-  function hide(){ if (wrap) wrap.hidden = true; }
+  function show(){ if (wrap && !standalone && !dismissed){ wrap.hidden = false; document.body.classList.add('has-pill'); } }
+  function hide(){ if (wrap) wrap.hidden = true; document.body.classList.remove('has-pill'); }
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; show(); });
   window.addEventListener('appinstalled', function(){
     deferred = null; dismissed = true;
