@@ -1,0 +1,228 @@
+/* عرفني — كتالوج الموبايلات والأجهزة: كل نوع بيتحمّل لوحده */
+(function(){
+  'use strict';
+  var IDX = null, CACHE = {}, CUR = null, ST = {q:'', brand:'', sort:'cheap', min:'', max:'', shown:40};
+  var NA = 'غير متوفر';
+
+  function H(){ return window.__erfni || {}; }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return H().esc ? H().esc(s) : String(s == null ? '' : s); }
+  function fmtNum(v){ return H().fmtNum ? H().fmtNum(v) : String(v); }
+  function fmtDate(v){ return H().fmtDate ? H().fmtDate(v) : String(v); }
+
+  /* شكل مضغوط: قاموس للماركات/الموديلات/المتاجر/الملاحظات، وصفوف على شكل مصفوفة */
+  function decode(doc){
+    var d = doc.d || {}, pre = doc.pre || [];
+    return (doc.rows || []).map(function(r){
+      var price = (r[3] == null || r[3] < 0) ? null : r[3];
+      var other = (r[9] && r[9].length) ? r[9].map(function(o){
+        return {store: o[0] || '', url: o[1] >= 0 ? ((d.purl || [])[o[1]] || '') : '', price: o[2] > 0 ? o[2] : null};
+      }) : [];
+      return {
+        name: r[0] || '', brand: (d.brand || [])[r[1]] || '', model: (d.model || [])[r[2]] || '',
+        price: price, store: (d.store || [])[r[4]] || '',
+        url: (r[5] >= 0 ? (pre[r[5]] || '') : '') + (((d.purl || [])[r[6]]) || ''),
+        stock: !!r[7], notes: (d.note || [])[r[8]] || '', other: other,
+        verified: doc.v, src: doc.src
+      };
+    });
+  }
+
+  function loadIndex(cb){
+    if (IDX) return cb(IDX);
+    fetch('catalog/index.json', {cache: 'no-store'}).then(function(r){ return r.json(); })
+      .then(function(j){ IDX = j; cb(j); }).catch(function(){ cb(null); });
+  }
+  function loadFile(file, cb){
+    if (CACHE[file]) return cb(CACHE[file]);
+    fetch('catalog/' + file, {cache: 'no-store'}).then(function(r){
+      if (!r.ok) throw new Error('missing'); return r.json();
+    }).then(function(j){ var rows = decode(j); CACHE[file] = rows; cb(rows); })
+      .catch(function(){ cb(null); });
+  }
+
+  function injectCss(){
+    if (document.getElementById('catCss')) return;
+    var st = document.createElement('style');
+    st.id = 'catCss';
+    st.textContent =
+      '.cattiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}' +
+      '.cattile{text-align:right;background:#fff;border:1px solid #ecdfc9;border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:4px;font:inherit;cursor:pointer}' +
+      '.cattile b{font-size:15px;font-weight:700;color:#3f3527}' +
+      '.cattile small{font-size:11.5px;color:#8a7760;font-weight:500}' +
+      '.cattile:active{background:#fdf7ec}' +
+      '.catmeta{font-size:11.5px;color:#8a7760;font-weight:500;display:block;margin-top:3px;line-height:1.5}' +
+      '.catprice{font-size:14px;font-weight:700;color:#7a5c2e;white-space:nowrap}';
+    document.head.appendChild(st);
+  }
+
+  function head(s, sub){
+    var h = '<div class="pagehead">';
+    h += sub
+      ? '<button class="back" id="catBack" aria-label="رجوع">›</button>'
+      : '<button class="back" data-go="__back" aria-label="رجوع">›</button>';
+    h += '<div class="pt"><h2 id="catTitle">' + esc(s.title) + '</h2>' +
+         '<div class="ps" id="catMeta">' + esc(sub ? 'بيتم التحميل…' : ('آخر تحقق ' + fmtDate(s.updated))) + '</div></div></div>';
+    return h;
+  }
+
+  function render(s, sub){
+    injectCss();
+    var view = $('view');
+    if (!view) return;
+    if (!sub) return renderTiles(s, view);
+    return renderType(s, decodeURIComponent(sub), view);
+  }
+
+  function renderTiles(s, view){
+    view.innerHTML = head(s, '') + '<div class="note">' + esc(s.intro || '') + '</div>' +
+      '<div id="catBox"><div class="empty">بيتم تحميل فهرس الكتالوج…</div></div>';
+    var back = view.querySelector('[data-go="__back"]');
+    if (back) back.addEventListener('click', function(){ if (history.length > 1) history.back(); else location.hash = '#/'; });
+    loadIndex(function(j){
+      var box = $('catBox');
+      if (!box) return;
+      if (!j){ box.innerHTML = '<div class="empty">مش قادر أجيب فهرس الكتالوج دلوقتي. جرّب تحديث الصفحة.</div>'; return; }
+      var files = (j.files || []).filter(function(f){ return f.section === s.id; })
+        .sort(function(a, b){ return b.count - a.count; });
+      var html = '<div class="ccount"><b>' + fmtNum(j.total_rows) + '</b> صنف في الكتالوج · ' + files.length +
+                 ' نوع · آخر تحقق ' + fmtDate(j.generated_at) + '</div><div class="cattiles">';
+      files.forEach(function(f){
+        html += '<button class="cattile" data-file="' + esc(f.file) + '"><b>' + esc(f.subcategory) + '</b>' +
+                '<small>' + fmtNum(f.count) + ' صنف</small>' +
+                '<small>من ' + fmtNum(f.min_price) + ' ج.م</small></button>';
+      });
+      html += '</div>';
+      box.innerHTML = html;
+      box.querySelectorAll('[data-file]').forEach(function(b){
+        b.addEventListener('click', function(){
+          location.hash = '#/s/' + s.id + '/' + b.getAttribute('data-file');
+        });
+      });
+    });
+  }
+
+  function renderType(s, file, view){
+    ST = {q: '', brand: '', sort: 'cheap', min: '', max: '', shown: 40};
+    CUR = null;
+    view.innerHTML = head(s, file) +
+      '<div class="cctrls">' +
+      '<input id="catQ" type="search" placeholder="دوّر بالاسم أو الماركة…" autocomplete="off">' +
+      '<select id="catBrand"><option value="">كل الماركات</option></select>' +
+      '<select id="catSort"><option value="cheap">الأرخص أولًا</option><option value="pricey">الأغلى أولًا</option><option value="name">الاسم</option></select>' +
+      '<input id="catMin" type="number" inputmode="numeric" placeholder="أقل سعر">' +
+      '<input id="catMax" type="number" inputmode="numeric" placeholder="أعلى سعر">' +
+      '</div><div id="catCount" class="ccount"></div>' +
+      '<div id="catList" class="carlist"><div class="empty">بيتم تحميل النوع ده…</div></div>' +
+      '<button class="morebtn" id="catMore" hidden>اعرض المزيد</button>';
+
+    var back = $('catBack');
+    if (back) back.addEventListener('click', function(){ location.hash = '#/s/' + s.id; });
+
+    loadIndex(function(j){
+      if (!j) return;
+      var m = (j.files || []).filter(function(f){ return f.file === file; })[0];
+      if (m && $('catTitle')) $('catTitle').textContent = m.subcategory;
+    });
+
+    loadFile(file, function(rows){
+      if (!rows){
+        $('catList').innerHTML = '<div class="empty">بيانات النوع ده لسه بتترفع أو مش موجودة. جرّب تحديث الصفحة بعد شوية.</div>';
+        return;
+      }
+      CUR = rows;
+      var seen = {}, o = '<option value="">كل الماركات</option>';
+      rows.forEach(function(r){ if (r.brand && !seen[r.brand]) { seen[r.brand] = 1; } });
+      Object.keys(seen).sort(function(a, b){ return a.localeCompare(b, 'ar'); }).forEach(function(b){
+        o += '<option value="' + esc(b) + '">' + esc(b) + '</option>';
+      });
+      $('catBrand').innerHTML = o;
+      paint();
+    });
+
+    $('catQ').addEventListener('input', function(e){ ST.q = e.target.value.trim(); ST.shown = 40; paint(); });
+    $('catBrand').addEventListener('change', function(e){ ST.brand = e.target.value; ST.shown = 40; paint(); });
+    $('catSort').addEventListener('change', function(e){ ST.sort = e.target.value; ST.shown = 40; paint(); });
+    $('catMin').addEventListener('input', function(e){ ST.min = e.target.value; ST.shown = 40; paint(); });
+    $('catMax').addEventListener('input', function(e){ ST.max = e.target.value; ST.shown = 40; paint(); });
+    $('catMore').addEventListener('click', function(){ ST.shown += 40; paint(); });
+  }
+
+  function filtered(){
+    var q = ST.q.toLowerCase();
+    var lo = ST.min === '' ? null : Number(ST.min);
+    var hi = ST.max === '' ? null : Number(ST.max);
+    var rows = (CUR || []).filter(function(r){
+      if (ST.brand && r.brand !== ST.brand) return false;
+      if (lo != null && !isNaN(lo) && (r.price == null || r.price < lo)) return false;
+      if (hi != null && !isNaN(hi) && (r.price == null || r.price > hi)) return false;
+      if (!q) return true;
+      return ((r.name || '') + ' ' + (r.brand || '') + ' ' + (r.model || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    if (ST.sort === 'cheap') rows.sort(function(a, b){ return (a.price == null ? 1e12 : a.price) - (b.price == null ? 1e12 : b.price); });
+    else if (ST.sort === 'pricey') rows.sort(function(a, b){ return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price); });
+    else rows.sort(function(a, b){ return (a.name || '').localeCompare(b.name || '', 'ar'); });
+    return rows;
+  }
+
+  function paint(){
+    if (!CUR) return;
+    var rows = filtered(), box = $('catList'), cnt = $('catCount'), more = $('catMore');
+    if (!box) return;
+    var priced = rows.filter(function(r){ return r.price != null; }).length;
+    cnt.innerHTML = '<b>' + fmtNum(rows.length) + '</b> صنف' +
+      (rows.length ? ' · ' + fmtNum(priced) + ' بسعر منشور · الأرخص ' + fmtNum(Math.min.apply(null, rows.filter(function(r){ return r.price != null; }).map(function(r){ return r.price; }).concat([1e12]))) + ' ج.م' : '') +
+      ' · آخر تحقق ' + fmtDate((CUR[0] && CUR[0].verified) || '');
+    if (!rows.length){ box.innerHTML = '<div class="empty">مفيش نتايج بالفلتر ده.</div>'; more.hidden = true; return; }
+    var show = ST.shown, html = '';
+    for (var i = 0; i < rows.length && i < show; i++){
+      var r = rows[i];
+      html += '<button class="citem" data-cat="' + i + '">' +
+        '<span class="ct">' + esc(r.name) +
+        '<small class="catmeta">' + esc(r.brand || '—') + (r.store ? ' · ' + esc(r.store) : '') +
+        (r.stock ? '' : ' · غير متوفر حاليًا') + '</small></span>' +
+        '<span class="catprice">' + (r.price == null ? 'السعر غير منشور' : fmtNum(r.price) + ' ج.م') + '</span></button>';
+    }
+    box.innerHTML = html;
+    box.querySelectorAll('[data-cat]').forEach(function(b){
+      b.addEventListener('click', function(){ open(rows[parseInt(b.getAttribute('data-cat'), 10)]); });
+    });
+    more.hidden = rows.length <= show;
+    more.textContent = 'اعرض المزيد (' + Math.min(40, rows.length - show) + ' كمان)';
+  }
+
+  function open(r){
+    if (!r) return;
+    var h = '<div class="grab"></div><h3>' + esc(r.name) + '</h3>' +
+      '<div class="ssub">' + esc(r.brand || '') + (r.model && r.model !== r.name ? ' · ' + esc(r.model) : '') + '</div>';
+    h += '<div class="blk"><div class="bh">السعر</div><div class="pgrid"><div class="pcell">' +
+      '<div class="pk">' + esc(r.store || 'المتجر') + '</div>' +
+      (r.price != null ? '<div class="pval">' + fmtNum(r.price) + ' ج.م</div>' : '<div class="pval na">السعر غير منشور</div>') +
+      '</div></div></div>';
+    var rows = '';
+    function row(k, v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
+    row('الماركة', r.brand); row('الموديل', r.model); row('المتجر', r.store);
+    row('التوفر', r.stock ? 'متوفر على الصفحة' : 'غير متوفر حاليًا');
+    row('تاريخ التحقق', fmtDate(r.verified));
+    h += '<div class="blk"><div class="bh">بيانات المنتج</div>' + rows + '</div>';
+    if (r.notes) h += '<div class="note">' + esc(r.notes) + '</div>';
+    if (r.other && r.other.length){
+      var oh = '<div class="blk"><div class="bh">متاجر تانية</div>';
+      r.other.forEach(function(o){
+        oh += '<div class="kv"><span class="k">' + esc(o.store || 'متجر') + '</span><span class="v' +
+          (o.price == null ? ' na' : '') + '">' + (o.price != null ? fmtNum(o.price) + ' ج.م' : NA) + '</span></div>';
+      });
+      h += oh + '</div>';
+    }
+    if (r.url) h += '<div class="srcbox">المصدر: ' + esc(r.src || '') + '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.url) + '</a></div>';
+    h += '<button class="closebtn" id="sheetClose">قفل</button>';
+    var sh = $('sheet');
+    sh.innerHTML = h;
+    $('sheetWrap').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('sheetClose').addEventListener('click', function(){ if (H().closeSheet) H().closeSheet(); });
+    sh.scrollTop = 0;
+  }
+
+  window.ErfniCatalog = {render: render};
+})();
