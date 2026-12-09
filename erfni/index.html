@@ -313,6 +313,7 @@ body{background:radial-gradient(900px 460px at 88% -8%,#fdf2de 0%,transparent 62
 .st.ready{background:rgba(26,127,67,.09);color:#1a7f43;border-color:rgba(26,127,67,.24)}
 .st.partial{background:rgba(169,112,42,.1);color:#8a5620;border-color:rgba(169,112,42,.26)}
 .st.pending{background:rgba(125,106,82,.07);color:#7d6a52;border-color:rgba(125,106,82,.2)}
+.st.incoming{background:rgba(169,112,42,.12);color:#8a5620;border-color:rgba(169,112,42,.34)}
 .note{background:linear-gradient(180deg,rgba(169,112,42,.09),#fffdf8);border-color:rgba(169,112,42,.26);color:#6a4a1c}
 .note.pend{background:#fbf8f2;border-color:#e6dbc8;color:#5f5546}
 .gtitle h3{color:#2b2318}
@@ -515,7 +516,7 @@ body.inner .ded-hero{display:none}
     return n;
   }
   function statusLabel(st){
-    return st === 'ready' ? 'متاح' : st === 'partial' ? 'جزئي' : 'لسه فاضي';
+    return st === 'ready' ? 'متاح' : st === 'partial' ? 'جزئي' : st === 'incoming' ? 'قيد الإضافة' : 'لسه فاضي';
   }
 
   /* ---------- سعر الصنف كنص مختصر ---------- */
