@@ -403,6 +403,16 @@ button{font-family:inherit;cursor:pointer}
   .reveal{opacity:1}
 }
 
+
+.headico{width:44px;height:44px;border-radius:50%;padding:0;overflow:hidden;display:block;border:1.5px solid rgba(201,154,74,.5);background:none;cursor:pointer}
+.headico img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.heroport{margin:0 auto 18px;width:min(78vw,258px)}
+.hpframe{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(201,154,74,.45);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(201,154,74,.06)}
+.hpframe:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,9,7,.55));pointer-events:none}
+.hpframe img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 22%}
+.bandph{width:64px;height:80px;border-radius:10px;object-fit:cover;object-position:50% 22%;border:1px solid rgba(201,154,74,.4);flex:0 0 auto;margin-inline-start:auto;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+@media(max-width:520px){.bandph{width:52px;height:64px}
 .listenbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(196,148,74,.12),rgba(196,148,74,.04));border:1px solid rgba(196,148,74,.28);border-radius:14px;padding:12px 14px;margin:14px 0 6px}
 .listenbtn{background:linear-gradient(135deg,#c4944a,#a97b34);color:#12100c;border:0;border-radius:11px;padding:12px 20px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(196,148,74,.22)}
 .listenbtn.on{background:#2b2620;color:#e9c98a;border:1px solid rgba(196,148,74,.5)}
@@ -412,11 +422,50 @@ button{font-family:inherit;cursor:pointer}
 .lnctrls{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
 .lnb{background:transparent;color:var(--mut);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:7px 10px;font:inherit;font-size:11.5px;cursor:pointer}
 .lnb:hover{border-color:rgba(196,148,74,.55);color:#e9c98a}
-.row.playing{border-color:rgba(196,148,74,.85)!important;background:rgba(196,148,74,.10)!important;box-shadow:0 0 0 1px rgba(196,148,74,.35) inset}
-@media(max-width:520px){.listenbtn{width:100%;justify-content:center}.lnctrls{width:100%;margin:0}}
+.row.playing{border-color:rgba(196,148,74,.85)!important;background:rgba(196,148,74,.10)!important}
+.spkcard{position:fixed;inset-inline:0;bottom:64px;margin:auto;width:min(94vw,420px);display:none;align-items:center;gap:12px;background:rgba(18,16,13,.96);border:1px solid rgba(201,154,74,.35);border-radius:16px;padding:10px 14px;z-index:60;box-shadow:0 12px 40px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.spkcard.on{display:flex}
+.spkphoto{position:relative;width:56px;height:56px;flex:0 0 auto;animation:breathe 3.4s ease-in-out infinite}
+.spkphoto img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,154,74,.6);display:block}
+.spkcard canvas{position:absolute;inset:-38px;width:132px;height:132px;pointer-events:none}
+.spkinfo{display:flex;flex-direction:column;gap:2px;min-width:0}
+.spkinfo b{font-size:12.5px;color:#e9c98a}
+.spkinfo span{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spkcard.paused .spkphoto{animation-play-state:paused}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+@media(max-width:520px){.listenbtn{width:100%}.lnctrls{width:100%;margin:0}.spkcard{bottom:70px}}
+
+#splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 38%,#171310 0%,#0b0a08 62%,#080706 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transition:opacity .45s ease,visibility .45s ease}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+#splash svg{width:150px;height:150px;margin-bottom:10px;overflow:visible}
+#splash svg path,#splash svg line,#splash svg circle{fill:none;stroke:#c99a4a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:220;stroke-dashoffset:220;animation:draw 1.1s ease forwards}
+#splash svg path:nth-child(2){animation-delay:.12s}
+#splash svg path:nth-child(3){animation-delay:.24s}
+#splash svg circle{animation-delay:.34s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#splash .sp-name{font-family:var(--font-display,serif);font-size:clamp(20px,5.6vw,30px);font-weight:700;letter-spacing:.5px;color:#e9c98a;text-align:center;padding:0 18px;line-height:1.5;text-shadow:0 0 22px rgba(201,154,74,.35)}
+#splash .sp-name span{opacity:0;animation:spIn .28s ease forwards}
+@keyframes spIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#splash .sp-sep{width:74px;height:1px;background:linear-gradient(90deg,transparent,#c99a4a,transparent);margin:12px 0 10px;opacity:0;animation:spIn .4s ease .85s forwards}
+#splash .sp-sub{font-size:12.5px;letter-spacing:3px;color:#a98d63;opacity:0;animation:spIn .4s ease .95s forwards}
+#splash .sp-bar{position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(201,154,74,.12)}
+#splash .sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6428,#e9c98a,#8a6428);animation:spBar 1.45s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes spBar{to{width:100%}}
+@media(prefers-reduced-motion:reduce){#splash svg path,#splash svg line,#splash svg circle{animation:none;stroke-dashoffset:0}#splash .sp-name span{animation:none;opacity:1}#splash .sp-sep,#splash .sp-sub{animation:none;opacity:1}#splash .sp-bar i{animation:none;width:100%}}
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-label="جارٍ التحميل">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 14v64"/><path d="M22 24h56"/><path d="M22 24l-9 22a13 13 0 0 0 18 0z"/><path d="M78 24l9 22a13 13 0 0 1-18 0z"/><path d="M34 84h32"/>
+    <circle cx="50" cy="10" r="3.4"/>
+  </svg>
+  <div class="sp-name" id="spName">المستشار علي عبدة ال عطاي</div>
+  <div class="sp-sep"></div>
+  <div class="sp-sub">أسد المحاكم</div>
+  <div class="sp-bar"><i></i></div>
+</div>
+
 
 <header class="top">
   <div class="brand">
@@ -426,7 +475,7 @@ button{font-family:inherit;cursor:pointer}
     </svg>
     <div><b>الميزان</b><small>جنح وجنايات</small></div>
   </div>
-  <button class="icobtn" id="listenBtn" aria-pressed="false">🔊 اسمع</button>
+  <button class="icobtn headico" id="listenBtn" aria-pressed="false" aria-label="استمع للقسم" title="استمع للقسم"><img src="photo.jpg" alt="" width="44" height="44"></button>
 </header>
 
 <main id="app"></main>
@@ -438,7 +487,7 @@ button{font-family:inherit;cursor:pointer}
   </svg>
   <p><b style="color:var(--mut)">الميزان</b> — دليل مرجعي للجنح والجنايات في القانون المصري.</p>
   <p>كل نص مادة منقول بمصدره وتاريخ التحقق منه. المحتوى ده للتعريف والاسترشاد، ومش بديل عن استشارة محامٍ.</p>
-  <p class="sig">إعداد وتقديم: المستشار علي عبده ال عطاي</p>
+  <p class="sig">إعداد وتقديم: المستشار علي عبدة ال عطاي</p>
   <p class="sig" style="margin-top:4px">تنفيذ التطبيق: المهندس اسلام عطا فوزي</p>
 </footer>
 
@@ -645,8 +694,8 @@ function notifyTick(){
 function heroHTML(){
   return ''+
   '<section class="hero">'+
-    '<div class="avatar-wrap"><div class="avatar"><img src="photo.jpg" alt="المستشار علي عبده ال عطاي" width="600" height="600"></div></div>'+
-    '<h1>المستشار علي عبده ال عطاي</h1>'+
+    '<div class="heroport"><div class="hpframe"><img src="hero.jpg" alt="المستشار علي عبدة ال عطاي في قاعة المحكمة" width="600" height="800"></div></div>'+
+    '<h1>المستشار علي عبدة ال عطاي</h1>'+
     '<p class="role">دليل الجنح والجنايات</p>'+
     '<div class="orn"><i></i><span>◆</span><i></i></div>'+
     '<p class="lead">نصوص المواد وعقوباتها والإجراء الرسمي لكل واقعة — من المصدر، بتاريخ التحقق، في مكان واحد.</p>'+
@@ -1024,101 +1073,136 @@ function bindLaws(){
   }
 }
 
-/* ================= استماع للقسم كامل ================= */
-/* قابل لإعادة الاستخدام: MizanListen.mount(containerEl, items, opts) */
+/* ================= استماع للقسم كامل (ملفات MP3 مدمجة) ================= */
 var MizanListen = (function(){
-  var q = [], i = 0, playing = false, paused = false, secId = null, silent = null, ready = false;
-  var supported = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
-
+  var IDX = null, loading = null, q = [], i = 0, playing = false, paused = false;
+  var secId = null, au = null, ctx = null, analyser = null, raf = 0, ready = false;
   function $(id){ return document.getElementById(id); }
-  function arVoice(){
-    var vs = [];
-    try { vs = window.speechSynthesis.getVoices() || []; } catch(e){}
-    for (var k=0;k<vs.length;k++){ if (/^ar[-_]?EG/i.test(vs[k].lang)) return vs[k]; }
-    for (var j=0;j<vs.length;j++){ if (/^ar/i.test(vs[j].lang)) return vs[j]; }
-    return null;
+  function loadIndex(){
+    if (IDX) return Promise.resolve(IDX);
+    if (loading) return loading;
+    loading = fetch('audio/index.json', {cache:'force-cache'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ IDX = j; return j; })
+      .catch(function(){ IDX = {byId:{}, files:{}}; return IDX; });
+    return loading;
   }
-  function rowFor(a){
-    var h = 'a[href="#/a/' + encodeURIComponent(a.id) + '"]';
-    return document.querySelector(h);
-  }
+  function rowFor(a){ return document.querySelector('a[href="#/a/' + encodeURIComponent(a.id) + '"]'); }
   function highlight(a){
     var on = document.querySelectorAll('.row.playing');
     for (var k=0;k<on.length;k++) on[k].classList.remove('playing');
     var r = rowFor(a);
     if (r){ r.classList.add('playing'); try { r.scrollIntoView({block:'center', behavior:'smooth'}); } catch(e){} }
-  }
-  function label(a){
-    var t = (a.name ? a.name + '. ' : '') + (a.article ? 'المادة ' + a.article + '. ' : '') + (a.text || '');
-    if (a.penalty) t += '. العقوبة المنصوصة. ' + a.penalty;
-    return t;
+    var t = $('lnNow');
+    if (t) t.textContent = a ? ('بيقرا مادة ' + (a.article || '') + ' من ' + q.length) : '';
+    var card = $('spkCard');
+    if (card && a) card.classList.add('on');
   }
   function status(m){ var s = $('lnStatus'); if (s) s.textContent = m || ''; }
   function setBtn(){
-    var b = $('lnPlay'); if (!b) return;
-    b.textContent = playing && !paused ? '⏸ شغّال' : '🔊 استمع';
-    b.classList.toggle('on', playing && !paused);
+    var b = $('lnPlay');
+    if (b){ b.textContent = (playing && !paused) ? '⏸ شغّال' : '🔊 استمع'; b.classList.toggle('on', playing && !paused); }
     var pb = $('lnPause'); if (pb) pb.textContent = paused ? 'تكملة' : 'وقف';
+    var card = $('spkCard'); if (card) card.classList.toggle('paused', paused || !playing);
+    var hi = $('listenBtn'); if (hi) hi.classList.toggle('on', playing && !paused);
   }
-  function keepAlive(on){
-    try {
-      if (on){
-        if (!silent){
-          silent = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=');
-          silent.loop = true; silent.volume = 0.001;
-        }
-        var p = silent.play(); if (p && p.catch) p.catch(function(){});
-      } else if (silent){ silent.pause(); }
-    } catch(e){}
+  function ensureAudio(){
+    if (au) return au;
+    au = document.createElement('audio');
+    au.id = 'lnAudio'; au.preload = 'auto'; au.setAttribute('playsinline', '');
+    au.addEventListener('timeupdate', onTime);
+    au.addEventListener('ended', nextFile);
+    au.addEventListener('error', function(){ status('الملف مش راضي يشتغل.'); });
+    document.body.appendChild(au);
+    return au;
   }
-  function media(on){
-    if (!('mediaSession' in navigator)) return;
+  function setupAnalyser(){
+    if (ctx) return;
     try {
-      if (on && q[i]){
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: 'الميزان — مادة ' + (q[i].article || ''),
-          artist: (SEC[secId] ? SEC[secId].t : 'القسم'),
-          album: 'الميزان'
-        });
-        navigator.mediaSession.playbackState = 'playing';
-      } else {
-        navigator.mediaSession.playbackState = 'none';
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC(); var src = ctx.createMediaElementSource(au);
+      analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+      src.connect(analyser); analyser.connect(ctx.destination);
+    } catch(e){ ctx = null; }
+  }
+  function drawRing(){
+    var c = $('spkRing'); if (!c || !analyser) return;
+    var g = c.getContext('2d'), buf = new Uint8Array(analyser.frequencyBinCount);
+    (function frame(){
+      analyser.getByteFrequencyData(buf);
+      var w = c.width, h = c.height, cx = w/2, cy = h/2, bars = 48, sum = 0;
+      for (var k=0;k<buf.length;k++) sum += buf[k];
+      var lvl = Math.min(1, (sum / buf.length) / 90);
+      g.clearRect(0,0,w,h); g.lineWidth = 2.5;
+      for (var b=0;b<bars;b++){
+        var v = buf[Math.floor(b * buf.length / bars)] / 255;
+        var ang = (b / bars) * Math.PI * 2 - Math.PI/2;
+        var r1 = (w/2) - 6, r2 = r1 - (3 + v * 9);
+        g.strokeStyle = 'rgba(201,154,74,' + (0.25 + v*0.75) + ')';
+        g.beginPath();
+        g.moveTo(cx + Math.cos(ang)*r1, cy + Math.sin(ang)*r1);
+        g.lineTo(cx + Math.cos(ang)*r2, cy + Math.sin(ang)*r2);
+        g.stroke();
       }
-    } catch(e){}
+      var card = $('spkCard'); if (card) card.style.setProperty('--lvl', lvl.toFixed(3));
+      raf = requestAnimationFrame(frame);
+    })();
   }
-  function speak(){
-    if (!supported) return;
-    if (i >= q.length){ stop(true); status('خلص القسم — ' + q.length + ' مادة.'); return; }
-    var a = q[i];
+  function stopRing(){
+    cancelAnimationFrame(raf); raf = 0;
+    var c = $('spkRing'); if (c){ var g = c.getContext('2d'); g.clearRect(0,0,c.width,c.height); }
+  }
+  function curInfo(a){ return (IDX && a) ? (IDX.byId[a.id] || null) : null; }
+  function playItem(k, autoplay){
+    if (!q.length) return;
+    i = Math.max(0, Math.min(q.length - 1, k));
+    var a = q[i], inf = curInfo(a);
     highlight(a);
-    status('بيقرأ مادة ' + (a.article || '') + ' — ' + (i+1) + ' من ' + q.length);
-    var u = new SpeechSynthesisUtterance(label(a));
-    u.lang = 'ar-EG';
-    u.rate = 0.95;
-    var v = arVoice(); if (v) u.voice = v;
-    u.onend = function(){ if (!playing || paused) return; i++; speak(); };
-    u.onerror = function(){ if (!playing || paused) return; i++; speak(); };
-    try { window.speechSynthesis.speak(u); } catch(e){ stop(true); status('النطق مش متاح على الجهاز ده.'); }
+    if (!inf){ status('مفيش صوت للمادة دي — بكمّل.'); if (autoplay) setTimeout(function(){ playItem(i+1, true); }, 30); return; }
+    var el = ensureAudio(), target = inf.f;
+    if (!el.src || el.src.indexOf(target) === -1){ el.src = target; el.load(); }
+    try { el.currentTime = inf.t; } catch(e){}
+    if (autoplay){
+      var p = el.play();
+      if (p && p.catch) p.catch(function(){ status('دوس استمع تاني بعد ما تسمح بالصوت.'); });
+    }
+  }
+  function nextFile(){
+    if (!q.length) return;
+    if (i < q.length - 1) playItem(i + 1, true);
+    else { stop(true); status('خلص القسم — ' + q.length + ' مادة.'); }
+  }
+  function onTime(){
+    if (!IDX || !au) return;
+    var a = q[i], inf = curInfo(a); if (!inf) return;
+    var t = au.currentTime, el = IDX.files[inf.f]; if (!el) return;
+    var cur = null;
+    for (var k=0;k<el.items.length;k++){ if (t + 0.05 >= el.items[k][1]) cur = el.items[k]; else break; }
+    if (cur && cur[0] !== a.id){
+      for (var j=0;j<q.length;j++){ if (q[j].id === cur[0]){ i = j; break; } }
+      highlight(q[i]);
+    }
   }
   function play(){
-    if (!supported){ status('المتصفح ده مش بيدعم النطق.'); return; }
     if (!q.length){ status('مفيش مواد في القسم.'); return; }
-    if (paused && playing){ try { window.speechSynthesis.resume(); } catch(e){} paused = false; setBtn(); status('كمّل القراءة.'); return; }
+    if (playing && paused){ ensureAudio().play(); paused = false; setBtn(); status('كمّل القراءة.'); return; }
     if (playing) return;
-    playing = true; paused = false; setBtn(); keepAlive(true); media(true);
-    try { window.speechSynthesis.cancel(); } catch(e){}
-    speak();
+    playing = true; paused = false; setBtn();
+    if (ctx && ctx.state === 'suspended'){ try { ctx.resume(); } catch(e){} }
+    status('بدأ التشغيل…'); media(true); playItem(i, true);
+    setTimeout(function(){ setupAnalyser(); drawRing(); }, 60);
   }
   function pause(){
     if (!playing) return;
-    if (paused){ try { window.speechSynthesis.resume(); } catch(e){} paused = false; status('كمّل القراءة.'); }
-    else { try { window.speechSynthesis.pause(); } catch(e){} paused = true; status('القراءة واقفة.'); }
+    if (paused){ ensureAudio().play(); paused = false; status('كمّل القراءة.'); }
+    else { ensureAudio().pause(); paused = true; status('القراءة واقفة.'); }
     setBtn();
   }
   function stop(silentEnd){
     playing = false; paused = false;
-    try { window.speechSynthesis.cancel(); } catch(e){}
-    keepAlive(false); media(false);
+    if (au){ try { au.pause(); } catch(e){} }
+    stopRing(); media(false);
     var on = document.querySelectorAll('.row.playing');
     for (var k=0;k<on.length;k++) on[k].classList.remove('playing');
     setBtn();
@@ -1126,62 +1210,86 @@ var MizanListen = (function(){
   }
   function step(d){
     if (!q.length) return;
-    var wasPlaying = playing;
-    i = Math.max(0, Math.min(q.length - 1, i + d));
-    try { window.speechSynthesis.cancel(); } catch(e){}
-    if (wasPlaying){ playing = true; paused = false; setBtn(); speak(); }
-    else { highlight(q[i]); status('مادة ' + (q[i].article || '') + ' — ' + (i+1) + ' من ' + q.length); }
+    var was = playing && !paused;
+    playItem(i + d, was);
+    if (!was) status('مادة ' + (q[i].article || '') + ' من ' + q.length);
+  }
+  function media(on){
+    if (!('mediaSession' in navigator)) return;
+    try {
+      if (on && q[i]){
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'الميزان — مادة ' + (q[i].article || ''),
+          artist: (SEC[secId] ? SEC[secId].t : 'القسم'), album: 'الميزان'
+        });
+        navigator.mediaSession.playbackState = 'playing';
+      } else navigator.mediaSession.playbackState = 'none';
+    } catch(e){}
   }
   function barHTML(){
     return '<div class="listenbar" id="listenbar">' +
       '<button class="listenbtn" id="lnPlay" aria-pressed="false">🔊 استمع</button>' +
-      '<div class="lnmeta"><span class="lnhint">يقرأ القسم كامل</span>' +
-        '<span class="lnstatus" id="lnStatus"></span></div>' +
+      '<div class="lnmeta"><span class="lnhint">يقرأ القسم كامل</span><span class="lnstatus" id="lnStatus"></span></div>' +
       '<div class="lnctrls">' +
         '<button class="lnb" id="lnPrev">المادة اللي قبلها</button>' +
         '<button class="lnb" id="lnPause">وقف</button>' +
         '<button class="lnb" id="lnNext">المادة اللي بعدها</button>' +
         '<button class="lnb" id="lnStop">إيقاف</button>' +
-      '</div></div>';
+      '</div></div>' +
+      '<div class="spkcard" id="spkCard">' +
+        '<div class="spkphoto"><img src="photo.jpg" alt="المستشار علي عبدة ال عطاي"><canvas id="spkRing" width="132" height="132"></canvas></div>' +
+        '<div class="spkinfo"><b>المستشار علي عبدة ال عطاي</b><span id="lnNow">بيقرا القسم</span></div>' +
+      '</div>';
   }
   function mount(container, items, id){
     if (!container) return;
-    secId = id || null;
-    q = items || []; i = 0;
+    secId = id || null; q = items || []; i = 0;
     stop(true); status('');
     var box = document.createElement('div');
     box.innerHTML = barHTML();
-    var bar = box.firstChild;
+    var frag = document.createDocumentFragment();
+    while (box.firstChild) frag.appendChild(box.firstChild);
     var back = container.querySelector('.back');
-    if (back && back.nextSibling) container.insertBefore(bar, back.nextSibling);
-    else container.insertBefore(bar, container.firstChild);
-    if (!supported){
-      var b = $('lnPlay');
-      if (b){ b.disabled = true; b.textContent = 'النطق مش متاح'; }
-      status('المتصفح ده مش بيدعم النطق العربي. جرّب Chrome أو Safari.');
-    }
+    var anchor = (back && back.nextSibling) ? back.nextSibling : container.firstChild;
+    container.insertBefore(frag, anchor);
+    ensureAudio(); loadIndex();
     $('lnPlay').addEventListener('click', play);
     $('lnPause').addEventListener('click', pause);
     $('lnStop').addEventListener('click', function(){ stop(false); });
     $('lnNext').addEventListener('click', function(){ step(1); });
     $('lnPrev').addEventListener('click', function(){ step(-1); });
-    if (!ready && supported){
+    var hb = $('listenBtn');
+    if (hb){
+      hb.addEventListener('click', function(){ if (playing) stop(false); else play(); });
+      hb.setAttribute('aria-label', 'استمع للقسم');
+    }
+    if (!ready && ('mediaSession' in navigator)){
       ready = true;
-      try { window.speechSynthesis.onvoiceschanged = function(){}; } catch(e){}
-      if ('mediaSession' in navigator){
-        try {
-          navigator.mediaSession.setActionHandler('play', play);
-          navigator.mediaSession.setActionHandler('pause', pause);
-          navigator.mediaSession.setActionHandler('stop', function(){ stop(false); });
-          navigator.mediaSession.setActionHandler('nexttrack', function(){ step(1); });
-          navigator.mediaSession.setActionHandler('previoustrack', function(){ step(-1); });
-        } catch(e){}
-      }
+      try {
+        navigator.mediaSession.setActionHandler('play', play);
+        navigator.mediaSession.setActionHandler('pause', pause);
+        navigator.mediaSession.setActionHandler('stop', function(){ stop(false); });
+        navigator.mediaSession.setActionHandler('nexttrack', function(){ step(1); });
+        navigator.mediaSession.setActionHandler('previoustrack', function(){ step(-1); });
+      } catch(e){}
+    }
+    var rows = container.querySelectorAll('a[href^="#/a/"]');
+    for (var k=0;k<rows.length;k++){
+      rows[k].addEventListener('click', function(ev){
+        var idv = decodeURIComponent((this.getAttribute('href') || '').replace('#/a/', ''));
+        for (var j=0;j<q.length;j++){
+          if (q[j].id === idv){
+            ev.preventDefault();
+            playItem(j, true);
+            if (!playing){ playing = true; setBtn(); media(true); setTimeout(function(){ setupAnalyser(); drawRing(); }, 60); }
+            return;
+          }
+        }
+      });
     }
     setBtn();
   }
-  window.addEventListener('beforeunload', function(){ try { window.speechSynthesis.cancel(); } catch(e){} });
-  return { mount: mount, stop: function(){ stop(false); }, isPlaying: function(){ return playing; } };
+  return { mount: mount, stop: function(){ stop(false); }, play: play };
 })();
 
 function sectionQueue(id){
@@ -1200,9 +1308,15 @@ function sectionQueue(id){
 function mountListen(parts){
   if (!parts || parts[0] !== 's') return;
   var id = parts[1];
-  if (!id || id === 'cases' || !SEC[id]) return;
+  if (!id || id === 'cases' || id === 'laws' || !SEC[id]) return;
   var wrap = document.querySelector('#app .wrap');
   if (!wrap) return;
+  var band = wrap.querySelector('.band');
+  if (band && !band.querySelector('.bandph')){
+    var im = document.createElement('img');
+    im.src = 'hero.jpg'; im.className = 'bandph'; im.alt = 'المستشار علي عبدة ال عطاي';
+    band.appendChild(im);
+  }
   MizanListen.mount(wrap, sectionQueue(id), id);
 }
 
@@ -1485,34 +1599,6 @@ function bindView(){
 
 /* ================= السماع ================= */
 var speaking = false;
-function speakStop(){
-  speaking = false;
-  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
-  var b = $('listenBtn');
-  if (b){ b.classList.remove('on'); b.textContent = '🔊 اسمع'; b.setAttribute('aria-pressed','false'); }
-}
-function speakPage(){
-  if (speaking){ speakStop(); return; }
-  if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance){
-    toast('المتصفح ده مش بيدعم النطق. جرّب كروم أو سفاري.'); return;
-  }
-  var txt = ($('app') ? $('app').innerText : '').replace(/\s+/g,' ').trim();
-  if (!txt){ toast('مفيش كلام يتقرأ هنا.'); return; }
-  if (txt.length > 3500) txt = txt.slice(0,3500);
-  var u = new SpeechSynthesisUtterance(txt);
-  u.lang = 'ar-EG'; u.rate = 0.95; u.pitch = 1;
-  try {
-    var vs = window.speechSynthesis.getVoices() || [];
-    for (var i=0;i<vs.length;i++){
-      if ((vs[i].lang||'').toLowerCase().indexOf('ar') === 0){ u.voice = vs[i]; break; }
-    }
-  } catch(e){}
-  u.onend = speakStop; u.onerror = speakStop;
-  speaking = true;
-  var b = $('listenBtn');
-  if (b){ b.classList.add('on'); b.textContent = '⏹ وقّف'; b.setAttribute('aria-pressed','true'); }
-  try { window.speechSynthesis.speak(u); } catch(e){ speakStop(); toast('النطق مش متاح على الجهاز ده.'); }
-}
 
 /* ================= التثبيت ================= */
 (function(){
@@ -1545,7 +1631,6 @@ function speakPage(){
 })();
 
 /* ================= التشغيل ================= */
-$('listenBtn').addEventListener('click', speakPage);
 window.addEventListener('hashchange', render);
 
 fetch('data.json', {cache:'no-store'})
@@ -1563,6 +1648,33 @@ if ('serviceWorker' in navigator){
 notifyTick();
 setInterval(notifyTick, 1800000);
 
+})();
+</script>
+<script>
+(function(){
+  var sp = document.getElementById('splash');
+  if (!sp) return;
+  var nm = document.getElementById('spName');
+  if (nm){
+    var t = nm.textContent.trim();
+    nm.textContent = '';
+    t.split('').forEach(function(ch, i){
+      var sp2 = document.createElement('span');
+      sp2.textContent = ch === ' ' ? '\u00A0' : ch;
+      sp2.style.animationDelay = (0.18 + i * 0.035) + 's';
+      nm.appendChild(sp2);
+    });
+  }
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    sp.classList.add('out');
+    setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 500);
+  }
+  setTimeout(close, 1500);
+  ['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){
+    window.addEventListener(ev, close, {once:true, passive:true});
+  });
 })();
 </script>
 </body>
