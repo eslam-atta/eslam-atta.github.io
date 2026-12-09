@@ -367,6 +367,20 @@ body.inner .ded-hero{display:none}
 .dh-ph .ph-t{opacity:.85;line-height:1.5;padding:10px}
 .dh-name{font-size:14.5px;font-weight:800;color:#2b2318;text-align:center;line-height:1.45}
 .dh-role{font-size:11.5px;color:#7d6a52;text-align:center}
+
+/* ===== العملات ===== */
+.rateshead{font-size:12.5px;color:#7d6a52;margin:0 0 10px;line-height:1.8}
+.rateshead .rnote{font-size:11.5px;opacity:.85;margin-top:2px}
+.rates{display:flex;flex-direction:column;gap:6px}
+.rrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rates:not(.all) .rrow.extra{display:none}
+.rc{font-weight:800;font-size:12.5px;color:#8a5620;background:rgba(169,112,42,.1);border:1px solid rgba(169,112,42,.24);border-radius:8px;padding:2px 7px;min-width:46px;text-align:center}
+.rn{flex:1 1 auto;font-size:13.5px;font-weight:700;color:#2b2318;display:flex;flex-direction:column;line-height:1.35}
+.rn small{font-size:11px;font-weight:500;color:#9b8a72}
+.rp{font-weight:800;color:#2b2318;white-space:nowrap}
+.rp small{font-weight:600;color:#9b8a72}
+.roff{font-size:10.5px;font-weight:800;color:#0e6f66;background:rgba(14,111,102,.1);border:1px solid rgba(14,111,102,.28);border-radius:999px;padding:1px 7px}
+.morebtn{display:block;width:100%;margin:12px 0 0;padding:11px;border-radius:12px;background:#fff;border:1px solid var(--line);color:#8a5620;font-weight:800;font-size:13px}
 </style>
 </head>
 <body>
@@ -566,16 +580,121 @@ body.inner .ded-hero{display:none}
   }
 
   /* ---------- صفحة قسم ---------- */
+
+  /* ---------- العملات: أسعار لايف + نسخة محفوظة ---------- */
+  var CUR_NAMES = {
+    USD:['دولار أمريكي','US Dollar'], EUR:['يورو','Euro'], GBP:['جنيه إسترليني','British Pound'],
+    SAR:['ريال سعودي','Saudi Riyal'], AED:['درهم إماراتي','UAE Dirham'], KWD:['دينار كويتي','Kuwaiti Dinar'],
+    QAR:['ريال قطري','Qatari Riyal'], BHD:['دينار بحريني','Bahraini Dinar'], OMR:['ريال عماني','Omani Rial'],
+    JOD:['دينار أردني','Jordanian Dinar'], LYD:['دينار ليبي','Libyan Dinar'], TND:['دينار تونسي','Tunisian Dinar'],
+    DZD:['دينار جزائري','Algerian Dinar'], MAD:['درهم مغربي','Moroccan Dirham'], SDG:['جنيه سوداني','Sudanese Pound'],
+    SYP:['ليرة سورية','Syrian Pound'], LBP:['ليرة لبنانية','Lebanese Pound'], IQD:['دينار عراقي','Iraqi Dinar'],
+    YER:['ريال يمني','Yemeni Rial'], TRY:['ليرة تركية','Turkish Lira'], CNY:['يوان صيني','Chinese Yuan'],
+    JPY:['ين ياباني','Japanese Yen'], INR:['روبية هندية','Indian Rupee'], PKR:['روبية باكستانية','Pakistani Rupee'],
+    RUB:['روبل روسي','Russian Ruble'], CHF:['فرنك سويسري','Swiss Franc'], CAD:['دولار كندي','Canadian Dollar'],
+    AUD:['دولار أسترالي','Australian Dollar'], SEK:['كرونة سويدية','Swedish Krona'], NOK:['كرونة نرويجية','Norwegian Krone'],
+    DKK:['كرونة دنماركية','Danish Krone'], PLN:['زلوتي بولندي','Polish Zloty'], ZAR:['راند جنوب أفريقي','South African Rand'],
+    NGN:['نايرا نيجيري','Nigerian Naira'], KES:['شلن كيني','Kenyan Shilling'], ETB:['بير إثيوبي','Ethiopian Birr'],
+    BRL:['ريال برازيلي','Brazilian Real'], MXN:['بيزو مكسيكي','Mexican Peso'], KRW:['وون كوري','South Korean Won'],
+    SGD:['دولار سنغافوري','Singapore Dollar'], MYR:['رينغيت ماليزي','Malaysian Ringgit'], IDR:['روبية إندونيسية','Indonesian Rupiah'],
+    THB:['بات تايلاندي','Thai Baht'], AFN:['أفغاني','Afghan Afghani'], IRR:['ريال إيراني','Iranian Rial'],
+    AZN:['مانات أذربيجاني','Azerbaijani Manat'], UZS:['سوم أوزبكي','Uzbekistani Som'], GHS:['سيدي غاني','Ghanaian Cedi'],
+    UGX:['شلن أوغندي','Ugandan Shilling'], TZS:['شلن تنزاني','Tanzanian Shilling'], RON:['ليو روماني','Romanian Leu'],
+    HUF:['فورنت هنغاري','Hungarian Forint'], CZK:['كرونة تشيكية','Czech Koruna'], HKD:['دولار هونغ كونغ','Hong Kong Dollar'],
+    NZD:['دولار نيوزيلندي','New Zealand Dollar'], ARS:['بيزو أرجنتيني','Argentine Peso'], CLP:['بيزو تشيلي','Chilean Peso'],
+    COP:['بيزو كولومبي','Colombian Peso'], PEN:['سول بيروفي','Peruvian Sol'], VND:['دونغ فيتنامي','Vietnamese Dong'],
+    PHP:['بيسو فلبيني','Philippine Peso'], BDT:['تاكا بنغلاديشية','Bangladeshi Taka'], LKR:['روبية سريلانكية','Sri Lankan Rupee'],
+    NPR:['روبية نيبالية','Nepalese Rupee'], AMD:['درام أرميني','Armenian Dram'], KZT:['تينغي كازاخي','Kazakhstani Tenge'],
+    UAH:['هريفنيا أوكرانية','Ukrainian Hryvnia'], BGN:['ليف بلغاري','Bulgarian Lev'], HRK:['كونا كرواتية','Croatian Kuna'],
+    ISK:['كرونة آيسلندية','Icelandic Krona'], JMD:['دولار جامايكي','Jamaican Dollar'], MUR:['روبية موريشيوسية','Mauritian Rupee']
+  };
+  var CUR_ORDER = ['USD','EUR','GBP','SAR','AED','KWD','QAR','BHD','OMR','JOD','LYD','TND','DZD','MAD','SDG','SYP','LBP','IQD','YER','TRY','CNY','JPY','INR','PKR','RUB','CHF','CAD','AUD','SEK','NOK','DKK','PLN','ZAR','NGN','KES','ETB','BRL','MXN','KRW','SGD','MYR','IDR','THB','AFN','IRR','AZN','UZS','GHS','UGX','TZS','RON','HUF','CZK','HKD','NZD','ARS','CLP','COP','PEN','VND','PHP','BDT','LKR','NPR','AMD','KZT','UAH','BGN','ISK'];
+
+  function egpPerUnit(rates, code){
+    var r = rates[code];
+    if (!r || !isFinite(r) || r <= 0) return null;
+    return 1 / r;
+  }
+  function fmtEgp(v){
+    if (v == null) return '—';
+    if (v >= 1000) return fmtNum(Math.round(v));
+    if (v >= 100) return fmtNum(Math.round(v * 100) / 100);
+    if (v >= 1) return fmtNum(Math.round(v * 100) / 100);
+    return (Math.round(v * 10000) / 10000).toFixed(4);
+  }
+  function renderCurrency(s){
+    var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
+      '<div class="pt"><h2>' + esc(s.title) + '</h2><div class="ps">' + statusLabel(s.status) + '</div></div></div>';
+    html += '<div class="note">' + esc(s.intro) + '</div>';
+    html += '<div id="ratesHead" class="rateshead">بيتم جلب أسعار العملات…</div>';
+    html += '<div id="ratesBox" class="rates"><div class="empty">لحظة…</div></div>';
+    html += '<button class="morebtn" id="ratesMore" hidden>اعرض كل العملات</button>';
+    $('view').innerHTML = html;
+    bind($('view'), s.id);
+    loadRates();
+  }
+  function loadRates(){
+    var box = $('ratesBox'), head = $('ratesHead');
+    if (!box) return;
+    function paint(rates, dateStr, live, src){
+      var official = (DATA && DATA.currency_official) || [];
+      var codes = [];
+      official.forEach(function(c){ if (rates[c] && codes.indexOf(c) < 0) codes.push(c); });
+      CUR_ORDER.forEach(function(c){ if (rates[c] && codes.indexOf(c) < 0) codes.push(c); });
+      Object.keys(rates).forEach(function(c){ if (codes.indexOf(c) < 0) codes.push(c); });
+      var shown = 0, rows = '';
+      codes.forEach(function(code){
+        var p = egpPerUnit(rates, code);
+        if (p == null) return;
+        var nm = CUR_NAMES[code] || [code, code];
+        var isOff = official.indexOf(code) >= 0;
+        shown++;
+        rows += '<div class="rrow' + (shown > 24 ? ' extra' : '') + '">' +
+          '<span class="rc" dir="ltr">' + esc(code) + '</span>' +
+          '<span class="rn">' + esc(nm[0]) + '<small dir="ltr">' + esc(nm[1]) + '</small></span>' +
+          (isOff ? '<span class="roff">رسمي</span>' : '') +
+          '<span class="rp">' + fmtEgp(p) + ' <small>ج.م</small></span></div>';
+      });
+      box.innerHTML = rows;
+      head.innerHTML = (live
+          ? 'أسعار لايف · آخر تحديث من المصدر: ' + esc(dateStr || '—')
+          : 'المصدر مش متاح دلوقتي — دي نسخة محفوظة بتاريخ ' + esc(dateStr || '—')) +
+        '<div class="rnote">السعر معناه: وحدة واحدة من العملة بكام جنيه مصري. المصدر: ' + esc(src || '—') + '</div>';
+      var more = $('ratesMore');
+      if (more && shown > 24){
+        more.hidden = false;
+        more.onclick = function(){
+          box.classList.toggle('all');
+          more.textContent = box.classList.contains('all') ? 'اعرض أقل' : 'اعرض كل العملات';
+        };
+      }
+    }
+    fetch('https://open.er-api.com/v6/latest/EGP', {cache: 'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j || j.result !== 'success' || !j.rates) throw new Error('bad');
+        paint(j.rates, j.time_last_update_utc, true, 'open.er-api.com');
+      })
+      .catch(function(){
+        var sn = (DATA && DATA.currency_snapshot) || null;
+        if (sn && sn.rates) paint(sn.rates, sn.date, false, sn.source);
+        else { box.innerHTML = '<div class="empty">مش قادر أجيب أسعار العملات دلوقتي، ومفيش نسخة محفوظة.</div>'; head.textContent = ''; }
+      });
+  }
+
   function renderSection(id){
     var s = findSection(id);
     if (!s) { location.hash = '#/'; return; }
+    if (id === 'currency') return renderCurrency(s);
     var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
       '<div class="pt"><h2>' + esc(s.title) + '</h2>' +
       '<div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
     html += '<div class="note' + (s.status === 'pending' ? ' pend' : '') + '">' + esc(s.intro) + '</div>';
 
     if (s.status === 'pending' || !(s.groups || []).length){
-      html += '<div class="empty">مفيش أسعار متحقق منها في القسم ده لحد الآن — وده مقصود.</div>';
+      html += '<div class="empty">' + (s.status === 'incoming'
+        ? 'القسم ده قيد الإضافة — البيانات بتوصل من مصادر متحققة، ومفيش رقم بيتكتب من غير تاريخ ومصدر.'
+        : 'مفيش أسعار متحقق منها في القسم ده لحد الآن — وده مقصود.') + '</div>';
       if (s.todo_fields && s.todo_fields.length){
         html += '<div class="gtitle"><h3>اللي بيتجمع عشان القسم يتفتح</h3></div><ul class="todo-fields">';
         s.todo_fields.forEach(function(f){ html += '<li>' + esc(f) + '</li>'; });
