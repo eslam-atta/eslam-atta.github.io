@@ -465,7 +465,7 @@ body.inner .ded-hero{display:none}
   <div class="ded" id="ded"></div>
   <div class="meta">
     <div>آخر تحديث للبيانات: <b id="upd2">—</b></div>
-    <div>البيانات في ملف واحد (data.json) — بيتحدّث من غير ما نلمس التطبيق.</div>
+    <div>البيانات كلها في ملف واحد بيتحدّث لوحده — من غير ما نلمس التطبيق.</div>
     <div>عرفني — دليل مبني على مصادر منشورة، مش بديل عن السؤال في المحل أو الجهة.</div>
   </div>
 </footer>
@@ -482,7 +482,7 @@ body.inner .ded-hero{display:none}
   <button class="install-x" id="installX" aria-label="إغلاق">✕</button>
 </div>
 
-<script src="catalog.js?v=20261210a"></script>
+<script src="catalog.js?v=20261210b"></script>
 <script>
 (function(){
   'use strict';
@@ -511,6 +511,20 @@ body.inner .ded-hero{display:none}
     var p = String(iso).slice(0,10).split('-');
     if (p.length < 3) return iso;
     return Number(p[2]) + ' ' + (MONTHS[Number(p[1]) - 1] || '') + ' ' + p[0];
+  }
+  function fmtDateFull(v){
+    if (!v) return '—';
+    var d = new Date(v);
+    if (isNaN(d.getTime())){
+      var m = String(v).match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return String(v);
+      return Number(m[3]) + ' ' + (MONTHS[Number(m[2]) - 1] || '') + ' ' + m[1];
+    }
+    var hh = d.getHours(), mm = d.getMinutes();
+    var ap = hh < 12 ? 'ص' : 'م';
+    var h12 = hh % 12; if (h12 === 0) h12 = 12;
+    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ' · ' +
+      h12 + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + ap;
   }
   function shortDate(iso){
     if (!iso) return '';
@@ -699,15 +713,15 @@ body.inner .ded-hero{display:none}
         shown++;
         rows += '<div class="rrow' + (shown > 24 ? ' extra' : '') + '">' +
           '<span class="rc" dir="ltr">' + esc(code) + '</span>' +
-          '<span class="rn">' + esc(nm[0]) + '<small dir="ltr">' + esc(nm[1]) + '</small>' +
+          '<span class="rn">' + esc(nm[0]) + (nm[0] === nm[1] ? '<small dir="ltr">' + esc(nm[1]) + '</small>' : '') +
           (sub ? '<small class="rsub">' + esc(sub) + '</small>' : '') + '</span>' +
           (badge ? '<span class="roff">' + esc(badge) + '</span>' : '') +
           '<span class="rp">' + fmtEgp(price) + ' <small>ج.م</small></span></div>';
       });
       box.innerHTML = rows;
       head.innerHTML = (live
-          ? 'أسعار السوق لايف · آخر تحديث من المصدر: ' + esc(dateStr || '—')
-          : 'المصدر مش متاح دلوقتي — دي نسخة محفوظة بتاريخ ' + esc(dateStr || '—')) +
+          ? 'أسعار السوق لايف · آخر تحديث من المصدر: ' + esc(fmtDateFull(dateStr))
+          : 'المصدر مش متاح دلوقتي — دي نسخة محفوظة بتاريخ ' + esc(fmtDateFull(dateStr))) +
         '<div class="rnote">سعر البنك المركزي الرسمي متحقق منه يوم ' +
         esc((OFF && OFF.verified_date) || '—') + ' من ' + esc((OFF && OFF.source) || 'البنك المركزي') +
         ' · السعر معناه وحدة واحدة من العملة بكام جنيه مصري. المصدر اللايف: ' + esc(src || '—') + '</div>';
