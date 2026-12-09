@@ -1,13 +1,12 @@
 /* عرفني — العمل بدون إنترنت */
-var CACHE = 'erfni-v1';
+var CACHE = 'erfni-v2';
 var ASSETS = [
   './',
   'index.html',
   'data.json',
   'app.webmanifest',
   'icon-192.png',
-  'icon-512.png',
-  'icon-maskable-512.png'
+  'icon.svg'
 ];
 
 self.addEventListener('install', function (e) {
