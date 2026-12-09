@@ -396,6 +396,16 @@ body.inner .ded-hero{display:none}
 .citem .ct{font-size:13px;font-weight:600}
 .citem .cp{font-size:13px;font-weight:800;color:#8a5620;white-space:nowrap}
 .citem .cp.na{font-weight:600;color:#9b8a72;font-size:11.5px}
+
+/* ===== المواصلات ===== */
+.titem{flex-direction:column;align-items:flex-start;gap:4px}
+.titem .ct{display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.titem .tsub{font-size:11.5px;font-weight:500;color:#7d6a52}
+.titem .cp{align-self:flex-end}
+.booklist{display:flex;flex-direction:column;gap:6px}
+.bookrow{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:#2b2318}
+.bookrow .bn{font-weight:800;font-size:13px;color:#8a5620}
+.bookrow .bno{font-size:11.5px;color:#7d6a52;line-height:1.6}
 </style>
 </head>
 <body>
@@ -814,11 +824,112 @@ body.inner .ded-hero{display:none}
     sh.scrollTop = 0;
   }
 
+
+  /* ---------- المواصلات: قطارات + حجز ---------- */
+  var TR_STATE = {q: '', type: '', cls: '', sort: 'dep'};
+  function renderTrains(s){
+    var T = (DATA && DATA.trains) || null;
+    var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
+      '<div class="pt"><h2>' + esc(s.title) + '</h2><div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
+    html += '<div class="note">' + esc(s.intro) + '</div>';
+    if (!T || !T.list || !T.list.length){
+      html += '<div class="empty">جدول القطارات مش محمّل دلوقتي. جرّب زرار التحديث.</div>';
+      $('view').innerHTML = html; bind($('view'), s.id); return;
+    }
+    html += '<div class="cctrls">' +
+      '<input id="trQ" type="search" placeholder="رقم القطار أو النوع…" autocomplete="off">' +
+      '<select id="trType"><option value="">كل الأنواع</option></select>' +
+      '<select id="trCls"><option value="">كل الدرجات</option></select>' +
+      '<select id="trSort"><option value="dep">ترتيب: ميعاد القيام</option><option value="cheap">الأرخص أولًا</option><option value="short">الأقصر مدة</option></select>' +
+      '</div>';
+    html += '<div id="trCount" class="ccount"></div><div id="trList" class="carlist"></div>';
+    if (T.booking && T.booking.length){
+      html += '<div class="gtitle"><h3>روابط الحجز الرسمية</h3></div><div class="booklist">';
+      T.booking.forEach(function(b){
+        html += '<a class="bookrow" href="' + esc(b.url) + '" target="_blank" rel="noopener">' +
+          '<span class="bn">' + esc(b.name) + '</span>' +
+          (b.notes ? '<span class="bno">' + esc(b.notes) + '</span>' : '') + '</a>';
+      });
+      html += '</div>';
+    }
+    $('view').innerHTML = html;
+    bind($('view'), s.id);
+
+    var types = {}, classes = {};
+    T.list.forEach(function(t){ if (t.type) types[t.type] = 1; (t.prices||[]).forEach(function(p){ classes[p.class] = 1; }); });
+    var tsel = '<option value="">كل الأنواع</option>';
+    Object.keys(types).forEach(function(k){ tsel += '<option value="' + esc(k) + '">' + esc(k) + '</option>'; });
+    $('trType').innerHTML = tsel;
+    var csel = '<option value="">كل الدرجات</option>';
+    Object.keys(classes).forEach(function(k){ csel += '<option value="' + esc(k) + '">' + esc(k) + '</option>'; });
+    $('trCls').innerHTML = csel;
+
+    function paint(){
+      var q = TR_STATE.q.toLowerCase();
+      var rows = T.list.filter(function(t){
+        if (TR_STATE.type && t.type !== TR_STATE.type) return false;
+        if (TR_STATE.cls && !(t.prices||[]).some(function(p){ return p.class === TR_STATE.cls; })) return false;
+        if (!q) return true;
+        return ((t.number||'') + ' ' + (t.name||'') + ' ' + (t.type||'')).toLowerCase().indexOf(q) >= 0;
+      });
+      function minp(t){ var a = (t.prices||[]).map(function(p){ return p.egp; }).filter(function(v){ return v != null; }); return a.length ? Math.min.apply(null, a) : null; }
+      if (TR_STATE.sort === 'cheap') rows = rows.slice().sort(function(a,b){ return (minp(a)==null?1e9:minp(a)) - (minp(b)==null?1e9:minp(b)); });
+      else if (TR_STATE.sort === 'dep') rows = rows.slice().sort(function(a,b){ return (a.departure||'').localeCompare(b.departure||''); });
+      var withPrice = rows.filter(function(t){ return minp(t) != null; }).length;
+      $('trCount').innerHTML = '<b>' + rows.length + '</b> قطار' + (rows.length ? ' · ' + withPrice + ' بسعر منشور · ' + (rows.length - withPrice) + ' غير متاح للحجز أونلاين' : '') + ' · آخر تحقق ' + fmtDate(T.verified);
+      if (!rows.length){ $('trList').innerHTML = '<div class="empty">مفيش قطارات بالفلتر ده.</div>'; return; }
+      var html2 = '';
+      rows.forEach(function(t, i){
+        var pr = (t.prices||[]).map(function(p){ return p.class + ' ' + fmtNum(p.egp) + ' ج.م'; }).join(' · ');
+        html2 += '<button class="citem titem" data-tr="' + i + '">' +
+          '<span class="ct"><b dir="ltr">' + esc(t.number) + '</b> · ' + esc(t.type || 'غير محدد') +
+          '<small class="tsub" dir="ltr">' + esc(t.departure || '—') + ' → ' + esc(t.arrival || '—') + '</small>' +
+          '<small class="tsub">' + esc(t.duration || '') + (pr ? ' · ' + esc(pr) : ' · غير متاح للحجز أونلاين') + '</small></span>' +
+          '<span class="cp' + (pr ? '' : ' na') + '">' + (pr ? 'من ' + fmtNum(minp(t)) + ' ج.م' : 'بدون سعر منشور') + '</span></button>';
+      });
+      $('trList').innerHTML = html2;
+      $('trList').querySelectorAll('[data-tr]').forEach(function(b){
+        b.addEventListener('click', function(){ openTrain(rows[parseInt(b.getAttribute('data-tr'),10)], T); });
+      });
+    }
+    $('trQ').addEventListener('input', function(e){ TR_STATE.q = e.target.value.trim(); paint(); });
+    $('trType').addEventListener('change', function(e){ TR_STATE.type = e.target.value; paint(); });
+    $('trCls').addEventListener('change', function(e){ TR_STATE.cls = e.target.value; paint(); });
+    $('trSort').addEventListener('change', function(e){ TR_STATE.sort = e.target.value; paint(); });
+    paint();
+  }
+  function openTrain(t, T){
+    var h = '<div class="grab"></div><h3>قطار ' + esc(t.number) + '</h3>' +
+      '<div class="ssub">' + esc(t.from || 'القاهرة') + ' → ' + esc(t.to || 'نجع حمادي') + ' · ' + esc(t.type || 'غير محدد') + '</div>';
+    var pr = (t.prices||[]);
+    h += '<div class="blk"><div class="bh">الأسعار</div>' +
+      (pr.length ? '<div class="pgrid">' + pr.map(function(p){
+        return '<div class="pcell"><div class="pk">' + esc(p.class) + '</div><div class="pval">' + fmtNum(p.egp) + ' ج.م</div></div>';
+      }).join('') + '</div>' : '<div class="noprice">مفيش سعر منشور للقطار ده — غير متاح للحجز أونلاين.</div>') + '</div>';
+    var rows = '';
+    function row(k,v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
+    row('رقم القطار', t.number); row('النوع', t.type); row('القيام', t.departure); row('الوصول', t.arrival);
+    row('المدة', t.duration); row('من', t.from); row('إلى', t.to);
+    row('تاريخ التحقق', fmtDate(t.verified_date || T.verified));
+    h += '<div class="blk"><div class="bh">بيانات القطار</div>' + rows + '</div>';
+    if (T.booking && T.booking.length){
+      h += '<div class="blk"><div class="bh">الحجز</div>';
+      T.booking.forEach(function(b){ h += '<a class="abtn-page" style="display:block;margin:6px 0" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.name) + '</a>'; });
+      h += '</div>';
+    }
+    if (t.source_url) h += '<div class="srcbox">المصدر: ' + esc(T.source) + '<a href="' + esc(t.source_url) + '" target="_blank" rel="noopener">' + esc(t.source_url) + '</a></div>';
+    h += '<button class="closebtn" id="sheetClose">قفل</button>';
+    var sh = $('sheet'); sh.innerHTML = h; $('sheetWrap').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('sheetClose').addEventListener('click', closeSheet); sh.scrollTop = 0;
+  }
+
   function renderSection(id){
     var s = findSection(id);
     if (!s) { location.hash = '#/'; return; }
     if (id === 'currency') return renderCurrency(s);
     if (id === 'cars') return renderCars(s);
+    if (id === 'transport') return renderTrains(s);
     var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
       '<div class="pt"><h2>' + esc(s.title) + '</h2>' +
       '<div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
