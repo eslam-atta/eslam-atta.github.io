@@ -406,6 +406,8 @@ body.inner .ded-hero{display:none}
 .bookrow{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:#2b2318}
 .bookrow .bn{font-weight:800;font-size:13px;color:#8a5620}
 .bookrow .bno{font-size:11.5px;color:#7d6a52;line-height:1.6}
+.schitem .ct{font-size:13px}
+.schitem .cp.na{font-size:11px}
 </style>
 </head>
 <body>
@@ -924,12 +926,98 @@ body.inner .ded-hero{display:none}
     $('sheetClose').addEventListener('click', closeSheet); sh.scrollTop = 0;
   }
 
+
+  /* ---------- المدارس ---------- */
+  var SCH = null, SCH_STATE = {q: '', stage: '', village: '', shown: 40};
+  function renderSchools(s){
+    var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
+      '<div class="pt"><h2>' + esc(s.title) + '</h2><div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
+    html += '<div class="note">' + esc(s.intro) + '</div>';
+    html += '<div class="cctrls">' +
+      '<input id="schQ" type="search" placeholder="اسم المدرسة أو القرية…" autocomplete="off">' +
+      '<select id="schStage"><option value="">كل المراحل</option></select>' +
+      '<select id="schVil"><option value="">كل القرى</option></select>' +
+      '</div><div id="schCount" class="ccount"></div><div id="schList" class="carlist"><div class="empty">بيتم تحميل المدارس…</div></div>' +
+      '<button class="morebtn" id="schMore" hidden>اعرض المزيد</button>';
+    $('view').innerHTML = html;
+    bind($('view'), s.id);
+    function ready(){
+      var st = {}, vl = {};
+      SCH.schools.forEach(function(x){ if (x.st) st[x.st] = 1; if (x.v) vl[x.v] = 1; });
+      var o1 = '<option value="">كل المراحل</option>';
+      Object.keys(st).forEach(function(k){ o1 += '<option value="' + esc(k) + '">' + esc(k) + '</option>'; });
+      $('schStage').innerHTML = o1;
+      var o2 = '<option value="">كل القرى</option>';
+      Object.keys(vl).sort(function(a,b){ return a.localeCompare(b, 'ar'); }).forEach(function(k){ o2 += '<option value="' + esc(k) + '">' + esc(k) + '</option>'; });
+      $('schVil').innerHTML = o2;
+      paintSchools();
+    }
+    if (SCH) ready();
+    else fetch('schools.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){ SCH = j; ready(); })
+      .catch(function(){ $('schList').innerHTML = '<div class="empty">مش قادر أجيب بيانات المدارس دلوقتي. جرّب تحديث الصفحة.</div>'; });
+    $('schQ').addEventListener('input', function(e){ SCH_STATE.q = e.target.value.trim(); SCH_STATE.shown = 40; paintSchools(); });
+    $('schStage').addEventListener('change', function(e){ SCH_STATE.stage = e.target.value; SCH_STATE.shown = 40; paintSchools(); });
+    $('schVil').addEventListener('change', function(e){ SCH_STATE.village = e.target.value; SCH_STATE.shown = 40; paintSchools(); });
+    $('schMore').addEventListener('click', function(){ SCH_STATE.shown += 40; paintSchools(); });
+  }
+  function paintSchools(){
+    if (!SCH) return;
+    var q = SCH_STATE.q.toLowerCase();
+    var rows = SCH.schools.filter(function(x){
+      if (SCH_STATE.stage && x.st !== SCH_STATE.stage) return false;
+      if (SCH_STATE.village && x.v !== SCH_STATE.village) return false;
+      if (!q) return true;
+      return ((x.n||'') + ' ' + (x.v||'') + ' ' + (x.a||'')).toLowerCase().indexOf(q) >= 0;
+    });
+    var box = $('schList'), cnt = $('schCount'), more = $('schMore');
+    var withGeo = rows.filter(function(x){ return x.lat && x.lng; }).length;
+    cnt.innerHTML = '<b>' + rows.length + '</b> مدرسة' + (rows.length ? ' · ' + withGeo + ' بإحداثيات متحققة' : '') + ' · آخر تحقق ' + fmtDate(SCH.verified);
+    if (!rows.length){ box.innerHTML = '<div class="empty">مفيش نتايج بالفلتر ده.</div>'; more.hidden = true; return; }
+    var show = SCH_STATE.shown, html = '', lastStage = '';
+    for (var i = 0; i < rows.length && i < show; i++){
+      var x = rows[i];
+      if (x.st !== lastStage){ html += '<div class="cbrand">' + esc(x.st || 'غير محدد') + '</div>'; lastStage = x.st; }
+      html += '<button class="citem schitem" data-sch="' + i + '">' +
+        '<span class="ct">' + esc(x.n) +
+        '<small class="tsub">' + esc(x.v || '—') + (x.a && x.a !== x.v ? ' · ' + esc(x.a) : '') + '</small>' +
+        (x.ph ? '<small class="tsub">☎ ' + esc(x.ph) + (x.phs === 'دليل' ? ' (من دليل غير متحقق)' : '') + '</small>' : '') +
+        '</span>' +
+        '<span class="cp' + (x.lat ? '' : ' na') + '">' + (x.lat ? 'الاتجاهات' : 'بدون إحداثيات') + '</span></button>';
+    }
+    box.innerHTML = html;
+    box.querySelectorAll('[data-sch]').forEach(function(b){
+      b.addEventListener('click', function(){ openSchool(rows[parseInt(b.getAttribute('data-sch'),10)], SCH); });
+    });
+    more.hidden = rows.length <= show;
+    more.textContent = 'اعرض المزيد (' + Math.min(40, rows.length - show) + ' كمان)';
+  }
+  function openSchool(x, S){
+    var h = '<div class="grab"></div><h3>' + esc(x.n) + '</h3><div class="ssub">' + esc(x.st || 'غير محدد') + ' · ' + esc(x.v || '—') + '</div>';
+    var rows = '';
+    function row(k,v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
+    row('المرحلة', x.st); row('القرية / المنطقة', x.v); row('العنوان', x.a);
+    row('التليفون', x.ph ? (x.ph + (x.phs === 'دليل' ? ' (من دليل غير متحقق)' : '')) : null);
+    row('الإحداثيات', (x.lat && x.lng) ? (x.lat + ', ' + x.lng) : null);
+    row('تاريخ التحقق', fmtDate(x.verified_date || S.verified));
+    h += '<div class="blk"><div class="bh">بيانات المدرسة</div>' + rows + '</div>';
+    var acts = '';
+    if (x.lat && x.lng) acts += '<a class="abtn-go" href="https://www.google.com/maps/dir/?api=1&destination=' + x.lat + ',' + x.lng + '" target="_blank" rel="noopener">📍 الاتجاهات</a>';
+    if (x.ph) acts += '<a class="abtn-call" href="tel:' + esc(x.ph) + '">📞 اتصل</a>';
+    if (acts) h += '<div class="actrow">' + acts + '</div>';
+    if (x.u) h += '<div class="srcbox">المصدر: ' + esc(S.source) + '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.u) + '</a></div>';
+    h += '<button class="closebtn" id="sheetClose">قفل</button>';
+    var sh = $('sheet'); sh.innerHTML = h; $('sheetWrap').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('sheetClose').addEventListener('click', closeSheet); sh.scrollTop = 0;
+  }
+
   function renderSection(id){
     var s = findSection(id);
     if (!s) { location.hash = '#/'; return; }
     if (id === 'currency') return renderCurrency(s);
     if (id === 'cars') return renderCars(s);
     if (id === 'transport') return renderTrains(s);
+    if (id === 'schools') return renderSchools(s);
     var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
       '<div class="pt"><h2>' + esc(s.title) + '</h2>' +
       '<div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
