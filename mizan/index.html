@@ -264,6 +264,18 @@ button{font-family:inherit;cursor:pointer}
   appearance:none;-webkit-appearance:none;
 }
 .fld select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.date3{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px}
+.datehint{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.7}
+.datehint.ok{color:var(--gold2)}
+.datehint.bad{color:#e28a72}
+.gennote{
+  display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;
+  border:1px dashed var(--line2);border-radius:14px;
+  background:linear-gradient(160deg,rgba(198,146,63,.10),rgba(198,146,63,.02));
+  padding:12px 14px;font-size:12.5px;color:#e7d6b6;line-height:1.85;
+}
+.gennote svg{width:18px;height:18px;color:var(--gold2);flex:0 0 auto;margin-top:2px}
+.gennote b{color:var(--gold2)}
 .fld input:focus,.fld select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,146,63,.12)}
 .fld input::placeholder{color:#5c564d}
 .btn{
@@ -372,6 +384,7 @@ button{font-family:inherit;cursor:pointer}
   <p><b style="color:var(--mut)">الميزان</b> — دليل مرجعي للجنح والجنايات في القانون المصري.</p>
   <p>كل نص مادة منقول بمصدره وتاريخ التحقق منه. المحتوى ده للتعريف والاسترشاد، ومش بديل عن استشارة محامٍ.</p>
   <p class="sig">إعداد وتقديم: المستشار علي عبده ال عطاي</p>
+  <p class="sig" style="margin-top:4px">تنفيذ التطبيق: المهندس اسلام عطا فوزي</p>
 </footer>
 
 <div class="install" id="installWrap" hidden>
@@ -713,6 +726,8 @@ function procedureHTML(){
     '<a class="back" href="#/">‹ الأقسام</a>'+
     '<div class="band"><div class="emw">'+em('procedure')+'</div>'+
       '<div><h1>'+esc(s.t)+'</h1><p>'+esc(s.d)+'</p><div class="meta">وصف عام للمسار — مش استشارة قانونية</div></div></div>'+
+    '<div class="gennote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>'+
+      '<span><b>وصف عام — مش نص قانوني.</b> الخطوات دي للاسترشاد بس، ومواد الإجراءات الموثقة هتتضاف هنا بنصها ومصدرها أول ما توصل.</span></div>'+
     '<div class="tl">'+stages.map(function(st){
       return '<div class="tl-item reveal"><h4>'+st.t+'</h4><div class="sub">'+st.sub+'</div><ul>'+
         st.li.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>';
@@ -722,6 +737,33 @@ function procedureHTML(){
       '<span>الخطوات دي وصف عام للإجراء المتعارف عليه، ومش بديل عن محامي في واقعة بعينها. تفاصيل كل مرحلة بتختلف حسب نوع الجريمة والظروف.</span>'+
     '</div></div>'+
   '</div>';
+}
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var WDAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function initDatePickers(){
+  var d = $('cDay'), m = $('cMonth'), y = $('cYear');
+  if (!d || !m || !y) return;
+  var i, h = '<option value="">يوم</option>';
+  for (i=1;i<=31;i++) h += '<option value="'+i+'">'+i+'</option>';
+  d.innerHTML = h;
+  h = '<option value="">شهر</option>';
+  for (i=0;i<12;i++) h += '<option value="'+(i+1)+'">'+MONTHS[i]+'</option>';
+  m.innerHTML = h;
+  var now = new Date().getFullYear();
+  h = '<option value="">سنة</option>';
+  for (i=now-1;i<=now+7;i++) h += '<option value="'+i+'">'+i+'</option>';
+  y.innerHTML = h;
+  function hint(){
+    var el = $('cDateHint'); if (!el) return;
+    var dd = +d.value, mm = +m.value, yy = +y.value;
+    if (!dd || !mm || !yy){ el.textContent = 'اختار اليوم والشهر والسنة'; el.className = 'datehint'; return; }
+    var dt = new Date(yy, mm-1, dd);
+    if (dt.getMonth() !== mm-1){ el.textContent = 'التاريخ ده مش موجود في الشهر ده'; el.className = 'datehint bad'; return; }
+    el.textContent = WDAYS[dt.getDay()] + ' ' + dd + ' ' + MONTHS[mm-1] + ' ' + yy;
+    el.className = 'datehint ok';
+  }
+  d.onchange = m.onchange = y.onchange = hint;
+  hint();
 }
 function casesHTML(){
   var list = getCases().sort(function(a,b){
@@ -769,7 +811,12 @@ function casesHTML(){
           '<option>جناية</option><option>جنحة</option><option>مخالفة</option><option>مدني</option><option>أخرى</option></select></div>'+
       '</div>'+
       '<div class="fld"><label for="cCourt">المحكمة</label><input id="cCourt" name="court" placeholder="مثال: محكمة جنايات القاهرة"></div>'+
-      '<div class="fld"><label for="cDate">تاريخ الجلسة القادمة</label><input id="cDate" name="date" type="date" required></div>'+
+      '<div class="fld"><label>تاريخ الجلسة القادمة</label>'+
+        '<div class="date3">'+
+          '<select id="cDay" aria-label="اليوم"></select>'+
+          '<select id="cMonth" aria-label="الشهر"></select>'+
+          '<select id="cYear" aria-label="السنة"></select>'+
+        '</div><div class="datehint" id="cDateHint">اختار اليوم والشهر والسنة</div></div>'+
       '<button class="btn gold wide" type="submit">حفظ القضية</button>'+
     '</form>'+
     (perm === 'granted'
@@ -830,8 +877,11 @@ function bindView(){
   if (f) f.addEventListener('submit', function(e){
     e.preventDefault();
     var no = ($('cNo').value||'').trim();
-    var date = $('cDate').value;
-    if (!no || !date){ toast('اكتب رقم القضية وتاريخ الجلسة'); return; }
+    var dd = +($('cDay') ? $('cDay').value : 0), mm = +($('cMonth') ? $('cMonth').value : 0), yy = +($('cYear') ? $('cYear').value : 0);
+    if (!no || !dd || !mm || !yy){ toast('اكتب رقم القضية واختار تاريخ الجلسة'); return; }
+    var dt = new Date(yy, mm-1, dd);
+    if (dt.getMonth() !== mm-1){ toast('التاريخ ده مش موجود في الشهر ده'); return; }
+    var date = yy + '-' + (mm<10?'0':'') + mm + '-' + (dd<10?'0':'') + dd;
     var arr = getCases();
     arr.push({id:'c'+Date.now().toString(36), no:no, type:$('cType').value, court:($('cCourt').value||'').trim(), date:date, created:Date.now()});
     setCases(arr);
@@ -839,6 +889,8 @@ function bindView(){
     render();
     toast('القضية اتحفظت');
   });
+  initDatePickers();
+
   var nb = $('notifyBtn');
   if (nb) nb.addEventListener('click', function(){
     if (!('Notification' in window)){ toast('المتصفح ده مش بيدعم الإشعارات'); return; }
