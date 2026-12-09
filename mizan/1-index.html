@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الميزان">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="الميزان — دليل قانوني مصري عن الجنح والجنايات: نصوص المواد وعقوباتها والإجراء الرسمي، مع متابعة قضيتك وجلساتها.">
+<title>الميزان — دليل الجنح والجنايات</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0c; --bg2:#0d0d10; --card:#131318; --card2:#181820;
+  --line:rgba(198,146,63,.16); --line2:rgba(198,146,63,.34);
+  --gold:#c6923f; --gold2:#e3bc7a; --gold3:#8b6a2e;
+  --txt:#ece6db; --mut:#a79d8c; --dim:#7b7367;
+  --red:#c1574f; --green:#5f9c6c;
+  --serif:'Amiri',Georgia,serif; --sans:'Cairo',system-ui,-apple-system,sans-serif;
+  --r:16px; --rl:22px;
+  --sh:0 18px 44px rgba(0,0,0,.55);
+  --safe:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt); font-family:var(--sans);
+  font-size:15px; line-height:1.7; min-height:100vh;
+  background-image:
+    radial-gradient(900px 480px at 50% -140px, rgba(198,146,63,.13), transparent 70%),
+    radial-gradient(700px 400px at 110% 20%, rgba(198,146,63,.05), transparent 70%);
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(28px + var(--safe));
+}
+body.has-pill{padding-bottom:calc(104px + var(--safe))}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:rgba(198,146,63,.28)}
+
+/* ---------- الشريط العلوي ---------- */
+.top{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; gap:10px;
+  padding:9px 14px; padding-top:calc(9px + env(safe-area-inset-top,0px));
+  background:rgba(10,10,12,.82); backdrop-filter:blur(16px) saturate(1.2);
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:9px;margin-inline-end:auto}
+.brand svg{width:26px;height:26px;color:var(--gold2);filter:drop-shadow(0 0 10px rgba(198,146,63,.35))}
+.brand b{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--gold2);letter-spacing:.5px;line-height:1}
+.brand small{display:block;font-size:9.5px;color:var(--dim);letter-spacing:2px;margin-top:2px}
+.icobtn{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line2); background:rgba(198,146,63,.06);
+  color:var(--gold2); border-radius:999px; padding:7px 12px;
+  font-size:12.5px; font-weight:600; transition:.25s;
+  white-space:nowrap;
+}
+.icobtn:hover{background:rgba(198,146,63,.14); border-color:var(--gold); transform:translateY(-1px)}
+.icobtn.on{background:linear-gradient(160deg,#e3bc7a,#b8843a);color:#191106;border-color:transparent}
+
+/* ---------- المقدمة ---------- */
+.hero{position:relative;overflow:hidden;padding:26px 20px 26px;text-align:center}
+.hero::before{
+  content:"";position:absolute;inset:-40% -20% auto -20%;height:150%;
+  background:radial-gradient(circle at 50% 30%, rgba(198,146,63,.30), rgba(198,146,63,.07) 42%, transparent 66%);
+  animation:drift 16s ease-in-out infinite alternate; pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;left:50%;top:-10%;width:560px;height:560px;transform:translateX(-50%);
+  background:conic-gradient(from 0deg, transparent 0 62%, rgba(198,146,63,.16) 78%, transparent 92%);
+  border-radius:50%;animation:spin 34s linear infinite;pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle, transparent 42%, #000 43%);
+  mask-image:radial-gradient(circle, transparent 42%, #000 43%);
+}
+@keyframes drift{from{transform:translateY(0) scale(1);opacity:.85}to{transform:translateY(18px) scale(1.08);opacity:1}}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+
+.avatar-wrap{position:relative;display:inline-block;z-index:2}
+.avatar{
+  width:132px;height:132px;border-radius:50%;padding:3px;
+  background:linear-gradient(150deg,#f0d39b,#b8843a 38%,#6d5223 62%,#e3bc7a);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 18px 44px -12px rgba(198,146,63,.5);
+  animation:halo 6s ease-in-out infinite;
+}
+@keyframes halo{0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 44px -12px rgba(198,146,63,.42)}50%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 58px -8px rgba(198,146,63,.72)}}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;filter:saturate(.94) contrast(1.03)}
+.hero h1{
+  position:relative;z-index:2;
+  font-family:var(--serif);font-weight:700;font-size:27px;line-height:1.4;
+  margin:16px 0 6px;color:var(--gold2);
+  text-shadow:0 2px 24px rgba(198,146,63,.28);
+}
+.hero .role{position:relative;z-index:2;font-size:13px;color:var(--mut);letter-spacing:1.2px;margin:0}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 12px;max-width:280px;position:relative;z-index:2}
+.orn i{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.orn span{color:var(--gold);font-size:9px;letter-spacing:2px}
+.hero .lead{position:relative;z-index:2;max-width:520px;margin:0 auto;font-size:13.5px;color:var(--mut);line-height:1.9}
+
+/* ---------- شارة التنبيه ---------- */
+.notice{
+  margin:4px auto 22px;max-width:640px;padding:0 16px;
+}
+.notice div{
+  display:flex;gap:10px;align-items:flex-start;
+  border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(160deg,rgba(198,146,63,.08),rgba(198,146,63,.02));
+  padding:12px 14px;font-size:12px;color:var(--mut);line-height:1.75;
+}
+.notice svg{width:17px;height:17px;color:var(--gold);flex:0 0 auto;margin-top:2px}
+
+/* ---------- شبكة الأقسام ---------- */
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.sechead{display:flex;align-items:center;gap:10px;margin:8px 0 14px}
+.sechead h2{font-family:var(--serif);font-size:19px;margin:0;color:var(--txt);font-weight:700}
+.sechead i{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:680px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{
+  position:relative;display:block;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(165deg,#16161c,#0f0f13 70%);
+  padding:16px 14px 14px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;
+}
+.card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(227,188,122,.09) 48%,transparent 62%);
+  transform:translateX(-120%);transition:transform .8s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 22px 42px -22px rgba(198,146,63,.55)}
+.card:hover::after{transform:translateX(120%)}
+.card:active{transform:translateY(-1px) scale(.995)}
+.card .emw{
+  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+  border:1px solid var(--line);background:radial-gradient(circle at 30% 22%,rgba(198,146,63,.18),transparent 72%);
+  color:var(--gold2);transition:.35s;
+}
+.card:hover .emw{border-color:var(--line2);box-shadow:0 0 24px -6px rgba(198,146,63,.5)}
+.card .emw svg{width:30px;height:30px}
+.card h3{font-family:var(--serif);font-size:16.5px;font-weight:700;margin:12px 0 5px;line-height:1.45;color:var(--txt)}
+.card p{font-size:11.5px;color:var(--dim);line-height:1.7;margin:0}
+.card .cnt{
+  position:absolute;top:12px;inset-inline-start:12px;
+  font-size:10.5px;color:var(--gold);border:1px solid var(--line);
+  border-radius:999px;padding:1px 8px;background:rgba(198,146,63,.06);
+}
+.card.wide{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:15px 16px}
+.card.wide .emw{width:50px;height:50px;flex:0 0 auto}
+.card.wide h3{margin:0 0 3px}
+.card.wide .arw{margin-inline-start:auto;color:var(--gold);opacity:.55;font-size:20px;transition:.3s}
+.card.wide:hover .arw{opacity:1;transform:translateX(-4px)}
+
+.search{margin:0 0 18px;position:relative}
+.search input{
+  width:100%;padding:13px 16px 13px 44px;border-radius:14px;
+  background:#0b0b0f;border:1px solid rgba(198,146,63,.22);color:var(--txt);
+  font-family:inherit;font-size:14.5px;transition:.25s;
+}
+.search input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,146,63,.12)}
+.search input::placeholder{color:#5c564d}
+.search::after{content:"⌕";position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-52%);color:var(--gold);font-size:19px;pointer-events:none}
+
+/* ---------- صفحة القسم ---------- */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:12.5px;margin:18px 0 10px;transition:.25s}
+.back:hover{color:var(--gold2)}
+.band{display:flex;gap:15px;align-items:center;margin-bottom:6px}
+.band .emw{
+  width:78px;height:78px;flex:0 0 auto;border-radius:20px;display:grid;place-items:center;
+  border:1px solid var(--line2);color:var(--gold2);
+  background:radial-gradient(circle at 30% 20%,rgba(198,146,63,.20),transparent 72%);
+  box-shadow:inset 0 0 30px rgba(198,146,63,.08);
+}
+.band .emw svg{width:42px;height:42px}
+.band h1{font-family:var(--serif);font-size:24px;margin:0 0 4px;color:var(--gold2);line-height:1.4}
+.band p{margin:0;font-size:12.5px;color:var(--mut);line-height:1.8}
+.band .meta{font-size:11px;color:var(--dim);margin-top:5px}
+
+.list{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.row{
+  display:flex;align-items:center;gap:10px;padding:13px 14px;
+  border:1px solid var(--line);border-radius:14px;background:var(--card);
+  transition:.3s;position:relative;
+}
+.row:hover{border-color:var(--line2);background:var(--card2);transform:translateX(-3px)}
+.row .nm{font-family:var(--serif);font-size:15.5px;line-height:1.5;flex:1}
+.row .no{font-size:11px;color:var(--dim);display:block;margin-top:2px;font-family:var(--sans)}
+.row .arw{color:var(--gold);opacity:.5;font-size:18px}
+.badge{font-size:10.5px;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap;font-weight:600}
+.badge.jinaya{color:#e28a72;border-color:rgba(226,138,114,.34);background:rgba(226,138,114,.08)}
+.badge.junha{color:#d9b06a;border-color:rgba(217,176,106,.34);background:rgba(217,176,106,.08)}
+.badge.mukhalafa{color:#93a9b8;border-color:rgba(147,169,184,.34);background:rgba(147,169,184,.08)}
+
+.empty{
+  border:1px dashed var(--line2);border-radius:var(--rl);
+  padding:26px 20px;text-align:center;margin-top:16px;
+  background:radial-gradient(circle at 50% 0%,rgba(198,146,63,.07),transparent 70%);
+}
+.empty svg{width:44px;height:44px;color:var(--gold3);margin-bottom:8px}
+.empty h4{font-family:var(--serif);font-size:17px;margin:0 0 6px;color:var(--txt)}
+.empty p{font-size:12.5px;color:var(--dim);margin:0 auto;max-width:420px;line-height:1.9}
+
+/* ---------- صفحة المادة ---------- */
+.art-head{margin-top:14px}
+.art-head h1{font-family:var(--serif);font-size:25px;line-height:1.5;margin:0 0 8px;color:var(--gold2)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.tag{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:rgba(255,255,255,.02)}
+.quote{
+  margin:18px 0 0;padding:16px 18px;
+  border-inline-start:3px solid var(--gold);
+  background:linear-gradient(90deg,rgba(198,146,63,.09),rgba(198,146,63,.015));
+  border-radius:12px;font-family:var(--serif);font-size:17.5px;line-height:2.15;color:#f3eee4;
+}
+.quote .lbl{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:1.5px;color:var(--gold);margin-bottom:8px}
+.field{margin-top:16px}
+.field .k{
+  font-size:10.5px;letter-spacing:1.6px;color:var(--gold);
+  display:flex;align-items:center;gap:6px;margin-bottom:6px;font-weight:600;
+}
+.field .k::before{content:"";width:14px;height:1px;background:var(--gold3)}
+.field .v{font-size:14.5px;line-height:1.95;color:var(--txt)}
+.field .v.mono{font-family:var(--serif);font-size:16px}
+.src{
+  margin-top:20px;padding-top:12px;border-top:1px dashed var(--line);
+  font-size:11.5px;color:var(--dim);line-height:1.9;
+}
+.src a{color:var(--gold);border-bottom:1px dotted var(--gold3)}
+.src b{color:var(--mut);font-weight:600}
+
+/* ---------- الإجراءات ---------- */
+.tl{position:relative;margin:18px 0 0;padding-inline-start:26px;border-inline-start:1px solid var(--line2)}
+.tl-item{position:relative;padding-bottom:22px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;inset-inline-start:-33px;top:6px;
+  width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle,#e3bc7a,#8b6a2e);
+  box-shadow:0 0 0 4px rgba(198,146,63,.10),0 0 18px rgba(198,146,63,.5);
+}
+.tl-item h4{font-family:var(--serif);font-size:17px;margin:0 0 3px;color:var(--gold2)}
+.tl-item .sub{font-size:11px;color:var(--dim);letter-spacing:.6px;margin-bottom:7px}
+.tl-item ul{margin:0;padding-inline-start:18px}
+.tl-item li{font-size:13.5px;color:var(--mut);line-height:1.95;margin-bottom:2px}
+.tl-item li b{color:var(--txt);font-weight:600}
+
+/* ---------- القضايا ---------- */
+.form{border:1px solid var(--line);border-radius:var(--rl);background:linear-gradient(165deg,#15151b,#0e0e12);padding:16px;margin-top:14px}
+.form .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:430px){.form .grid2{grid-template-columns:1fr}}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:5px;letter-spacing:.3px}
+.fld input,.fld select{
+  width:100%;padding:11px 13px;border-radius:12px;
+  background:#0b0b0f;border:1px solid rgba(198,146,63,.2);
+  color:var(--txt);font-family:inherit;font-size:14.5px;transition:.25s;
+  appearance:none;-webkit-appearance:none;
+}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.date3{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px}
+.datehint{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.7}
+.datehint.ok{color:var(--gold2)}
+.datehint.bad{color:#e28a72}
+.gennote{
+  display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;
+  border:1px dashed var(--line2);border-radius:14px;
+  background:linear-gradient(160deg,rgba(198,146,63,.10),rgba(198,146,63,.02));
+  padding:12px 14px;font-size:12.5px;color:#e7d6b6;line-height:1.85;
+}
+.gennote svg{width:18px;height:18px;color:var(--gold2);flex:0 0 auto;margin-top:2px}
+.gennote b{color:var(--gold2)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,146,63,.12)}
+.fld input::placeholder{color:#5c564d}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:12px;padding:12px 18px;font-size:14px;font-weight:700;
+  border:1px solid var(--line2);background:rgba(198,146,63,.07);color:var(--gold2);
+  transition:.25s;
+}
+.btn:hover{background:rgba(198,146,63,.14)}
+.btn.gold{background:linear-gradient(160deg,#e9c689,#b8843a);color:#1a1206;border-color:transparent;box-shadow:0 12px 28px -14px rgba(198,146,63,.8)}
+.btn.gold:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.wide{width:100%;margin-top:4px}
+.btn.sm{padding:8px 13px;font-size:12px;border-radius:10px}
+
+.case{
+  border:1px solid var(--line);border-radius:16px;background:var(--card);
+  padding:13px 14px;margin-top:10px;position:relative;overflow:hidden;
+}
+.case .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.case .no{font-family:var(--serif);font-size:16px;color:var(--gold2)}
+.case .cd{margin-inline-start:auto;font-size:11px;padding:2px 10px;border-radius:999px;border:1px solid}
+.cd.soon{color:#e2a07a;border-color:rgba(226,160,122,.4);background:rgba(226,160,122,.08)}
+.cd.today{color:#e8c07a;border-color:rgba(232,192,122,.45);background:rgba(232,192,122,.1)}
+.cd.past{color:var(--dim);border-color:rgba(123,115,103,.35);background:rgba(255,255,255,.02)}
+.cd.ok{color:#93b89e;border-color:rgba(147,184,158,.35);background:rgba(147,184,158,.07)}
+.case .ln{font-size:12.5px;color:var(--mut);line-height:1.85}
+.case .ln b{color:var(--txt);font-weight:600}
+.case .acts{display:flex;gap:8px;margin-top:10px}
+.case .acts button{
+  font-size:11.5px;color:var(--dim);background:none;border:1px solid rgba(198,146,63,.14);
+  border-radius:9px;padding:5px 10px;transition:.2s;
+}
+.case .acts button:hover{color:var(--gold2);border-color:var(--line2)}
+.remind{
+  display:flex;gap:10px;align-items:flex-start;margin-top:12px;
+  border:1px solid rgba(198,146,63,.3);border-radius:14px;
+  background:linear-gradient(160deg,rgba(198,146,63,.12),rgba(198,146,63,.03));
+  padding:12px 14px;font-size:12.5px;color:#e7d6b6;line-height:1.8;
+}
+.remind svg{width:18px;height:18px;color:var(--gold2);flex:0 0 auto;margin-top:2px}
+
+/* ---------- الفوتر ---------- */
+.foot{
+  margin-top:34px;padding:22px 16px calc(20px + var(--safe));
+  border-top:1px solid var(--line);text-align:center;
+}
+.foot .scales{width:30px;height:30px;color:var(--gold3);margin-bottom:8px}
+.foot p{font-size:11.5px;color:var(--dim);margin:4px 0;line-height:1.9;max-width:520px;margin-inline:auto}
+.foot .sig{font-family:var(--serif);color:var(--mut);font-size:13px;margin-top:10px}
+
+/* ---------- زر التثبيت ---------- */
+.install{
+  position:fixed;inset-inline:14px;bottom:calc(14px + var(--safe));z-index:60;
+  display:flex;align-items:center;gap:11px;
+  padding:11px 14px;border-radius:16px;
+  background:linear-gradient(160deg,#1d1a14,#12100c);
+  border:1px solid var(--line2);
+  box-shadow:0 20px 44px -18px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.4);
+  animation:fadeUp .5s ease both;
+}
+.install .ip{flex:1;font-size:12.5px;color:var(--mut);line-height:1.6}
+.install .ip b{display:block;font-family:var(--serif);font-size:14.5px;color:var(--gold2);margin-bottom:1px}
+.install .x{background:none;border:none;color:var(--dim);font-size:18px;padding:0 4px;line-height:1}
+.install[hidden]{display:none}
+
+/* ---------- توست ---------- */
+#toast{
+  position:fixed;bottom:calc(78px + var(--safe));inset-inline:0;margin:auto;width:max-content;max-width:86vw;
+  background:rgba(24,22,18,.97);border:1px solid var(--line2);color:var(--gold2);
+  padding:9px 16px;border-radius:999px;font-size:12.5px;z-index:80;
+  opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;text-align:center;
+}
+#toast.on{opacity:1;transform:none}
+
+/* ---------- حركة ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.reveal{opacity:0}
+.reveal.in{animation:fadeUp .72s cubic-bezier(.2,.7,.2,1) both}
+#app.enter{animation:fadeUp .42s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v18M7.5 21h9M4 7h16"/>
+      <path d="M4 7L1.5 12.5h5L4 7zM20 7l-2.5 5.5h5L20 7z"/>
+    </svg>
+    <div><b>الميزان</b><small>جنح وجنايات</small></div>
+  </div>
+  <button class="icobtn" id="listenBtn" aria-pressed="false">🔊 اسمع</button>
+</header>
+
+<main id="app"></main>
+
+<footer class="foot">
+  <svg class="scales" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3v18M7.5 21h9M4 7h16"/>
+    <path d="M4 7L1.5 12.5h5L4 7zM20 7l-2.5 5.5h5L20 7z"/>
+  </svg>
+  <p><b style="color:var(--mut)">الميزان</b> — دليل مرجعي للجنح والجنايات في القانون المصري.</p>
+  <p>كل نص مادة منقول بمصدره وتاريخ التحقق منه. المحتوى ده للتعريف والاسترشاد، ومش بديل عن استشارة محامٍ.</p>
+  <p class="sig">إعداد وتقديم: المستشار علي عبده ال عطاي</p>
+  <p class="sig" style="margin-top:4px">تنفيذ التطبيق: المهندس اسلام عطا فوزي</p>
+</footer>
+
+<div class="install" id="installWrap" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e3bc7a" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M12 3v12M7.5 11l4.5 4 4.5-4M4 20h16"/>
+  </svg>
+  <div class="ip"><b>ثبّت التطبيق</b>يفتح من الشاشة الرئيسية بدون متصفح</div>
+  <button class="btn sm gold" id="installBtn">تثبيت</button>
+  <button class="x" id="installX" aria-label="إغلاق">×</button>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+/* ================= الأقسام ================= */
+var ICON = {
+  nafs: '<circle cx="24" cy="15" r="7"/><path d="M10 40c0-7.7 6.3-14 14-14s14 6.3 14 14"/><path d="M15 41h18" opacity=".45"/>',
+  mal: '<rect x="6" y="14" width="36" height="20" rx="3"/><circle cx="24" cy="24" r="5.5"/><path d="M12 20v8M36 20v8" opacity=".5"/>',
+  adab: '<path d="M15 41V13a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v28"/><circle cx="24" cy="23" r="2.6"/><path d="M24 25.6V30"/><path d="M11 41h26"/>',
+  drugs: '<g transform="rotate(-38 24 24)"><rect x="8" y="18" width="32" height="12" rx="6"/><path d="M24 18v12"/></g>',
+  weapons: '<path d="M24 7c4.2 4.3 6.4 9.6 6.4 15v19H17.6V22C17.6 16.6 19.8 11.3 24 7z"/><path d="M17.6 34h12.8"/>',
+  forgery: '<path d="M12 7h16l8 8v26H12z"/><path d="M28 7v8h8"/><circle cx="30" cy="30" r="5.5"/><path d="M30 27v6" opacity=".8"/>',
+  public: '<path d="M24 6l16 8.5v3H8v-3z"/><path d="M13 17.5v15M20 17.5v15M28 17.5v15M35 17.5v15"/><path d="M8 35h32M8 40h32"/>',
+  speech: '<path d="M11 11h26a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H23l-9 8v-8h-3a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z"/><path d="M24 17v7"/><circle cx="24" cy="28" r="1.1" fill="currentColor" stroke="none"/>',
+  procedure: '<g transform="rotate(-45 24 24)"><rect x="17" y="7" width="14" height="10" rx="2"/><path d="M24 17v20"/></g><path d="M14 41h20"/>',
+  cases: '<path d="M8 15h11l3 4h18v19a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/><circle cx="27" cy="26" r="5"/><path d="M30.5 29.5l4 4"/>',
+  misc: '<circle cx="24" cy="18" r="9"/><path d="M17.5 25.5L14.5 39l9.5-4.6L33.5 39l-3-13.5"/><path d="M24 14.5v4M24 21.2v.1"/>'
+};
+function em(id, cls){
+  return '<svg class="'+(cls||'')+'" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[id]||'')+'</svg>';
+}
+
+var SECTIONS = [
+  {id:'nafs',      t:'جرائم النفس',           d:'القتل بصوره، الشروع فيه، الضرب، والإيذاء.'},
+  {id:'mal',       t:'جرائم المال',            d:'السرقة، النصب، خيانة الأمانة، والإتلاف.'},
+  {id:'adab',      t:'جرائم العرض والآداب',    d:'الجرائم المتعلقة بالعرض والآداب العامة.'},
+  {id:'drugs',     t:'المخدرات',               d:'الاتجار، الحيازة، والتعاطي.'},
+  {id:'weapons',   t:'الأسلحة والذخائر',       d:'الحيازة، الإحراز، والاتجار.'},
+  {id:'forgery',   t:'التزوير والنقود',        d:'تزوير المحررات، تقليد النقود، والعملة.'},
+  {id:'public',    t:'جرائم الوظيفة العامة',   d:'الرشوة، الاختلاس، واستغلال النفوذ.'},
+  {id:'speech',    t:'السب والقذف والتهديد',   d:'السب، القذف، والتهديد.'},
+  {id:'misc',      t:'جرائم متفرقة',           d:'الخطف، البلطجة، الشيك بدون رصيد، البناء بدون ترخيص، وقواعد الشروع.'},
+  {id:'procedure', t:'الإجراءات الجنائية',     d:'بلاغ ← نيابة ← محكمة، والتصرف الصحيح في كل مرحلة.', wide:true},
+  {id:'cases',     t:'الاستعلام عن القضية',    d:'سجّل قضيتك وتابع جلساتها بتذكير قبل الموعد.', wide:true}
+];
+var SEC = {};
+SECTIONS.forEach(function(s){ SEC[s.id]=s; });
+var ARTICLE_SECTIONS = SECTIONS.filter(function(s){ return !s.wide; });
+
+/* ================= المصدر الرسمي ================= */
+var MOJ = {
+  url:'https://moj.gov.eg/services/courts/10050004',
+  label:'بوابة وزارة العدل — الاستعلام عن موقف دعوى',
+  note:'خدمة رسمية على بوابة وزارة العدل المصرية (تتحقق بتاريخ 10 ديسمبر 2026). الدخول عليها من متصفحك.'
+};
+
+/* ================= البيانات ================= */
+var DATA = {app:{}, articles:[]};
+var state = {route:''};
+
+var AR_SEC = {
+  'جرائم النفس':'nafs','جرائم المال':'mal','جرائم العرض والآداب':'adab','المخدرات':'drugs',
+  'الأسلحة والذخائر':'weapons','التزوير والنقود':'forgery','جرائم الوظيفة العامة':'public',
+  'السب والقذف والتهديد':'speech'
+};
+function pick(o, keys){
+  for (var i=0;i<keys.length;i++){ if (o && o[keys[i]]!=null && o[keys[i]]!=='') return o[keys[i]]; }
+  return '';
+}
+function normArticle(a, i){
+  var sec = pick(a,['section','sec','القسم','section_id']);
+  if (AR_SEC[sec]) sec = AR_SEC[sec];
+  var src = a.source || a['المصدر'] || a.ref || '';
+  var srcT = '', srcU = '', ver = pick(a,['verified','verified_at','date','تاريخ التحقق']);
+  if (typeof src === 'string'){ srcT = src; }
+  else if (src && typeof src === 'object'){ srcT = src.title||src.name||''; srcU = src.url||''; ver = ver||src.verified||''; }
+  return {
+    id: String(pick(a,['id','key']) || ('art-'+(i+1))),
+    section: sec,
+    name: pick(a,['name','title','الاسم','اسم الواقعة']),
+    article: String(pick(a,['article','article_no','number','رقم المادة','material']) || ''),
+    law: pick(a,['law','code','القانون']),
+    text: pick(a,['text','body','نص المادة','article_text']),
+    penalty: pick(a,['penalty','punishment','العقوبة']),
+    cls: pick(a,['cls','classification','class','type','التصنيف','kind']),
+    procedure: pick(a,['procedure','action','الإجراء','الإجراء الرسمي']),
+    notes: pick(a,['notes','note','ملاحظات']),
+    source: {title: srcT, url: srcU},
+    verified: String(ver||'')
+  };
+}
+function normalize(d){
+  var out = {app:{}, articles:[]};
+  if (!d) return out;
+  out.app = d.app || {};
+  var arr = d.articles || d.items || d.materials || (Array.isArray(d) ? d : []);
+  if (!Array.isArray(arr)) arr = [];
+  out.articles = arr.map(normArticle).filter(function(a){ return a.name || a.text; });
+  return out;
+}
+
+/* ================= أدوات ================= */
+var AR_DATE = new Intl.DateTimeFormat('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+function fmtDate(v){
+  if (!v) return '';
+  var p = String(v).slice(0,10).split('-');
+  if (p.length === 3){
+    var d = new Date(+p[0], +p[1]-1, +p[2]);
+    if (!isNaN(d)) return AR_DATE.format(d);
+  }
+  return String(v);
+}
+function clsBadge(c){
+  var v = String(c||'').trim();
+  if (!v) return '';
+  var k = /جناي/.test(v) ? 'jinaya' : (/جنح/.test(v) ? 'junha' : (/مخالف/.test(v) ? 'mukhalafa' : ''));
+  return '<span class="badge '+k+'">'+esc(v)+'</span>';
+}
+function toast(msg){
+  var t = $('toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+}
+function countFor(sec){
+  return DATA.articles.filter(function(a){ return a.section === sec; }).length;
+}
+function updatedLine(){
+  var u = DATA.app && DATA.app.updated;
+  return u ? 'آخر تحديث للمواد: ' + fmtDate(u) : 'المواد لسه بتتوثّق';
+}
+
+/* ================= القضايا ================= */
+var CS = 'mizan_cases_v1';
+function getCases(){
+  try { var a = JSON.parse(localStorage.getItem(CS) || '[]'); return Array.isArray(a) ? a : []; }
+  catch(e){ return []; }
+}
+function setCases(a){ try { localStorage.setItem(CS, JSON.stringify(a)); } catch(e){} }
+function midnight(){ var d = new Date(); d.setHours(0,0,0,0); return d.getTime(); }
+function daysTo(iso){
+  var p = String(iso||'').split('-');
+  if (p.length !== 3) return null;
+  var d = new Date(+p[0], +p[1]-1, +p[2]);
+  if (isNaN(d)) return null;
+  d.setHours(0,0,0,0);
+  return Math.round((d.getTime() - midnight()) / 86400000);
+}
+function cdLabel(n){
+  if (n === null) return {txt:'بدون تاريخ', cls:'past'};
+  if (n < 0)  return {txt:'فاتت', cls:'past'};
+  if (n === 0) return {txt:'النهاردة', cls:'today'};
+  if (n === 1) return {txt:'بكرة', cls:'today'};
+  if (n <= 7)  return {txt:'باقي ' + n + ' أيام', cls:'soon'};
+  return {txt:'باقي ' + n + ' يوم', cls:'ok'};
+}
+function upcoming(){
+  return getCases().filter(function(c){ var n = daysTo(c.date); return n !== null && n >= 0 && n <= 3; })
+    .sort(function(a,b){ return daysTo(a.date) - daysTo(b.date); });
+}
+function notifyTick(){
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    var day = new Date().toDateString();
+    var sent = {};
+    try { sent = JSON.parse(localStorage.getItem('mizan_notified') || '{}'); } catch(e){}
+    var changed = false;
+    getCases().forEach(function(c){
+      var n = daysTo(c.date);
+      if (n === null || n < 0 || n > 3) return;
+      var k = c.id + '|' + day;
+      if (sent[k]) return;
+      var when = n === 0 ? 'النهاردة' : (n === 1 ? 'بكرة' : 'بعد ' + n + ' أيام');
+      try {
+        new Notification('جلسة قضية رقم ' + c.no, {
+          body: 'الجلسة ' + when + (c.court ? ' — ' + c.court : ''),
+          icon: 'icon-192.png', tag: k
+        });
+        sent[k] = 1; changed = true;
+      } catch(e){}
+    });
+    if (changed) try { localStorage.setItem('mizan_notified', JSON.stringify(sent)); } catch(e){}
+  } catch(e){}
+}
+
+/* ================= العرض ================= */
+function heroHTML(){
+  return ''+
+  '<section class="hero">'+
+    '<div class="avatar-wrap"><div class="avatar"><img src="photo.jpg" alt="المستشار علي عبده ال عطاي" width="600" height="600"></div></div>'+
+    '<h1>المستشار علي عبده ال عطاي</h1>'+
+    '<p class="role">دليل الجنح والجنايات</p>'+
+    '<div class="orn"><i></i><span>◆</span><i></i></div>'+
+    '<p class="lead">نصوص المواد وعقوباتها والإجراء الرسمي لكل واقعة — من المصدر، بتاريخ التحقق، في مكان واحد.</p>'+
+  '</section>';
+}
+function noticeHTML(){
+  return '<div class="notice"><div>'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg>'+
+    '<span>ده <b style="color:var(--gold2)">دليل مرجعي</b> مش استشارة قانونية. النصوص منقولة بمصادرها، والقرار في أي واقعة يرجع لمحاميك.</span>'+
+  '</div></div>';
+}
+function homeHTML(){
+  var cards = ARTICLE_SECTIONS.map(function(s, i){
+    var n = countFor(s.id);
+    return '<a class="card reveal" data-d="'+(i*0.045)+'" href="#/s/'+s.id+'">'+
+      (n ? '<span class="cnt">'+n+' مادة</span>' : '')+
+      '<div class="emw">'+em(s.id)+'</div>'+
+      '<h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p></a>';
+  }).join('');
+  var wide = SECTIONS.filter(function(s){ return s.wide; }).map(function(s, i){
+    return '<a class="card wide reveal" data-d="'+(0.18+i*0.06)+'" href="#/s/'+s.id+'">'+
+      '<div class="emw">'+em(s.id)+'</div>'+
+      '<div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p></div>'+
+      '<span class="arw">‹</span></a>';
+  }).join('');
+  return heroHTML()+noticeHTML()+
+    '<div class="wrap">'+
+      '<div class="search"><input id="q" type="search" placeholder="دوّر على واقعة أو رقم مادة…" autocomplete="off" aria-label="بحث"></div>'+
+      '<div id="results"></div>'+
+      '<div class="sechead"><h2>الأقسام</h2><i></i><span style="font-size:10.5px;color:var(--dim)">'+esc(updatedLine())+'</span></div>'+
+      '<div class="grid" id="grid">'+cards+'</div>'+
+      '<div class="grid" style="margin-top:12px">'+wide+'</div>'+
+    '</div>';
+}
+function sectionHTML(id){
+  var s = SEC[id];
+  if (!s) return '<div class="wrap"><p class="empty">القسم مش موجود.</p></div>';
+  if (id === 'procedure') return procedureHTML();
+  if (id === 'cases') return casesHTML();
+
+  var items = DATA.articles.filter(function(a){ return a.section === id; });
+  var body;
+  if (items.length){
+    body = '<div class="list">' + items.map(function(a, i){
+      return '<a class="row reveal" data-d="'+(i*0.03)+'" href="#/a/'+encodeURIComponent(a.id)+'">'+
+        '<div class="nm">'+esc(a.name||'واقعة')+
+          (a.article ? '<span class="no">مادة '+esc(a.article)+(a.law?' — '+esc(a.law):'')+'</span>' : '')+
+        '</div>'+
+        (a.cls ? clsBadge(a.cls) : '')+
+        '<span class="arw">‹</span></a>';
+    }).join('') + '</div>';
+  } else {
+    body = '<div class="empty">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M5 4h11l4 4v12H5z"/><path d="M16 4v4h4"/><path d="M8 13h8M8 16.5h5"/></svg>'+
+      '<h4>المواد بتتوثّق</h4>'+
+      '<p>مواد القسم ده بتُراجع من مصادرها قبل النشر. أول ما تُرفع نسخة المواد المتحققة، هتظهر هنا بنصها وعقوبتها ومصدرها وتاريخ التحقق.</p>'+
+      '<p style="margin-top:10px"><a href="#/template" style="color:var(--gold)">شوف شكل عرض المادة ›</a></p>'+
+    '</div>';
+  }
+  return '<div class="wrap">'+
+    '<a class="back" href="#/">‹ الأقسام</a>'+
+    '<div class="band"><div class="emw">'+em(id)+'</div>'+
+      '<div><h1>'+esc(s.t)+'</h1><p>'+esc(s.d)+'</p>'+
+      '<div class="meta">'+(items.length ? items.length+' مادة موثّقة' : 'لسه مفيش مواد منشورة في القسم ده')+'</div></div>'+
+    '</div>'+ body +
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">دليل مرجعي مش استشارة قانونية. راجع محاميك قبل أي إجراء.</p>'+
+  '</div>';
+}
+function articleHTML(id){
+  var a = null;
+  for (var i=0;i<DATA.articles.length;i++){ if (DATA.articles[i].id === id){ a = DATA.articles[i]; break; } }
+  if (!a) return '<div class="wrap"><a class="back" href="#/">‹ الأقسام</a><div class="empty"><h4>المادة مش موجودة</h4><p>يمكن الرابط قديم أو المادة لسه ما اتنشرتش.</p></div></div>';
+  var s = SEC[a.section];
+  function field(k, v, mono){
+    if (!v) return '<div class="field"><div class="k">'+esc(k)+'</div><div class="v" style="color:var(--dim)">غير مذكور في الملف</div></div>';
+    return '<div class="field"><div class="k">'+esc(k)+'</div><div class="v'+(mono?' mono':'')+'">'+esc(v).replace(/\n/g,'<br>')+'</div></div>';
+  }
+  var srcLine = '';
+  if (a.source.title || a.source.url){
+    srcLine = '<div class="src"><b>المصدر:</b> '+
+      (a.source.url ? '<a href="'+esc(a.source.url)+'" target="_blank" rel="noopener">'+esc(a.source.title||a.source.url)+'</a>' : esc(a.source.title))+
+      (a.verified ? ' — <b>تاريخ التحقق:</b> '+esc(fmtDate(a.verified)) : '')+
+      '</div>';
+  } else if (a.verified){
+    srcLine = '<div class="src"><b>تاريخ التحقق:</b> '+esc(fmtDate(a.verified))+'</div>';
+  }
+  return '<div class="wrap">'+
+    '<a class="back" href="#/s/'+esc(a.section)+'">‹ '+(s?esc(s.t):'الأقسام')+'</a>'+
+    '<div class="art-head"><h1>'+esc(a.name||'واقعة')+'</h1>'+
+      '<div class="tags">'+
+        (a.article ? '<span class="tag">مادة '+esc(a.article)+'</span>' : '')+
+        (a.law ? '<span class="tag">'+esc(a.law)+'</span>' : '')+
+        (a.cls ? clsBadge(a.cls) : '')+
+      '</div>'+
+    '</div>'+
+    (a.text ? '<blockquote class="quote"><span class="lbl">نص المادة</span>'+esc(a.text).replace(/\n/g,'<br>')+'</blockquote>'
+            : '<div class="empty" style="margin-top:16px"><h4>النص لسه ما اتوثّقش</h4><p>المادة دي متسجلة من غير نص منقول من المصدر، فهي مش بتتعرض.</p></div>')+
+    field('العقوبة المنصوصة', a.penalty)+
+    field('الإجراء الرسمي', a.procedure)+
+    (a.notes ? field('ملاحظات', a.notes) : '')+
+    srcLine+
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">النص منقول من المصدر المذكور. ده دليل مرجعي مش استشارة قانونية، والتصرف في أي واقعة يرجع لمحاميك.</p>'+
+  '</div>';
+}
+function templateHTML(){
+  return '<div class="wrap">'+
+    '<a class="back" href="#/">‹ الأقسام</a>'+
+    '<div class="art-head"><h1>شكل عرض المادة</h1>'+
+      '<div class="tags"><span class="tag">معاينة القالب</span><span class="tag">بدون نص قانوني</span></div></div>'+
+    '<p style="font-size:12.5px;color:var(--mut);margin:10px 0 0;line-height:1.9">ده قالب الشكل بس. كل مادة بتنشر بنصها المنقول من المصدر، وعقوبتها، وإجرائها، ومصدرها وتاريخ التحقق.</p>'+
+    '<blockquote class="quote"><span class="lbl">نص المادة</span>«يظهر هنا نص المادة كما ورد في المصدر، منقولاً بدون تغيير.»</blockquote>'+
+    '<div class="field"><div class="k">العقوبة المنصوصة</div><div class="v">«العقوبة كما وردت في النص»</div></div>'+
+    '<div class="field"><div class="k">الإجراء الرسمي</div><div class="v">«الإجراء المرتبط بالواقعة»</div></div>'+
+    '<div class="src"><b>المصدر:</b> «اسم المصدر» — <b>تاريخ التحقق:</b> «التاريخ»</div>'+
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px">المواد بتظهر بنفس الشكل ده أول ما ملف المواد المتحققة يتحمّل.</p>'+
+  '</div>';
+}
+function procedureHTML(){
+  var s = SEC.procedure;
+  var stages = [
+    {t:'البلاغ', sub:'قسم الشرطة',
+     li:['بتقدّم البلاغ في أقرب قسم شرطة، أو في النيابة المختصة.',
+         'خد معاك البطاقة، وأي مستند أو دليل متاح (صور، محادثات، فواتير، شهود).',
+         'خد <b>رقم المحضر</b> واسم القسم وتاريخ التحرير، واحتفظ بصورة من أي ورقة تستلمها.',
+         'لو المصاب مش قادر يتحرك، البلاغ ممكن يتقدّم في المكان اللي حصلت فيه الواقعة.']},
+    {t:'النيابة العامة', sub:'التحقيق والتصرف',
+     li:['النيابة بتستلم المحضر وتبدأ التحقيق في الواقعة.',
+         'ممكن تطلب منك استكمال مستندات أو حضور تحقيقات — تابع المواعيد دي.',
+         'المتابعة بتكون برقم القضية في النيابة المختصة.',
+         'في الآخر النيابة بتقرر التصرف في القضية، والقرار بيتبلّغ لصاحب الشأن.']},
+    {t:'المحكمة', sub:'الجلسات والحكم',
+     li:['بعد الإحالة بتتحدد جلسة، وبتتبلّغ بتاريخها.',
+         'حضور المتهم أو محاميه في الجلسات المحددة.',
+         'تقدر تتابع الجلسة والرول من بوابة وزارة العدل.',
+         'الحكم وطرق الطعن فيه بيتوقفوا على نوع الجريمة والحكم — راجع محاميك.']}
+  ];
+  return '<div class="wrap">'+
+    '<a class="back" href="#/">‹ الأقسام</a>'+
+    '<div class="band"><div class="emw">'+em('procedure')+'</div>'+
+      '<div><h1>'+esc(s.t)+'</h1><p>'+esc(s.d)+'</p><div class="meta">وصف عام للمسار — مش استشارة قانونية</div></div></div>'+
+    '<div class="gennote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>'+
+      '<span><b>وصف عام — مش نص قانوني.</b> الخطوات دي للاسترشاد بس، ومواد الإجراءات الموثقة هتتضاف هنا بنصها ومصدرها أول ما توصل.</span></div>'+
+    '<div class="tl">'+stages.map(function(st){
+      return '<div class="tl-item reveal"><h4>'+st.t+'</h4><div class="sub">'+st.sub+'</div><ul>'+
+        st.li.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>';
+    }).join('')+'</div>'+
+    '<div class="notice" style="padding:0;margin-top:20px"><div>'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>'+
+      '<span>الخطوات دي وصف عام للإجراء المتعارف عليه، ومش بديل عن محامي في واقعة بعينها. تفاصيل كل مرحلة بتختلف حسب نوع الجريمة والظروف.</span>'+
+    '</div></div>'+
+  '</div>';
+}
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var WDAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function initDatePickers(){
+  var d = $('cDay'), m = $('cMonth'), y = $('cYear');
+  if (!d || !m || !y) return;
+  var i, h = '<option value="">يوم</option>';
+  for (i=1;i<=31;i++) h += '<option value="'+i+'">'+i+'</option>';
+  d.innerHTML = h;
+  h = '<option value="">شهر</option>';
+  for (i=0;i<12;i++) h += '<option value="'+(i+1)+'">'+MONTHS[i]+'</option>';
+  m.innerHTML = h;
+  var now = new Date().getFullYear();
+  h = '<option value="">سنة</option>';
+  for (i=now-1;i<=now+7;i++) h += '<option value="'+i+'">'+i+'</option>';
+  y.innerHTML = h;
+  function hint(){
+    var el = $('cDateHint'); if (!el) return;
+    var dd = +d.value, mm = +m.value, yy = +y.value;
+    if (!dd || !mm || !yy){ el.textContent = 'اختار اليوم والشهر والسنة'; el.className = 'datehint'; return; }
+    var dt = new Date(yy, mm-1, dd);
+    if (dt.getMonth() !== mm-1){ el.textContent = 'التاريخ ده مش موجود في الشهر ده'; el.className = 'datehint bad'; return; }
+    el.textContent = WDAYS[dt.getDay()] + ' ' + dd + ' ' + MONTHS[mm-1] + ' ' + yy;
+    el.className = 'datehint ok';
+  }
+  d.onchange = m.onchange = y.onchange = hint;
+  hint();
+}
+function casesHTML(){
+  var list = getCases().sort(function(a,b){
+    var x = daysTo(a.date), y = daysTo(b.date);
+    if (x === null) x = 99999; if (y === null) y = 99999;
+    return x - y;
+  });
+  var up = upcoming();
+  var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+
+  var reminder = '';
+  if (up.length){
+    reminder = '<div class="remind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16z"/><path d="M10 21h4"/></svg>'+
+      '<span>فيه <b>'+up.length+'</b> جلسة قريبة: '+up.map(function(c){
+        var n = daysTo(c.date);
+        return esc(c.no) + ' — ' + (n===0?'النهاردة':(n===1?'بكرة':'بعد '+n+' أيام'));
+      }).join(' · ')+'</span></div>';
+  }
+
+  var rows = list.length ? list.map(function(c){
+    var n = daysTo(c.date), cd = cdLabel(n);
+    return '<div class="case reveal">'+
+      '<div class="hd"><span class="no">'+esc(c.no)+'</span>'+
+        (c.type?'<span class="tag">'+esc(c.type)+'</span>':'')+
+        '<span class="cd '+cd.cls+'">'+cd.txt+'</span></div>'+
+      '<div class="ln">'+(c.court?'<b>المحكمة:</b> '+esc(c.court)+'<br>':'')+
+        (c.date?'<b>الجلسة القادمة:</b> '+esc(fmtDate(c.date)):'<b>الجلسة القادمة:</b> مش محددة')+'</div>'+
+      '<div class="acts"><button data-del="'+esc(c.id)+'">حذف</button>'+
+        '<a href="'+MOJ.url+'" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--dim);border:1px solid rgba(198,146,63,.14);border-radius:9px;padding:5px 10px">استعلام رسمي</a>'+
+      '</div></div>';
+  }).join('') : '<div class="empty" style="margin-top:14px">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+
+      '<h4>مفيش قضايا مسجلة</h4><p>سجّل رقم القضية والمحكمة وتاريخ الجلسة، والتطبيق يفضل فاكرها على الجهاز ويذكّرك قبل الموعد.</p></div>';
+
+  return '<div class="wrap">'+
+    '<a class="back" href="#/">‹ الأقسام</a>'+
+    '<div class="band"><div class="emw">'+em('cases')+'</div>'+
+      '<div><h1>الاستعلام عن القضية</h1><p>سجّل قضيتك وتابع جلستها الجاية، مع تذكير قبل الموعد.</p>'+
+      '<div class="meta">البيانات محفوظة على جهازك بس</div></div></div>'+
+    reminder+
+    '<form class="form" id="caseForm" autocomplete="off">'+
+      '<div class="grid2">'+
+        '<div class="fld"><label for="cNo">رقم القضية</label><input id="cNo" name="no" inputmode="numeric" placeholder="مثال: 1234 لسنة 2026" required></div>'+
+        '<div class="fld"><label for="cType">نوع القضية</label><select id="cType" name="type">'+
+          '<option>جناية</option><option>جنحة</option><option>مخالفة</option><option>مدني</option><option>أخرى</option></select></div>'+
+      '</div>'+
+      '<div class="fld"><label for="cCourt">المحكمة</label><input id="cCourt" name="court" placeholder="مثال: محكمة جنايات القاهرة"></div>'+
+      '<div class="fld"><label>تاريخ الجلسة القادمة</label>'+
+        '<div class="date3">'+
+          '<select id="cDay" aria-label="اليوم"></select>'+
+          '<select id="cMonth" aria-label="الشهر"></select>'+
+          '<select id="cYear" aria-label="السنة"></select>'+
+        '</div><div class="datehint" id="cDateHint">اختار اليوم والشهر والسنة</div></div>'+
+      '<button class="btn gold wide" type="submit">حفظ القضية</button>'+
+    '</form>'+
+    (perm === 'granted'
+      ? '<div class="notice" style="padding:0;margin-top:12px"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>التذكير بالإشعارات مفعّل. هيظهر إشعار قبل الجلسة بـ ٣ أيام، والتطبيق مفتوح.</span></div></div>'
+      : '<button class="btn wide" id="notifyBtn" style="margin-top:12px">🔔 فعّل التذكير بالإشعارات</button>'+
+        '<p style="font-size:11px;color:var(--dim);margin:8px 0 0;line-height:1.8">لو الإشعارات مش مسموحة، التذكير هيظهر جوه الصفحة دي وفي أول ما تفتح التطبيق.</p>')+
+    '<div class="sechead" style="margin-top:24px"><h2>قضاياي</h2><i></i><span style="font-size:10.5px;color:var(--dim)">'+list.length+' مسجلة</span></div>'+
+    rows+
+    '<div class="form" style="margin-top:18px">'+
+      '<div style="font-size:12.5px;color:var(--mut);line-height:1.9">الاستعلام الرسمي عن موقف الدعوى والجلسات من بوابة وزارة العدل.</div>'+
+      '<a class="btn wide gold" style="margin-top:10px" href="'+MOJ.url+'" target="_blank" rel="noopener">فتح خدمة الاستعلام الرسمية</a>'+
+      '<div style="font-size:10.5px;color:var(--dim);margin-top:8px;line-height:1.8">'+esc(MOJ.note)+'</div>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ================= التوجيه ================= */
+function render(){
+  var app = $('app');
+  var h = location.hash.replace(/^#/, '');
+  var parts = h.split('/').filter(Boolean);
+  var html;
+  if (!parts.length) html = homeHTML();
+  else if (parts[0] === 's') html = sectionHTML(parts[1] || '');
+  else if (parts[0] === 'a') html = articleHTML(decodeURIComponent(parts[1] || ''));
+  else if (parts[0] === 'template') html = templateHTML();
+  else html = homeHTML();
+
+  app.innerHTML = html;
+  app.classList.remove('enter');
+  void app.offsetWidth;
+  app.classList.add('enter');
+  revealAll();
+  bindView();
+  if (!state.route || state.route !== h) window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  state.route = h;
+}
+function revealAll(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)){
+    for (var i=0;i<els.length;i++) els[i].classList.add('in');
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        var el = e.target;
+        el.style.animationDelay = (parseFloat(el.getAttribute('data-d')||'0')) + 's';
+        el.classList.add('in');
+        io.unobserve(el);
+      }
+    });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.06});
+  for (var j=0;j<els.length;j++) io.observe(els[j]);
+}
+function bindView(){
+  var f = $('caseForm');
+  if (f) f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var no = ($('cNo').value||'').trim();
+    var dd = +($('cDay') ? $('cDay').value : 0), mm = +($('cMonth') ? $('cMonth').value : 0), yy = +($('cYear') ? $('cYear').value : 0);
+    if (!no || !dd || !mm || !yy){ toast('اكتب رقم القضية واختار تاريخ الجلسة'); return; }
+    var dt = new Date(yy, mm-1, dd);
+    if (dt.getMonth() !== mm-1){ toast('التاريخ ده مش موجود في الشهر ده'); return; }
+    var date = yy + '-' + (mm<10?'0':'') + mm + '-' + (dd<10?'0':'') + dd;
+    var arr = getCases();
+    arr.push({id:'c'+Date.now().toString(36), no:no, type:$('cType').value, court:($('cCourt').value||'').trim(), date:date, created:Date.now()});
+    setCases(arr);
+    notifyTick();
+    render();
+    toast('القضية اتحفظت');
+  });
+  initDatePickers();
+
+  var nb = $('notifyBtn');
+  if (nb) nb.addEventListener('click', function(){
+    if (!('Notification' in window)){ toast('المتصفح ده مش بيدعم الإشعارات'); return; }
+    Notification.requestPermission().then(function(p){
+      if (p === 'granted'){ toast('التذكير اتفعّل'); notifyTick(); render(); }
+      else toast('مفيش إذن إشعارات — التذكير هيظهر جوه الصفحة');
+    }).catch(function(){ toast('مش قادرين نطلب الإذن دلوقتي'); });
+  });
+  var qEl = $('q');
+  if (qEl) qEl.addEventListener('input', function(){
+    var v = this.value.trim();
+    var res = $('results'), grid = $('grid');
+    if (!res) return;
+    if (v.length < 2){ res.innerHTML = ''; if (grid) grid.style.display = ''; return; }
+    if (grid) grid.style.display = 'none';
+    var q = v.toLowerCase();
+    var hits = DATA.articles.filter(function(a){
+      return (a.name+' '+a.article+' '+(a.law||'')+' '+(a.text||'')).toLowerCase().indexOf(q) > -1;
+    }).slice(0, 40);
+    if (!hits.length){
+      res.innerHTML = '<div class="empty" style="margin-top:14px"><h4>مفيش نتايج</h4><p>جرّب كلمة تانية أو رقم مادة.</p></div>';
+      return;
+    }
+    res.innerHTML = '<div class="list" style="margin-top:14px">' + hits.map(function(a){
+      var sec = SEC[a.section];
+      return '<a class="row" href="#/a/'+encodeURIComponent(a.id)+'">'+
+        '<div class="nm">'+esc(a.name)+'<span class="no">مادة '+esc(a.article)+' — '+esc(sec?sec.t:'')+'</span></div>'+
+        clsBadge(a.cls)+'<span class="arw">‹</span></a>';
+    }).join('') + '</div>';
+  });
+
+  var dels = document.querySelectorAll('[data-del]');
+  for (var i=0;i<dels.length;i++) dels[i].addEventListener('click', function(){
+    var id = this.getAttribute('data-del');
+    if (!confirm('تحذف القضية دي من جهازك؟')) return;
+    setCases(getCases().filter(function(c){ return c.id !== id; }));
+    render();
+    toast('اتحذفت');
+  });
+}
+
+/* ================= السماع ================= */
+var speaking = false;
+function speakStop(){
+  speaking = false;
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
+  var b = $('listenBtn');
+  if (b){ b.classList.remove('on'); b.textContent = '🔊 اسمع'; b.setAttribute('aria-pressed','false'); }
+}
+function speakPage(){
+  if (speaking){ speakStop(); return; }
+  if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance){
+    toast('المتصفح ده مش بيدعم النطق. جرّب كروم أو سفاري.'); return;
+  }
+  var txt = ($('app') ? $('app').innerText : '').replace(/\s+/g,' ').trim();
+  if (!txt){ toast('مفيش كلام يتقرأ هنا.'); return; }
+  if (txt.length > 3500) txt = txt.slice(0,3500);
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'ar-EG'; u.rate = 0.95; u.pitch = 1;
+  try {
+    var vs = window.speechSynthesis.getVoices() || [];
+    for (var i=0;i<vs.length;i++){
+      if ((vs[i].lang||'').toLowerCase().indexOf('ar') === 0){ u.voice = vs[i]; break; }
+    }
+  } catch(e){}
+  u.onend = speakStop; u.onerror = speakStop;
+  speaking = true;
+  var b = $('listenBtn');
+  if (b){ b.classList.add('on'); b.textContent = '⏹ وقّف'; b.setAttribute('aria-pressed','true'); }
+  try { window.speechSynthesis.speak(u); } catch(e){ speakStop(); toast('النطق مش متاح على الجهاز ده.'); }
+}
+
+/* ================= التثبيت ================= */
+(function(){
+  var wrap = $('installWrap'), pill = $('installBtn'), closeX = $('installX');
+  var deferred = null, KEY = 'mizan_install_dismissed', dismissed = false;
+  try { dismissed = localStorage.getItem(KEY) === '1'; } catch(e){}
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true;
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function show(){ if (wrap && !standalone && !dismissed){ wrap.hidden = false; document.body.classList.add('has-pill'); } }
+  function hide(){ if (wrap) wrap.hidden = true; document.body.classList.remove('has-pill'); }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; show(); });
+  window.addEventListener('appinstalled', function(){
+    deferred = null; dismissed = true;
+    try { localStorage.setItem(KEY,'1'); } catch(e){}
+    hide();
+  });
+  if (closeX) closeX.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    dismissed = true;
+    try { localStorage.setItem(KEY,'1'); } catch(err){}
+    hide();
+  });
+  if (isIOS && !standalone) show();
+  if (pill) pill.addEventListener('click', function(){
+    if (deferred){ deferred.prompt(); deferred = null; hide(); }
+    else toast(isIOS ? 'من سفاري: زرار المشاركة ← إضافة إلى الشاشة الرئيسية' : 'من قائمة المتصفح: تثبيت التطبيق');
+  });
+})();
+
+/* ================= التشغيل ================= */
+$('listenBtn').addEventListener('click', speakPage);
+window.addEventListener('hashchange', render);
+
+fetch('data.json', {cache:'no-store'})
+  .then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); })
+  .then(function(d){ DATA = normalize(d); render(); })
+  .catch(function(){ render(); });
+
+render();
+
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+notifyTick();
+setInterval(notifyTick, 1800000);
+
+})();
+</script>
+</body>
+</html>
