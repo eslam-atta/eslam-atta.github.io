@@ -482,6 +482,7 @@ body.inner .ded-hero{display:none}
   <button class="install-x" id="installX" aria-label="إغلاق">✕</button>
 </div>
 
+<script src="catalog.js"></script>
 <script>
 (function(){
   'use strict';
@@ -1013,8 +1014,12 @@ body.inner .ded-hero{display:none}
   }
 
   function renderSection(id){
+    var sub = '';
+    var sl = id.indexOf('/');
+    if (sl > 0){ sub = id.slice(sl + 1); id = id.slice(0, sl); }
     var s = findSection(id);
     if (!s) { location.hash = '#/'; return; }
+    if (window.ErfniCatalog && (id === 'appliances' || id === 'phones')) return window.ErfniCatalog.render(s, sub);
     if (id === 'currency') return renderCurrency(s);
     if (id === 'cars') return renderCars(s);
     if (id === 'transport') return renderTrains(s);
@@ -1358,6 +1363,7 @@ body.inner .ded-hero{display:none}
     var b = $('listenBtn'); if (b){ b.classList.add('on'); b.textContent = '⏹ وقّف'; b.setAttribute('aria-pressed','true'); }
     try { window.speechSynthesis.speak(u); } catch(e){ speakStop(); toast('النطق مش متاح على الجهاز ده.'); }
   }
+  window.__erfni = {esc: esc, fmtNum: fmtNum, fmtDate: fmtDate, toast: toast, closeSheet: closeSheet, NA: NA};
   window.addEventListener('hashchange', function(){ route(); });
   if ($('listenBtn')) $('listenBtn').addEventListener('click', speakPage);
   $('sheetBg').addEventListener('click', closeSheet);
