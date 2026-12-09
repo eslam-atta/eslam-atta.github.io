@@ -475,14 +475,13 @@ body.inner .ded-hero{display:none}
   <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 </div>
 
-<button class="listen" id="listenBtn" aria-pressed="false" title="اسمع الصفحة بصوت عالي">🔊 اسمع</button>
 
 <div class="install-wrap" id="installWrap" hidden>
   <button class="install-pill" id="installBtn"><span class="ip-ico">⬇</span><span>ثبّت التطبيق على شاشتك</span></button>
   <button class="install-x" id="installX" aria-label="إغلاق">✕</button>
 </div>
 
-<script src="catalog.js?v=20261210b"></script>
+<script src="catalog.js?v=20261210c"></script>
 <script>
 (function(){
   'use strict';
@@ -750,6 +749,8 @@ body.inner .ded-hero{display:none}
 
   /* ---------- السيارات: كتالوج بفلتر وبحث ---------- */
   var CARS = null, CARS_STATE = {q: '', brand: '', sort: 'brand', pricedOnly: false, shown: 40};
+  var CAR_AR = {"Alfa Romeo": "ألفا روميو", "Arcfox": "أركفوكس", "Audi": "أودي", "Avatr": "أفاتر", "BAIC": "بايك", "BAW": "باو", "BMW": "بي إم دبليو", "BYD": "بي واي دي", "Cadillac": "كاديلاك", "Changan": "شانجان", "Chery": "شيري", "Chevrolet": "شيفروليه", "Citroen": "ستروين", "Cupra": "كوبرا", "DFSK": "دي إف إس كي", "DS": "دي إس", "Deepal": "ديبال", "Dongfeng": "دونغ فينج", "Dongfeng Aeolus": "دونغ فينج إيولوس", "EXEED": "إكسيد", "Fiat": "فيات", "Forthing": "فورثينج", "GAC": "جي إيه سي", "Geely": "جيلي", "Genesis": "جينيسيس", "Haval": "هافال", "Hongqi": "هونغتشي", "Hyundai": "هيونداي", "IM Motors": "آي إم موتورز", "JAC": "جاك", "JMC": "جي إم سي", "Jaecoo": "جايكو", "Jeep": "جيب", "Jetour": "جيتور", "KGM": "كيه جي إم", "Kaiyi": "كايي", "Kia": "كيا", "Lexus": "لكزس", "Li Auto": "لي أوتو", "M-Hero": "إم هيرو", "MG": "إم جي", "MINI": "ميني", "Mazda": "مازدا", "Mercedes": "مرسيدس", "Mitsubishi": "ميتسوبيشي", "Nissan": "نيسان", "Opel": "أوبل", "Peugeot": "بيجو", "Porsche": "بورش", "Proton": "بروتون", "ROX": "روكس", "Range Rover": "رينج روفر", "Rehigh": "ريهيج", "Rely": "ريلي", "Renault": "رينو", "Riddara": "ريدارا", "SEAT": "سيات", "Sandstorm": "ساندستورم", "Shineray": "شاينراي", "Skoda": "سكودا", "Smart": "سمارت", "Soueast": "سوإيست", "Suzuki": "سوزوكي", "Toyota": "تويوتا", "Volkswagen": "فولكس فاجن", "Volvo": "فولفو", "Voyah": "فوياه", "Xpeng": "إكس بينج", "Zeekr": "زيكر", "iCAUR": "آي كور"};
+  function carAr(b){ return CAR_AR[b] || b; }
   function renderCars(s){
     var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
       '<div class="pt"><h2>' + esc(s.title) + '</h2><div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
@@ -782,7 +783,7 @@ body.inner .ded-hero{display:none}
   function fillBrands(){
     var sel = $('carBrand'); if (!sel || !CARS) return;
     var seen = {}, out = '<option value="">كل الماركات</option>';
-    CARS.cars.forEach(function(c){ if (!seen[c.b]) { seen[c.b] = 1; out += '<option value="' + esc(c.b) + '">' + esc(c.b) + '</option>'; } });
+    CARS.cars.forEach(function(c){ if (!seen[c.b]) { seen[c.b] = 1; out += '<option value="' + esc(c.b) + '">' + esc(carAr(c.b)) + ' — ' + esc(c.b) + '</option>'; } });
     sel.innerHTML = out;
   }
   function carRows(){
@@ -809,7 +810,7 @@ body.inner .ded-hero{display:none}
     var show = CARS_STATE.shown, html = '', lastBrand = '', lastModel = '';
     for (var i = 0; i < rows.length && i < show; i++){
       var c = rows[i];
-      if (c.b !== lastBrand){ html += '<div class="cbrand">' + esc(c.b) + '</div>'; lastBrand = c.b; lastModel = ''; }
+      if (c.b !== lastBrand){ html += '<div class="cbrand">' + esc(carAr(c.b)) + ' <small>' + esc(c.b) + '</small></div>'; lastBrand = c.b; lastModel = ''; }
       if (c.m !== lastModel){ html += '<div class="cmodel">' + esc(c.m) + '</div>'; lastModel = c.m; }
       html += '<button class="citem" data-car="' + i + '">' +
         '<span class="ct">' + esc(c.y) + ' · ' + esc(c.t || 'الفئة الأساسية') + '</span>' +
@@ -823,14 +824,14 @@ body.inner .ded-hero{display:none}
     more.textContent = 'اعرض المزيد (' + Math.min(40, rows.length - show) + ' كمان)';
   }
   function openCar(c){
-    var h = '<div class="grab"></div><h3>' + esc(c.b + ' ' + c.m) + '</h3>' +
+    var h = '<div class="grab"></div><h3>' + esc(carAr(c.b) + ' ' + c.m) + '</h3>' +
       '<div class="ssub">' + esc(c.y) + ' · ' + esc(c.t || 'الفئة الأساسية') + '</div>';
     h += '<div class="blk"><div class="bh">السعر</div><div class="pgrid"><div class="pcell"><div class="pk">السعر المنشور رسميًا</div>' +
       (c.p == null ? '<div class="pval na">السعر غير منشور رسميًا</div>' : '<div class="pval">' + fmtNum(c.p) + ' ج.م</div>') +
       '</div></div></div>';
     var rows = '';
     function row(k,v){ rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' + (v ? esc(v) : NA) + '</span></div>'; }
-    row('الماركة', c.b); row('الموديل', c.m); row('السنة', c.y); row('الفئة', c.t);
+    row('الماركة', carAr(c.b) + ' — ' + c.b); row('الموديل', c.m); row('السنة', c.y); row('الفئة', c.t);
     row('تاريخ التحقق', fmtDate(CARS.verified));
     h += '<div class="blk"><div class="bh">بيانات الفئة</div>' + rows + '</div>';
     if (c.p == null) h += '<div class="noprice">الفئة دي سعرها مش منشور رسميًا على المصدر. مفيش رقم متحقق منه، ومش هنكتب صفر ولا تخمين.</div>';
@@ -1379,7 +1380,7 @@ body.inner .ded-hero{display:none}
   }
   window.__erfni = {esc: esc, fmtNum: fmtNum, fmtDate: fmtDate, toast: toast, closeSheet: closeSheet, NA: NA};
   window.addEventListener('hashchange', function(){ route(); });
-  if ($('listenBtn')) $('listenBtn').addEventListener('click', speakPage);
+  /* زرار «اسمع» اتشال لحد ما يشتغل بملفات MP3 حقيقية */
   $('sheetBg').addEventListener('click', closeSheet);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
   $('refreshBtn').addEventListener('click', refresh);
