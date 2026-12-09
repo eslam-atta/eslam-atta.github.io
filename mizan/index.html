@@ -409,9 +409,9 @@ button{font-family:inherit;cursor:pointer}
 .hpframe{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(201,154,74,.45);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 6px rgba(201,154,74,.06)}
 .hpframe:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,9,7,.55));pointer-events:none}
 .hpframe img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 22%}
-.bandph{width:64px;height:80px;border-radius:10px;object-fit:cover;object-position:50% 22%;border:1px solid rgba(201,154,74,.4);flex:0 0 auto;margin-inline-start:auto;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.bandph{width:78px;height:98px;border-radius:14px;object-fit:cover;object-position:50% 18%;border:1.5px solid rgba(201,154,74,.55);flex:0 0 auto;margin-inline-start:auto;box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 4px rgba(201,154,74,.07)}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
-@media(max-width:520px){.bandph{width:52px;height:64px}}
+@media(max-width:520px){.bandph{width:64px;height:80px}}
 .listenbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(196,148,74,.12),rgba(196,148,74,.04));border:1px solid rgba(196,148,74,.28);border-radius:14px;padding:12px 14px;margin:14px 0 6px}
 .listenbtn{background:linear-gradient(135deg,#c4944a,#a97b34);color:#12100c;border:0;border-radius:11px;padding:12px 20px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(196,148,74,.22)}
 .listenbtn.on{background:#2b2620;color:#e9c98a;border:1px solid rgba(196,148,74,.5)}
@@ -1424,7 +1424,7 @@ function mountListen(parts){
   var band = wrap.querySelector('.band');
   if (band && !band.querySelector('.bandph')){
     var im = document.createElement('img');
-    im.src = 'hero.jpg?v=4'; im.className = 'bandph'; im.alt = 'المستشار علي عبدة ال عطاي';
+    im.src = 'photo.jpg?v=3'; im.className = 'bandph'; im.alt = 'المستشار علي عبدة ال عطاي';
     band.appendChild(im);
   }
   MizanListen.mount(wrap, sectionQueue(id), id);
