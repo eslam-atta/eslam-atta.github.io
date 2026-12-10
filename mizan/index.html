@@ -665,6 +665,7 @@ function normArticle(a, i){
   return {
     id: String(pick(a,['id','key']) || ('art-'+(i+1))),
     section: sec,
+    group: String(pick(a,['group','grp','المجموعة']) || ''),
     name: pick(a,['name','title','الاسم','اسم الواقعة']),
     article: String(pick(a,['article','article_no','number','رقم المادة','material']) || ''),
     law: pick(a,['law','code','القانون']),
