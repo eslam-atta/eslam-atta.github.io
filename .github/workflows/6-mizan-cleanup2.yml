@@ -1,0 +1,33 @@
+name: Mizan promote and prune
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Promote staged files, prune stale audio
+        run: |
+          python3 - <<'PY'
+          import os, re, glob
+          base = 'mizan'
+          for src, dst in [(base+'/index-new.html', base+'/index.html'),
+                           (base+'/index-new.json', base+'/audio/index.json')]:
+              if os.path.exists(src):
+                  os.replace(src, dst); print('promoted', src, '->', dst)
+          keep = re.compile(r'^(penal|proc|sp)-[0-9a-z\-]+\.mp3$')
+          for f in glob.glob(base+'/audio/merged/*.mp3'):
+              if not keep.match(os.path.basename(f)):
+                  os.remove(f); print('pruned', f)
+          for f in glob.glob(base+'/**/*', recursive=True):
+              if os.path.isfile(f) and re.match(r'^\d+-', os.path.basename(f)):
+                  os.remove(f); print('removed numbered', f)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mizan
+          if git diff --staged --quiet; then echo "nothing to do"; else git commit -m "Mizan: promote staged files and prune stale audio"; git push; fi
