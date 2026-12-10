@@ -1,5 +1,5 @@
 /* الشامل في الأعطال - خدمة العمل بدون إنترنت */
-var CACHE = 'shamel-v1';
+var CACHE = 'shamel-v2';
 var ASSETS = [
   './',
   'index.html',
