@@ -487,6 +487,7 @@ body.inner .ded-hero{display:none}
     <div>آخر تحديث للبيانات: <b id="upd2">—</b></div>
     <div>البيانات كلها في ملف واحد بيتحدّث لوحده — من غير ما نلمس التطبيق.</div>
     <div>عرفني — دليل مبني على مصادر منشورة، مش بديل عن السؤال في المحل أو الجهة.</div>
+    <div id="visits" hidden></div>
   </div>
 </footer>
 
@@ -501,7 +502,7 @@ body.inner .ded-hero{display:none}
   <button class="install-x" id="installX" aria-label="إغلاق">✕</button>
 </div>
 
-<script src="catalog.js?v=20261210e"></script>
+<script src="catalog.js?v=20261210f"></script>
 <script>
 (function(){
   'use strict';
@@ -1696,5 +1697,31 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
 })();
 </script>
 
+
+<script id="visitCounter">
+(function(){
+  var NS='erfni', KEY='visitors', BASE='https://abacus.jasoncameron.dev';
+  var el=document.getElementById('visits');
+  if(!el) return;
+  function show(n){
+    if(!n && n!==0) return;
+    el.innerHTML='<span aria-hidden="true">👁</span> زائر التطبيق: <b dir="ltr">'+Number(n).toLocaleString('en-US')+'</b>';
+    el.hidden=false;
+  }
+  var seen=false;
+  try{ seen = sessionStorage.getItem('erfni_v') === '1'; }catch(e){}
+  var url = BASE + (seen ? '/get/' : '/hit/') + NS + '/' + KEY;
+  var ctl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 6000);
+  fetch(url, {cache:'no-store', signal: ctl ? ctl.signal : undefined})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){
+      clearTimeout(timer);
+      show(j && (j.value != null ? j.value : j.count));
+      if(!seen){ try{ sessionStorage.setItem('erfni_v','1'); }catch(e){} }
+    })
+    .catch(function(){ clearTimeout(timer); el.hidden=true; });
+})();
+</script>
 </body>
 </html>
