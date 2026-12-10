@@ -1,0 +1,34 @@
+name: mizan-force
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  force:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Force replace prefixed uploads
+        run: |
+          set -e
+          cd mizan
+          for f in *; do
+            case "$f" in
+              [0-9]*-*)
+                tgt="${f#*-}"
+                git mv -f "$f" "$tgt"
+                echo "forced $f -> $tgt"
+                ;;
+            esac
+          done
+          ls -l directory.js sw.js index.html courts.json
+      - name: Commit
+        run: |
+          git config user.name "mizan-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A mizan
+          git commit -m "mizan: force replace directory.js and sw.js with new versions" || echo "nothing to commit"
+          git push
