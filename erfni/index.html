@@ -1651,7 +1651,7 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
 .stat{background:#fffdf8;border:1px solid #ecdfc9;border-radius:14px;padding:12px 8px;text-align:center;box-shadow:0 6px 16px rgba(120,90,40,.06)}
 .stat b{display:block;font-size:17px;color:#8a5620;font-variant-numeric:tabular-nums}
 .stat small{display:block;font-size:11px;color:#8a7358;margin-top:2px}
-@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.stat.opstat{grid-column:1/-1}}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.stat.opstat{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 8px}.stat.opstat .stic{margin:0}.stat.opstat small{margin-top:0}}
 @media(prefers-reduced-motion:reduce){
  #splash .logo i,#splash .logo b,#splash .nm,#splash .rl{animation:none!important;opacity:1;transform:none}
  .scard,.dh-card{opacity:1;transform:none;transition:none}
