@@ -1306,6 +1306,39 @@ const FAULTS_LIGHT = [
   dont: ['متفتحش اللوحة لو في ريحة أو دخان', 'متصبّش مية على حريقة كهربا', 'مترجعش الكهربا قبل الفحص'],
   call: 'ريحة شياط أو دخان = أقرب كهربائي، والنهاردة. مش حالة تنتظر.',
   read: 'ريحة شياط في البيت. لو الريحة قوية أو في دخان، اقفل المفتاح الرئيسي من برّه وابعد عن اللوحة. اسحب فيش الأجهزة الكبيرة وبص على أي جهاز فيه اسمرار. لو في اسمرار على باب اللوحة أو صوت طقطقة جواها، ممنوع تفتحها، ده كهربائي حالًا. ومتشغّلش الكهربا تاني قبل الفحص. ولو في حريقة، استخدم طفاية بودرة أو ثاني أكسيد الكربون، والمية ممنوعة على الكهربا.'
+},
+{
+  id: 'room-lights-dead', cat: 'light', icon: 'room', scene: 'switch',
+  title: 'إنارة أوضة كاملة مش شغالة',
+  desc: 'كل لمبات الأوضة مطفية والمفتاح مرفوع',
+  signs: ['لمبة أوضة كاملة مش بتنور', 'المفتاح بيرجع مكانه عادي', 'باقي أوض البيت نورها شغال', 'ساعات بتنور وتطفي لوحدها'],
+  causes: ['قاطع الإنارة فصل', 'مفتاح تعبان أو توصيلة محلولة في علبة المفتاح', 'سلك مفصول في علبة التوزيع', 'ماس في دايرة الإنارة'],
+  steps: [
+    { t: 'جرّب لمبة متأكد إنها شغالة', d: 'خد لمبة من أوضة تانية بتنور، وحطها مكانها. لو نورت، المشكلة كانت في اللمبة القديمة بس.', f: 'lamp' },
+    { t: 'بص على المفتاح', d: 'المفتاح بيلعب ومش بيثبت؟ بيسخن؟ بيعمل طقطقة؟ لو أي حاجة من دول، سيب المفتاح ومتستخدمهوش.', f: 'switch' },
+    { t: 'دوّر على قاطع الإنارة', d: 'من برّه اللوحة بس: القاطع المكتوب عليه إنارة أو اسم الأوضة. لو نازل، ارفعه ON مرة واحدة.', f: 'mcb' },
+    { t: 'لو فصل تاني على طول', d: 'في ماس في دايرة الإنارة. متكررش الرفع، وده شغل كهربائي.', f: 'mcb' },
+    { t: 'لو القاطع ثابت والنور لسه مطفى', d: 'المشكلة في المفتاح أو في سلك السقف. متطلعش تعمل حاجة في السقف، نادي كهربائي.', f: 'lamp' }
+  ],
+  dont: ['متفتحش علبة المفتاح ولا تلمس الأسلاك جواها', 'متشتغلش على سلّم تحت سلك نور مش متأكد إنه مفصول من القاطع', 'متحاولش تجبر القاطع يفضل مرفوع'],
+  call: 'لو القاطع بيرجع يفصل، أو المفتاح بيسخن أو بيعمل طقطقة، أو شميت ريحة شياط.',
+  read: 'إنارة أوضة كاملة مش شغالة. جرّب لمبة متأكد إنها شغالة الأول. بعد كده بص على المفتاح: لو بيسخن أو بيعمل طقطقة سيبه ومتستخدمهوش. دوّر على قاطع الإنارة في اللوحة من برّه بس، ولو نازل ارفعه مرة واحدة. لو فصل تاني على طول، في ماس وده شغل كهربائي. ولو القاطع ثابت والنور لسه مطفى، المشكلة في المفتاح أو سلك السقف، ونادي كهربائي.'
+},
+{
+  id: 'lamp-glow-off', cat: 'light', icon: 'lamp', scene: 'lamp',
+  title: 'اللمبة فيها نور خفيف بعد ما تقفل',
+  desc: 'المفتاح مقفول واللمبة لسه فيها وميض أو نور باهت',
+  signs: ['نور خفيف فاضل في اللمبة بعد القفل', 'بيفضل كده بالساعات', 'بيحصل أكتر مع لمبات الليد', 'ساعات لسعة خفيفة لما تلمس الغطا'],
+  causes: ['المفتاح قاطع النيوترال بدل الفاز', 'توصيل غلط في علبة المفتاح أو البريزة', 'لمبة ليد حساسة لأي جهد فاضل', 'أرضي مش موصول صح'],
+  steps: [
+    { t: 'اتأكد إنه مش وميض عادي', d: 'بعض لمبات الليد بتعمل ومضة صغيرة وتقف. لو النور فاضل ثابت بالساعات، دي مش لمبة، دي توصيل.', f: 'lamp' },
+    { t: 'اقفل القاطع الرئيسي وشوف', d: 'لو النور طفي خالص مع القاطع، يبقى المفتاح قاطع النيوترال بدل الفاز، وده توصيل غلط محتاج كهربائي.', f: 'main' },
+    { t: 'لو لسه فيه نور بعد القاطع', d: 'ده جهد جاي من دايرة تانية. متلمسش اللمبة ولا الغطا، ونادي كهربائي فورًا.', f: 'lamp' },
+    { t: 'أي لسعة = توقف', d: 'لو حسيت بلسعة خفيفة وانت بتلمس الغطا، ابعد ومتلمسش تاني. ده تسريب.', f: 'switch' }
+  ],
+  dont: ['متلمسش اللمبة أو الغطا وانت حاسس بلسعة', 'متغيّرش المفتاح بنفسك', 'متفترضش إن القاطع المفتوح معناه إن السلك مفصول'],
+  call: 'أي لسعة، أو نور فاضل بعد قفل القاطع الرئيسي، أو سخونة في المفتاح.',
+  read: 'اللمبة فيها نور خفيف بعد ما تقفل. الأول اتأكد إنه مش وميض عادي من لمبة ليد. لو النور فاضل ثابت بالساعات، اقفل القاطع الرئيسي وشوف: لو النور طفي خالص، يبقى المفتاح قاطع النيوترال بدل الفاز، وده توصيل غلط محتاج كهربائي. ولو لسه فيه نور بعد القاطع، ده جهد جاي من دايرة تانية، ابعد ونادي كهربائي فورًا. وأي لسعة خفيفة لما تلمس الغطا معناها تسريب.'
 }
 ];
 
@@ -1396,6 +1429,41 @@ const FAULTS_APP = [
   dont: ['متفتحش جسم السخان ولا تفك العنصر', 'متشغّلش السخان من غير مية', 'متلمسش السخان والصنابير وإيدك مبلولة'],
   call: 'أي تسريب مية، أو فصل قاطع التسريب مع السخان، أو صوت غليان = فني.',
   read: 'السخان. اقفل المفتاح المخصص للسخان قبل أي حاجة. لو بيفصل الكهربا، متشغّلوش تاني، ده تسريب في العنصر أو في التوصيل. بص على الوصلات: مية بتسيل أو اسمرار أو صدأ معناها توقف. والعنصر والتوصيل الداخلي شغل فني، متفتحش جسم السخان خالص.'
+},
+{
+  id: 'ac', cat: 'app', icon: 'ac', scene: 'ac',
+  title: 'التكييف',
+  desc: 'مش ببرّد · مية بتنقط · ريحة أو صوت',
+  signs: ['الهوا طالع عادي بس مش بارد', 'مية بتنقط من الوحدة الداخلية', 'صوت وشوشة أو طقطقة', 'ريحة عفن أو ريحة شياط'],
+  causes: ['فلتر الوحدة الداخلية مليان تراب', 'خرطوم الصرف مسدود أو مقلوب', 'غاز التبريد ناقص', 'شبكة الوحدة الخارجية مسدودة', 'الريموت على وضع غير التبريد'],
+  steps: [
+    { t: 'افصل التكييف الأول', d: 'من الفيشة أو من القاطع قبل أي حاجة.', f: 'plug' },
+    { t: 'اغسل الفلتر', d: 'افتح الغطا الأمامي، طلّع الفلتر، اغسله بمية وبودرة خفيفة، وسيبه ينشف تمامًا قبل ما ترجعه.', f: 'filter' },
+    { t: 'شوف الريموت', d: 'اتأكد إنه على وضع التبريد مش التهوية، والحرارة بين ٢٤ و٢٥.', f: 'thermo' },
+    { t: 'نضّف الوحدة الخارجية', d: 'شيل التراب والورق من قدام الشبكة، وسيب مسافة حوالينها علشان الهوا يعدي.', f: 'coils' },
+    { t: 'لو بتنقط مية جوه', d: 'خرطوم الصرف مسدود أو مايل ناحية الغلط. عدّله أو نضّفه، ولو مستمر نادي فني.', f: 'hose' },
+    { t: 'لو لسه مش ببرّد', d: 'غاز أو ضاغط أو بورد. ده فني تكييفات، متفتحش الوحدة.', f: 'ac' }
+  ],
+  dont: ['متفتحش الوحدة الداخلية ولا تلمس البورد أو الأسلاك', 'متشتغلش على الوحدة الخارجية وهي شغالة', 'متزوّدش غاز بنفسك ولا تفتح صمامات'],
+  call: 'ريحة شياط أو شرر، أو الضاغط بيفصل ويرجع، أو تسريب مية مستمر جوه الأوضة.',
+  read: 'التكييف. افصل التكييف من الفيشة أو القاطع الأول. اغسل فلتر الوحدة الداخلية بمية وبودرة خفيفة وسيبه ينشف. اتأكد إن الريموت على وضع التبريد مش التهوية، والحرارة بين أربعة وعشرين وخمسة وعشرين. نضّف الشبكة اللي قدام الوحدة الخارجية وسيب مسافة حوالينها. لو بتنقط مية جوه الأوضة، خرطوم الصرف مسدود أو مايل ناحية الغلط. ولو لسه مش ببرّد، ده غاز أو ضاغط أو بورد، وده فني تكييفات. متفتحش الوحدة.'
+},
+{
+  id: 'micro', cat: 'app', icon: 'micro', scene: 'cooker',
+  title: 'الميكروويف',
+  desc: 'مش بيسخّن · شرر جوه · صوت طقطقة',
+  signs: ['الأكل بيلف ومش بيسخن', 'شرر أو نور جوه وقت التشغيل', 'صوت طقطقة أو أزيز عالي', 'ريحة شياط أو بلاستيك محروق'],
+  causes: ['الباب مش مقفول كويس أو سوفت الباب تعبان', 'معدن جوه: فويل أو طبق بحواف معدنية', 'الماجنيترون تعبان', 'مكثف أو دايود', 'تسريب من الباب'],
+  steps: [
+    { t: 'افصل الفيشة فورًا لو في شرر', d: 'أي شرر أو ريحة شياط: افصل ومتستخدمهوش تاني.', f: 'plug' },
+    { t: 'شيل أي معدن', d: 'فويل، رقايق معدنية، أو طبق فيه حواف معدن، كل ده بيعمل شرر جوه.', f: 'cooker' },
+    { t: 'اتأكد من الباب', d: 'الباب لازم يقفل كويس ويقطّع التشغيل لما يتفتح. لو مش بيقفل، متشغلوش خالص.', f: 'door' },
+    { t: 'لو بيسخّن ضعيف', d: 'غالبًا الماجنيترون أو المكثف. ده فني أجهزة.', f: 'cooker' },
+    { t: 'متفتحش جسم الميكروويف', d: 'جواه مكثف عالي الجهد بيفضل مشحون حتى بعد فصل الفيشة.', f: 'bolt' }
+  ],
+  dont: ['متفتحش جسم الميكروويف أبدًا', 'متشغّلوش وهو فاضي ولا بباب مفتوح', 'متستخدمش أواني معدن ولا فويل'],
+  call: 'أي شرر جوه، أو ريحة شياط، أو إذا استمر مش بيسخّن بعد التأكد من الباب.',
+  read: 'الميكروويف. لو شفت شرر جوه أو شميت ريحة شياط، افصل الفيشة فورًا ومتستخدمهوش تاني. شيل أي معدن: فويل أو رقايق أو طبق بحواف معدن. اتأكد إن الباب بيقفل كويس وبيقطّع التشغيل لما يتفتح. لو بيسخّن ضعيف، غالبًا الماجنيترون أو المكثف، وده فني أجهزة. ومتفتحش جسم الميكروويف أبدًا، جواه مكثف عالي الجهد بيفضل مشحون حتى بعد فصل الفيشة.'
 }
 ];
 
@@ -1479,6 +1547,8 @@ const AUDIO = {
   camera: 'audio/camera.b64',
   planner: 'audio/planner.b64'
 };
+
+window.FAULT_AUDIO = {};
 
 </script>
 <script>
@@ -1890,7 +1960,8 @@ iron: `
     fridge: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M6 9h12M15 5v2M15 12v3"/>',
     cooker: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="8" r="2.2"/><path d="M4 13h16"/>',
     iron: '<path d="M3 18h13a4 4 0 0 0 4-4V9H9a6 6 0 0 0-6 6z"/><path d="M20 9h2"/><path d="M6 21h14"/>',
-    tools: '<path d="M14 4a4 4 0 0 1 5 5l-9 9-3-3z"/><path d="M6 15l-3 3 3 3 3-3"/>'
+    tools: '<path d="M14 4a4 4 0 0 1 5 5l-9 9-3-3z"/><path d="M6 15l-3 3 3 3 3-3"/>',
+    micro: '<rect x="2" y="5" width="20" height="14" rx="2.5"/><rect x="6" y="9" width="9" height="6" rx="1"/><path d="M18 9.5h.01M18 12h.01M18 14.5h.01"/>'
   };
   function icon(name) {
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.bolt) + '</svg>';
@@ -1907,7 +1978,7 @@ iron: `
     planner: 'حاسبة المساحات: اكتب مساحة الشقة، وضيف كل أوضة بطولها وعرضها، واختار الستايل. البرنامج هيحسبلك عدد البرايز والمفاتيح ونقط الداتا والتكييف، ويرسم مخطط تقريبي بالمقاسات الشائعة، مع جدول كميات تقدر تطبعه وتديه للكهربائي.'
   };
 
-  var audioEl = null, voice = null, barTimer = null;
+  var audioEl = null, barTimer = null;
 
   function bar(label) {
     var b = $('#audiobar');
@@ -1920,56 +1991,16 @@ iron: `
 
   function stopAll() {
     if (audioEl) { try { audioEl.pause(); } catch (e) {} audioEl = null; }
-    if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
     hideBar();
   }
 
-  function pickVoice() {
-    if (!window.speechSynthesis) return null;
-    var vs = speechSynthesis.getVoices() || [];
-    var eg = vs.filter(function (v) { return /ar[-_]EG/i.test(v.lang); });
-    if (eg.length) return eg[0];
-    var ar = vs.filter(function (v) { return /^ar/i.test(v.lang); });
-    if (ar.length) return ar[0];
-    return null;
-  }
-  if (window.speechSynthesis) {
-    voice = pickVoice();
-    speechSynthesis.onvoiceschanged = function () { voice = pickVoice(); };
-  }
+  /* كل صوت ملف حقيقي متولّد مقدمًا (mp3) متخزن base64 ومتحول لبلوب عند أول تشغيل */
+  var blobURLs = {};
 
-  function speak(text, label) {
-    stopAll();
-    if (!window.speechSynthesis || !text) { bar('الصوت مش متاح على الجهاز'); return; }
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ar-EG';
-    if (voice) u.voice = voice;
-    u.rate = 0.95; u.pitch = 1;
-    u.onend = hideBar;
-    u.onerror = hideBar;
-    bar(label || 'بيتشرح…');
-    speechSynthesis.speak(u);
-  }
-
-  var audioURLs = {};
-
-  function playBlob(url, key, label) {
-    audioEl = new Audio(url);
-    audioEl.onended = hideBar;
-    audioEl.onerror = function () { audioEl = null; speak(SECTION_SCRIPTS[key], label); };
-    var p = audioEl.play();
-    if (p && p.catch) p.catch(function () { audioEl = null; speak(SECTION_SCRIPTS[key], label); });
-  }
-
-  function playSection(key) {
-    var src = AUDIO[key];
-    var label = { intro: 'المقدمة', safety: 'الأمان', faults: 'شرح الأعطال', appliances: 'شرح الأجهزة', camera: 'شرح الكاميرا', planner: 'شرح المساحات' }[key] || 'بيتشرح…';
-    if (!src) { speak(SECTION_SCRIPTS[key], label); return; }
-    stopAll();
-    bar(label);
-    if (audioURLs[key]) { playBlob(audioURLs[key], key, label); return; }
-    if (!window.fetch || !window.atob || !window.Blob) { speak(SECTION_SCRIPTS[key], label); return; }
-    fetch(src).then(function (r) {
+  function loadAudio(src) {
+    if (blobURLs[src]) return Promise.resolve(blobURLs[src]);
+    if (!window.fetch || !window.atob || !window.Blob) return Promise.reject(new Error('unsupported'));
+    return fetch(src, { cache: 'force-cache' }).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.text();
     }).then(function (txt) {
@@ -1977,9 +2008,40 @@ iron: `
       var buf = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
       var url = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
-      audioURLs[key] = url;
-      playBlob(url, key, label);
-    }).catch(function () { speak(SECTION_SCRIPTS[key], label); });
+      blobURLs[src] = url;
+      return url;
+    });
+  }
+
+  function playFile(src, label) {
+    stopAll();
+    bar(label || 'بيتشرح…');
+    return loadAudio(src).then(function (url) {
+      audioEl = new Audio(url);
+      audioEl.onended = hideBar;
+      audioEl.onerror = function () { audioEl = null; bar('الصوت مش اتشغّل، جرب تاني'); };
+      var p = audioEl.play();
+      if (p && p.catch) p.catch(function () { audioEl = null; bar('دوس تاني علشان الصوت يشتغل'); });
+    }).catch(function () { bar('الصوت مش متاح'); });
+  }
+
+  var SECTION_LABELS = { intro: 'المقدمة', safety: 'الأمان', faults: 'شرح الأعطال', appliances: 'شرح الأجهزة', camera: 'شرح الكاميرا', planner: 'شرح المساحات' };
+
+  function playSection(key) {
+    var src = (window.AUDIO || AUDIO || {})[key];
+    if (!src) { bar('الصوت مش متاح'); return; }
+    playFile(src, SECTION_LABELS[key] || 'بيتشرح…');
+  }
+
+  function faultAudioSrc(id) {
+    var map = window.FAULT_AUDIO || {};
+    return map[id] || '';
+  }
+
+  function playFault(f) {
+    var src = faultAudioSrc(f.id);
+    if (!src) { bar('الصوت مش متاح'); return; }
+    playFile(src, f.title);
   }
 
   $('#abStop').addEventListener('click', stopAll);
@@ -1987,8 +2049,6 @@ iron: `
   document.addEventListener('click', function (e) {
     var sec = e.target.closest('[data-read-block]');
     if (sec) { e.preventDefault(); playSection(sec.getAttribute('data-read-block')); return; }
-    var rd = e.target.closest('[data-read]');
-    if (rd && !e.target.closest('button')) { speak(rd.getAttribute('data-read') || rd.textContent.trim(), 'بيتشرح…'); }
   });
 
   /* ---------------------------- التنقل ---------------------------- */
@@ -2126,7 +2186,7 @@ iron: `
       '<div class="sheet-sec"><div class="call-box"><b>امتى تنده كهربائي؟</b><br>' + f.call + '</div></div>' +
       '<div class="sheet-sec"><h4>' + icon('camera') + ' الشرح بالعامية</h4>' +
         '<p class="readable" data-read="' + esc(f.read) + '" style="font-size:13.5px;color:#c8d3ea">' + f.read + '</p>' +
-        '<button class="audiobtn" data-read-fault="' + f.id + '">🎧 اسمع الشرح</button>' +
+        (faultAudioSrc(f.id) ? '<button class="audiobtn" data-read-fault="' + f.id + '">🎧 اسمع الشرح</button>' : '') +
       '</div>';
 
     $('#sheetBody').innerHTML = body;
@@ -2134,12 +2194,13 @@ iron: `
     document.body.style.overflow = 'hidden';
     initPlayer(f);
     var rb = $('[data-read-fault]');
-    if (rb) rb.addEventListener('click', function () { speak(f.read, f.title); });
+    if (rb) rb.addEventListener('click', function () { playFault(f); });
   }
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
   function closeSheet() {
+    stopAll();
     $('#sheet').hidden = true;
     document.body.style.overflow = '';
     if (playerTimer) { clearInterval(playerTimer); playerTimer = null; }
@@ -2182,7 +2243,6 @@ iron: `
     $('#pNext').addEventListener('click', function () { next(); if (playing) autoplay(true); });
     $('#pPrev').addEventListener('click', function () { prev(); if (playing) autoplay(true); });
     $('#pPlay').addEventListener('click', function () { autoplay(!playing); });
-    $('#stepD').addEventListener('click', function () { speak(f.steps[i].t + '. ' + f.steps[i].d, f.steps[i].t); });
     paint();
     player = { next: next };
   }
@@ -2193,7 +2253,7 @@ iron: `
 
   /* ---------------------------- تصدير ---------------------------- */
   window.APP = {
-    go: go, speak: speak, stopAll: stopAll, icon: icon,
+    go: go, playSection: playSection, playFault: playFault, stopAll: stopAll, icon: icon,
     byId: byId, esc: esc
   };
 })();
@@ -2778,4 +2838,4 @@ iron: `
 
 </script>
 </body>
-</html>
+  </html>
