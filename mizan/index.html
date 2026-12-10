@@ -1328,7 +1328,7 @@ var MizanListen = (function(){
     try { el.currentTime = inf.t; } catch(e){}
     if (autoplay){
       var p = el.play();
-      if (p && p.catch) p.catch(function(){ status('دوس استمع تاني بعد ما تسمح بالصوت.'); });
+      if (p && p.catch) p.catch(function(){ paused = true; setBtn(); status('دوس استمع تاني عشان يبدأ الصوت.'); });
     }
   }
   function nextFile(){
