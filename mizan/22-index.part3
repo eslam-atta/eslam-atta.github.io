@@ -1,0 +1,485 @@
+/a/' + encodeURIComponent(a.id) + '">' +
+    '<div class="nm">' + esc(short) +
+      '<span class="no">مادة ' + esc(a.article) + ' — ' + esc(a.law) + '</span>' +
+    '</div>' + clsBadge(a.cls) + '<span class="arw">‹</span></a>';
+}
+function spRender(){
+  var list = $('spList');
+  if (!list) return;
+  var hits = spItems().filter(spMatch).sort(function(x,y){
+    if (x.law !== y.law) return x.law < y.law ? -1 : 1;
+    var nx = parseInt((x.anum||'0').replace(/[^\d]/g,'')||0,10), ny = parseInt((y.anum||'0').replace(/[^\d]/g,'')||0,10);
+    return nx - ny;
+  });
+  var show = hits.slice(0, spState.n);
+  list.innerHTML = show.map(spRow).join('') ||
+    '<div class="empty" style="margin-top:14px"><h4>مفيش نتايج</h4><p>جرّب كلمة تانية أو غيّر القانون.</p></div>';
+  var cnt = $('spCount');
+  if (cnt) cnt.textContent = hits.length + ' مادة' + (spState.q ? ' فيها "' + spState.q + '"' : '') +
+    (hits.length > show.length ? ' — بيتعرض ' + show.length : '');
+  var more = $('spMore');
+  if (more) more.style.display = hits.length > show.length ? '' : 'none';
+  var chips = document.querySelectorAll('[data-spl]');
+  for (var i=0;i<chips.length;i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-spl') === spState.law);
+}
+function specialHTML(){
+  var laws = specialLaws();
+  var total = spItems().length;
+  var chips = '<button class="chipf' + (spState.law==='all'?' on':'') + '" data-spl="all">الكل <span style="opacity:.65">' + total + '</span></button>' +
+    laws.map(function(l){
+      return '<button class="chipf' + (spState.law===l.key?' on':'') + '" data-spl="' + esc(l.key) + '">' +
+        esc(l.short) + ' <span style="opacity:.65">' + l.n + '</span></button>';
+    }).join('');
+  return '<div class="wrap">' +
+    '<a class="back" href="#/">‹ الأقسام</a>' +
+    '<div class="band"><div class="emw">' + em('special') + '</div>' +
+      '<div><h1>قوانين خاصة</h1>' +
+      '<p>المواد ذات العقوبة في القوانين الخاصة: المرور، التموين، الضرائب، الجمارك، البيئة، العمل، حماية المستهلك، وغسل الأموال.</p>' +
+      '<div class="meta">' + total + ' مادة في ' + laws.length + ' قوانين</div></div></div>' +
+    '<div class="pcfilters">' + chips + '</div>' +
+    '<div class="search" style="margin-top:12px"><input id="spq" type="search" placeholder="رقم مادة أو كلمة من النص أو اسم القانون…" autocomplete="off" value="' + esc(spState.q) + '" aria-label="بحث في القوانين الخاصة"></div>' +
+    '<div class="pcCount" id="spCount"></div>' +
+    '<div class="list" id="spList"></div>' +
+    '<button class="btn wide" id="spMore" style="margin-top:14px">عرض المزيد</button>' +
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">دليل مرجعي مش استشارة قانونية. النصوص منقولة من المصدر بتاريخ التحقق.</p>' +
+  '</div>';
+}
+function bindSp(){
+  var q = $('spq');
+  if (!q) return;
+  var t = null;
+  q.addEventListener('input', function(){
+    clearTimeout(t);
+    var v = this.value.trim();
+    t = setTimeout(function(){ spState.q = v; spState.n = 30; spRender(); }, 120);
+  });
+  var chips = document.querySelectorAll('[data-spl]');
+  for (var i=0;i<chips.length;i++){
+    chips[i].addEventListener('click', function(){
+      spState.law = this.getAttribute('data-spl');
+      spState.n = 30;
+      spRender();
+    });
+  }
+  var more = $('spMore');
+  if (more) more.addEventListener('click', function(){ spState.n += 30; spRender(); });
+  spRender();
+}
+
+
+function lawsHTML(){
+  var laws = specialLaws();
+  var rows = laws.map(function(l){
+    return '<a class="row reveal" href="#/s/special" data-law="'+esc(l.key)+'">'+
+      '<div class="nm">'+esc(l.law)+'<span class="no">'+l.n+' مادة'+
+        (l.verified?' — تحقق: '+esc(fmtDate(l.verified)):'')+'</span></div>'+
+      '<span class="arw">‹</span></a>';
+  }).join('');
+  return '<div class="wrap">'+
+    '<a class="back" href="#/">‹ الأقسام</a>'+
+    '<div class="band"><div class="emw">'+em('special')+'</div>'+
+      '<div><h1>القوانين</h1><p>كل قانون بعدد مواده وتاريخ التحقق من النص.</p>'+
+      '<div class="meta">'+laws.length+' قانون — '+laws.reduce(function(t,l){return t+l.n;},0)+' مادة</div></div></div>'+
+    '<div class="list">'+rows+'</div>'+
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">دليل مرجعي مش استشارة قانونية. النصوص منقولة من المصدر بتاريخ التحقق.</p>'+
+  '</div>';
+}
+function bindLaws(){
+  var rows = document.querySelectorAll('[data-law]');
+  for (var i=0;i<rows.length;i++){
+    rows[i].addEventListener('click', function(){
+      spState.law = this.getAttribute('data-law'); spState.q=''; spState.n=30;
+    });
+  }
+}
+
+/* ================= استماع للقسم كامل (ملفات MP3 مدمجة) ================= */
+var MizanListen = (function(){
+  var IDX = null, loading = null, q = [], i = 0, playing = false, paused = false;
+  var secId = null, au = null, ctx = null, analyser = null, raf = 0, ready = false;
+  function $(id){ return document.getElementById(id); }
+  function loadIndex(){
+    if (IDX) return Promise.resolve(IDX);
+    if (loading) return loading;
+    loading = fetch('audio/index.json?v=4', {cache:'no-cache'})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ IDX = j; return j; })
+      .catch(function(){ IDX = {byId:{}, files:{}}; return IDX; });
+    return loading;
+  }
+  function rowFor(a){ return document.querySelector('a[href="#/a/' + encodeURIComponent(a.id) + '"]'); }
+  function highlight(a){
+    var on = document.querySelectorAll('.row.playing');
+    for (var k=0;k<on.length;k++) on[k].classList.remove('playing');
+    var r = rowFor(a);
+    if (r){ r.classList.add('playing'); try { r.scrollIntoView({block:'center', behavior:'smooth'}); } catch(e){} }
+    var t = $('lnNow');
+    if (t) t.textContent = a ? ('بيقرا مادة ' + (a.article || '') + ' من ' + q.length) : '';
+    var card = $('spkCard');
+    if (card && a) card.classList.add('on');
+  }
+  function status(m){ var s = $('lnStatus'); if (s) s.textContent = m || ''; }
+  function setBtn(){
+    var b = $('lnPlay');
+    if (b){ b.textContent = (playing && !paused) ? '⏸ شغّال' : '🔊 استمع'; b.classList.toggle('on', playing && !paused); }
+    var pb = $('lnPause'); if (pb) pb.textContent = paused ? 'تكملة' : 'وقف';
+    var card = $('spkCard'); if (card) card.classList.toggle('paused', paused || !playing);
+    var hi = $('listenBtn'); if (hi) hi.classList.toggle('on', playing && !paused);
+  }
+  function ensureAudio(){
+    if (au) return au;
+    au = document.createElement('audio');
+    au.id = 'lnAudio'; au.preload = 'auto'; au.setAttribute('playsinline', '');
+    au.addEventListener('timeupdate', onTime);
+    au.addEventListener('ended', nextFile);
+    au.addEventListener('error', function(){ status('الملف مش راضي يشتغل.'); });
+    document.body.appendChild(au);
+    return au;
+  }
+  function setupAnalyser(){
+    if (ctx) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC(); var src = ctx.createMediaElementSource(au);
+      analyser = ctx.createAnalyser(); analyser.fftSize = 256;
+      src.connect(analyser); analyser.connect(ctx.destination);
+    } catch(e){ ctx = null; }
+  }
+  function drawRing(){
+    var c = $('spkRing'); if (!c || !analyser) return;
+    var g = c.getContext('2d'), buf = new Uint8Array(analyser.frequencyBinCount);
+    (function frame(){
+      analyser.getByteFrequencyData(buf);
+      var w = c.width, h = c.height, cx = w/2, cy = h/2, bars = 48, sum = 0;
+      for (var k=0;k<buf.length;k++) sum += buf[k];
+      var lvl = Math.min(1, (sum / buf.length) / 90);
+      g.clearRect(0,0,w,h); g.lineWidth = 2.5;
+      for (var b=0;b<bars;b++){
+        var v = buf[Math.floor(b * buf.length / bars)] / 255;
+        var ang = (b / bars) * Math.PI * 2 - Math.PI/2;
+        var r1 = (w/2) - 6, r2 = r1 - (3 + v * 9);
+        g.strokeStyle = 'rgba(201,154,74,' + (0.25 + v*0.75) + ')';
+        g.beginPath();
+        g.moveTo(cx + Math.cos(ang)*r1, cy + Math.sin(ang)*r1);
+        g.lineTo(cx + Math.cos(ang)*r2, cy + Math.sin(ang)*r2);
+        g.stroke();
+      }
+      var card = $('spkCard'); if (card) card.style.setProperty('--lvl', lvl.toFixed(3));
+      raf = requestAnimationFrame(frame);
+    })();
+  }
+  function stopRing(){
+    cancelAnimationFrame(raf); raf = 0;
+    var c = $('spkRing'); if (c){ var g = c.getContext('2d'); g.clearRect(0,0,c.width,c.height); }
+  }
+  function curInfo(a){ return (IDX && a) ? (IDX.byId[a.id] || null) : null; }
+  function isPending(a){ if (!a) return false; if (!IDX || !IDX.byId) return true; if (!Object.prototype.hasOwnProperty.call(IDX.byId, a.id)) return true; return IDX.byId[a.id] === null; }
+  function playItem(k, autoplay){
+    if (!q.length) return;
+    i = Math.max(0, Math.min(q.length - 1, k));
+    var a = q[i], inf = curInfo(a);
+    highlight(a);
+    if (!inf){
+      if (isPending(a)){ status('الصوت لسه بيتجهز — جرّب تاني بعد شوية.'); stop(true); return; }
+      if (i < q.length - 1){
+        status('مفيش صوت للمادة دي — بكمّل.');
+        if (autoplay) setTimeout(function(){ playItem(i+1, true); }, 30);
+      } else {
+        status('مفيش صوت للمادة دي — آخر مادة في القسم.');
+        stop(true);
+      }
+      return;
+    }
+    var el = ensureAudio(), target = inf.f;
+    if (!el.src || el.src.indexOf(target) === -1){ el.src = target; el.load(); }
+    try { el.currentTime = inf.t; } catch(e){}
+    if (autoplay){
+      var p = el.play();
+      if (p && p.catch) p.catch(function(){ paused = true; setBtn(); status('دوس استمع تاني عشان يبدأ الصوت.'); });
+    }
+  }
+  function nextFile(){
+    if (!q.length) return;
+    if (i < q.length - 1) playItem(i + 1, true);
+    else { stop(true); status('خلص القسم — ' + q.length + ' مادة.'); }
+  }
+  function onTime(){
+    if (!IDX || !au) return;
+    var a = q[i], inf = curInfo(a); if (!inf) return;
+    var t = au.currentTime, el = IDX.files[inf.f]; if (!el) return;
+    var cur = null;
+    for (var k=0;k<el.items.length;k++){ if (t + 0.05 >= el.items[k][1]) cur = el.items[k]; else break; }
+    if (cur && cur[0] !== a.id){
+      for (var j=0;j<q.length;j++){ if (q[j].id === cur[0]){ i = j; break; } }
+      highlight(q[i]);
+    }
+  }
+  function play(){
+    if (!q.length){ status('مفيش مواد في القسم.'); return; }
+    if (playing && paused){ ensureAudio().play(); paused = false; setBtn(); status('كمّل القراءة.'); return; }
+    if (playing) return;
+    playing = true; paused = false; setBtn();
+    if (ctx && ctx.state === 'suspended'){ try { ctx.resume(); } catch(e){} }
+    status('بدأ التشغيل…'); media(true); playItem(i, true);
+    setTimeout(function(){ setupAnalyser(); drawRing(); }, 60);
+  }
+  function pause(){
+    if (!playing) return;
+    if (paused){ ensureAudio().play(); paused = false; status('كمّل القراءة.'); }
+    else { ensureAudio().pause(); paused = true; status('القراءة واقفة.'); }
+    setBtn();
+  }
+  function stop(silentEnd){
+    playing = false; paused = false;
+    if (au){ try { au.pause(); } catch(e){} }
+    stopRing(); media(false);
+    var on = document.querySelectorAll('.row.playing');
+    for (var k=0;k<on.length;k++) on[k].classList.remove('playing');
+    setBtn();
+    if (!silentEnd) status('القراءة اتوقفت.');
+  }
+  function step(d){
+    if (!q.length) return;
+    var was = playing && !paused;
+    playItem(i + d, was);
+    if (!was) status('مادة ' + (q[i].article || '') + ' من ' + q.length);
+  }
+  function media(on){
+    if (!('mediaSession' in navigator)) return;
+    try {
+      if (on && q[i]){
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'الميزان — مادة ' + (q[i].article || ''),
+          artist: (SEC[secId] ? SEC[secId].t : 'القسم'), album: 'الميزان'
+        });
+        navigator.mediaSession.playbackState = 'playing';
+      } else navigator.mediaSession.playbackState = 'none';
+    } catch(e){}
+  }
+  function barHTML(){
+    return '<div class="listenbar" id="listenbar">' +
+      '<button class="listenbtn" id="lnPlay" aria-pressed="false">🔊 استمع</button>' +
+      '<div class="lnmeta"><span class="lnhint">يقرأ القسم كامل</span><span class="lnstatus" id="lnStatus"></span></div>' +
+      '<div class="lnctrls">' +
+        '<button class="lnb" id="lnPrev">المادة اللي قبلها</button>' +
+        '<button class="lnb" id="lnPause">وقف</button>' +
+        '<button class="lnb" id="lnNext">المادة اللي بعدها</button>' +
+        '<button class="lnb" id="lnStop">إيقاف</button>' +
+      '</div></div>' +
+      '<div class="spkcard" id="spkCard">' +
+        '<div class="spkphoto"><img src="photo.jpg" alt="المستشار علي عبدة ال عطاي"><canvas id="spkRing" width="132" height="132"></canvas></div>' +
+        '<div class="spkinfo"><b>المستشار علي عبدة ال عطاي</b><span id="lnNow">بيقرا القسم</span></div>' +
+      '</div>';
+  }
+  function mount(container, items, id){
+    if (!container) return;
+    secId = id || null; q = items || []; i = 0;
+    stop(true); status('');
+    var box = document.createElement('div');
+    box.innerHTML = barHTML();
+    var frag = document.createDocumentFragment();
+    while (box.firstChild) frag.appendChild(box.firstChild);
+    var back = container.querySelector('.back');
+    var anchor = (back && back.nextSibling) ? back.nextSibling : container.firstChild;
+    container.insertBefore(frag, anchor);
+    ensureAudio(); loadIndex();
+    $('lnPlay').addEventListener('click', play);
+    $('lnPause').addEventListener('click', pause);
+    $('lnStop').addEventListener('click', function(){ stop(false); });
+    $('lnNext').addEventListener('click', function(){ step(1); });
+    $('lnPrev').addEventListener('click', function(){ step(-1); });
+    var hb = $('listenBtn');
+    if (hb){
+      hb.onclick = function(){ if (playing) stop(false); else play(); };
+      hb.setAttribute('aria-label', 'استمع للقسم');
+    }
+    if (!ready && ('mediaSession' in navigator)){
+      ready = true;
+      try {
+        navigator.mediaSession.setActionHandler('play', play);
+        navigator.mediaSession.setActionHandler('pause', pause);
+        navigator.mediaSession.setActionHandler('stop', function(){ stop(false); });
+        navigator.mediaSession.setActionHandler('nexttrack', function(){ step(1); });
+        navigator.mediaSession.setActionHandler('previoustrack', function(){ step(-1); });
+      } catch(e){}
+    }
+    var rows = container.querySelectorAll('a[href^="#/a/"]');
+    for (var k=0;k<rows.length;k++){
+      rows[k].addEventListener('click', function(ev){
+        var idv = decodeURIComponent((this.getAttribute('href') || '').replace('#/a/', ''));
+        for (var j=0;j<q.length;j++){
+          if (q[j].id === idv){
+            ev.preventDefault();
+            playItem(j, true);
+            if (!playing){ playing = true; setBtn(); media(true); setTimeout(function(){ setupAnalyser(); drawRing(); }, 60); }
+            return;
+          }
+        }
+      });
+    }
+    setBtn();
+  }
+  return { mount: mount, stop: function(){ stop(false); }, play: play };
+})();
+
+function sectionQueue(id){
+  if (id === 'pc') return penalAll();
+  if (id === 'special'){
+    var laws = specialLaws(), ord = {};
+    laws.forEach(function(l, k){ ord[l.key] = k; });
+    return spItems().slice().sort(function(x, y){
+      var d = (ord[x.group] || 0) - (ord[y.group] || 0);
+      if (d) return d;
+      return numKey(x) - numKey(y);
+    });
+  }
+  return DATA.articles.filter(function(a){ return a.section === id || (a.group || '') === id; });
+}
+function mountListen(parts){
+  if (!parts || parts[0] !== 's') return;
+  var id = parts[1];
+  if (!id || id === 'cases' || id === 'laws' || !SEC[id] || SEC[id].dir) return;
+  var wrap = document.querySelector('#app .wrap');
+  if (!wrap) return;
+  var band = wrap.querySelector('.band');
+  if (band && !band.querySelector('.bandph')){
+    var im = document.createElement('img');
+    im.src = 'photo.jpg?v=3'; im.className = 'bandph'; im.alt = 'المستشار علي عبدة ال عطاي';
+    band.appendChild(im);
+  }
+  MizanListen.mount(wrap, sectionQueue(id), id);
+}
+
+var PGROUPS = [
+  {id:'balagh',  t:'البلاغ والشكوى', d:'إزاي البلاغ أو الشكوى بيفتح الدعوى الجنائية.'},
+  {id:'niyaba',  t:'سلطة النيابة في التحقيق', d:'صلاحيات النيابة العامة في التحقيق.'},
+  {id:'habs',    t:'الحبس الاحتياطي ومدده', d:'حالات الحبس الاحتياطي والمدد القصوى.'},
+  {id:'junah',   t:'استئناف الجنح', d:'استئناف أحكام الجنح ومواعيده.'},
+  {id:'jinayat', t:'استئناف الجنايات', d:'استئناف أحكام الجنايات.'},
+  {id:'naqd',    t:'الطعن بالنقض', d:'قانون حالات وإجراءات الطعن أمام محكمة النقض رقم 57 لسنة 1959.'}
+];
+function artRow(a, i){
+  return '<a class="row reveal" data-d="'+(i*0.03)+'" href="#/a/'+encodeURIComponent(a.id)+'">'+
+    '<div class="nm">'+esc(a.name)+
+      '<span class="no">مادة '+esc(a.article)+' — '+esc(a.law||'')+'</span>'+
+    '</div>'+
+    (a.cls ? clsBadge(a.cls) : '')+
+    '<span class="arw">‹</span></a>';
+}
+function procedureHTML(){
+  var s = SEC.procedure;
+  var app = DATA.app || {};
+  var items = DATA.articles.filter(function(a){ return a.section === 'procedure'; });
+
+  var lawbar = '';
+  if (app.lawNotice){
+    lawbar = '<div class="lawbar">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>'+
+      '<div><b>'+esc(app.lawNotice)+'</b>'+
+      (app.lawNoticeDetail ? '<details><summary>تفاصيل الوضع القانوني</summary><p>'+esc(app.lawNoticeDetail)+'</p></details>' : '')+
+      '</div></div>';
+  }
+
+  var groups = PGROUPS.map(function(g){
+    var its = items.filter(function(a){ return a.group === g.id; });
+    if (!its.length) return '';
+    return '<div class="pgroup">'+
+      '<div class="pghead"><h3>'+esc(g.t)+'</h3><span class="pgcount">'+its.length+' مادة</span></div>'+
+      (g.d ? '<p class="pgdesc">'+esc(g.d)+'</p>' : '')+
+      '<div class="list">'+its.map(artRow).join('')+'</div></div>';
+  }).join('');
+
+  if (!items.length){
+    groups = '<div class="empty"><h4>المواد بتتوثّق</h4><p>مواد الإجراءات هتظهر هنا بنصها ومصدرها أول ما تُحمَّل.</p></div>';
+  }
+
+  var stages = [
+    {t:'البلاغ', sub:'قسم الشرطة',
+     li:['بتقدّم البلاغ في أقرب قسم شرطة، أو في النيابة المختصة.',
+         'خد معاك البطاقة، وأي مستند أو دليل متاح (صور، محادثات، فواتير، شهود).',
+         'خد <b>رقم المحضر</b> واسم القسم وتاريخ التحرير، واحتفظ بصورة من أي ورقة تستلمها.',
+         'لو المصاب مش قادر يتحرك، البلاغ ممكن يتقدّم في المكان اللي حصلت فيه الواقعة.']},
+    {t:'النيابة العامة', sub:'التحقيق والتصرف',
+     li:['النيابة بتستلم المحضر وتبدأ التحقيق في الواقعة.',
+         'ممكن تطلب منك استكمال مستندات أو حضور تحقيقات — تابع المواعيد دي.',
+         'المتابعة بتكون برقم القضية في النيابة المختصة.',
+         'في الآخر النيابة بتقرر التصرف في القضية، والقرار بيتبلّغ لصاحب الشأن.']},
+    {t:'المحكمة', sub:'الجلسات والحكم',
+     li:['بعد الإحالة بتتحدد جلسة، وبتتبلّغ بتاريخها.',
+         'حضور المتهم أو محاميه في الجلسات المحددة.',
+         'تقدر تتابع الجلسة والرول من بوابة وزارة العدل.',
+         'الحكم وطرق الطعن فيه بيتوقفوا على نوع الجريمة والحكم — راجع محاميك.']}
+  ];
+
+  return '<div class="wrap">'+
+    '<a class="back" href="#/">‹ الأقسام</a>'+
+    '<div class="band"><div class="emw">'+em('procedure')+'</div>'+
+      '<div><h1>'+esc(s.t)+'</h1><p>'+esc(s.d)+'</p>'+
+      '<div class="meta">'+(items.length ? items.length+' مادة إجرائية موثّقة' : 'وصف عام للمسار — مش استشارة قانونية')+'</div></div></div>'+
+    lawbar+
+    groups+
+    '<details class="advice"><summary>ملخص استرشادي للخطوات (مش نص قانوني)</summary>'+
+      '<div class="tl">'+stages.map(function(st){
+        return '<div class="tl-item"><h4>'+st.t+'</h4><div class="sub">'+st.sub+'</div><ul>'+
+          st.li.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>';
+      }).join('')+'</div>'+
+      '<p style="font-size:11.5px;color:var(--dim);margin-top:12px;line-height:1.9">الملخص ده وصف عام للإجراء المتعارف عليه، ومش بديل عن نص المادة ولا عن محامي في واقعة بعينها.</p>'+
+    '</details>'+
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">دليل مرجعي مش استشارة قانونية. راجع محاميك قبل أي إجراء.</p>'+
+  '</div>';
+}
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var WDAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function initDatePickers(){
+  var d = $('cDay'), m = $('cMonth'), y = $('cYear');
+  if (!d || !m || !y) return;
+  var i, h = '<option value="">يوم</option>';
+  for (i=1;i<=31;i++) h += '<option value="'+i+'">'+i+'</option>';
+  d.innerHTML = h;
+  h = '<option value="">شهر</option>';
+  for (i=0;i<12;i++) h += '<option value="'+(i+1)+'">'+MONTHS[i]+'</option>';
+  m.innerHTML = h;
+  var now = new Date().getFullYear();
+  h = '<option value="">سنة</option>';
+  for (i=now-1;i<=now+7;i++) h += '<option value="'+i+'">'+i+'</option>';
+  y.innerHTML = h;
+  function hint(){
+    var el = $('cDateHint'); if (!el) return;
+    var dd = +d.value, mm = +m.value, yy = +y.value;
+    if (!dd || !mm || !yy){ el.textContent = 'اختار اليوم والشهر والسنة'; el.className = 'datehint'; return; }
+    var dt = new Date(yy, mm-1, dd);
+    if (dt.getMonth() !== mm-1){ el.textContent = 'التاريخ ده مش موجود في الشهر ده'; el.className = 'datehint bad'; return; }
+    el.textContent = WDAYS[dt.getDay()] + ' ' + dd + ' ' + MONTHS[mm-1] + ' ' + yy;
+    el.className = 'datehint ok';
+  }
+  d.onchange = m.onchange = y.onchange = hint;
+  hint();
+}
+function casesHTML(){
+  var list = getCases().sort(function(a,b){
+    var x = daysTo(a.date), y = daysTo(b.date);
+    if (x === null) x = 99999; if (y === null) y = 99999;
+    return x - y;
+  });
+  var up = upcoming();
+  var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+
+  var reminder = '';
+  if (up.length){
+    reminder = '<div class="remind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16z"/><path d="M10 21h4"/></svg>'+
+      '<span>فيه <b>'+up.length+'</b> جلسة قريبة: '+up.map(function(c){
+        var n = daysTo(c.date);
+        return esc(c.no) + ' — ' + (n===0?'النهاردة':(n===1?'بكرة':'بعد '+n+' أيام'));
+      }).join(' · ')+'</span></div>';
+  }
+
+  var rows = list.length ? list.map(function(c){
+    var n = daysTo(c.date), cd = cdLabel(n);
+    return '<div class="case reveal">'+
+      '<div class="hd"><span class="no">'+esc(c.no)+'</span>'+
+        (c.type?'<span class="tag">'+esc(c.type)+'</span>':'')+
+        '<span class="cd '+cd.cls+'">'+cd.txt+'</span></div>'+
+      '<div class="ln">'+(c.court?'<b>المحكمة:</b> '+esc(c.court)+'<br>':'')+
+        (c.date?'<b>الجلسة القادمة:</b> '+esc(fmtDate(c.date)):'<b>الجلسة القادمة:</b> مش محددة')+'</div>'+
+  
