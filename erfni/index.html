@@ -1911,14 +1911,27 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
   function ago(ts){
     var d=Date.now()-(+ts||0);
     if(!(d>0)) return '';
+    function pl(n,one,two,many,single){
+      if(n===1) return one;
+      if(n===2) return two;
+      if(n>=3 && n<=10) return n+' '+many;
+      return n+' '+single;
+    }
     var m=Math.floor(d/60000);
     if(m<1) return 'دلوقتي';
-    if(m<60) return 'من '+m+' دقيقة';
+    if(m<60) return 'من '+pl(m,'دقيقة','دقيقتين','دقايق','دقيقة');
     var h=Math.floor(m/60);
-    if(h<24) return 'من '+h+' ساعة';
+    if(h<24) return 'من '+pl(h,'ساعة','ساعتين','ساعات','ساعة');
     var dd=Math.floor(h/24);
-    if(dd<30) return 'من '+dd+' يوم';
+    if(dd<30) return 'من '+pl(dd,'يوم','يومين','أيام','يوم');
     return '';
+  }
+  function cntLabel(n){
+    n=+n||0;
+    if(n===1) return 'رأي واحد';
+    if(n===2) return 'رأيين';
+    if(n>=3 && n<=10) return n+' آراء';
+    return n.toLocaleString('en-US')+' رأي';
   }
   function pushCount(n){
     var el=document.querySelector('.stat b[data-op]');
@@ -1991,7 +2004,7 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
         if(ta){ ta.value=''; } if(nm){ nm.value=''; } if(cnt){ cnt.textContent='0 / '+MAX; }
         setMsg('تم، شكرًا — رأيك اتحفظ وظهر لكل الزوار.',false);
         pushCount(d.n);
-        var tot=byId('opTot'); if(tot) tot.textContent=(+d.n||0).toLocaleString('en-US')+' رأي';
+        var tot=byId('opTot'); if(tot) tot.textContent=cntLabel(d.n);
         renderList();
       })
       .catch(function(){
@@ -2012,7 +2025,7 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
       if(!body.innerHTML) body.innerHTML='<div class="op-skel"></div>';
       return;
     }
-    if(tot) tot.textContent=(+data.n||0).toLocaleString('en-US')+' رأي';
+    if(tot) tot.textContent=cntLabel(data.n);
     if(formFor!==cur){
       body.innerHTML='<form class="op-f" id="opForm" autocomplete="off">'+
         '<input class="op-in" id="opName" maxlength="'+NAME_MAX+'" placeholder="اسمك (اختياري)">'+
@@ -2080,7 +2093,7 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
         body='<div class="op"><div class="op-empty">لسه مفيش آراء في التطبيق — افتح أي قسم واكتب رأيك الأول.</div></div>';
       } else {
         body='<div class="op"><div class="op-h"><span class="op-ic" aria-hidden="true">💬</span><b>كل الآراء</b>'+
-          '<small>'+items.length+' رأي</small></div><div class="op-list op-list-all">';
+          '<small>'+cntLabel(items.length)+'</small></div><div class="op-list op-list-all">';
         items.forEach(function(x){
           var a=ago(x.d);
           body+='<div class="op-it"><div class="oi-h"><span class="op-sec">'+escapeHtml(sectionTitle(x.s))+'</span>'+
