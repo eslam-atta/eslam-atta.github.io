@@ -289,16 +289,20 @@ body.inner{padding-top:10px}
   background:rgba(232,184,75,.20);border:1px solid rgba(169,112,42,.30);font-size:16px;line-height:1}
 .ad-h b{display:block;font-size:14px;font-weight:800;line-height:1.55;color:var(--txt)}
 .ad-h p{margin:4px 0 0;font-size:12px;color:var(--mut);line-height:1.85}
-.ad-act{display:flex;flex-direction:column;gap:6px}
-.ad-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;
-  background:linear-gradient(180deg,#3ecf6e,#22964b);color:#fff;font-weight:800;font-size:13.5px;
-  text-decoration:none;box-shadow:0 6px 16px rgba(34,150,75,.24)}
-.ad-btn:active{transform:scale(.985)}
-.ad-btn svg{width:17px;height:17px;flex:0 0 auto}
-.ad-tel{font-size:11px;color:var(--mut);text-align:center;letter-spacing:.3px}
+.ad-list{display:flex;flex-direction:column;gap:8px}
+.ad-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(169,112,42,.22);border-radius:13px;padding:9px 11px}
+.ad-num{flex:1 1 100%;font-size:15px;font-weight:800;color:var(--txt);letter-spacing:.6px}
+.ad-mini{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 12px;border-radius:999px;font-size:12.5px;font-weight:800;text-decoration:none;
+  border:1px solid transparent;white-space:nowrap}
+.ad-mini svg{width:15px;height:15px;flex:0 0 auto}
+.ad-mini:active{transform:scale(.98)}
+.ad-call{background:rgba(169,112,42,.10);border-color:rgba(169,112,42,.32);color:var(--gold2)}
+.ad-wa{background:linear-gradient(180deg,#3ecf6e,#22964b);color:#fff;box-shadow:0 4px 12px rgba(34,150,75,.22)}
 @media(min-width:600px){
-  .adbox{flex-direction:row;align-items:center;justify-content:space-between;gap:18px}
-  .ad-act{flex:0 0 auto;align-items:stretch;min-width:190px}
+  .ad-num{flex:0 0 auto;min-width:130px}
+  .ad-mini{flex:0 0 auto;min-width:104px}
 }
 /* ===== الفوتر ===== */
 footer{margin:26px 0 10px;padding:18px 16px 26px;border-top:1px solid rgba(30,52,80,.85);text-align:center}
@@ -506,15 +510,20 @@ body.inner .ded-hero{display:none}
       <span class="ad-ico" aria-hidden="true">📣</span>
       <div>
         <b id="adTitle">لو صاحب نشاط وعايز تظهر هنا</b>
-        <p id="adBody">عرفني معمول عشان الناس تلاقي أسعار وأماكن وخدمات في نجع حمادي بسرعة. لو عندك محل أو مركز خدمة أو أي نشاط وعايز اسمك يوصل لهم، كلّمنا على واتساب.</p>
+        <p id="adBody">عرفني معمول عشان الناس تلاقي أسعار وأماكن وخدمات في نجع حمادي بسرعة. لو عندك محل أو مركز خدمة أو أي نشاط وعايز اسمك يوصل لهم، اتصل بينا أو كلّمنا على واتساب.</p>
       </div>
     </div>
-    <div class="ad-act">
-      <a class="ad-btn" id="adBtn" href="https://wa.me/201090862552?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%AE%D8%A7%D9%86%D8%A9+%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA+%D9%81%D9%8A+%D8%AA%D8%B7%D8%A8%D9%8A%D9%82+%D8%B9%D8%B1%D9%81%D9%86%D9%8A+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.2-1.4-.8-.7-1.3-1.6-1.5-1.9-.1-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3 0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.6 4.1 2.3.9 2.7.8 3.2.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.4C3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.2 12 20.2z"/></svg>
-        <span id="adCta">كلّمنا على واتساب</span>
-      </a>
-      <span class="ad-tel" id="adTel" dir="ltr">01090862552</span>
+    <div class="ad-list" id="adList">
+      <div class="ad-row">
+        <span class="ad-num" dir="ltr">01098237301</span>
+        <a class="ad-mini ad-call" href="tel:+201098237301"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1.1l-2.3 2.2z"/></svg><span>اتصال</span></a>
+        <a class="ad-mini ad-wa" href="https://wa.me/201098237301?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%AE%D8%A7%D9%86%D8%A9+%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA+%D9%81%D9%8A+%D8%AA%D8%B7%D8%A8%D9%8A%D9%82+%D8%B9%D8%B1%D9%81%D9%86%D9%8A+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.2-1.4-.8-.7-1.3-1.6-1.5-1.9-.1-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3 0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.6 4.1 2.3.9 2.7.8 3.2.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.4C3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.2 12 20.2z"/></svg><span>واتساب</span></a>
+      </div>
+      <div class="ad-row">
+        <span class="ad-num" dir="ltr">01151332052</span>
+        <a class="ad-mini ad-call" href="tel:+201151332052"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1.1l-2.3 2.2z"/></svg><span>اتصال</span></a>
+        <a class="ad-mini ad-wa" href="https://wa.me/201151332052?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%AE%D8%A7%D9%86%D8%A9+%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA+%D9%81%D9%8A+%D8%AA%D8%B7%D8%A8%D9%8A%D9%82+%D8%B9%D8%B1%D9%81%D9%86%D9%8A+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.2-1.4-.8-.7-1.3-1.6-1.5-1.9-.1-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3 0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.6 4.1 2.3.9 2.7.8 3.2.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.4C3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.2 12 20.2z"/></svg><span>واتساب</span></a>
+      </div>
     </div>
   </section>
 </main>
@@ -1762,29 +1771,47 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
 })();
 </script>
 <script id="adBoxCfg">
-/* خانة الإعلان: الكلام والرقم في ملف ad.json — تعدّله من غير ما تلمس التطبيق. */
+/* خانة الإعلان: الأرقام والكلام في ملف ad.json — تعدّله من غير ما تلمس التطبيق. */
 (function(){
   var DEF={
-    phone:'201090862552',
+    on:true,
     title:'لو صاحب نشاط وعايز تظهر هنا',
-    body:'عرفني معمول عشان الناس تلاقي أسعار وأماكن وخدمات في نجع حمادي بسرعة. لو عندك محل أو مركز خدمة أو أي نشاط وعايز اسمك يوصل لهم، كلّمنا على واتساب.',
-    cta:'كلّمنا على واتساب',
-    msg:'السلام عليكم، شفت خانة الإعلانات في تطبيق عرفني وعايز أعرف التفاصيل.'
+    body:'عرفني معمول عشان الناس تلاقي أسعار وأماكن وخدمات في نجع حمادي بسرعة. لو عندك محل أو مركز خدمة أو أي نشاط وعايز اسمك يوصل لهم، اتصل بينا أو كلّمنا على واتساب.',
+    msg:'السلام عليكم، شفت خانة الإعلانات في تطبيق عرفني وعايز أعرف التفاصيل.',
+    numbers:[{tel:'01098237301',intl:'201098237301'},{tel:'01151332052',intl:'201151332052'}]
+  };
+  var IC={
+    call:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1.1l-2.3 2.2z"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.2-1.4-.8-.7-1.3-1.6-1.5-1.9-.1-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3 0 1.3 1 2.6 1.1 2.8.1.2 1.9 3 4.6 4.1 2.3.9 2.7.8 3.2.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.4C3.5 7.3 7.3 3.5 12 3.5S20.5 7.3 20.5 12 16.7 20.2 12 20.2z"/></svg>'
   };
   var box=document.getElementById('adBox');
   if(!box) return;
+  function digits(v){ return String(v||'').replace(/[^0-9]/g,''); }
+  function build(list,msg){
+    var host=document.getElementById('adList');
+    if(!host || !list || !list.length) return;
+    host.innerHTML='';
+    list.forEach(function(n){
+      var tel=String(n.tel||n.intl||'').trim();
+      var intl=digits(n.intl||tel);
+      if(!intl) return;
+      var r=document.createElement('div'); r.className='ad-row';
+      var num=document.createElement('span'); num.className='ad-num'; num.dir='ltr'; num.textContent=tel;
+      var call=document.createElement('a'); call.className='ad-mini ad-call';
+      call.href='tel:+'+intl; call.innerHTML=IC.call+'<span>اتصال</span>';
+      var wa=document.createElement('a'); wa.className='ad-mini ad-wa';
+      wa.href='https://wa.me/'+intl+(msg?'?text='+encodeURIComponent(msg):'');
+      wa.target='_blank'; wa.rel='noopener noreferrer'; wa.innerHTML=IC.wa+'<span>واتساب</span>';
+      r.appendChild(num); r.appendChild(call); r.appendChild(wa); host.appendChild(r);
+    });
+  }
   function apply(c){
     c=c||{};
     if(c.on===false){ box.hidden=true; return; }
     box.hidden=false;
     if(c.title) document.getElementById('adTitle').textContent=c.title;
     if(c.body) document.getElementById('adBody').textContent=c.body;
-    if(c.cta) document.getElementById('adCta').textContent=c.cta;
-    var phone=String(c.phone||DEF.phone).replace(/[^0-9]/g,'');
-    var msg=c.msg||DEF.msg;
-    document.getElementById('adBtn').href='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);
-    var tel=document.getElementById('adTel');
-    if(tel) tel.textContent=c.tel||phone;
+    build(c.numbers && c.numbers.length ? c.numbers : DEF.numbers, c.msg||DEF.msg);
   }
   apply(DEF);
   fetch('ad.json?x='+Date.now(),{cache:'no-store'})
