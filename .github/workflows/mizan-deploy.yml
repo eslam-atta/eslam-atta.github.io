@@ -1,0 +1,51 @@
+name: mizan-deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Force strip upload prefixes and join parts
+        run: |
+          set -e
+          cd mizan
+          for f in *; do
+            case "$f" in
+              [0-9]*-*)
+                tgt="${f#*-}"
+                if [ "$tgt" = "$f" ]; then continue; fi
+                git mv -f "$f" "$tgt" && echo "forced $f -> $tgt"
+                ;;
+            esac
+          done
+          python3 - <<'PY'
+          import os, re
+          groups = {}
+          for name in os.listdir('.'):
+              m = re.match(r'^(.*)\.part(\d+)$', name)
+              if m:
+                  groups.setdefault(m.group(1), []).append((int(m.group(2)), name))
+          for base, parts in sorted(groups.items()):
+              parts.sort()
+              with open(base, 'wb') as f:
+                  for _, name in parts:
+                      with open(name, 'rb') as g:
+                          f.write(g.read())
+              for _, name in parts:
+                  os.remove(name)
+              print('joined', base, os.path.getsize(base))
+          PY
+          ls -l index.html courts.json complaints.json directory.js complaints.js sw.js
+      - name: Commit
+        run: |
+          git config user.name "mizan-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A mizan
+          git commit -m "mizan: courts + complaints sections" || echo "nothing to commit"
+          git push
