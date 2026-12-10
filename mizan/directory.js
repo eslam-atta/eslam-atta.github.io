@@ -168,7 +168,7 @@ function callBtn(p, cls){
     '<span class="ltr">'+esc(p.number)+'</span></a>';
 }
 function phonesRow(it, inline){
-  var ph = it.phones || [];
+  var ph = it.phones || it.numbers || [];
   if (!ph.length) return '<span class="nophone">مفيش رقم منشور</span>';
   var out = [];
   for (var i=0;i<ph.length;i++) out.push('<span class="dirtel">'+callBtn(ph[i])+'<span class="ttype">'+esc(ph[i].type||'')+'</span></span>');
