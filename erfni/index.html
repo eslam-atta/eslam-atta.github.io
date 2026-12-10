@@ -278,6 +278,38 @@ body.inner{padding-top:10px}
 @media(prefers-reduced-motion:no-preference){.install-wrap{animation:ipIn .45s ease-out both}}
 @keyframes ipIn{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%)}}
 
+/* ===== قول رأيك ===== */
+.op{margin:22px 0 0;padding:16px 16px 14px;border-radius:18px;background:#fff;text-align:start;
+  border:1px solid rgba(169,112,42,.15);box-shadow:0 1px 2px rgba(96,74,42,.04),0 10px 26px rgba(96,74,42,.05)}
+.op-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.op-ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(232,184,75,.16);font-size:13px;line-height:1}
+.op-h b{font-size:14.5px;font-weight:800;color:#2b2318}
+.op-h small{margin-inline-start:auto;font-size:11px;color:#a08a70;font-variant-numeric:tabular-nums}
+.op-f{display:flex;flex-direction:column;gap:8px}
+.op-in,.op-ta{width:100%;font-family:inherit;font-size:13px;color:#2b2318;background:#fffdf8;
+  border:1px solid rgba(169,112,42,.22);border-radius:12px;padding:10px 12px}
+.op-ta{min-height:78px;line-height:1.8;resize:vertical}
+.op-in:focus,.op-ta:focus{outline:none;border-color:rgba(169,112,42,.5);box-shadow:0 0 0 3px rgba(232,184,75,.16)}
+.op-fb{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.op-cnt{font-size:11px;color:#a08a70;font-variant-numeric:tabular-nums}
+.op-s{height:36px;padding:0 20px;border:0;border-radius:999px;background:#8a5620;color:#fff;
+  font-weight:800;font-size:12.5px;font-family:inherit}
+.op-s[disabled]{opacity:.55}
+.op-msg{font-size:12px;line-height:1.7;color:#0e6f66}
+.op-msg.err{color:#b02a37}
+.op-list{margin-top:12px;border-top:1px solid rgba(169,112,42,.11)}
+.op-it{padding:10px 0;border-bottom:1px solid rgba(169,112,42,.08)}
+.op-it:last-child{border-bottom:0}
+.op-it .oi-h{display:flex;align-items:baseline;gap:6px}
+.op-it b{font-size:12.5px;color:#2b2318}
+.op-it span{font-size:10.5px;color:#a08a70}
+.op-it p{margin:3px 0 0;font-size:12.5px;line-height:1.85;color:#4a3c2c;word-break:break-word}
+.op-quiet,.op-empty{font-size:12px;line-height:1.8;color:#8a7358;padding:6px 0}
+.op-skel{height:76px;border-radius:12px;background:linear-gradient(90deg,#f1e7d8 25%,#faf3e8 37%,#f1e7d8 63%);
+  background-size:400% 100%;animation:skelShimmer 1.3s linear infinite}
+.stic{display:block;width:16px;height:16px;margin:0 auto 4px;color:#a9702a;opacity:.85}
+.stic svg{width:16px;height:16px;display:block}
 /* ===== خانة الإعلان / التواصل ===== */
 .adbox{margin:20px 0 0;padding:16px 18px 6px;border-radius:18px;text-align:start;
   background:#fff;border:1px solid rgba(169,112,42,.15);
@@ -508,6 +540,7 @@ body.inner .ded-hero{display:none}
   </div>
   <div class="quick" id="quick"></div>
   <div id="view"><div class="empty">بيتم تحميل البيانات…</div></div>
+  <div id="opHost" hidden></div>
   <section class="adbox" id="adBox" aria-labelledby="adTitle">
     <div class="ad-h">
       <span class="ad-ico" aria-hidden="true">📣</span>
@@ -1394,10 +1427,17 @@ body.inner .ded-hero{display:none}
     var h = location.hash.replace(/^#\/?/, '');
     document.body.classList.toggle('inner', h.indexOf('s/') === 0 || h === 'about' || !!state.q);
     window.scrollTo(0, 0);
-    if (state.q) return renderSearch(state.q);
-    if (h === 'about') return renderAbout();
-    if (h.indexOf('s/') === 0) return renderSection(h.slice(2));
+    var OP = window.ErfniOpinions;
+    if (state.q){ renderSearch(state.q); if (OP) OP.sync(null); return; }
+    if (h === 'about'){ renderAbout(); if (OP) OP.sync(null); return; }
+    if (h.indexOf('s/') === 0){
+      var sid = h.slice(2).split('/')[0];
+      renderSection(h.slice(2));
+      if (OP) OP.sync(sid);
+      return;
+    }
     renderHome();
+    if (OP) OP.sync(null);
   }
 
   function renderQuick(){
@@ -1607,11 +1647,11 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
 @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .skel{border-radius:14px;background:linear-gradient(90deg,#f1e7d8 25%,#faf3e8 37%,#f1e7d8 63%);background-size:400% 100%;animation:skelShimmer 1.3s linear infinite;height:76px;margin:10px 0}
 @keyframes skelShimmer{0%{background-position:100% 0}100%{background-position:0 0}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 16px}
 .stat{background:#fffdf8;border:1px solid #ecdfc9;border-radius:14px;padding:12px 8px;text-align:center;box-shadow:0 6px 16px rgba(120,90,40,.06)}
 .stat b{display:block;font-size:17px;color:#8a5620;font-variant-numeric:tabular-nums}
 .stat small{display:block;font-size:11px;color:#8a7358;margin-top:2px}
-@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.stat.opstat{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){
  #splash .logo i,#splash .logo b,#splash .nm,#splash .rl{animation:none!important;opacity:1;transform:none}
  .scard,.dh-card{opacity:1;transform:none;transition:none}
@@ -1722,7 +1762,8 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
     box.innerHTML = '<div class="stat"><b data-n="3911">0</b><small>صنف سلع</small></div>' +
       '<div class="stat"><b data-n="10044">0</b><small>جهاز</small></div>' +
       '<div class="stat"><b data-n="818">0</b><small>موبايل</small></div>' +
-      '<div class="stat"><b data-n="946">0</b><small>فئة عربيات</small></div>';
+      '<div class="stat"><b data-n="946">0</b><small>فئة عربيات</small></div>' +
+      '<div class="stat opstat"><span class="stic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.7 9.7 0 0 1-3.9-.8L3 21l1.9-4.6a8.4 8.4 0 0 1-.9-3.9 8.4 8.4 0 0 1 8.4-8.4 8.4 8.4 0 0 1 8.6 7.4z"/></svg></span><b data-op>—</b><small>رأي</small></div>';
     view.parentNode.insertBefore(box, view);
   }
   function skeleton(){
@@ -1737,6 +1778,7 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
       var v = document.createElement('div'); v.className = 'hero-vig'; h.appendChild(v);
     }
     dust(); skeleton(); addStats(); counters(); reveal(); shimmer(); onScroll();
+    if (window.ErfniOpinions) window.ErfniOpinions.boot();
     addEventListener('scroll', onScroll, {passive:true});
     var v = document.getElementById('view');
     if (v && 'MutationObserver' in window){
@@ -1821,6 +1863,176 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(c){ if(c && typeof c==='object') apply(c); })
     .catch(function(){});
+})();
+</script>
+<script id="opinions">
+/* ===== قول رأيك =====
+   الآراء محفوظة في مخزن مشترك (jsonstorage.com) مش في المتصفح، عشان كل الزوار يشوفوها. */
+(function(){
+  var BIN='89oKevIRag60Wa', KEY='Wl2wDDQE7C7kjwhRCm9RCdZ3CnZmGg5d';
+  var URL='https://jsonstorage.com/'+BIN;
+  var MAX=240, NAME_MAX=24, KEEP=140, SHOW=6;
+  var data=null, err=false, loading=false, cur=null, formFor=null, sending=false, host=null;
+
+  function byId(id){ return document.getElementById(id); }
+  function clean(v,n){
+    return String(v==null?'':v)
+      .replace(/<[^>]*>/g,' ')
+      .replace(/[\u0000-\u001f\u007f]/g,' ')
+      .replace(/\s+/g,' ')
+      .trim()
+      .slice(0,n);
+  }
+  function ago(ts){
+    var d=Date.now()-(+ts||0);
+    if(!(d>0)) return '';
+    var m=Math.floor(d/60000);
+    if(m<1) return 'دلوقتي';
+    if(m<60) return 'من '+m+' دقيقة';
+    var h=Math.floor(m/60);
+    if(h<24) return 'من '+h+' ساعة';
+    var dd=Math.floor(h/24);
+    if(dd<30) return 'من '+dd+' يوم';
+    return '';
+  }
+  function pushCount(n){
+    var el=document.querySelector('.stat b[data-op]');
+    if(el) el.textContent=(+n||0).toLocaleString('en-US');
+  }
+  function ensure(){
+    if(host) return host;
+    host=byId('opHost');
+    if(!host) return null;
+    host.innerHTML='<div class="op" id="opBox">'+
+      '<div class="op-h"><span class="op-ic" aria-hidden="true">💬</span><b>قول رأيك</b><small id="opTot"></small></div>'+
+      '<div id="opBody"></div></div>';
+    return host;
+  }
+  function renderList(){
+    var list=byId('opList'); if(!list) return;
+    var items=(data && data.items) ? data.items.filter(function(x){ return x && x.s===cur; }) : [];
+    if(!items.length){ list.innerHTML='<div class="op-empty">لسه مفيش آراء في القسم ده — كن أول واحد يقول رأيه.</div>'; return; }
+    var out='', show=items.slice(-SHOW).reverse();
+    show.forEach(function(x){
+      var t=clean(x.t,MAX), n=clean(x.n,NAME_MAX)||'زائر', a=ago(x.d);
+      out+='<div class="op-it"><div class="oi-h"><b>'+escapeHtml(n)+'</b>'+(a?'<span>'+escapeHtml(a)+'</span>':'')+'</div><p>'+escapeHtml(t)+'</p></div>';
+    });
+    list.innerHTML=out;
+  }
+  function escapeHtml(v){
+    return String(v==null?'':v).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function setMsg(txt,isErr){
+    var m=byId('opMsg'); if(!m) return;
+    if(!txt){ m.hidden=true; m.textContent=''; return; }
+    m.hidden=false; m.textContent=txt;
+    m.className='op-msg'+(isErr?' err':'');
+  }
+  function bindForm(){
+    var form=byId('opForm'); if(!form) return;
+    var ta=byId('opText'), cnt=byId('opLen');
+    ta.addEventListener('input',function(){ cnt.textContent=(ta.value.length)+' / '+MAX; });
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(sending) return;
+      var text=clean(ta.value,MAX);
+      if(text.length<2){ setMsg('اكتب رأيك الأول (حرفين على الأقل).',true); ta.focus(); return; }
+      var name=clean(byId('opName').value,NAME_MAX);
+      send(name,text);
+    });
+  }
+  function send(name,text){
+    sending=true;
+    var btn=byId('opSend'); if(btn){ btn.disabled=true; btn.textContent='بيتبعت…'; }
+    setMsg('',false);
+    var item={s:cur,n:name,t:text,d:Date.now()};
+    fetch(URL+'?x='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(cur2){
+        var d=(cur2 && typeof cur2==='object' && !Array.isArray(cur2)) ? cur2 : {};
+        d.items=Array.isArray(d.items)?d.items:[];
+        d.items.push(item);
+        if(d.items.length>KEEP) d.items=d.items.slice(-KEEP);
+        d.n=(+d.n||0)+1; d.v=1; d.updated=Date.now();
+        return fetch(URL,{method:'PUT',headers:{'Content-Type':'application/json','X-Bin-Key':KEY},body:JSON.stringify(d)})
+          .then(function(r){ if(!r.ok) throw 0; return d; });
+      })
+      .then(function(d){
+        data=d; err=false; sending=false;
+        if(btn){ btn.disabled=false; btn.textContent='ابعت رأيك'; }
+        var ta=byId('opText'), cnt=byId('opLen'), nm=byId('opName');
+        if(ta){ ta.value=''; } if(nm){ nm.value=''; } if(cnt){ cnt.textContent='0 / '+MAX; }
+        setMsg('تم، شكرًا — رأيك اتحفظ وظهر لكل الزوار.',false);
+        pushCount(d.n);
+        var tot=byId('opTot'); if(tot) tot.textContent=(+d.n||0).toLocaleString('en-US')+' رأي';
+        renderList();
+      })
+      .catch(function(){
+        sending=false;
+        if(btn){ btn.disabled=false; btn.textContent='ابعت رأيك'; }
+        setMsg('مش عارف أوصل دلوقتي — جرّب تاني بعد شوية.',true);
+      });
+  }
+  function render(){
+    if(!ensure()) return;
+    var body=byId('opBody'), tot=byId('opTot');
+    if(err){
+      body.innerHTML='<div class="op-quiet">الآراء مش متاحة دلوقتي. باقي التطبيق شغال عادي — جرّب تفتح القسم تاني بعد شوية.</div>';
+      if(tot) tot.textContent='';
+      return;
+    }
+    if(!data){
+      if(!body.innerHTML) body.innerHTML='<div class="op-skel"></div>';
+      return;
+    }
+    if(tot) tot.textContent=(+data.n||0).toLocaleString('en-US')+' رأي';
+    if(formFor!==cur){
+      body.innerHTML='<form class="op-f" id="opForm" autocomplete="off">'+
+        '<input class="op-in" id="opName" maxlength="'+NAME_MAX+'" placeholder="اسمك (اختياري)">'+
+        '<textarea class="op-ta" id="opText" maxlength="'+MAX+'" placeholder="اكتب رأيك في القسم ده…"></textarea>'+
+        '<div class="op-fb"><span class="op-cnt" id="opLen">0 / '+MAX+'</span><button class="op-s" id="opSend" type="submit">ابعت رأيك</button></div>'+
+        '<div class="op-msg" id="opMsg" hidden></div>'+
+        '</form>'+
+        '<div class="op-list" id="opList"></div>';
+      formFor=cur;
+      bindForm();
+    }
+    renderList();
+  }
+  function load(){
+    if(loading||data) return;
+    loading=true;
+    fetch(URL+'?x='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){
+        data=(d && typeof d==='object' && !Array.isArray(d))?d:{v:1,n:0,items:[]};
+        if(!Array.isArray(data.items)) data.items=[];
+        err=false; loading=false; render(); pushCount(data.n); keepAlive();
+      })
+      .catch(function(){ err=true; loading=false; render(); });
+  }
+  function keepAlive(){
+    if(!data) return;
+    var age=Date.now()-(+data.updated||0);
+    if(age < 10*86400000) return;
+    data.updated=Date.now();
+    fetch(URL,{method:'PUT',headers:{'Content-Type':'application/json','X-Bin-Key':KEY},body:JSON.stringify(data)}).catch(function(){});
+  }
+  function sync(sec){
+    cur=sec||null;
+    if(!cur){ if(host) host.hidden=true; return; }
+    if(!ensure()) return;
+    host.hidden=false;
+    render();
+    if(!data && !err && !loading) load();
+  }
+  window.ErfniOpinions={
+    boot:function(){ ensure(); load(); },
+    sync:sync,
+    reload:function(){ data=null; err=false; formFor=null; load(); }
+  };
 })();
 </script>
 </body>
