@@ -1233,7 +1233,7 @@ var MizanListen = (function(){
   function loadIndex(){
     if (IDX) return Promise.resolve(IDX);
     if (loading) return loading;
-    loading = fetch('audio/index.json?v=3', {cache:'no-cache'})
+    loading = fetch('audio/index.json?v=4', {cache:'no-cache'})
       .then(function(r){ return r.json(); })
       .then(function(j){ IDX = j; return j; })
       .catch(function(){ IDX = {byId:{}, files:{}}; return IDX; });
@@ -1306,12 +1306,23 @@ var MizanListen = (function(){
     var c = $('spkRing'); if (c){ var g = c.getContext('2d'); g.clearRect(0,0,c.width,c.height); }
   }
   function curInfo(a){ return (IDX && a) ? (IDX.byId[a.id] || null) : null; }
+  function isPending(a){ return !!(IDX && IDX.byId && a && Object.prototype.hasOwnProperty.call(IDX.byId, a.id) && IDX.byId[a.id] === null); }
   function playItem(k, autoplay){
     if (!q.length) return;
     i = Math.max(0, Math.min(q.length - 1, k));
     var a = q[i], inf = curInfo(a);
     highlight(a);
-    if (!inf){ status('مفيش صوت للمادة دي — بكمّل.'); if (autoplay) setTimeout(function(){ playItem(i+1, true); }, 30); return; }
+    if (!inf){
+      if (isPending(a)){ status('الصوت لسه بيتجهز — جرّب تاني بعد شوية.'); stop(true); return; }
+      if (i < q.length - 1){
+        status('مفيش صوت للمادة دي — بكمّل.');
+        if (autoplay) setTimeout(function(){ playItem(i+1, true); }, 30);
+      } else {
+        status('مفيش صوت للمادة دي — آخر مادة في القسم.');
+        stop(true);
+      }
+      return;
+    }
     var el = ensureAudio(), target = inf.f;
     if (!el.src || el.src.indexOf(target) === -1){ el.src = target; el.load(); }
     try { el.currentTime = inf.t; } catch(e){}
