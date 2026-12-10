@@ -1,0 +1,372 @@
+ied', JSON.stringify(sent)); } catch(e){}
+  } catch(e){}
+}
+
+/* ================= العرض ================= */
+function heroHTML(){
+  return ''+
+  '<section class="hero" id="heroSec" style="position:relative;width:100vw;max-width:100vw;height:100svh;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0;margin:0">'+
+    '<div class="hero-bg" id="heroBg" style="position:absolute;inset:0;overflow:hidden">'+
+      '<img src="hero.jpg?v=4" alt="المستشار علي عبدة ال عطاي في قاعة المحكمة" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:saturate(.85) contrast(1.05) brightness(.8) sepia(.08)">'+
+    '</div>'+
+    '<div class="hero-veil" id="heroVeil" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.22) 20%,rgba(0,0,0,0) 44%,rgba(0,0,0,.55) 66%,rgba(0,0,0,.9) 88%,#080706 100%);box-shadow:inset 0 0 150px 46px rgba(140,96,32,.30);pointer-events:none"></div>'+
+    '<div class="hero-inner" style="position:relative;z-index:2;padding:0 20px clamp(104px,15vh,160px);text-align:center;max-width:760px;margin:0 auto">'+
+      '<h1 style="font-size:clamp(24px,6.2vw,40px);line-height:1.35;margin:0;text-shadow:0 2px 20px rgba(0,0,0,.95),0 0 48px rgba(0,0,0,.85),0 0 90px rgba(201,154,74,.18)">المستشار علي عبدة ال عطاي</h1>'+
+      '<p class="role" style="letter-spacing:4px;color:#e9c98a;margin:10px 0 0;text-shadow:0 2px 14px rgba(0,0,0,.9)">أسد المحاكم</p>'+
+      '<div class="orn"><i></i><span>◆</span><i></i></div>'+
+      '<p class="lead" style="margin:12px auto 0;max-width:560px;text-shadow:0 1px 12px rgba(0,0,0,.85)">نصوص المواد وعقوباتها والإجراء الرسمي لكل واقعة — من المصدر، بتاريخ التحقق، في مكان واحد.</p>'+
+    '</div>'+
+  '</section>';
+}
+function noticeHTML(){
+  return '<div class="notice"><div>'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg>'+
+    '<span>ده <b style="color:var(--gold2)">دليل مرجعي</b> مش استشارة قانونية. النصوص منقولة بمصادرها، والقرار في أي واقعة يرجع لمحاميك.</span>'+
+  '</div></div>';
+}
+function aboutHTML(){
+  return '<section class="about" id="aboutSec"><div class="abcard">'+
+    '<div class="abhead">'+
+      '<img class="abphoto" src="photo.jpg?v=3" alt="المستشار علي عبدة ال عطاي" width="86" height="86">'+
+      '<div><h2>عن المستشار</h2><div class="role">المستشار / علي عبدة ال عطاي — محامٍ</div></div>'+
+    '</div>'+
+    '<p class="abl">المستشار / علي عبدة ال عطاي، محامٍ، من أبناء قرية القصر، مركز نجع حمادي، محافظة قنا.</p>'+
+    '<p class="abl">حاصل على ليسانس الشريعة والقانون من جامعة الأزهر – فرع أسيوط، كما حصل على دبلومة في القانون العام والخاص.</p>'+
+    '<p class="abl">يعمل بالمحاماة والاستشارات القانونية، ويسعى من خلال عمله المهني إلى إعلاء كلمة الحق، والدفاع عن الحقوق والحريات، وترسيخ مبادئ العدالة وسيادة القانون، واضعًا نصب عينيه الأمانة المهنية، والنزاهة، والإخلاص في أداء رسالته.</p>'+
+    '<div class="abnum">'+
+      '<div class="n"><b data-count="729">729</b><span>مادة قانونية</span></div>'+
+      '<div class="n"><b data-count="20">20</b><span>قانون خاص</span></div>'+
+      '<div class="n"><b data-count="2">2</b><span>قانون أساسي</span></div>'+
+    '</div>'+
+    '<p class="abcap">محتوى الميزان</p>'+
+    '<ul class="abtl">'+
+      '<li><b>ليسانس الشريعة والقانون</b> — جامعة الأزهر، فرع أسيوط</li>'+
+      '<li><b>دبلومة القانون العام والخاص</b></li>'+
+      '<li><b>المحاماة والاستشارات القانونية</b></li>'+
+    '</ul>'+
+    '<div class="abcontact">'+
+      '<span class="badge">استشارة قانونية</span>'+
+      '<div class="abrow"><span class="num">01090862552</span>'+
+        '<a class="abbtn" href="tel:+201090862552"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصل</a>'+
+        '<a class="abbtn wa" href="https://wa.me/201090862552" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5s0-.3 0-.5-.6-1.5-.8-2-.4-.5-.5-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4 5.2 5.2 0 0 0 3.2.6 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg>واتساب</a></div>'+
+      '<div class="abrow"><span class="num">01124423304</span>'+
+        '<a class="abbtn" href="tel:+201124423304"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>اتصل</a>'+
+        '<a class="abbtn wa" href="https://wa.me/201124423304" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5s0-.3 0-.5-.6-1.5-.8-2-.4-.5-.5-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4 5.2 5.2 0 0 0 3.2.6 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg>واتساب</a></div>'+
+    '</div>'+
+  '</div></section>';
+}
+function mountAbout(){
+  var sec = document.getElementById('aboutSec'); if (!sec) return;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var lines = sec.querySelectorAll('.abl');
+  if (reduce || !('IntersectionObserver' in window)){
+    for (var i=0;i<lines.length;i++) lines[i].classList.add('in');
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.15});
+    for (var j=0;j<lines.length;j++) io.observe(lines[j]);
+  }
+  var nums = sec.querySelectorAll('[data-count]');
+  function run(el){
+    var target = +el.getAttribute('data-count');
+    if (reduce){ el.textContent = target; return; }
+    var t0 = 0;
+    function step(ts){ if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1100); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if (!('IntersectionObserver' in window)){ for (var k=0;k<nums.length;k++) nums[k].textContent = nums[k].getAttribute('data-count'); return; }
+  var io2 = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ run(e.target); io2.unobserve(e.target); } });
+  }, {threshold:.5});
+  for (var m=0;m<nums.length;m++) io2.observe(nums[m]);
+}
+function skHTML(){
+  var one='<div class="skcard"><div class="sk l1"></div><div class="sk l2"></div><div class="sk l3"></div></div>';
+  return '<div class="grid" style="margin:16px 0 6px">'+one+one+one+one+'</div>'+
+    '<div class="sk" style="height:46px;border-radius:14px;margin:14px 0"></div>'+
+    '<div class="grid" style="margin:6px 0">'+one+one+'</div>';
+}
+function homeHTML(){
+  if (LOADING && !DATA.articles.length){
+    return heroHTML()+noticeHTML()+aboutHTML()+'<div class="wrap">'+skHTML()+'</div>';
+  }
+  var cards = ARTICLE_SECTIONS.map(function(s, i){
+    var n = countFor(s.id);
+    return '<a class="card reveal" data-d="'+(i*0.045)+'" href="#/s/'+s.id+'">'+
+      (n ? '<span class="cnt">'+n+' مادة</span>' : '')+
+      '<div class="emw">'+em(s.id)+'</div>'+
+      '<h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p></a>';
+  }).join('');
+  var pcAll = DATA.articles.filter(function(a){ return a.law === PENAL_LAW; });
+  var pcCounts = {};
+  pcAll.forEach(function(a){ pcCounts[a.cls] = (pcCounts[a.cls]||0)+1; });
+  var pchero = pcAll.length ? '<a class="pchero reveal" href="#/s/pc">'+
+      '<div class="ph"><div class="emw">'+em('pc')+'</div>'+
+      '<div><h3>قانون العقوبات</h3><p>كل المواد السارية مرتبة برقم المادة، مع بحث وفلتر بالفئة.</p></div>'+
+      '<span class="arw" style="margin-inline-start:auto;color:var(--gold);opacity:.6;font-size:20px">‹</span></div>'+
+      '<div class="pstats"><span>'+pcAll.length+' مادة</span>'+
+        (pcCounts['جناية']?'<span>'+pcCounts['جناية']+' جناية</span>':'')+
+        (pcCounts['جنحة']?'<span>'+pcCounts['جنحة']+' جنحة</span>':'')+
+        (pcCounts['مخالفة']?'<span>'+pcCounts['مخالفة']+' مخالفة</span>':'')+
+        (pcCounts['قواعد عامة']?'<span>'+pcCounts['قواعد عامة']+' قواعد عامة</span>':'')+
+      '</div></a>' : '';
+  var spLaws = specialLaws();
+  var spTotal = spItems().length;
+  var sphero = spTotal ? '<a class="pchero reveal" href="#/s/special">'+
+      '<div class="ph"><div class="emw">'+em('special')+'</div>'+
+      '<div><h3>قوانين خاصة</h3><p>المواد ذات العقوبة في القوانين الخاصة، كل قانون بمجموعته.</p></div>'+
+      '<span class="arw" style="margin-inline-start:auto;color:var(--gold);opacity:.6;font-size:20px">‹</span></div>'+
+      '<div class="pstats"><span>'+spTotal+' مادة</span><span>'+spLaws.length+' قوانين</span></div></a>' : '';
+  var dirHero = SECTIONS.filter(function(s){ return s.dir; }).map(function(s){
+    var ic = (window.MIZAN_DIR && MIZAN_DIR.has(s.id)) ? MIZAN_DIR.icon(s.id) : '';
+    return '<a class="pchero reveal" style="margin-top:12px" href="#/s/'+s.id+'">'+
+      '<div class="ph"><div class="emw">'+ic+'</div>'+
+      '<div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p></div>'+
+      '<span class="arw" style="margin-inline-start:auto;color:var(--gold);opacity:.6;font-size:20px">‹</span></div></a>';
+  }).join('');
+  var wide = SECTIONS.filter(function(s){ return s.wide && !s.hero && !s.dir && (s.id==='laws' || countFor(s.id)); }).map(function(s, i){
+    return '<a class="card wide reveal" data-d="'+(0.18+i*0.06)+'" href="#/s/'+s.id+'">'+
+      '<div class="emw">'+em(s.id)+'</div>'+
+      '<div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p>'+
+        (s.id==='procedure' && countFor('procedure') ? '<span class="cnt2">'+countFor('procedure')+' مادة موثّقة</span>' : '')+'</div>'+
+      '<span class="arw">‹</span></a>';
+  }).join('');
+  return heroHTML()+noticeHTML()+aboutHTML()+
+    '<div class="wrap">'+
+      pchero+dirHero+
+      '<div class="search"><input id="q" type="search" placeholder="دوّر على واقعة أو رقم مادة…" autocomplete="off" aria-label="بحث"></div>'+
+      '<div id="results"></div>'+
+      '<div class="sechead"><h2>الأقسام</h2><i></i><span style="font-size:10.5px;color:var(--dim)">'+esc(updatedLine())+'</span></div>'+
+      '<div class="grid" id="grid">'+cards+'</div>'+
+      '<div class="grid" style="margin-top:12px">'+wide+'</div>'+
+      (sphero?'<div class="grid" style="margin-top:12px">'+sphero+'</div>':'')+
+    '</div>';
+}
+function sectionHTML(id){
+  var s = SEC[id];
+  if (!s) return '<div class="wrap"><p class="empty">القسم مش موجود.</p></div>';
+  if (id === 'pc') return pcHTML();
+  if (id === 'special') return specialHTML();
+  if (id === 'laws') return lawsHTML();
+  if (id === 'procedure') return procedureHTML();
+  if (id === 'cases') return casesHTML();
+  if (s.dir && window.MIZAN_DIR && MIZAN_DIR.has(s.id)) return MIZAN_DIR.render(id);
+
+  var items = DATA.articles.filter(function(a){ return a.section === id || (a.group || '') === id; });
+  var body;
+  if (items.length){
+    body = '<div class="list">' + items.map(function(a, i){
+      return '<a class="row reveal" data-d="'+(i*0.03)+'" href="#/a/'+encodeURIComponent(a.id)+'">'+
+        '<div class="nm">'+esc(a.name||'واقعة')+
+          (a.article ? '<span class="no">مادة '+esc(a.article)+(a.law?' — '+esc(a.law):'')+'</span>' : '')+
+        '</div>'+
+        (a.cls ? clsBadge(a.cls) : '')+
+        '<span class="arw">‹</span></a>';
+    }).join('') + '</div>';
+  } else {
+    body = '<div class="empty">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M5 4h11l4 4v12H5z"/><path d="M16 4v4h4"/><path d="M8 13h8M8 16.5h5"/></svg>'+
+      '<h4>المواد بتتوثّق</h4>'+
+      '<p>مواد القسم ده بتُراجع من مصادرها قبل النشر. أول ما تُرفع نسخة المواد المتحققة، هتظهر هنا بنصها وعقوبتها ومصدرها وتاريخ التحقق.</p>'+
+      '<p style="margin-top:10px"><a href="#/template" style="color:var(--gold)">شوف شكل عرض المادة ›</a></p>'+
+    '</div>';
+  }
+  return '<div class="wrap">'+
+    '<a class="back" href="#/">‹ الأقسام</a>'+
+    '<div class="band"><div class="emw">'+em(id)+'</div>'+
+      '<div><h1>'+esc(s.t)+'</h1><p>'+esc(s.d)+'</p>'+
+      '<div class="meta">'+(items.length ? items.length+' مادة موثّقة' : 'لسه مفيش مواد منشورة في القسم ده')+'</div></div>'+
+    '</div>'+ body +
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">دليل مرجعي مش استشارة قانونية. راجع محاميك قبل أي إجراء.</p>'+
+  '</div>';
+}
+function articleHTML(id){
+  var a = null;
+  for (var i=0;i<DATA.articles.length;i++){ if (DATA.articles[i].id === id){ a = DATA.articles[i]; break; } }
+  if (!a) return '<div class="wrap"><a class="back" href="#/">‹ الأقسام</a><div class="empty"><h4>المادة مش موجودة</h4><p>يمكن الرابط قديم أو المادة لسه ما اتنشرتش.</p></div></div>';
+  var s = SEC[a.section];
+  function field(k, v, mono){
+    if (!v) return '<div class="field"><div class="k">'+esc(k)+'</div><div class="v" style="color:var(--dim)">غير مذكور في الملف</div></div>';
+    return '<div class="field"><div class="k">'+esc(k)+'</div><div class="v'+(mono?' mono':'')+'">'+esc(v).replace(/\n/g,'<br>')+'</div></div>';
+  }
+  var srcLine = '';
+  if (a.source.title || a.source.url){
+    srcLine = '<div class="src"><b>المصدر:</b> '+
+      (a.source.url ? '<a href="'+esc(a.source.url)+'" target="_blank" rel="noopener">'+esc(a.source.title||a.source.url)+'</a>' : esc(a.source.title))+
+      (a.verified ? ' — <b>تاريخ التحقق:</b> '+esc(fmtDate(a.verified)) : '')+
+      '</div>';
+  } else if (a.verified){
+    srcLine = '<div class="src"><b>تاريخ التحقق:</b> '+esc(fmtDate(a.verified))+'</div>';
+  }
+  return '<div class="wrap">'+
+    '<a class="back" href="#/s/'+esc(a.section)+'">‹ '+(s?esc(s.t):'الأقسام')+'</a>'+
+    '<div class="art-head"><h1>'+esc(a.name||'واقعة')+'</h1>'+
+      '<div class="tags">'+
+        (a.article ? '<span class="tag">مادة '+esc(a.article)+'</span>' : '')+
+        (a.law ? '<span class="tag">'+esc(a.law)+'</span>' : '')+
+        (a.cls ? clsBadge(a.cls) : '')+
+      '</div>'+
+      ((a.book || a.bab) ? '<div class="crumb2">'+esc([a.book, a.bab].filter(Boolean).join(' — '))+'</div>' : '')+
+    '</div>'+
+    (a.text ? '<blockquote class="quote"><span class="lbl">نص المادة</span>'+esc(a.text).replace(/\n/g,'<br>')+'</blockquote>'
+            : '<div class="empty" style="margin-top:16px"><h4>النص لسه ما اتوثّقش</h4><p>المادة دي متسجلة من غير نص منقول من المصدر، فهي مش بتتعرض.</p></div>')+
+    field('العقوبة المنصوصة', a.penalty || (a.cls === 'قواعد عامة' ? 'لا تقرر المادة عقوبة مستقلة (نص تعريفي أو قاعدة عامة)' : ''))+
+    ((a.basis && a.basis !== 'نص المادة') ? field('أساس التصنيف', a.basis) : '')+
+    field('الإجراء الرسمي', a.procedure)+
+    (a.notes ? field('ملاحظات', a.notes) : '')+
+    srcLine+
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">النص منقول من المصدر المذكور. ده دليل مرجعي مش استشارة قانونية، والتصرف في أي واقعة يرجع لمحاميك.</p>'+
+  '</div>';
+}
+function templateHTML(){
+  return '<div class="wrap">'+
+    '<a class="back" href="#/">‹ الأقسام</a>'+
+    '<div class="art-head"><h1>شكل عرض المادة</h1>'+
+      '<div class="tags"><span class="tag">معاينة القالب</span><span class="tag">بدون نص قانوني</span></div></div>'+
+    '<p style="font-size:12.5px;color:var(--mut);margin:10px 0 0;line-height:1.9">ده قالب الشكل بس. كل مادة بتنشر بنصها المنقول من المصدر، وعقوبتها، وإجرائها، ومصدرها وتاريخ التحقق.</p>'+
+    '<blockquote class="quote"><span class="lbl">نص المادة</span>«يظهر هنا نص المادة كما ورد في المصدر، منقولاً بدون تغيير.»</blockquote>'+
+    '<div class="field"><div class="k">العقوبة المنصوصة</div><div class="v">«العقوبة كما وردت في النص»</div></div>'+
+    '<div class="field"><div class="k">الإجراء الرسمي</div><div class="v">«الإجراء المرتبط بالواقعة»</div></div>'+
+    '<div class="src"><b>المصدر:</b> «اسم المصدر» — <b>تاريخ التحقق:</b> «التاريخ»</div>'+
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px">المواد بتظهر بنفس الشكل ده أول ما ملف المواد المتحققة يتحمّل.</p>'+
+  '</div>';
+}
+var PENAL_LAW = 'قانون العقوبات رقم 58 لسنة 1937';
+var PCFILTERS = [
+  {k:'all', t:'الكل'},
+  {k:'جناية', t:'جنايات'},
+  {k:'جنحة', t:'جنح'},
+  {k:'مخالفة', t:'مخالفات'},
+  {k:'قواعد عامة', t:'قواعد عامة'}
+];
+var pcState = {f:'all', q:'', n:30};
+function numKey(a){
+  var m = /^(\d+)/.exec(a.anum || a.article || '');
+  return m ? +m[1] : 9999;
+}
+function sufKey(a){ return (a.anum || a.article || '').replace(/^\d+/, ''); }
+function penalAll(){
+  return DATA.articles.filter(function(a){ return a.law === PENAL_LAW; })
+    .sort(function(x, y){
+      var d = numKey(x) - numKey(y);
+      if (d) return d;
+      var s1 = sufKey(x), s2 = sufKey(y);
+      return s1 < s2 ? -1 : (s1 > s2 ? 1 : 0);
+    });
+}
+function pcMatch(a){
+  if (pcState.f !== 'all' && a.cls !== pcState.f) return false;
+  var q = pcState.q;
+  if (!q) return true;
+  return ((a.anum || '') + ' ' + (a.article || '') + ' ' + (a.name || '')).toLowerCase().indexOf(q) > -1;
+}
+function pcRow(a, i){
+  var nm = a.name || '';
+  var short = nm.length > 120 ? nm.slice(0, 120) + '…' : nm;
+  return '<a class="row reveal" data-d="' + Math.min(i * 0.02, 0.3) + '" href="#/a/' + encodeURIComponent(a.id) + '">' +
+    '<div class="nm">' + esc(short) +
+      '<span class="no">مادة ' + esc(a.article) + (a.bab ? ' — ' + esc(a.bab) : '') + '</span>' +
+    '</div>' + clsBadge(a.cls) + '<span class="arw">‹</span></a>';
+}
+function pcRender(){
+  var list = $('pcList');
+  if (!list) return;
+  var hits = penalAll().filter(pcMatch);
+  var show = hits.slice(0, pcState.n);
+  list.innerHTML = show.map(pcRow).join('') ||
+    '<div class="empty" style="margin-top:14px"><h4>مفيش نتايج</h4><p>جرّب رقم مادة تاني أو غيّر الفئة.</p></div>';
+  var cnt = $('pcCount');
+  if (cnt) cnt.textContent = hits.length + ' مادة' + (pcState.q ? ' فيها "' + pcState.q + '"' : '') +
+    (hits.length > show.length ? ' — بيتعرض ' + show.length : '');
+  var more = $('pcMore');
+  if (more) more.style.display = hits.length > show.length ? '' : 'none';
+  var chips = document.querySelectorAll('[data-pcf]');
+  for (var i = 0; i < chips.length; i++){
+    chips[i].classList.toggle('on', chips[i].getAttribute('data-pcf') === pcState.f);
+  }
+}
+function pcHTML(){
+  var all = penalAll();
+  var counts = {};
+  all.forEach(function(a){ counts[a.cls] = (counts[a.cls] || 0) + 1; });
+  var chips = PCFILTERS.map(function(f){
+    var n = f.k === 'all' ? all.length : (counts[f.k] || 0);
+    return '<button class="chipf' + (pcState.f === f.k ? ' on' : '') + '" data-pcf="' + esc(f.k) + '">' +
+      esc(f.t) + ' <span style="opacity:.65">' + n + '</span></button>';
+  }).join('');
+  return '<div class="wrap">' +
+    '<a class="back" href="#/">‹ الأقسام</a>' +
+    '<div class="band"><div class="emw">' + em('pc') + '</div>' +
+      '<div><h1>قانون العقوبات</h1>' +
+      '<p>قانون العقوبات رقم 58 لسنة 1937 — كل المواد السارية مرتبة برقم المادة.</p>' +
+      '<div class="meta">' + all.length + ' مادة سارية · ' + (counts['جناية'] || 0) + ' جناية · ' +
+        (counts['جنحة'] || 0) + ' جنحة · ' + (counts['مخالفة'] || 0) + ' مخالفة · ' +
+        (counts['قواعد عامة'] || 0) + ' قاعدة عامة</div></div></div>' +
+    '<div class="pcfilters">' + chips + '</div>' +
+    '<div class="search" style="margin-top:12px"><input id="pcq" type="search" placeholder="رقم المادة أو كلمة من النص…" autocomplete="off" value="' + esc(pcState.q) + '" aria-label="بحث في قانون العقوبات"></div>' +
+    '<div class="pcCount" id="pcCount"></div>' +
+    '<div class="list" id="pcList"></div>' +
+    '<button class="btn wide" id="pcMore" style="margin-top:14px">عرض المزيد</button>' +
+    '<p style="font-size:11px;color:var(--dim);margin-top:22px;line-height:1.9">دليل مرجعي مش استشارة قانونية. النصوص منقولة من المصدر بتاريخ التحقق.</p>' +
+  '</div>';
+}
+function bindPc(){
+  var q = $('pcq');
+  if (!q) return;
+  var t = null;
+  q.addEventListener('input', function(){
+    clearTimeout(t);
+    var v = this.value.trim();
+    t = setTimeout(function(){ pcState.q = v; pcState.n = 30; pcRender(); }, 120);
+  });
+  var chips = document.querySelectorAll('[data-pcf]');
+  for (var i = 0; i < chips.length; i++){
+    chips[i].addEventListener('click', function(){
+      pcState.f = this.getAttribute('data-pcf');
+      pcState.n = 30;
+      pcRender();
+    });
+  }
+  var more = $('pcMore');
+  if (more) more.addEventListener('click', function(){
+    pcState.n += 30;
+    pcRender();
+  });
+  pcRender();
+}
+
+var spState = {law:'all', q:'', n:30};
+/* فهرس بحث واحد يتحمّل مرة واحدة */
+var IDX = [];
+function buildIndex(){
+  IDX = DATA.articles.map(function(a){
+    a.sk = ((a.anum||'')+' '+(a.article||'')+' '+(a.name||'')+' '+(a.law||'')+' '+(a.group||'')).toLowerCase();
+    return a;
+  });
+}
+function specialAll(){
+  var seen = {}, out = [];
+  DATA.articles.forEach(function(a){
+    if (a.section !== 'special' && !(a.law && a.group && a.group !== '' && a.law !== PENAL_LAW && a.cls !== 'نص إجرائي')) return;
+    if (seen[a.law]) return;
+    seen[a.law] = 1; out.push(a.law);
+  });
+  return out;
+}
+function specialLaws(){
+  return (DATA.app && DATA.app.laws) ? DATA.app.laws : [];
+}
+function spItems(){
+  return DATA.articles.filter(function(a){ return a.section === 'special'; });
+}
+function spMatch(a){
+  if (spState.law !== 'all' && a.group !== spState.law) return false;
+  var q = spState.q;
+  if (!q) return true;
+  return (a.sk || '').indexOf(q) > -1;
+}
+function spRow(a, i){
+  var nm = a.name || '';
+  var short = nm.length > 110 ? nm.slice(0, 110) + '…' : nm;
+  return '<a class="row reveal" data-d="' + Math.min(i*0.02,0.3) + '" href="#
