@@ -1362,10 +1362,10 @@ body.inner .ded-hero{display:none}
 
     var h = '<div class="grab"></div>';
     h += '<h3>' + esc(it.name) + '</h3>';
-    h += '<div class="ssub">' + esc(s.title) + (it.unit ? ' · الوحدة: ' + esc(it.unit) : '') + '</div>';
+    h += '<div class="ssub">' + esc(s.title) + (it.unit && !it.geo ? ' · الوحدة: ' + esc(it.unit) : '') + '</div>';
 
-    /* الأسعار جنب بعض */
-    h += '<div class="blk"><div class="bh">الأسعار</div><div class="pgrid">' +
+    /* الأسعار جنب بعض (الأماكن ملهاش أسعار) */
+    if (!it.geo) h += '<div class="blk"><div class="bh">الأسعار</div><div class="pgrid">' +
       '<div class="pcell"><div class="pk">سعر الوحدة / التجزئة</div>' +
       (it.retail != null ? '<div class="pval">' + fmtNum(it.retail) + ' ج.م</div>' : '<div class="pval na">' + NA + '</div>') + '</div>' +
       '<div class="pcell"><div class="pk">سعر الجملة</div>' +
@@ -1391,7 +1391,7 @@ body.inner .ded-hero{display:none}
     row('الشركة', it.company);
     row('المصنع', it.factory);
     row('مندوب التوزيع', it.rep);
-    row('الحجم / العبوة', it.pack || it.unit);
+    if (!it.geo) row('الحجم / العبوة', it.pack || it.unit);
     if (it.model) row('الموديل', it.model);
     if (it.store) row('المتجر', it.store);
     if (it.year) row('السنة', it.year);
