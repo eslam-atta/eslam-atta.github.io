@@ -1423,7 +1423,7 @@ var MizanListen = (function(){
     $('lnPrev').addEventListener('click', function(){ step(-1); });
     var hb = $('listenBtn');
     if (hb){
-      hb.addEventListener('click', function(){ if (playing) stop(false); else play(); });
+      hb.onclick = function(){ if (playing) stop(false); else play(); };
       hb.setAttribute('aria-label', 'استمع للقسم');
     }
     if (!ready && ('mediaSession' in navigator)){
