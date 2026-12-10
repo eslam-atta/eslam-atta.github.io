@@ -395,6 +395,8 @@ body{background:radial-gradient(900px 460px at 88% -8%,#fdf2de 0%,transparent 62
 .st.incoming{background:rgba(169,112,42,.12);color:#8a5620;border-color:rgba(169,112,42,.34)}
 .chip.ptype,.chip.gap{background:#f6efe4;color:#8a7358;border:1px solid #e7d9c4;font-size:11.5px;padding:6px 9px;border-radius:11px}
 .chip.menu{background:#eef5f1;color:#0f6b52;border-color:#c9e2d6}
+.hnote{font-size:11.5px;color:#8a7358;line-height:1.8;margin-top:6px}
+.hnote a{color:#0f6b52}
 .menublk .menulink{display:inline-block;margin:2px 0 8px;font-weight:800;color:#0f6b52;text-decoration:none}
 .mnote{font-size:11.5px;color:#8a7358;line-height:1.8;margin-bottom:8px}
 .msamp .kv{font-size:13px}
@@ -1484,6 +1486,23 @@ body.inner .ded-hero{display:none}
 
     if (it.retail == null && !it.wholesale && it.value == null && !it.svc && !it.geo){
       h += '<div class="noprice">الصنف ده لسه ما اتسعّرش. مفيش رقم متحقق منه، ومش هنكتب رقم من عندنا.</div>';
+    }
+
+    if (it.hours || (s && s.hours)){
+      var hs = it.hours || {};
+      h += '<div class="blk"><div class="bh">المواعيد</div>';
+      if (hs.days && hs.days.length){
+        hs.days.forEach(function(d){
+          h += '<div class="kv"><span class="k">' + esc(d.d) + '</span><span class="v">' + esc(d.from) + ' – ' + esc(d.to) + '</span></div>';
+        });
+        if (hs.closed_days && hs.closed_days.length) h += '<div class="kv"><span class="k">مقفول</span><span class="v">' + esc(hs.closed_days.join('، ')) + '</span></div>';
+        if (hs.from_maps) h += '<div class="hnote">المواعيد دي من صفحة المكان على الخرائط، مش تأكيد من الجهة نفسها.</div>';
+        else if (hs.src) h += '<div class="hnote">المصدر: <a href="' + esc(hs.src.url) + '" target="_blank" rel="noopener">' + esc(hs.src.name) + '</a></div>';
+        if (hs.note) h += '<div class="hnote">' + esc(hs.note) + '</div>';
+      } else {
+        h += '<div class="kv"><span class="k">المواعيد</span><span class="v na">مفيش مواعيد منشورة</span></div>';
+      }
+      h += '</div>';
     }
 
     if (it.menu && it.menu.url){
