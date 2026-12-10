@@ -1,0 +1,49 @@
+name: Mizan cleanup and promote
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Promote staged files and remove stale audio
+        run: |
+          python3 - <<'PY'
+          import os, glob, re
+          base = 'mizan'
+          # promote staged replacements
+          pairs = [
+              (os.path.join(base, 'index-new.html'), os.path.join(base, 'index.html')),
+              (os.path.join(base, 'index-new.json'), os.path.join(base, 'audio', 'index.json')),
+          ]
+          for src, dst in pairs:
+              if os.path.exists(src):
+                  os.replace(src, dst)
+                  print('promoted', src, '->', dst)
+          # remove stale / numbered leftovers in audio
+          stale = [
+              os.path.join(base, 'audio', 'merged', 'pc-1.mp3'),
+              os.path.join(base, 'audio', 'merged', '2-pc-1.mp3'),
+              os.path.join(base, 'audio', 'merged', '3-pc-6.mp3'),
+              os.path.join(base, 'audio', 'merged', '1-procedure.mp3'),
+              os.path.join(base, 'audio', 'merged', '2-chunk-01.mp3'),
+              os.path.join(base, 'audio', 'merged', '6-pc-2.mp3'),
+          ]
+          for f in stale:
+              if os.path.exists(f):
+                  os.remove(f)
+                  print('removed', f)
+          for f in glob.glob(os.path.join(base, 'audio', '**', '*.mp3'), recursive=True):
+              name = os.path.basename(f)
+              if re.match(r'^\d+-', name):
+                  os.remove(f)
+                  print('removed numbered', f)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mizan
+          if git diff --staged --quiet; then echo "nothing to do"; else git commit -m "Mizan: promote staged files, remove stale audio"; git push; fi
