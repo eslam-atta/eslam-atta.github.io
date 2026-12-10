@@ -137,6 +137,7 @@ function paint(id){
   var rels = app.querySelectorAll('.reveal');
   for (var i=0;i<rels.length;i++){ rels[i].style.animation='none'; rels[i].style.opacity='1'; rels[i].classList.add('in'); }
   bind();
+  if (window.MIZAN_COMPLAINTS) MIZAN_COMPLAINTS.bind(DATA[id]);
 }
 function watch(){
   var app = document.getElementById('app');
@@ -440,6 +441,7 @@ function render(id){
   if (st.state === 'loading') return loadingHTML(cfg);
   if (st.state === 'err') return errorHTML(cfg, st.err);
   var d = DATA[id] || {};
+  if (cfg.kind === 'complaints' && window.MIZAN_COMPLAINTS) return window.MIZAN_COMPLAINTS.render(cfg, d, id);
   var parts = location.hash.replace(/^#/,'').split('/').filter(Boolean);
   var sub = parts.slice(2);
   if (sub[0] === 'g') return groupHTML(cfg, d, decodeURIComponent(sub[1]||''));
@@ -511,6 +513,15 @@ window.MIZAN_DIR.register({
   title: 'المحاكم والنيابات',
   desc: 'كل محكمة ونيابة في الجمهورية بعنوانها ومصدره وحالة التحقق منه، بالمحافظة وبنوع المحكمة.',
   searchPlaceholder: 'دوّر على محكمة أو نيابة أو محافظة…'
+});
+window.MIZAN_DIR.register({
+  id: 'complaints',
+  kind: 'complaints',
+  file: 'complaints.json',
+  v: '2026-12-10',
+  title: 'الشكاوي',
+  desc: 'من إيه اللي حصل؟ اختار الحالة، ونوديك لقناة الجهة الرسمية، مع نص شكوى جاهز وقبلها أي شرط بتشترطه الجهة.',
+  searchPlaceholder: 'دوّر على جهة أو نوع شكوى…'
 });
 /* شغّل المراقب وحمّل الأدلة المسجلة بدري */
 (function(){
