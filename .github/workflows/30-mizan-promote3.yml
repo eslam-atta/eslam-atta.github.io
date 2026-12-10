@@ -1,0 +1,45 @@
+name: Mizan promote and normalize
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalize names, promote staged index files
+        run: |
+          python3 - <<'PY'
+          import os, re, glob
+          base = 'mizan'
+          # strip leading "N-" that the GitHub web uploader adds
+          for f in sorted(glob.glob(base + '/**/*', recursive=True)):
+              if not os.path.isfile(f):
+                  continue
+              d, n = os.path.split(f)
+              m = re.match(r'^\d+-(.+)$', n)
+              if m:
+                  t = os.path.join(d, m.group(1))
+                  if os.path.exists(t):
+                      os.remove(t)
+                  os.rename(f, t)
+                  print('renamed', f, '->', t)
+          pairs = [(base + '/index-new.html', base + '/index.html'),
+                   (base + '/index-new.json', base + '/audio/index.json')]
+          for src, dst in pairs:
+              if os.path.exists(src):
+                  os.replace(src, dst)
+                  print('promoted', src, '->', dst)
+          keep = re.compile(r'^(penal|proc|sp)-[0-9a-z\-]+\.mp3$')
+          for f in glob.glob(base + '/audio/merged/*'):
+              if not keep.match(os.path.basename(f)):
+                  os.remove(f)
+                  print('pruned', f)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mizan
+          if git diff --staged --quiet; then echo "nothing to do"; else git commit -m "Mizan: normalize audio names, promote index and player"; git push; fi
