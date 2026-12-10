@@ -1,0 +1,51 @@
+name: mizan-join
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strip upload prefixes and join split files
+        run: |
+          python3 - <<'PY'
+          import os, re
+          d = "mizan"
+          for name in sorted(os.listdir(d)):
+              m = re.match(r"^\d+-(.+)$", name)
+              if not m:
+                  continue
+              src = os.path.join(d, name)
+              tgt = os.path.join(d, m.group(1))
+              if os.path.exists(tgt):
+                  os.remove(src)
+              else:
+                  os.rename(src, tgt)
+          groups = {}
+          for name in os.listdir(d):
+              m = re.match(r"^(.*)\.part(\d+)$", name)
+              if m:
+                  groups.setdefault(m.group(1), []).append((int(m.group(2)), name))
+          for base, parts in sorted(groups.items()):
+              parts.sort()
+              out = os.path.join(d, base)
+              with open(out, "wb") as f:
+                  for _, name in parts:
+                      with open(os.path.join(d, name), "rb") as g:
+                          f.write(g.read())
+              for _, name in parts:
+                  os.remove(os.path.join(d, name))
+              print("joined", base, os.path.getsize(out))
+          PY
+      - name: Commit result
+        run: |
+          git config user.name "mizan-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A mizan
+          git commit -m "mizan: promote joined files" || echo "nothing to commit"
+          git push
