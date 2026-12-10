@@ -202,6 +202,9 @@ body.inner{padding-top:10px}
 .item .inm{font-size:14.5px;font-weight:700;line-height:1.45}
 .item .isub{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:1px}
 .item .ip{flex:0 0 auto;text-align:left;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.item .addr-sm{font-size:11.5px;color:#8a7358;line-height:1.7;text-align:start;white-space:normal}
+.item.place .irow{flex-wrap:wrap}
+.item.place .ip{flex:1 1 100%;align-items:flex-start;text-align:start;margin-top:5px}
 .item .pv{font-size:16px;font-weight:800;color:var(--gold2);white-space:nowrap}
 .item .pv .cu{font-size:10.5px;font-weight:600;color:var(--mut);margin-inline-start:2px}
 .item .pw{font-size:10.5px;color:var(--teal);white-space:nowrap}
@@ -707,7 +710,10 @@ body.inner .ded-hero{display:none}
       return html;
     }
     if (it.wholesale) return '<span class="pv" style="font-size:13px;color:var(--teal)">' + esc(it.wholesale) + '<span class="cu">ج.م جملة</span></span>';
-    if (it.value != null) return '<span class="pv">' + esc(it.value) + '</span>';
+    if (it.value != null){
+      if (it.geo) return '<span class="addr-sm">' + esc(it.value) + '</span>';
+      return '<span class="pv">' + esc(it.value) + '</span>';
+    }
     return '<span class="np">لسه ما اتسعّرش</span>';
   }
 
@@ -1269,7 +1275,7 @@ body.inner .ded-hero{display:none}
         var sub = [];
         if (it.unit) sub.push(it.unit);
         if (it.note) sub.push(it.note);
-        html += '<div class="item">' +
+        html += '<div class="item' + (it.geo ? ' place' : '') + '">' +
           '<div class="irow">' +
             '<div class="im"><div class="inm">' + esc(it.name) + '</div>' +
             (sub.length ? '<div class="isub">' + esc(sub.join(' · ')) + '</div>' : '') + '</div>' +
