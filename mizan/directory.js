@@ -11,6 +11,7 @@ var LOAD = {};  /* id -> {state:'loading'|'ok'|'err', err:''} */
 var ICONS = {
   police: '<path d="M24 6.5l14 5v11.4c0 9.1-5.9 15.6-14 19.1-8.1-3.5-14-10-14-19.1V11.5z"/><path d="M24 17.6l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-2.9-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z"/>',
   courts: '<path d="M8 40h32"/><path d="M15 40V16M33 40V16"/><path d="M11 16h26l-3-6H14z"/><circle cx="24" cy="25" r="3.4"/><path d="M24 28.4V34"/>',
+  courts: '<path d="M8 40h32"/><path d="M15 40V16M33 40V16"/><path d="M11 16h26l-3-6H14z"/><circle cx="24" cy="25" r="3.4"/><path d="M24 28.4V34"/>',
   complaints: '<path d="M11 10h26a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H24l-9 8v-8h-4a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M17 18h14M17 24h9"/>'
 };
 
@@ -86,6 +87,13 @@ var CSS = [
 '.dirmore summary{font-family:var(--serif);font-size:15.5px;color:var(--gold2);cursor:pointer;outline:none}',
 '.dirmore ul{margin:12px 0 0;padding-inline-start:18px}',
 '.dirmore li{font-size:12px;color:var(--mut);line-height:1.95;margin-bottom:5px}',
+'.dirstatus{font-size:10px;border:1px solid;border-radius:999px;padding:2px 9px;white-space:nowrap;font-weight:600}',
+'.dirstatus.confirmed{color:#93b89e;border-color:rgba(147,184,158,.34);background:rgba(147,184,158,.08)}',
+'.dirstatus.conflict{color:#e2a07a;border-color:rgba(226,160,122,.42);background:rgba(226,160,122,.09)}',
+'.dirstatus.secondary{color:#d9b06a;border-color:rgba(217,176,106,.34);background:rgba(217,176,106,.08)}',
+'.dirstatus.maps{color:#93a9b8;border-color:rgba(147,169,184,.34);background:rgba(147,169,184,.08)}',
+'.dirconflict{margin-top:12px;border:1px dashed rgba(226,160,122,.42);border-radius:14px;background:linear-gradient(160deg,rgba(226,160,122,.10),rgba(226,160,122,.02));padding:12px 14px;font-size:12px;color:#e8cdb8;line-height:1.85}',
+'.dirconflict b{color:#f0c9a8}',
 '.dirsk{border:1px solid var(--line);border-radius:14px;height:58px;margin-top:9px;background:linear-gradient(100deg,#14141a,#1c1c24,#14141a);background-size:220% 100%;animation:dirsk 1.3s linear infinite}',
 '@keyframes dirsk{0%{background-position:120% 0}100%{background-position:-20% 0}}',
 '@media(prefers-reduced-motion:reduce){.dirsk{animation:none}}'
@@ -184,7 +192,18 @@ function mapBtn(it){
   return '<a class="btn gold wide" href="'+esc(m.url)+'" target="_blank" rel="noopener" aria-label="افتح موقع المكان على خرائط جوجل">الاتجاهات على الخريطة</a>'+
     '<div class="dirhint">الرابط لموقع على خرائط جوجل، وبياناته مجتمعية مش من مصدر رسمي.</div>';
 }
+function statusOf(it){ return (it.status && it.status.code) ? it.status : null; }
+function statusBadge(it){
+  var st = statusOf(it);
+  if (!st) return '';
+  return '<span class="dirstatus '+esc(st.code)+'">'+esc(st.label)+'</span>';
+}
+function needsConfirm(it){
+  var st = statusOf(it);
+  return !!(st && (st.code === 'secondary' || st.code === 'maps' || st.code === 'conflict'));
+}
 function stateFlag(it){
+  if (statusOf(it)) return statusBadge(it);
   if ((it.address||'').trim()) return '<span class="dirflag ok">عنوان منشور</span>';
   if (it.map && it.map.type === 'search') return '<span class="dirflag">بحث على الخريطة</span>';
   return '<span class="dirflag">مفيش عنوان</span>';
@@ -272,7 +291,9 @@ function listHTML(cfg, d, L){
   }
 
   if (L.type === 'groups'){
-    var gs = d.groups || [];
+    var gs = (d.groups || []).filter(function(g){
+      return !L.groupKind || g.kind === L.groupKind;
+    });
     h += '<div class="dirlist">';
     for (var b=0;b<gs.length;b++){
       var g = gs[b];
@@ -353,17 +374,30 @@ function entryHTML(cfg, d, eid){
     '<div class="art-head"><h1>'+esc(e.name)+'</h1><div class="tags">'+
       (e.type?'<span class="tag">'+esc(e.type)+'</span>':'')+
       (e.gov?'<span class="tag">'+esc(e.gov)+'</span>':'')+
+      statusBadge(e)+
     '</div></div>';
 
-  h += '<div class="field" style="margin-top:16px"><div class="k">العنوان</div><div class="v">'+
-    (e.address ? esc(e.address)
-      : '<span style="color:var(--dim)">مفيش عنوان منشور للمكان ده في المصادر الرسمية المفحوصة.</span>')+'</div></div>';
+  var st = statusOf(e);
+  if (st && st.code === 'conflict' && e.address2){
+    h += '<div class="field" style="margin-top:16px"><div class="k">العنوان — المصدر المنشور</div><div class="v">'+
+      (e.address ? esc(e.address) : '<span style="color:var(--dim)">مفيش عنوان في المصدر المنشور.</span>')+'</div></div>';
+    h += '<div class="field"><div class="k">العنوان — حسب خرائط جوجل</div><div class="v">'+esc(e.address2)+'</div></div>';
+    h += '<div class="dirconflict"><b>العنوانان مختلفان.</b> المصدر المنشور وخرائط جوجل بيعطوا عنوانين مختلفين، والدليل مش بيختار واحد فيهم. أكد العنوان مع المحكمة أو النيابة قبل ما تروح.</div>';
+  } else {
+    h += '<div class="field" style="margin-top:16px"><div class="k">العنوان</div><div class="v">'+
+      (e.address ? esc(e.address)
+        : '<span style="color:var(--dim)">مفيش عنوان منشور للمكان ده في المصادر الرسمية المفحوصة.</span>')+'</div></div>';
+    if (st && (st.code === 'secondary' || st.code === 'maps')){
+      h += '<div class="dirhint" style="margin-top:6px">العنوان ده من '+esc(st.code === 'maps' ? 'خرائط جوجل فقط' : 'مصدر ثانوي منشور')+
+        ' ومتأكدش من مصدر رسمي. أكد العنوان مع المحكمة أو النيابة قبل ما تروح.</div>';
+    }
+  }
 
   h += '<div class="field"><div class="k">التليفون</div><div class="v">'+
     (e.phones && e.phones.length ? phonesRow(e) : '<span class="nophone">مفيش رقم منشور</span>')+'</div></div>';
 
   h += '<div class="field"><div class="k">مواعيد العمل</div><div class="v">'+hoursText(e)+
-    '<div class="dirhint">مفيش مواعيد عمل منشورة في المصادر الرسمية المفحوصة، والحقل فاضي في كل مدخلات الدليل. ده مش معناه إن المكان شغال ٢٤ ساعة.</div></div></div>';
+    '<div class="dirhint">'+esc(e.hoursNote || 'مفيش مواعيد عمل منشورة في المصادر الرسمية المفحوصة، والحقل فاضي في كل مدخلات الدليل. ده مش معناه إن المكان شغال ٢٤ ساعة.')+'</div></div></div>';
 
   if (e.note) h += '<div class="field"><div class="k">ملاحظات</div><div class="v" style="font-size:13.5px">'+esc(e.note)+'</div></div>';
 
@@ -469,6 +503,14 @@ window.MIZAN_DIR.register({
   title: 'الشرطة والمديريات',
   desc: 'أرقام الطوارئ الرسمية، الإدارات العامة اللي لها رقم وعنوان منشور، وأقسام الشرطة في كل محافظة.',
   searchPlaceholder: 'دوّر على قسم أو إدارة أو محافظة…'
+});
+window.MIZAN_DIR.register({
+  id: 'courts',
+  file: 'courts.json',
+  v: '2026-12-10',
+  title: 'المحاكم والنيابات',
+  desc: 'كل محكمة ونيابة في الجمهورية بعنوانها ومصدره وحالة التحقق منه، بالمحافظة وبنوع المحكمة.',
+  searchPlaceholder: 'دوّر على محكمة أو نيابة أو محافظة…'
 });
 /* شغّل المراقب وحمّل الأدلة المسجلة بدري */
 (function(){

@@ -1,6 +1,6 @@
 /* الميزان — العمل بدون إنترنت */
-var CACHE = 'mizan-v4';
-var ASSETS = ['./', 'index.html', 'app.webmanifest', 'hero.jpg', 'photo.jpg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'directory.js', 'police.json'];
+var CACHE = 'mizan-v5';
+var ASSETS = ['./', 'index.html', 'app.webmanifest', 'hero.jpg', 'photo.jpg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'directory.js', 'police.json', 'courts.json'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); }));
