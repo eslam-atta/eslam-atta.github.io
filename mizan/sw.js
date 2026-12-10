@@ -1,6 +1,6 @@
 /* الميزان — العمل بدون إنترنت */
-var CACHE = 'mizan-v3';
-var ASSETS = ['./', 'index.html', 'app.webmanifest', 'hero.jpg', 'photo.jpg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+var CACHE = 'mizan-v4';
+var ASSETS = ['./', 'index.html', 'app.webmanifest', 'hero.jpg', 'photo.jpg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'directory.js', 'police.json'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); }));
@@ -29,7 +29,7 @@ self.addEventListener('fetch', function(e){
     }).catch(function(){ return caches.match(req); }));
     return;
   }
-  if (url.pathname.slice(-10) === '/data.json' || url.pathname === scope + 'data.json'){
+  if (url.pathname.slice(-5) === '.json'){
     e.respondWith(fetch(req).then(function(r){
       var copy = r.clone();
       caches.open(CACHE).then(function(c){ c.put(req, copy); });

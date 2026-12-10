@@ -583,6 +583,7 @@ button{font-family:inherit;cursor:pointer}
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="directory.js?v=1"></script>
 <script>
 (function(){
 'use strict';
@@ -627,6 +628,7 @@ var SECTIONS = [
   {id:'misc',      t:'جرائم متفرقة',           d:'الخطف، البلطجة، الشيك بدون رصيد، البناء بدون ترخيص، وقواعد الشروع.'},
   {id:'procedure', t:'الإجراءات الجنائية',     d:'بلاغ ← نيابة ← محكمة، والتصرف الصحيح في كل مرحلة.', wide:true},
   {id:'special',   t:'قوانين خاصة',            d:'المخدرات، الأسلحة، الإرهاب، الإنترنت، التموين، المرور، البناء، الطفل، الشيكات، الإفلاس، الضرائب، الجمارك، البيئة، العمل، المستهلك، غسل الأموال.', wide:true, hero:true},
+  {id:'police',    t:'الشرطة والمديريات',      d:'أرقام الطوارئ الرسمية، الإدارات العامة اللي لها رقم وعنوان منشور، وأقسام الشرطة في كل محافظة.', wide:true, dir:true},
   {id:'laws',      t:'القوانين',               d:'كل قانون في التطبيق بعدد مواده وتاريخ التحقق.', wide:true},
   {id:'cases',     t:'الاستعلام عن القضية',    d:'سجّل قضيتك وتابع جلساتها بتذكير قبل الموعد.', wide:true}
 ];
@@ -889,7 +891,14 @@ function homeHTML(){
       '<div><h3>قوانين خاصة</h3><p>المواد ذات العقوبة في القوانين الخاصة، كل قانون بمجموعته.</p></div>'+
       '<span class="arw" style="margin-inline-start:auto;color:var(--gold);opacity:.6;font-size:20px">‹</span></div>'+
       '<div class="pstats"><span>'+spTotal+' مادة</span><span>'+spLaws.length+' قوانين</span></div></a>' : '';
-  var wide = SECTIONS.filter(function(s){ return s.wide && !s.hero && (s.id==='laws' || countFor(s.id)); }).map(function(s, i){
+  var dirHero = SECTIONS.filter(function(s){ return s.dir; }).map(function(s){
+    var ic = (window.MIZAN_DIR && MIZAN_DIR.has(s.id)) ? MIZAN_DIR.icon(s.id) : '';
+    return '<a class="pchero reveal" style="margin-top:12px" href="#/s/'+s.id+'">'+
+      '<div class="ph"><div class="emw">'+ic+'</div>'+
+      '<div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p></div>'+
+      '<span class="arw" style="margin-inline-start:auto;color:var(--gold);opacity:.6;font-size:20px">‹</span></div></a>';
+  }).join('');
+  var wide = SECTIONS.filter(function(s){ return s.wide && !s.hero && !s.dir && (s.id==='laws' || countFor(s.id)); }).map(function(s, i){
     return '<a class="card wide reveal" data-d="'+(0.18+i*0.06)+'" href="#/s/'+s.id+'">'+
       '<div class="emw">'+em(s.id)+'</div>'+
       '<div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p>'+
@@ -898,7 +907,7 @@ function homeHTML(){
   }).join('');
   return heroHTML()+noticeHTML()+aboutHTML()+
     '<div class="wrap">'+
-      pchero+
+      pchero+dirHero+
       '<div class="search"><input id="q" type="search" placeholder="دوّر على واقعة أو رقم مادة…" autocomplete="off" aria-label="بحث"></div>'+
       '<div id="results"></div>'+
       '<div class="sechead"><h2>الأقسام</h2><i></i><span style="font-size:10.5px;color:var(--dim)">'+esc(updatedLine())+'</span></div>'+
@@ -915,6 +924,7 @@ function sectionHTML(id){
   if (id === 'laws') return lawsHTML();
   if (id === 'procedure') return procedureHTML();
   if (id === 'cases') return casesHTML();
+  if (s.dir && window.MIZAN_DIR && MIZAN_DIR.has(s.id)) return MIZAN_DIR.render(id);
 
   var items = DATA.articles.filter(function(a){ return a.section === id || (a.group || '') === id; });
   var body;
@@ -1473,7 +1483,7 @@ function sectionQueue(id){
 function mountListen(parts){
   if (!parts || parts[0] !== 's') return;
   var id = parts[1];
-  if (!id || id === 'cases' || id === 'laws' || !SEC[id]) return;
+  if (!id || id === 'cases' || id === 'laws' || !SEC[id] || SEC[id].dir) return;
   var wrap = document.querySelector('#app .wrap');
   if (!wrap) return;
   var band = wrap.querySelector('.band');
@@ -1743,6 +1753,7 @@ function polishMotion(){
   for (var n=0;n<nums.length;n++){ if (!nums[n].getAttribute('data-cdone')) ion.observe(nums[n]); }
 }
 function bindView(){
+  if (window.MIZAN_DIR) MIZAN_DIR.bind();
   var f = $('caseForm');
   if (f) f.addEventListener('submit', function(e){
     e.preventDefault();
