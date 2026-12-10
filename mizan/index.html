@@ -1467,7 +1467,7 @@ function sectionQueue(id){
       return numKey(x) - numKey(y);
     });
   }
-  return DATA.articles.filter(function(a){ return a.section === id; });
+  return DATA.articles.filter(function(a){ return a.section === id || (a.group || '') === id; });
 }
 function mountListen(parts){
   if (!parts || parts[0] !== 's') return;
