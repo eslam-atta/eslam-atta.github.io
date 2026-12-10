@@ -164,7 +164,7 @@ function srcLine(it){
   return '<div class="srcline">' + out + '</div>';
 }
 function callBtn(p, cls){
-  return '<a class="btn '+(cls||'gold')+' sm" href="'+esc(telHref(p.number))+'">'+
+  return '<a class="btn '+(cls||'gold')+' sm" href="'+esc(telHref(p.number))+'" aria-label="اتصل بـ '+esc(p.number)+'">'+
     '<span class="ltr">'+esc(p.number)+'</span></a>';
 }
 function phonesRow(it, inline){
@@ -178,10 +178,10 @@ function mapBtn(it){
   var m = it.map;
   if (!m || !m.url) return '';
   if (m.type === 'search'){
-    return '<a class="btn wide" href="'+esc(m.url)+'" target="_blank" rel="noopener">ابحث على الخريطة</a>'+
+    return '<a class="btn wide" href="'+esc(m.url)+'" target="_blank" rel="noopener" aria-label="ابحث على خرائط جوجل بالاسم">ابحث على الخريطة</a>'+
       '<div class="dirhint">ده بحث بالاسم على خرائط جوجل، مش موقع مؤكد للقسم.</div>';
   }
-  return '<a class="btn gold wide" href="'+esc(m.url)+'" target="_blank" rel="noopener">الاتجاهات على الخريطة</a>'+
+  return '<a class="btn gold wide" href="'+esc(m.url)+'" target="_blank" rel="noopener" aria-label="افتح موقع المكان على خرائط جوجل">الاتجاهات على الخريطة</a>'+
     '<div class="dirhint">الرابط لموقع على خرائط جوجل، وبياناته مجتمعية مش من مصدر رسمي.</div>';
 }
 function stateFlag(it){
@@ -240,7 +240,7 @@ function listHTML(cfg, d, L){
       var tel = [];
       for (var j=0;j<(it.numbers||[]).length;j++){
         var n = it.numbers[j];
-        tel.push('<span class="dirtel"><a class="btn gold sm" href="'+esc(telHref(n.number))+'"><span class="ltr">'+esc(n.number)+'</span></a><span class="ttype">'+esc(n.type||'')+'</span></span>');
+        tel.push('<span class="dirtel"><a class="btn gold sm" href="'+esc(telHref(n.number))+'" aria-label="اتصل بـ '+esc(n.number)+'"><span class="ltr">'+esc(n.number)+'</span></a><span class="ttype">'+esc(n.type||'')+'</span></span>');
       }
       h += '<div class="dircard">'+
         '<div class="dirnumhd"><b>'+esc(it.name)+'</b>'+(it.scope?'<span class="tag">'+esc(it.scope)+'</span>':'')+'</div>'+
@@ -363,7 +363,7 @@ function entryHTML(cfg, d, eid){
     (e.phones && e.phones.length ? phonesRow(e) : '<span class="nophone">مفيش رقم منشور</span>')+'</div></div>';
 
   h += '<div class="field"><div class="k">مواعيد العمل</div><div class="v">'+hoursText(e)+
-    '<div class="dirhint">مفيش مواعيد منشورة لأي قسم في الجمهورية، والحقل فاضي في كل المدخلات. ده مش معناه إن القسم شغال ٢٤ ساعة.</div></div></div>';
+    '<div class="dirhint">مفيش مواعيد عمل منشورة في المصادر الرسمية المفحوصة، والحقل فاضي في كل مدخلات الدليل. ده مش معناه إن المكان شغال ٢٤ ساعة.</div></div></div>';
 
   if (e.note) h += '<div class="field"><div class="k">ملاحظات</div><div class="v" style="font-size:13.5px">'+esc(e.note)+'</div></div>';
 
