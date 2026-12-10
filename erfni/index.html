@@ -677,6 +677,7 @@ body.inner .ded-hero{display:none}
     pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/>'
   };
   ICONS.flag = '<path d="M5 21V4"/><path d="M5 4h11l-1.5 4L16 12H5"/>';
+  ICONS.health = '<path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z"/><path d="M12 8.6v5.4M9.3 11.3h5.4"/>';
   function icon(name){
     var p = ICONS[name] || ICONS.pin;
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
@@ -704,6 +705,7 @@ body.inner .ded-hero{display:none}
 
   /* ---------- سعر الصنف كنص مختصر ---------- */
   function priceCell(it){
+    if (it.svc) return '';
     if (it.retail != null){
       var html = '<span class="pv">' + fmtNum(it.retail) + '<span class="cu">ج.م</span></span>';
       if (it.wholesale) html += '<span class="pw">جملة ' + esc(it.wholesale) + '</span>';
@@ -1274,7 +1276,9 @@ body.inner .ded-hero{display:none}
       html += '<div class="items">';
       (g.items || []).forEach(function(it, ii){
         var sub = [];
+        if (it.extra) sub.push(it.extra);
         if (it.unit) sub.push(it.unit);
+        if (it.tag) sub.push(it.tag);
         if (it.note) sub.push(it.note);
         html += '<div class="item' + (it.geo ? ' place' : '') + '">' +
           '<div class="irow">' +
@@ -1328,7 +1332,8 @@ body.inner .ded-hero{display:none}
       (s.groups || []).forEach(function(g, gi){
         (g.items || []).forEach(function(it, ii){
           var hay = (it.name || '') + ' ' + (it.note || '') + ' ' + (it.value || '') + ' ' +
-                    (it.unit || '') + ' ' + (s.title || '');
+                    (it.unit || '') + ' ' + (it.extra || '') + ' ' + (it.tag || '') + ' ' +
+                    (it.address || '') + ' ' + (it.phone || '') + ' ' + (s.title || '');
           if (hay.indexOf(q) !== -1) res.push({ s: s, it: it, gi: gi, ii: ii });
         });
       });
@@ -1388,15 +1393,18 @@ body.inner .ded-hero{display:none}
       rows += '<div class="kv"><span class="k">' + k + '</span><span class="v' + (v ? '' : ' na') + '">' +
               (v ? esc(v) : NA) + '</span></div>';
     }
-    row('الشركة', it.company);
-    row('المصنع', it.factory);
-    row('مندوب التوزيع', it.rep);
+    if (!it.geo && !it.svc){
+      row('الشركة', it.company);
+      row('المصنع', it.factory);
+      row('مندوب التوزيع', it.rep);
+    }
     if (!it.geo) row('الحجم / العبوة', it.pack || it.unit);
     if (it.model) row('الموديل', it.model);
     if (it.store) row('المتجر', it.store);
     if (it.year) row('السنة', it.year);
     if (it.org) row('الجهة', it.org);
     if (it.address) row('العنوان', it.address);
+    if (it.tag) row('حالة', it.tag);
     if (it.note) row('ملاحظة', it.note);
     if (it.extra) row('تفاصيل', it.extra);
     if (it.phone) row('التليفون', it.phone);
@@ -1404,7 +1412,7 @@ body.inner .ded-hero{display:none}
     row('تاريخ التحقق', fmtDate(ver));
     h += '<div class="blk"><div class="bh">بيانات المنتج</div>' + rows + '</div>';
 
-    if (it.retail == null && !it.wholesale && it.value == null){
+    if (it.retail == null && !it.wholesale && it.value == null && !it.svc && !it.geo){
       h += '<div class="noprice">الصنف ده لسه ما اتسعّرش. مفيش رقم متحقق منه، ومش هنكتب رقم من عندنا.</div>';
     }
 
