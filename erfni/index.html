@@ -393,6 +393,11 @@ body{background:radial-gradient(900px 460px at 88% -8%,#fdf2de 0%,transparent 62
 .st.partial{background:rgba(169,112,42,.1);color:#8a5620;border-color:rgba(169,112,42,.26)}
 .st.pending{background:rgba(125,106,82,.07);color:#7d6a52;border-color:rgba(125,106,82,.2)}
 .st.incoming{background:rgba(169,112,42,.12);color:#8a5620;border-color:rgba(169,112,42,.34)}
+.chip.ptype,.chip.gap{background:#f6efe4;color:#8a7358;border:1px solid #e7d9c4;font-size:11.5px;padding:6px 9px;border-radius:11px}
+.chip.menu{background:#eef5f1;color:#0f6b52;border-color:#c9e2d6}
+.menublk .menulink{display:inline-block;margin:2px 0 8px;font-weight:800;color:#0f6b52;text-decoration:none}
+.mnote{font-size:11.5px;color:#8a7358;line-height:1.8;margin-bottom:8px}
+.msamp .kv{font-size:13px}
 .emstrip{background:linear-gradient(135deg,#fdeeee,#fff8f6);border:1.5px solid #e8b4b4;border-radius:18px;padding:14px;margin:16px 0 12px;box-shadow:0 8px 22px rgba(170,40,40,.08)}
 .emstrip-h{display:flex;align-items:center;gap:7px;font-weight:800;color:#8f2020;font-size:15px}
 .emstrip-h .ei{font-size:20px;line-height:1}
@@ -685,6 +690,9 @@ body.inner .ded-hero{display:none}
   };
   ICONS.flag = '<path d="M5 21V4"/><path d="M5 4h11l-1.5 4L16 12H5"/>';
   ICONS.health = '<path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z"/><path d="M12 8.6v5.4M9.3 11.3h5.4"/>';
+  ICONS.hall = '<path d="M3 21V9l9-5 9 5v12"/><path d="M8 21v-6a4 4 0 0 1 8 0v6"/><path d="M3 21h18"/>';
+  ICONS.club = '<circle cx="9" cy="8" r="3.2"/><path d="M3 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9.5" r="2.2"/><path d="M14.6 15.4c.8-.9 1.8-1.4 2.9-1.4 2 0 3.5 1.6 3.5 3.6V21"/>';
+  ICONS.restaurant = '<path d="M6 3v7a2 2 0 0 0 4 0V3"/><path d="M8 10v11"/><path d="M16 3c-1.4 1.6-2 3.2-2 5s.6 3.4 2 5v8"/>';
   function icon(name){
     var p = ICONS[name] || ICONS.pin;
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
@@ -712,7 +720,10 @@ body.inner .ded-hero{display:none}
 
   /* ---------- سعر الصنف كنص مختصر ---------- */
   function priceCell(it){
-    if (it.svc) return '';
+    if (it.svc){
+      if (it.address && (it.geo || window.__gapsSec)) return '<span class="addr-sm">' + esc(it.address) + '</span>';
+      return '';
+    }
     if (it.retail != null){
       var html = '<span class="pv">' + fmtNum(it.retail) + '<span class="cu">ج.م</span></span>';
       if (it.wholesale) html += '<span class="pw">جملة ' + esc(it.wholesale) + '</span>';
@@ -732,6 +743,12 @@ body.inner .ded-hero{display:none}
     h += '<button class="chip" data-item="' + gi + '|' + ii + '" data-sec="' + esc(s.id) + '">' + (it.svc ? 'التفاصيل' : 'بيانات المنتج') + ' ›</button>';
     if (it.page) h += '<a class="chip page" href="' + esc(it.page.url) + '" target="_blank" rel="noopener">صفحة الجهة</a>';
     if (it.geo && it.geo.dir) h += '<a class="chip go" href="' + esc(it.geo.dir) + '" target="_blank" rel="noopener">📍 الاتجاهات</a>';
+    if (s && s.gaps && it.svc){
+      if (!it.phone) h += '<span class="chip gap">مفيش رقم منشور</span>';
+      if (!it.geo) h += '<span class="chip gap">مفيش إحداثيات</span>';
+    }
+    if (it.phone && it.phone_type && it.phone_type !== 'موبايل') h += '<span class="chip ptype">' + esc(it.phone_type) + '</span>';
+    if (it.menu && it.menu.url) h += '<a class="chip menu" href="' + esc(it.menu.url) + '" target="_blank" rel="noopener">المنيو ›</a>';
     var phn = it.phone || (it.tel ? it.value : '');
     if (phn) h += '<a class="chip call" href="tel:' + esc(String(phn).replace(/[^0-9+]/g,'')) + '">📞 اتصل</a>';
     h += '</div>';
@@ -1318,6 +1335,7 @@ body.inner .ded-hero{display:none}
       $('view').innerHTML = html; bind($('view')); return;
     }
 
+    window.__gapsSec = !!s.gaps;
     (s.groups || []).forEach(function(g, gi){
       html += '<div class="gtitle"><h3>' + esc(g.title) + '</h3>' +
         '<span class="gv">' + esc(shortDate(g.verified || s.updated)) + '</span></div>';
@@ -1329,7 +1347,7 @@ body.inner .ded-hero{display:none}
         if (it.unit) sub.push(it.unit);
         if (it.tag) sub.push(it.tag);
         if (it.note) sub.push(it.note);
-        html += '<div class="item' + (it.geo ? ' place' : '') + '">' +
+        html += '<div class="item' + ((it.geo || (s.gaps && it.address)) ? ' place' : '') + '">' +
           '<div class="irow">' +
             '<div class="im"><div class="inm">' + esc(it.name) + '</div>' +
             (sub.length ? '<div class="isub">' + esc(sub.join(' · ')) + '</div>' : '') + '</div>' +
@@ -1457,13 +1475,29 @@ body.inner .ded-hero{display:none}
     if (it.tag) row('حالة', it.tag);
     if (it.note) row('ملاحظة', it.note);
     if (it.extra) row('تفاصيل', it.extra);
-    if (it.phone) row('التليفون', it.phone);
+    if (it.phone) row('التليفون', it.phone + (it.phone_type ? ' · ' + it.phone_type : ''));
+    if (it.village) row('القرية', it.village);
     if (it.value != null && !it.geo) row(it.tel ? 'الرقم' : 'القيمة', it.value);
     row('تاريخ التحقق', fmtDate(ver));
     h += '<div class="blk"><div class="bh">' + (it.svc ? 'التفاصيل' : 'بيانات المنتج') + '</div>' + rows + '</div>';
 
     if (it.retail == null && !it.wholesale && it.value == null && !it.svc && !it.geo){
       h += '<div class="noprice">الصنف ده لسه ما اتسعّرش. مفيش رقم متحقق منه، ومش هنكتب رقم من عندنا.</div>';
+    }
+
+    if (it.menu && it.menu.url){
+      var mh = '<div class="blk menublk"><div class="bh">المنيو المنشور</div>';
+      mh += '<a class="menulink" href="' + esc(it.menu.url) + '" target="_blank" rel="noopener">' + esc(it.menu.src || it.menu.url) + ' ›</a>';
+      if (it.menu.note) mh += '<div class="mnote">' + esc(it.menu.note) + '</div>';
+      if (it.menu.samples && it.menu.samples.length){
+        mh += '<div class="msamp">';
+        it.menu.samples.forEach(function(m){
+          mh += '<div class="kv"><span class="k">' + esc(m.item) + '</span><span class="v">' + esc(m.price) + '</span></div>';
+        });
+        mh += '</div>';
+      }
+      mh += '</div>';
+      h += mh;
     }
 
     if (src){
