@@ -723,7 +723,8 @@ body.inner .ded-hero{display:none}
     h += '<button class="chip" data-item="' + gi + '|' + ii + '" data-sec="' + esc(s.id) + '">بيانات المنتج ›</button>';
     if (it.page) h += '<a class="chip page" href="' + esc(it.page.url) + '" target="_blank" rel="noopener">صفحة الجهة</a>';
     if (it.geo && it.geo.dir) h += '<a class="chip go" href="' + esc(it.geo.dir) + '" target="_blank" rel="noopener">📍 الاتجاهات</a>';
-    if (it.tel && it.value) h += '<a class="chip call" href="tel:' + esc(it.value) + '">📞 اتصل</a>';
+    var phn = it.phone || (it.tel ? it.value : '');
+    if (phn) h += '<a class="chip call" href="tel:' + esc(String(phn).replace(/[^0-9+]/g,'')) + '">📞 اتصل</a>';
     h += '</div>';
     return h;
   }
@@ -1398,7 +1399,8 @@ body.inner .ded-hero{display:none}
     if (it.address) row('العنوان', it.address);
     if (it.note) row('ملاحظة', it.note);
     if (it.extra) row('تفاصيل', it.extra);
-    if (it.value != null) row(it.tel ? 'الرقم' : 'القيمة', it.value);
+    if (it.phone) row('التليفون', it.phone);
+    if (it.value != null && !it.geo) row(it.tel ? 'الرقم' : 'القيمة', it.value);
     row('تاريخ التحقق', fmtDate(ver));
     h += '<div class="blk"><div class="bh">بيانات المنتج</div>' + rows + '</div>';
 
@@ -1414,7 +1416,8 @@ body.inner .ded-hero{display:none}
     var acts = '';
     if (it.page) acts += '<a class="abtn-page" href="' + esc(it.page.url) + '" target="_blank" rel="noopener">صفحة الجهة</a>';
     if (it.geo && it.geo.dir) acts += '<a class="abtn-go" href="' + esc(it.geo.dir) + '" target="_blank" rel="noopener">📍 الاتجاهات</a>';
-    if (it.tel && it.value) acts += '<a class="abtn-call" href="tel:' + esc(it.value) + '">📞 اتصل بـ ' + esc(it.value) + '</a>';
+    var phn2 = it.phone || (it.tel ? it.value : '');
+    if (phn2) acts += '<a class="abtn-call" href="tel:' + esc(String(phn2).replace(/[^0-9+]/g,'')) + '">📞 اتصل بـ ' + esc(phn2) + '</a>';
     if (acts) h += '<div class="actrow">' + acts + '</div>';
 
     h += '<button class="closebtn" id="sheetClose">قفل</button>';
