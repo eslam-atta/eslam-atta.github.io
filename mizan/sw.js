@@ -1,5 +1,5 @@
 /* الميزان — العمل بدون إنترنت */
-var CACHE = 'mizan-v2';
+var CACHE = 'mizan-v3';
 var ASSETS = ['./', 'index.html', 'app.webmanifest', 'hero.jpg', 'photo.jpg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', function(e){
@@ -20,6 +20,15 @@ self.addEventListener('fetch', function(e){
   if (url.pathname.indexOf(scope) !== 0) return;
 
   // البيانات: من الشبكة الأول عشان التحديثات تظهر
+  var isIndex = url.pathname === scope + 'audio/index.json' || url.pathname.slice(-15) === '/audio/index.json';
+  if (isIndex){
+    e.respondWith(fetch(req).then(function(r){
+      var copy = r.clone();
+      caches.open(CACHE).then(function(c){ c.put(req, copy); });
+      return r;
+    }).catch(function(){ return caches.match(req); }));
+    return;
+  }
   if (url.pathname.slice(-10) === '/data.json' || url.pathname === scope + 'data.json'){
     e.respondWith(fetch(req).then(function(r){
       var copy = r.clone();
