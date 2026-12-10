@@ -766,6 +766,32 @@ body.inner .ded-hero{display:none}
     bind($('view'));
   }
 
+  /* ---------- مجموعات إضافية تحت كتالوج القسم ---------- */
+  function appendSectionGroups(s){
+    var view = $('view'); if (!view) return;
+    var html = '';
+    (s.groups || []).forEach(function(g){
+      if (!(g.items || []).length) return;
+      html += '<div class="gtitle"><h3>' + esc(g.title) + '</h3>' +
+              '<span class="gv">' + esc(shortDate(g.verified || s.updated)) + '</span></div>';
+      if (g.note) html += '<div class="gnote">' + esc(g.note) + '</div>';
+      html += '<div class="items">';
+      g.items.forEach(function(it){
+        var pv;
+        if (it.retail != null) pv = '<span class="pv">' + fmtNum(it.retail) + '<span class="cu">ج.م</span></span>';
+        else if (it.wholesale) pv = '<span class="pv" style="font-size:13px;color:var(--teal)">' + esc(it.wholesale) + '<span class="cu">ج.م</span></span>';
+        else pv = '<span class="np">—</span>';
+        html += '<div class="item"><div class="irow">' +
+          '<div class="im"><div class="inm">' + esc(it.name) + '</div>' +
+          (it.unit ? '<div class="isub">' + esc(it.unit) + (it.note ? ' · ' + esc(it.note) : '') + '</div>' : '') +
+          '</div><div class="ip">' + pv + '</div></div></div>';
+      });
+      html += '</div>';
+      if (g.source) html += '<div class="gsrc">المصدر: <a href="' + esc(g.source.url) + '" target="_blank" rel="noopener">' + esc(g.source.name) + '</a></div>';
+    });
+    if (html) view.insertAdjacentHTML('beforeend', html);
+  }
+
   /* ---------- صفحة قسم ---------- */
 
   /* ---------- العملات: أسعار لايف + نسخة محفوظة ---------- */
@@ -1253,7 +1279,11 @@ body.inner .ded-hero{display:none}
     if (sl > 0){ sub = id.slice(sl + 1); id = id.slice(0, sl); }
     var s = findSection(id);
     if (!s) { location.hash = '#/'; return; }
-    if (window.ErfniCatalog && (id === 'appliances' || id === 'phones' || id === 'supermarket')) return window.ErfniCatalog.render(s, sub);
+    if (window.ErfniCatalog && (id === 'appliances' || id === 'phones' || id === 'supermarket')){
+      window.ErfniCatalog.render(s, sub);
+      if (!sub && s.groups && s.groups.length) appendSectionGroups(s);
+      return;
+    }
     if (id === 'currency') return renderCurrency(s);
     if (id === 'cars') return renderCars(s);
     if (id === 'embassies') return renderEmbassies(s);
