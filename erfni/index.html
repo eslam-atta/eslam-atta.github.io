@@ -393,6 +393,13 @@ body{background:radial-gradient(900px 460px at 88% -8%,#fdf2de 0%,transparent 62
 .st.partial{background:rgba(169,112,42,.1);color:#8a5620;border-color:rgba(169,112,42,.26)}
 .st.pending{background:rgba(125,106,82,.07);color:#7d6a52;border-color:rgba(125,106,82,.2)}
 .st.incoming{background:rgba(169,112,42,.12);color:#8a5620;border-color:rgba(169,112,42,.34)}
+.emstrip{background:linear-gradient(135deg,#fdeeee,#fff8f6);border:1.5px solid #e8b4b4;border-radius:18px;padding:14px;margin:16px 0 12px;box-shadow:0 8px 22px rgba(170,40,40,.08)}
+.emstrip-h{display:flex;align-items:center;gap:7px;font-weight:800;color:#8f2020;font-size:15px}
+.emstrip-h .ei{font-size:20px;line-height:1}
+.emstrip-s{font-size:12px;color:#8a5a5a;line-height:1.75;margin:6px 0 11px}
+.emstrip-row{display:flex;gap:8px;align-items:stretch}
+.emstrip-call{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;background:#b3261e;color:#fff;border-radius:14px;padding:13px 10px;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 4px 12px rgba(179,38,30,.22)}
+.emstrip-all{flex:0 0 auto;display:flex;align-items:center;background:#fff;color:#8f2020;border:1.5px solid #e2bcbc;border-radius:14px;padding:13px 12px;font-weight:700;font-size:13px;text-decoration:none}
 .note{background:linear-gradient(180deg,rgba(169,112,42,.09),#fffdf8);border-color:rgba(169,112,42,.26);color:#6a4a1c}
 .note.pend{background:#fbf8f2;border-color:#e6dbc8;color:#5f5546}
 .gtitle h3{color:#2b2318}
@@ -1255,6 +1262,18 @@ body.inner .ded-hero{display:none}
     var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
       '<div class="pt"><h2>' + esc(s.title) + '</h2>' +
       '<div class="ps">' + statusLabel(s.status) + ' · آخر تحقق ' + fmtDate(s.updated) + '</div></div></div>';
+    if (s.alert){
+      var al = s.alert;
+      html += '<div class="emstrip">' +
+        '<div class="emstrip-h"><span class="ei">' + esc(al.icon || '🚑') + '</span><span>' + esc(al.title) + '</span></div>' +
+        '<div class="emstrip-s">' + esc(al.sub) + '</div>' +
+        '<div class="emstrip-row">' +
+          '<a class="emstrip-call" href="tel:' + esc(String(al.tel).replace(/[^0-9+]/g,'')) + '">📞 ' + esc(al.tel_label) + '</a>' +
+          (al.link ? '<a class="emstrip-all" href="' + esc(al.link.href) + '">' + esc(al.link.text) + ' ›</a>' : '') +
+        '</div>' +
+        (al.source ? '<div class="gsrc" style="margin-top:9px">المصدر: <a href="' + esc(al.source.url) + '" target="_blank" rel="noopener">' + esc(al.source.name) + '</a></div>' : '') +
+      '</div>';
+    }
     html += '<div class="note' + (s.status === 'pending' ? ' pend' : '') + '">' + esc(s.intro) + '</div>';
 
     if (s.status === 'pending' || !(s.groups || []).length){
