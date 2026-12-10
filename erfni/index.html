@@ -722,7 +722,7 @@ body.inner .ded-hero{display:none}
   /* ---------- أزرار الصنف ---------- */
   function itemActions(s, it, gi, ii){
     var h = '<div class="iacts">';
-    h += '<button class="chip" data-item="' + gi + '|' + ii + '" data-sec="' + esc(s.id) + '">بيانات المنتج ›</button>';
+    h += '<button class="chip" data-item="' + gi + '|' + ii + '" data-sec="' + esc(s.id) + '">' + (it.svc ? 'التفاصيل' : 'بيانات المنتج') + ' ›</button>';
     if (it.page) h += '<a class="chip page" href="' + esc(it.page.url) + '" target="_blank" rel="noopener">صفحة الجهة</a>';
     if (it.geo && it.geo.dir) h += '<a class="chip go" href="' + esc(it.geo.dir) + '" target="_blank" rel="noopener">📍 الاتجاهات</a>';
     var phn = it.phone || (it.tel ? it.value : '');
@@ -1370,7 +1370,7 @@ body.inner .ded-hero{display:none}
     h += '<div class="ssub">' + esc(s.title) + (it.unit && !it.geo ? ' · الوحدة: ' + esc(it.unit) : '') + '</div>';
 
     /* الأسعار جنب بعض (الأماكن ملهاش أسعار) */
-    if (!it.geo) h += '<div class="blk"><div class="bh">الأسعار</div><div class="pgrid">' +
+    if (!it.geo && !it.svc) h += '<div class="blk"><div class="bh">الأسعار</div><div class="pgrid">' +
       '<div class="pcell"><div class="pk">سعر الوحدة / التجزئة</div>' +
       (it.retail != null ? '<div class="pval">' + fmtNum(it.retail) + ' ج.م</div>' : '<div class="pval na">' + NA + '</div>') + '</div>' +
       '<div class="pcell"><div class="pk">سعر الجملة</div>' +
@@ -1398,7 +1398,7 @@ body.inner .ded-hero{display:none}
       row('المصنع', it.factory);
       row('مندوب التوزيع', it.rep);
     }
-    if (!it.geo) row('الحجم / العبوة', it.pack || it.unit);
+    if (!it.geo && !it.svc) row('الحجم / العبوة', it.pack || it.unit);
     if (it.model) row('الموديل', it.model);
     if (it.store) row('المتجر', it.store);
     if (it.year) row('السنة', it.year);
@@ -1410,7 +1410,7 @@ body.inner .ded-hero{display:none}
     if (it.phone) row('التليفون', it.phone);
     if (it.value != null && !it.geo) row(it.tel ? 'الرقم' : 'القيمة', it.value);
     row('تاريخ التحقق', fmtDate(ver));
-    h += '<div class="blk"><div class="bh">بيانات المنتج</div>' + rows + '</div>';
+    h += '<div class="blk"><div class="bh">' + (it.svc ? 'التفاصيل' : 'بيانات المنتج') + '</div>' + rows + '</div>';
 
     if (it.retail == null && !it.wholesale && it.value == null && !it.svc && !it.geo){
       h += '<div class="noprice">الصنف ده لسه ما اتسعّرش. مفيش رقم متحقق منه، ومش هنكتب رقم من عندنا.</div>';
