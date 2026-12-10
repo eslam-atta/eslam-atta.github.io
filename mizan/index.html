@@ -915,7 +915,7 @@ function sectionHTML(id){
   if (id === 'procedure') return procedureHTML();
   if (id === 'cases') return casesHTML();
 
-  var items = DATA.articles.filter(function(a){ return a.section === id; });
+  var items = DATA.articles.filter(function(a){ return a.section === id || (a.group || '') === id; });
   var body;
   if (items.length){
     body = '<div class="list">' + items.map(function(a, i){
