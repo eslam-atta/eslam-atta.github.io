@@ -1,0 +1,36 @@
+name: aared install button fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the fallback install button visible
+        run: |
+          for f in erfni/index.html mizan/index.html shamel/index.html aared/index.html; do
+            python3 - "$f" <<'PY'
+          import sys, pathlib
+          p = pathlib.Path(sys.argv[1])
+          s = p.read_text(encoding="utf-8")
+          old = ";display:none;position:fixed;inset-inline-end:12px;top:10px;z-index:60;background:#111a2b;color:#fff"
+          new = ";position:fixed;inset-inline-end:12px;top:12px;z-index:60;background:#111a2b;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;font:600 12px/1.2 system-ui,Tahoma,sans-serif"
+          if old in s:
+              p.write_text(s.replace(old, new), encoding="utf-8")
+              print("fixed", sys.argv[1])
+          else:
+              print("no change", sys.argv[1])
+          PY
+          done
+      - name: Commit
+        run: |
+          git config user.name "aared-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add erfni/index.html mizan/index.html shamel/index.html aared/index.html
+          git commit -m "fix: زرار التثبيت يبان على الديسكتوب" || echo "nothing to commit"
+          git push
