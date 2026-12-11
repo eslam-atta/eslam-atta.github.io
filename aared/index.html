@@ -180,6 +180,12 @@ nav.tabs button.on{color:var(--gold)}
       <p>بنبنيها واحدة واحدة. اللي مكتوب «قيد التجهيز» معناه لسه مش جاهز، ومش هنحط فيه حاجة مخترعة.</p>
     </div>
     <div class="list" id="moreList"></div>
+    <div id="agePanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
+      <b style="display:block;font-size:16px;margin-bottom:4px">حاسبة العمر</b>
+      <span style="display:block;color:#9fb2c8;font-size:13px;margin-bottom:10px">اكتب تاريخ ميلادك وهنحسبلك عمرك بالثواني والدقايق والساعات والأيام والشهور والسنين.</span>
+      <input id="bdate" type="date" style="width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#111b29;color:#eaf2ff;font-size:15px;font-family:inherit">
+      <div id="ageOut" style="margin-top:12px;color:#eaf2ff;font-size:14px;line-height:1.9"></div>
+    </div>
     <div class="feedback">
       <b>رأيك يهمنا</b>
       <span>قول لنا إيه اللي ناقص أو إيه اللي مش شغال، وهنظبطه في التحديث اللي بعده.</span>
@@ -381,8 +387,43 @@ var SOON=[
   ["❤️","المفضلة واغنيتي","تحفظ اللي بتحبه في مكان واحد"]
 ];
 el("moreList").innerHTML=SOON.map(function(s){
+  if(s[1]==="حاسبة العمر"){
+    return '<div class="row" data-age="1"><span class="ico">'+s[0]+'</span><span class="tx"><b>'+s[1]+'</b><span>'+s[2]+'</span></span><span class="go">افتح ›</span></div>';
+  }
   return '<div class="row soon"><span class="ico">'+s[0]+'</span><span class="tx"><b>'+s[1]+'</b><span>'+s[2]+'</span></span><span class="go" style="color:#7f93ad">قيد التجهيز</span></div>';
 }).join("");
+var ageRow=document.querySelector('[data-age="1"]');
+if(ageRow){ ageRow.addEventListener("click",function(){ if(window.__openAge) window.__openAge(); }); }
+
+/* حاسبة العمر */
+(function(){
+  var inp=document.getElementById("bdate"), out=document.getElementById("ageOut");
+  if(!inp||!out) return;
+  function fmt(n){ return n.toLocaleString("ar-EG"); }
+  function calc(){
+    if(!inp.value){ out.textContent=""; return; }
+    var b=new Date(inp.value+"T00:00:00");
+    var now=new Date();
+    if(isNaN(b.getTime())||b>now){ out.textContent="التاريخ مش صح. اكتب تاريخ ميلاد قبل النهارده."; return; }
+    var y=now.getFullYear()-b.getFullYear();
+    var m=now.getMonth()-b.getMonth();
+    var d=now.getDate()-b.getDate();
+    if(d<0){ m--; var pm=new Date(now.getFullYear(),now.getMonth(),0).getDate(); d+=pm; }
+    if(m<0){ y--; m+=12; }
+    var ms=now-b;
+    var secs=Math.floor(ms/1000), mins=Math.floor(secs/60), hrs=Math.floor(mins/60), days=Math.floor(hrs/24);
+    var nb=new Date(now.getFullYear(), b.getMonth(), b.getDate());
+    if(nb<new Date(now.getFullYear(),now.getMonth(),now.getDate())) nb=new Date(now.getFullYear()+1, b.getMonth(), b.getDate());
+    var toB=Math.round((nb-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+    out.innerHTML="<b style='font-size:18px'>"+fmt(y)+" سنة، "+fmt(m)+" شهر، "+fmt(d)+" يوم</b>"
+      +"<br>يعني "+fmt(days)+" يوم"
+      +"<br>"+fmt(hrs)+" ساعة · "+fmt(mins)+" دقيقة · "+fmt(secs)+" ثانية"
+      +(toB===0?"<br><b>كل سنة وانت طيب، النهارده عيد ميلادك 🎂</b>":"<br>فاضل "+fmt(toB)+" يوم على عيد ميلادك");
+  }
+  inp.addEventListener("change",calc); inp.addEventListener("input",calc);
+  var panel=document.getElementById("agePanel");
+  window.__openAge=function(){ panel.hidden=false; panel.scrollIntoView({behavior:"smooth",block:"center"}); };
+})();
 
 /* عدّاد زيارات محلي — مش مشترك بين الأجهزة */
 try{
