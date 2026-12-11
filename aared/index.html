@@ -654,10 +654,11 @@ function loadRadio(){
 /* ---------- المكتبة الأدبية ---------- */
 var litOn=false, LW=null, litCat="all", litQ="", litShow=60;
 function joinPack(base,key){
-  return fetch(base+"/manifest.json").then(function(r){return r.json()}).then(function(man){
+  var bust="?v="+Date.now();
+  return fetch(base+"/manifest.json"+bust).then(function(r){return r.json()}).then(function(man){
     var m=man[key], out=[];
     return m.parts.reduce(function(chain,f){
-      return chain.then(function(){return fetch(base+"/"+f).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.charAt(t.length-1)==="\n")t=t.slice(0,-1);out.push(t)})});
+      return chain.then(function(){return fetch(base+"/"+f+bust).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.charAt(t.length-1)==="\n")t=t.slice(0,-1);out.push(t)})});
     },Promise.resolve()).then(function(){
       var full=out.join("");
       var bytes=new TextEncoder().encode(full);
