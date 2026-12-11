@@ -1456,6 +1456,10 @@ a{color:inherit;text-decoration:none}
 .dmom b{font-size:15px;color:#33556e;padding:0 10px;line-height:1.35;text-align:right}
 .dmom span{font-size:11.5px;color:#9db4c8;padding:0 10px;text-align:right}
 .dimg{width:100%;height:120px;object-fit:cover;border-radius:14px;display:block;background:#eaf7ff}
+.todhost{padding-bottom:14px}
+.todhost .hfz-toddler__dot{width:10px;height:10px;border-radius:999px}
+.todhost .hfz-toddler__dot--on{width:28px}
+.todhost .hfz-toddler__controls{padding-bottom:10px}
 .pnudge{position:fixed;left:14px;right:14px;bottom:96px;background:#fff;border:1px solid #e2eff8;border-radius:16px;box-shadow:0 10px 30px rgba(40,90,130,.14);padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:#4b7ea6;z-index:40;animation:pfade .5s ease}
 .pnudge .pnx{margin-inline-start:auto;border:0;background:transparent;font-size:18px;color:#9db4c8;cursor:pointer;padding:0 4px}
 @keyframes pfade{from{opacity:0}to{opacity:1}}
@@ -5052,6 +5056,8 @@ function stageSections(){
   var s=stage(); return (s&&s.ui&&s.ui.sections)?s.ui.sections:['home','listen','quiz','parent'];
 }
 function setBarForStage(){
+  var cr=document.getElementById('credit');
+  if(cr){var s0=stage();cr.style.display=(s0&&s0.mode==='toddler')?'none':'';}
   var bar=document.querySelector('.tabbar'); if(!bar)return;
   var s=stage();
   if(s&&s.mode==='toddler'){bar.style.display='none';return;}
@@ -5092,14 +5098,15 @@ function screenToddler(){
   var cards=(typeof TODDLER_CARDS!=='undefined'&&TODDLER_CARDS)?TODDLER_CARDS.map(function(c){
     return {id:c.id,title:c.word,image:'assets/toddler/'+c.id+'.svg',audio:'assets/audio/toddler/'+c.id+'.mp3'};
   }):[];
+  var cr=document.getElementById('credit'); if(cr)cr.style.display='none';
   var h='<div style="display:flex;align-items:center;gap:8px;padding:6px 4px 2px"><b class="disp" style="flex:1;font-size:15px;color:#5d84a3">حِفظي</b>'+
         '<button class="btn ghost sm" id="todExit" type="button">لولي الأمر</button></div>'+
-        '<div id="todHost" style="height:calc(100vh - 150px);min-height:420px"></div>';
+        '<div id="todHost" class="todhost" style="height:calc(100vh - 172px);min-height:420px"></div>';
   app.innerHTML=h;
   document.getElementById('todExit').onclick=function(){todUnmount();go('#/parent');};
   var host=document.getElementById('todHost');
   if(window.HifziToddler&&typeof window.HifziToddler.mount==='function'&&cards.length){
-    try{TOD.inst=window.HifziToddler.mount(host,{cards:cards,text:false,autoplay:false});}
+    try{TOD.inst=window.HifziToddler.mount(host,{cards:cards,text:true,autoplay:false});}
     catch(e){host.innerHTML='<div class="card" style="text-align:center;padding:24px"><p class="sub">مش قادر أعرض الكروت.</p></div>';}
   }else{
     host.innerHTML='<div class="card" style="text-align:center;padding:30px 18px"><p style="font-size:16px;color:#5d84a3;font-weight:700">لسه بيتجهز</p></div>';
