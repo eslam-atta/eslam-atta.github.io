@@ -237,6 +237,13 @@ a{color:inherit;text-decoration:none}
 .pt b{font-size:11px;color:#7d9cb5;font-weight:700}
 .qibla{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:#4b7ea6}
 .qneedle{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#eaf7f2;color:#2ec79b;font-size:16px}
+.wcmp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wcell{display:inline-flex;align-items:center;gap:3px;background:#f4fafd;border:1px solid #e2eff8;border-radius:12px;padding:3px 4px}
+.wchip{border:0;background:transparent;font-family:Tajawal,sans-serif;font-size:15px;color:#33556e;padding:2px 4px;border-radius:8px}
+.wchip.hot{background:#dff3ff}
+.wchip.marked{background:#ffe6e1;color:#c0503c}
+.wbad{border:0;background:#fff;border:1px solid #e7eff6;border-radius:8px;font-size:9.5px;color:#9db4c8;padding:2px 5px;font-family:Tajawal,sans-serif}
+.wbad.on{background:#ff7d6b;border-color:#ff7d6b;color:#fff}
 .pnudge{position:fixed;left:14px;right:14px;bottom:96px;background:#fff;border:1px solid #e2eff8;border-radius:16px;box-shadow:0 10px 30px rgba(40,90,130,.14);padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:#4b7ea6;z-index:40;animation:pfade .5s ease}
 .pnudge .pnx{margin-inline-start:auto;border:0;background:transparent;font-size:18px;color:#9db4c8;cursor:pointer;padding:0 4px}
 @keyframes pfade{from{opacity:0}to{opacity:1}}
@@ -572,9 +579,10 @@ function toggleRec(){
       L.recUrl=URL.createObjectURL(blob);
       var btn=$('#recBtn'); if(btn){btn.classList.remove('coral');btn.innerHTML=ICONS.mic+' سجّل صوتك';}
       var box=$('#recBox');
-      if(box)box.innerHTML='<div class="card" style="margin-top:12px"><h2 style="font-size:15px">'+ICONS.headphones+' اسمع نفسك</h2>'+
-        '<audio controls src="'+L.recUrl+'" style="width:100%;margin-top:10px"></audio>'+
-        '<p class="sub" style="margin-top:8px">قارن صوتك بالقارئ، ولو غلطت سجّل تاني. التسجيل ده على جهازك بس.</p></div>';
+      L.marked=[];
+      if(box){box.innerHTML=wcmpHTML();wcmpRender();}
+      var rb=document.getElementById('replayMarked'); if(rb)rb.onclick=replayMarked;
+      var ra=document.getElementById('recAgain'); if(ra)ra.onclick=function(){toggleRec();};
     };
     L.recorder=mr; mr.start();
     var btn=$('#recBtn'); if(btn){btn.classList.add('coral');btn.innerHTML=ICONS.stop+' وقّف التسجيل';}
@@ -1943,6 +1951,99 @@ function maybeNudge(n,mins){
   setTimeout(function(){if(d.parentNode)d.remove();},12000);
 }
 function stopPrayerAudioOnLeave(){stopPrayerTick();}
+/* ---------- مقارنة كلمة بكلمة في التسميع ---------- */
+function wcmpWords(){
+  if(!L.data)return [];
+  var a=L.data.ayat[L.a-1];
+  return a?a.t.split(' '):[];
+}
+function wcmpRender(){
+  var el=document.getElementById('wcmp'); if(!el)return;
+  var words=wcmpWords(); if(!words.length)return;
+  L.marked=L.marked||[];
+  el.innerHTML=words.map(function(w,i){
+    return '<span class="wcell"><button type="button" class="wchip'+(L.marked.indexOf(i)>=0?' marked':'')+'" data-i="'+i+'">'+esc(w)+'</button>'+
+      '<button type="button" class="wbad'+(L.marked.indexOf(i)>=0?' on':'')+'" data-i="'+i+'" aria-label="علّم الكلمة إنها غلط">غلط</button></span>';
+  }).join('');
+  $$('.wchip',el).forEach(function(b){b.onclick=function(){playWord(+b.getAttribute('data-i'));};});
+  $$('.wbad',el).forEach(function(b){b.onclick=function(){
+    var i=+b.getAttribute('data-i');
+    L.marked=L.marked||[];
+    var k=L.marked.indexOf(i);
+    if(k>=0)L.marked.splice(k,1); else L.marked.push(i);
+    b.classList.toggle('on',k<0);
+    var ch=el.querySelector('.wchip[data-i="'+i+'"]');
+    if(ch)ch.classList.toggle('marked',k<0);
+    var rb=document.getElementById('replayMarked');
+    if(rb)rb.disabled=!L.marked.length;
+  };});
+  var rb=document.getElementById('replayMarked');
+  if(rb)rb.disabled=!L.marked.length;
+}
+function wordWindow(i){
+  var words=wcmpWords(); if(!words.length)return null;
+  var wa=L.wordAudio;
+  var dur=wa&&isFinite(wa.duration)&&wa.duration>0?wa.duration:(audio.duration||0);
+  if(!dur||!isFinite(dur))return null;
+  var total=0; words.forEach(function(w){total+=w.length+1;});
+  var acc=0; for(var k=0;k<i;k++)acc+=words[k].length+1;
+  return {start:acc/total*dur,end:(acc+words[i].length+1)/total*dur};
+}
+function stopWordAudio(){
+  var wa=L.wordAudio;
+  if(wa){try{wa.pause();}catch(e){}}
+}
+function playWord(i){
+  stopWordAudio();
+  var words=wcmpWords(); if(!words.length)return;
+  if(!L.wordAudio){L.wordAudio=new Audio();L.wordAudio.preload='auto';}
+  var wa=L.wordAudio;
+  wa.onloadedmetadata=null; wa.ontimeupdate=null;
+  function go(){
+    var w=wordWindow(i); if(!w)return;
+    try{wa.currentTime=Math.max(0,w.start+0.01);}catch(e){}
+    var pr=wa.play(); if(pr&&pr.catch)pr.catch(function(){});
+    wa.ontimeupdate=function(){ if(wa.currentTime>=w.end)wa.pause(); };
+    var ch=document.querySelector('.wchip[data-i="'+i+'"]');
+    if(ch){ch.classList.add('hot');setTimeout(function(){ch.classList.remove('hot');},700);}
+  }
+  if(wa.src!==url(L.n,L.a)){wa.src=url(L.n,L.a);}
+  if(wa.readyState>=1&&isFinite(wa.duration)&&wa.duration>0)go();
+  else wa.onloadedmetadata=go;
+}
+function replayMarked(){
+  var list=(L.marked||[]).slice().sort(function(a,b){return a-b;});
+  if(!list.length)return;
+  stopWordAudio();
+  var i=0;
+  function next(){
+    if(i>=list.length){
+      var rb=document.getElementById('recAgain');
+      if(rb){rb.classList.add('pulse');}
+      toast('يلا سجّل الآية تاني بعد ما راجعتها');
+      return;
+    }
+    var idx=list[i++];
+    playWord(idx);
+    var w=wordWindow(idx);
+    var ms=(w?Math.max(0.4,w.end-w.start):1.2)*1000+1500;
+    setTimeout(next,ms);
+  }
+  next();
+}
+function wcmpHTML(){
+  return '<div class="card" style="margin-top:12px" id="wcmpCard">'+
+    '<h2 style="font-size:15px">'+ICONS.headphones+' اسمع نفسك وقارن</h2>'+
+    '<audio controls src="'+L.recUrl+'" style="width:100%;margin-top:10px"></audio>'+
+    '<p class="sub" style="margin-top:8px">دوس على أي كلمة تسمعها من القارئ، وعلّم «غلط» على اللي محتاج تراجعها.</p>'+
+    '<div class="wcmp" id="wcmp"></div>'+
+    '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">'+
+      '<button class="btn ghost sm" id="replayMarked" type="button" disabled>أعد الكلمات دي</button>'+
+      '<button class="btn primary sm" id="recAgain" type="button">سجّل تاني</button>'+
+    '</div>'+
+    '<p class="mini" style="margin-top:10px;line-height:1.7;color:#7d9cb5">التسجيل على جهازك بس — مفيش رفع ولا إنترنت ولا أي خدمة خارجية، والتطبيق مش بيصحّح ولا بيحكم على تسميعك. اللي بيحكم ولي الأمر.</p>'+
+  '</div>';
+}
 
 creditInit();
 dispatch();
