@@ -127,6 +127,7 @@ nav.tabs button.on{color:var(--gold)}
 .shead{font-size:13px;font-weight:800;color:var(--gold);padding:12px 2px 6px}
 .sbar{padding:4px 0 10px}
 .sbar input{width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:#0f1c2d;color:#eaf2ff;font-family:inherit;font-size:14px}
+.pbar[hidden]{display:none}
 .pbar{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;background:#0d1a2b;border:1px solid var(--line);border-radius:14px;padding:9px 12px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .pbar .pn{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cfe0f5}
 .pbar button{background:#16263c;border:1px solid var(--line);color:#eaf2ff;border-radius:10px;width:34px;height:34px;font-size:14px}
@@ -690,7 +691,7 @@ function paintDreams(){
     var L=(DD.symbols||[]).filter(function(s){return norm(s.symbol).indexOf(q)>=0}).slice(0,25);
     if(!L.length){res.innerHTML='<div class="empty">مفيش رمز بالاسم ده في الكتاب.</div>';return}
     res.innerHTML='<div class="list" style="margin-top:8px">'+L.map(function(s,i){
-      return '<div class="row" data-sym="'+i+'"><span class="ico">🌙</span><span class="tx"><b>'+esc(s.symbol)+'</b><span>'+(s.sections||[]).length+' باب فيه تفسيره</span></span><span class="go">افتح ›</span></div>';
+      return '<div class="row" data-sym="'+i+'"><span class="ico">🌙</span><span class="tx"><b>'+esc(s.symbol)+'</b><span>'+((s.sections||[]).length===1?"باب واحد فيه تفسيره":(s.sections||[]).length+' أبواب فيها تفسيره')+'</span></span><span class="go">افتح ›</span></div>';
     }).join("")+'</div>';
     res.querySelectorAll("[data-sym]").forEach(function(row){
       row.onclick=function(){
