@@ -163,8 +163,10 @@ def main():
     names = []
     for i, chunk in enumerate(parts):
         fn = "g-%02d.part" % i
+        # بنضيف سطر جديد في آخر كل جزء: joinPack في التطبيق بيشيل سطر واحد
+        # من آخر كل جزء، فلو الجزء نفسه بينتهي بسطر جديد مايتشالش بالغلط.
         with open(os.path.join(OUT_DIR, fn), "w", encoding="utf-8") as f:
-            f.write(chunk)
+            f.write(chunk + "\n")
         names.append(fn)
     man = {"guide": {
         "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
