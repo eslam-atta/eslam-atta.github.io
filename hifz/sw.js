@@ -1,6 +1,6 @@
 /* حِفظي — يشتغل من غير نت بعد أول فتح */
-var CACHE='hifz-v1';
-var SHELL=['./','index.html','app.webmanifest','icon.svg'];
+var CACHE='hifz-v2';
+var SHELL=['./','index.html','app.webmanifest','icon.svg','assets/avatar.jpg','assets/portrait.jpg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });
