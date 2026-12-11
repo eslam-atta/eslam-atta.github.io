@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07101d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اعرض">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="اعرض — دليل القنوات العربية: كل قناة بلوجوها وتصنيفها، وبثها الرسمي المجاني لو موجود، أو اشتراك القناة الرسمي. بدون أي بث غير مرخّص.">
+<title>اعرض</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07101d; --bg2:#0a1626; --card:#101d31; --card2:#152740; --line:#1e3450;
+  --txt:#e9eef8; --mut:#93a6c2; --gold:#e8b84b; --gold2:#ffd782;
+  --green:#3ddc97; --red:#f0657d; --r:18px; --safe:env(safe-area-inset-bottom,0px);
+  --sh:0 12px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%,#12253d 0%,var(--bg) 55%) no-repeat,var(--bg);
+  color:var(--txt);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.5;min-height:100vh;padding-bottom:calc(28px + var(--safe));
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:430px;margin:0 auto;padding:0 16px}
+header.brand{padding:22px 0 6px}
+.brand h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.brand h1 .tv{width:34px;height:34px;border-radius:10px;background:linear-gradient(160deg,var(--gold2),var(--gold));display:grid;place-items:center;color:#1a1206;font-size:19px;box-shadow:0 6px 16px rgba(232,184,75,.25)}
+.brand p{margin:6px 0 0;color:var(--mut);font-size:13.5px;line-height:1.6}
+.searchbar{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 70%,rgba(7,16,29,0));padding:10px 0 8px}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.search svg{flex:0 0 18px;opacity:.65}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-family:inherit;font-size:15.5px}
+.search input::placeholder{color:#6d819c}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500;font-family:inherit;cursor:pointer;white-space:nowrap}
+.chip.on{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1206;border-color:transparent;font-weight:700}
+.chip .n{opacity:.6;font-size:11.5px;margin-inline-start:4px}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mut);font-size:12.5px;padding:2px 0 12px}
+.toggle{display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--mut);font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+.toggle.on{color:var(--green);border-color:rgba(61,220,151,.45)}
+.toggle .dot{width:8px;height:8px;border-radius:50%;background:#3a4d68}
+.toggle.on .dot{background:var(--green);box-shadow:0 0 0 4px rgba(61,220,151,.15)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;position:relative;overflow:hidden;transition:transform .12s ease,border-color .12s}
+.card:active{transform:scale(.975)}
+.card img{width:58px;height:58px;border-radius:14px;background:#fff;display:block}
+.card .nm{font-size:14px;font-weight:700;text-align:center;line-height:1.25}
+.card .sub{font-size:11px;color:var(--mut);text-align:center;margin-top:-3px}
+.pill{position:absolute;inset-inline-start:8px;top:8px;font-size:9.5px;padding:2px 7px;border-radius:999px;font-weight:700;letter-spacing:.2px}
+.pill.live{background:rgba(61,220,151,.14);color:var(--green);border:1px solid rgba(61,220,151,.35)}
+.pill.paid{background:rgba(232,184,75,.14);color:var(--gold);border:1px solid rgba(232,184,75,.35)}
+.pill.none{background:rgba(147,166,194,.12);color:#8fa2bd;border:1px solid rgba(147,166,194,.25)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;font-size:14px}
+footer.note{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;color:#7f93ad;font-size:11.5px;line-height:1.75}
+footer.note b{color:#a9bcd4;font-weight:700}
+/* sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(3,8,15,.72);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:50;background:linear-gradient(180deg,#122036,#0b1727);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 16px calc(20px + var(--safe));transform:translateY(102%);transition:transform .22s cubic-bezier(.2,.8,.2,1);max-width:430px;margin:0 auto;box-shadow:0 -18px 50px rgba(0,0,0,.5)}
+.sheet.on{transform:translateY(0)}
+.sheet .grab{width:44px;height:4px;border-radius:4px;background:#2b405d;margin:0 auto 14px}
+.sheet .head{display:flex;gap:14px;align-items:center}
+.sheet .head img{width:76px;height:76px;border-radius:18px;background:#fff}
+.sheet h2{margin:0;font-size:19px;font-weight:800}
+.sheet .tags{margin:4px 0 0;color:var(--mut);font-size:12.5px}
+.sheet .state{margin:16px 0 0;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.65;border:1px solid var(--line);background:#0d1a2b}
+.sheet .state.live{border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.07);color:#c9f5e0}
+.sheet .state.paid{border-color:rgba(232,184,75,.35);background:rgba(232,184,75,.07);color:#f6e3b8}
+.sheet .state.none{color:#b3c2d6}
+.btns{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:14px 12px;font-weight:800;font-size:15px;font-family:inherit;border:0;cursor:pointer}
+.btn.main{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1206}
+.btn.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line);font-weight:600}
+.small{color:#7f93ad;font-size:11.5px;margin-top:12px;line-height:1.6}
+@media (min-width:520px){.grid{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1><span class="tv">▣</span> اعرض</h1>
+    <p>دليل القنوات العربية: اللوجو والتصنيف، وبث رسمي مجاني لو القناة بتقدمه، أو اشتراك القناة الرسمي. مفيش أي بث غير مرخّص.</p>
+  </header>
+
+  <div class="searchbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#93a6c2" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" placeholder="دوّر على قناة…" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="chips" id="cats"></div>
+  <div class="chips" id="regs"></div>
+
+  <div class="meta">
+    <span id="count">…</span>
+    <button class="toggle" id="liveOnly"><span class="dot"></span> بث مجاني بس</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer class="note">
+    <b>إزاي اتأكدت؟</b> كل بث مكتوب «بث مباشر» اتفتح فعلًا يوم <span id="vdate">11 ديسمبر 2026</span> واتأكد إن البث شغال لحظتها (بث حي على القناة الرسمية على يوتيوب، أو مشغّل فيديو على موقع القناة نفسه).
+    اللي مكتوب عليه «مفيش بث رسمي مجاني» القناة مش بتقدم بث مجاني على النت، ومفيش لينك مزوّر مكانه.
+    القنوات المدفوعة (بي إن سبورت، SSC، MBC، روتانا، المجد) بتوديك لصفحة الاشتراك الرسمية بس.
+  </footer>
+</div>
+
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="head">
+    <img id="sLogo" alt="">
+    <div>
+      <h2 id="sName"></h2>
+      <p class="tags" id="sTags"></p>
+    </div>
+  </div>
+  <div class="state" id="sState"></div>
+  <div class="btns" id="sBtns"></div>
+  <div class="small" id="sSmall"></div>
+</div>
+
+<script>
+var CATS=[["all","الكل"],["news","أخبار"],["sports","رياضة"],["drama","دراما"],["movies","أفلام"],["religious","ديني"],["kids","أطفال"],["music","موسيقى"],["general","عام"]];
+var REGS=[["all","كل المناطق"],["مصر","مصر"],["خليج","الخليج"],["شام","الشام"],["مغرب","المغرب العربي"],["","عربي/دولي"]];
+var DATA=[], state={q:"",cat:"all",reg:"all",liveOnly:false}, sheetCh=null;
+
+function el(id){return document.getElementById(id)}
+function norm(s){return (s||"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ًٌٍَُِّْـ]/g,"")}
+
+function chips(){
+  var c=el("cats"), r=el("regs"); c.innerHTML=""; r.innerHTML="";
+  CATS.forEach(function(p){
+    var n=DATA.filter(function(x){return p[0]==="all"||x.cat===p[0]}).length;
+    var b=document.createElement("button");
+    b.className="chip"+(state.cat===p[0]?" on":""); b.innerHTML=p[1]+'<span class="n">'+n+'</span>';
+    b.onclick=function(){state.cat=p[0];chips();render()};
+    c.appendChild(b);
+  });
+  REGS.forEach(function(p){
+    var b=document.createElement("button");
+    b.className="chip"+(state.reg===p[0]?" on":""); b.textContent=p[1];
+    b.onclick=function(){state.reg=p[0];chips();render()};
+    r.appendChild(b);
+  });
+}
+
+function list(){
+  var q=norm(state.q);
+  return DATA.filter(function(x){
+    if(state.cat!=="all"&&x.cat!==state.cat)return false;
+    if(state.reg!=="all"&&(x.region||"")!==state.reg)return false;
+    if(state.liveOnly&&x.status!=="live")return false;
+    if(q&&norm(x.name+" "+(x.en||"")+" "+(x.country||"")).indexOf(q)<0)return false;
+    return true;
+  });
+}
+
+function render(){
+  var g=el("grid"), L=list();
+  var lives=DATA.filter(function(x){return x.status==="live"}).length;
+  el("count").textContent=L.length+" قناة · "+lives+" فيها بث مجاني متحقَّق";
+  g.innerHTML="";
+  if(!L.length){g.innerHTML='<div class="empty">مفيش قناة بالاسم ده. جرّب كلمة تانية.</div>';return}
+  L.forEach(function(x){
+    var d=document.createElement("div");
+    d.className="card";
+    var lab=x.status==="live"?"بث مباشر":(x.status==="paid"?"اشتراك":"مفيش بث");
+    d.innerHTML='<span class="pill '+x.status+'">'+lab+'</span>'+
+      '<img loading="lazy" src="'+x.logo+'" alt="'+x.name+'">'+
+      '<div class="nm">'+x.name+'</div><div class="sub">'+(x.country||x.catAr||"")+'</div>';
+    d.onclick=function(){openSheet(x)};
+    g.appendChild(d);
+  });
+}
+
+function openSheet(x){
+  sheetCh=x;
+  el("sLogo").src=x.logo; el("sName").textContent=x.name;
+  var t=[x.catAr]; if(x.country)t.push(x.country); if(x.en)t.push(x.en);
+  el("sTags").textContent=t.join(" · ");
+  var st=el("sState"), btns=el("sBtns"), small=el("sSmall");
+  btns.innerHTML=""; small.textContent="";
+  if(x.status==="live"){
+    st.className="state live";
+    st.innerHTML="<b>بث رسمي مجاني شغال.</b><br>"+x.liveNote;
+    btns.innerHTML='<a class="btn main" href="'+x.live+'" target="_blank" rel="noopener noreferrer">▶ شاهد البث</a>';
+    if(x.site)btns.innerHTML+='<a class="btn ghost" href="'+x.site+'" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
+    small.textContent="اللينك بيفتح مصدر البث الرسمي بتاع القناة.";
+  }else if(x.status==="paid"){
+    st.className="state paid";
+    st.innerHTML="<b>بث مدفوع.</b><br>"+x.note;
+    btns.innerHTML='<a class="btn main" href="'+x.paid.url+'" target="_blank" rel="noopener noreferrer">اشترك رسميًا</a>';
+    if(x.site)btns.innerHTML+='<a class="btn ghost" href="'+x.site+'" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
+    small.textContent="ده لينك الاشتراك الرسمي عند "+x.paid.name+"، مفيش أي بث مجاني بديل هنا.";
+  }else{
+    st.className="state none";
+    st.innerHTML="<b>مفيش بث رسمي مجاني.</b><br>القناة بتتبث على القمر الصناعي، لكن مفيش بث رسمي مجاني على النت وقت التحقق. مفيش لينك بديل هنا.";
+    if(x.site)btns.innerHTML='<a class="btn ghost" href="'+x.site+'" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
+    small.textContent="لو القناة نزلت بث رسمي بعد كده، هيتضاف هنا.";
+  }
+  el("bg").classList.add("on"); el("sheet").classList.add("on");
+}
+function closeSheet(){el("bg").classList.remove("on");el("sheet").classList.remove("on");sheetCh=null}
+el("bg").onclick=closeSheet;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+
+el("q").addEventListener("input",function(e){state.q=e.target.value;render()});
+el("liveOnly").onclick=function(){state.liveOnly=!state.liveOnly;this.classList.toggle("on",state.liveOnly);render()};
+
+fetch("channels.json").then(function(r){return r.json()}).then(function(d){
+  DATA=d.channels||[];
+  if(d.verifiedAt)el("vdate").textContent=d.verifiedAt;
+  chips(); render();
+}).catch(function(){
+  el("grid").innerHTML='<div class="empty">مش قادر أحمّل بيانات القنوات. اتأكد من النت وجرّب تحديث الصفحة.</div>';
+});
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+}
+</script>
+</body>
+</html>
