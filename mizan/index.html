@@ -2010,7 +2010,7 @@ setInterval(notifyTick, 1800000);
     if(host&&getComputedStyle(host).display.indexOf("flex")>=0){
       btn.style.marginInlineStart="auto"; btn.style.flex="0 0 auto"; host.appendChild(btn);
     }else if(host){
-      btn.style.cssText+=";display:none;position:fixed;inset-inline-end:12px;top:10px;z-index:60;background:#111a2b;color:#fff";
+      btn.style.cssText+=";position:fixed;inset-inline-end:12px;top:12px;z-index:60;background:#111a2b;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;font:600 12px/1.2 system-ui,Tahoma,sans-serif";
       document.body.appendChild(btn);
     }else{
       document.body.appendChild(btn);
