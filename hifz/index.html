@@ -3726,7 +3726,7 @@ function dispatch(){
     if(lvq&&[1,2,3].indexOf(+lvq)>=0&&DB.level!==+lvq){DB.level=+lvq;save();}
   }catch(e){}
   if(!DB.stage&&p[0]!=='age'){location.replace('#/age');return;}
-  if(!DB.level&&p[0]!=='start'){location.replace('#/start');return;}
+  if(!DB.level&&p[0]!=='start'&&p[0]!=='age'){location.replace('#/age');return;}
   applyStage();
   stopAudio();
   if(typeof wuduUnmount==='function')wuduUnmount();
@@ -3750,7 +3750,7 @@ function dispatch(){
   if(p[0]==='duas')return screenDuas();
   if(['adhkar','asma','stories','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
   if(p[0]==='play')return screenPlay();
-  if(p[0]==='start')return screenStart();
+  if(p[0]==='start')return screenAge();
   var st=(typeof stage==='function')?stage():null;
   if(st&&st.mode==='toddler')return screenToddler();
   return screenDay();
