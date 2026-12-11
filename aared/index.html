@@ -225,6 +225,10 @@ nav.tabs button.on{color:var(--gold)}
       <b style="display:block;font-size:16px;margin-bottom:6px">السينما</b>
       <div id="cinemaBody"></div>
     </div>
+    <div id="artistPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
+      <b style="display:block;font-size:16px;margin-bottom:6px">الفنانون</b>
+      <div id="artistBody"></div>
+    </div>
     <div id="matchesPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
       <b style="display:block;font-size:16px;margin-bottom:6px">مباريات اليوم</b>
       <div id="matchesBody"></div>
@@ -236,6 +240,7 @@ nav.tabs button.on{color:var(--gold)}
     <div id="studioPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
       <b style="display:block;font-size:16px;margin-bottom:6px">استوديو التسجيل</b>
       <div id="studioBody"></div>
+      <div id="studioArtists" style="margin-top:12px"></div>
     </div>
     <div id="favPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
       <b style="display:block;font-size:16px;margin-bottom:6px">المفضلة واغنيتي</b>
@@ -1309,6 +1314,98 @@ function paintMatches(){
   var mb=el("fxmore"); if(mb) mb.onclick=function(){fxShow+=40;paintMatches()};
 }
 
+/* ---------- الفنانون ---------- */
+var MUS=null, artCountry="all", artEra="all", artQ="", artOpen=null, artShow=40;
+function loadMusic(){
+  if(MUS) return Promise.resolve(MUS);
+  return fetch("music.json").then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ MUS=j; return j; });
+}
+function loadArtists(){
+  var box=el("artistBody"); if(!box) return;
+  if(MUS){ paintArtists(); return; }
+  box.innerHTML='<div class="empty">بيحمّل قايمة الفنانين…</div>';
+  loadMusic().then(paintArtists).catch(function(){ box.innerHTML='<div class="empty">مش قادر أحمّل قايمة الفنانين دلوقتي.</div>'; });
+}
+function artPass(a){
+  if(artCountry!=="all"&&a.country!==artCountry) return false;
+  if(artEra!=="all"&&a.era_genre!==artEra) return false;
+  if(artQ){ var q=norm(artQ); if(norm(a.name_ar).indexOf(q)<0&&norm(a.name_en).indexOf(q)<0) return false; }
+  return true;
+}
+function chKind(a){
+  return a.official.channel_type==="topic_catalogue"
+    ? {t:"كتالوج يوتيوب", c:"#f0b37a", d:"قناة «الموضوع» (Topic) بيعملها يوتيوب تلقائي من كتالوج الشركة — الفنان مش بيديرها بنفسه."}
+    : {t:"قناة رسمية", c:"#8fe3b0", d:"قناة الفنان أو شركته، ومتحقّق منها من إعلان صاحبها أو من معرّف ويكي بيانات."};
+}
+function artPhoto(a,size){
+  var ph=a.photo;
+  if(!ph) return '<div style="width:'+size+'px;height:'+size+'px;border-radius:12px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.18);flex:0 0 '+size+'px;display:flex;align-items:center;justify-content:center;color:#7f93ad;font-size:10px">مفيش صورة</div>';
+  return '<img src="'+esc(ph.url)+'" alt="" loading="lazy" style="width:'+size+'px;height:'+size+'px;object-fit:cover;border-radius:12px;flex:0 0 '+size+'px">';
+}
+function paintArtists(){
+  var box=el("artistBody"); if(!box||!MUS) return;
+  if(artOpen){ paintArtistPage(); return; }
+  var A=MUS.artists.filter(artPass);
+  var cc={}; MUS.artists.forEach(function(a){cc[a.country]=(cc[a.country]||0)+1});
+  var ec={}; MUS.artists.forEach(function(a){ec[a.era_genre]=(ec[a.era_genre]||0)+1});
+  var html='<div class="snote">'+MUS.artists.length+' فنان عربي. كل رابط هنا لقناة رسمية على يوتيوب، ومكتوب نوعها: قناة بيديرها الفنان أو شركته، أو قناة «الموضوع» اللي يوتيوب بيعملها تلقائي من كتالوج الشركة والفنان مش بيديرها. مفيش كلمات أغاني ولا ملفات صوت ولا تحميل في القسم ده.</div>';
+  html+='<div class="chips"><button class="chip'+(artCountry==="all"?" on":"")+'" data-ac="all">كل البلاد</button>'
+    +Object.keys(cc).sort(function(a,b){return cc[b]-cc[a]}).map(function(k){return '<button class="chip'+(artCountry===k?" on":"")+'" data-ac="'+esc(k)+'">'+esc(k)+'</button>'}).join("")+'</div>';
+  html+='<div class="chips"><button class="chip'+(artEra==="all"?" on":"")+'" data-ae="all">كل الأنواع</button>'
+    +Object.keys(ec).sort(function(a,b){return ec[b]-ec[a]}).slice(0,10).map(function(k){return '<button class="chip'+(artEra===k?" on":"")+'" data-ae="'+esc(k)+'">'+esc(k)+'</button>'}).join("")+'</div>';
+  html+='<div style="margin:8px 0"><input id="artQ" class="inp" type="search" placeholder="دوّر باسم الفنان عربي أو إنجليزي" value="'+esc(artQ)+'" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e8eef7;font-family:inherit"></div>';
+  html+='<div class="list">';
+  if(!A.length) html+='<div class="empty">مفيش فنان بالاسم ده.</div>';
+  A.slice(0,artShow).forEach(function(a){
+    var k=chKind(a);
+    html+='<div class="row" data-ar="'+esc(a.id)+'">'+artPhoto(a,42)
+      +'<span class="tx" style="margin-inline-start:10px"><b>'+esc(a.name_ar)+'</b><span>'+esc(a.country)+' · '+esc(a.era_genre)+'</span>'
+      +'<span style="color:'+k.c+';font-size:11px">'+k.t+'</span></span><span class="go">افتح ›</span></div>';
+  });
+  html+='</div>';
+  if(A.length>artShow) html+='<button class="btn ghost" id="artMore" style="width:100%;margin-top:10px">بيّن '+Math.min(40,A.length-artShow)+' كمان</button>';
+  box.innerHTML=html;
+  box.querySelectorAll("[data-ac]").forEach(function(b){b.onclick=function(){artCountry=b.dataset.ac;artShow=40;paintArtists()}});
+  box.querySelectorAll("[data-ae]").forEach(function(b){b.onclick=function(){artEra=b.dataset.ae;artShow=40;paintArtists()}});
+  box.querySelectorAll("[data-ar]").forEach(function(r){r.onclick=function(){artOpen=r.dataset.ar;paintArtists()}});
+  var q=el("artQ"); if(q) q.oninput=function(){artQ=q.value;artShow=40;var v=q.value;paintArtists();var q2=el("artQ");if(q2){q2.focus();q2.setSelectionRange(v.length,v.length)}};
+  var mb=el("artMore"); if(mb) mb.onclick=function(){artShow+=40;paintArtists()};
+}
+function paintArtistPage(){
+  var box=el("artistBody");
+  var a=MUS.artists.filter(function(x){return x.id===artOpen})[0];
+  if(!a){ artOpen=null; return paintArtists(); }
+  var k=chKind(a), ph=a.photo;
+  var html='<div class="row" data-aback="1"><span class="ico">‹</span><span class="tx"><b>رجوع لكل الفنانين</b></span></div>';
+  html+='<div style="display:flex;gap:12px;align-items:flex-start;margin:10px 0">'+artPhoto(a,96)
+    +'<div><b style="font-size:16px;display:block">'+esc(a.name_ar)+'</b><span style="color:#9fb2c8;font-size:12px">'+esc(a.name_en)+'</span>'
+    +'<div style="color:#7f93ad;font-size:11.5px;margin-top:4px">'+esc(a.country)+' · '+esc(a.era_genre)+'</div></div></div>';
+  if(ph){
+    html+='<div class="snote" style="font-size:11.5px">الصورة: '+esc(ph.credit||"")+' — <a class="lnk" href="'+esc(ph.page)+'" target="_blank" rel="noopener noreferrer">'+esc(ph.license)+' على ويكيميديا كومنز</a>. الترخيص شرط لاستخدام الصورة، ومكتوب هنا عشان يفضل معاها.</div>';
+  }else{
+    html+='<div class="snote" style="font-size:11.5px">مفيش صورة حرّة للفنان ده، ومش هنحط صورة مش بتاعته مكانها.</div>';
+  }
+  html+='<div style="margin:12px 0 6px"><b style="font-size:13.5px">'+esc(a.official.title||"القناة الرسمية")+'</b>'
+    +'<div style="color:'+k.c+';font-size:11.5px;margin-top:2px">'+k.t+'</div>'
+    +'<div style="color:#9fb2c8;font-size:11.5px;margin-top:3px">'+k.d+'</div>'
+    +'<div style="color:#7f93ad;font-size:11px;margin-top:3px">'+esc(a.official.verified_by||"")+' · اتراجع '+esc(a.official.verified_at||"")+'</div></div>';
+  html+='<a class="btn" style="display:block;text-align:center;margin-top:8px" href="'+esc(a.official.url)+'" target="_blank" rel="noopener noreferrer">افتح القناة على يوتيوب</a>';
+  if(a.instrumental_focus) html+='<div class="snote" style="margin-top:10px">شغل الفنان ده الأساسي آلي، ومنشور رسميًا على قناته. متاح للسمع بس — مفيش تحميل، والتطبيق مش بينزّل صوت.</div>';
+  box.innerHTML=html;
+  var b=box.querySelector("[data-aback]"); if(b) b.onclick=function(){artOpen=null;paintArtists()};
+}
+function paintStudioArtists(){
+  var box=el("studioArtists"); if(!box) return;
+  loadMusic().then(function(j){
+    var list=j.artists.filter(function(a){return a.instrumental_focus});
+    if(!list.length){ box.innerHTML=""; return; }
+    box.innerHTML='<div class="snote">موسيقى آليّة منشورة رسميًا على قنوات أصحابها — تسمعها وتسجّل صوتك فوقها في الاستوديو. للسمع بس: مفيش تحميل ملفات، والتطبيق مش بينزّل صوت، ومفيش فصل لصوت مطرب عن أي تسجيل.</div>'
+      +'<div class="list">'+list.map(function(a){
+        return '<a class="row" href="'+esc(a.official.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">🎻</span><span class="tx"><b>'+esc(a.name_ar)+'</b><span>'+esc(a.country)+' · '+esc(a.era_genre)+'</span></span><span class="go">القناة ›</span></a>';
+      }).join("")+'</div>';
+  }).catch(function(){ box.innerHTML=""; });
+}
+
 /* ---------- أكتر ---------- */
 var SOON=[
   ["📺","دليل القنوات (اللي بيتبث دلوقتي وبعده)","لكل قناة: البرنامج الحالي واللي بعده، مرتبين بالوقت"],
@@ -1316,13 +1413,14 @@ var SOON=[
   ["🎬","السينما","إيه اللي معروض ودور العرض وأسماء السينمات"],
   ["⚽","مباريات اليوم","جدول كل الدوريات، والقناة اللي ناقلة كل ماتش"],
   ["📚","المكتبة الأدبية","الأدباء العرب وأعمالهم"],
+  ["🎤","الفنانون","صفحة لكل فنان عربي وقناته الرسمية على يوتيوب. مفيش أغاني ولا تحميل"],
   ["🎙️","بودكاست عربي","حلقات مرتبة حسب الموضوع"],
   ["🌙","تفسير الأحلام","قاموس ابن سيرين"],
   ["🧮","حاسبة العمر","عمرك بالثواني والدقايق والساعات والأيام والشهور والسنين"],
   ["🎚️","استوديو التسجيل","تسجيل صوتك من مايك الموبايل، تسمعه وتحفظه وتصدّره ملف. موسيقى رسمية مسموح بها بس، ومن غير أي فصل لصوت المطرب"],
   ["❤️","المفضلة واغنيتي","تحفظ اللي بتحبه في مكان واحد"]
 ];
-var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav","استوديو التسجيل":"studio","دليل القنوات (اللي بيتبث دلوقتي وبعده)":"guide","الأخبار والصحف":"news","السينما":"cinema","مباريات اليوم":"matches"};
+var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav","استوديو التسجيل":"studio","الفنانون":"artists","دليل القنوات (اللي بيتبث دلوقتي وبعده)":"guide","الأخبار والصحف":"news","السينما":"cinema","مباريات اليوم":"matches"};
 el("moreList").innerHTML=SOON.map(function(s){
   if(LIVE[s[1]]){
     return '<div class="row" data-live="'+LIVE[s[1]]+'"><span class="ico">'+s[0]+'</span><span class="tx"><b>'+s[1]+'</b><span>'+s[2]+'</span></span><span class="go">افتح ›</span></div>';
@@ -1338,7 +1436,8 @@ document.querySelectorAll("[data-live]").forEach(function(row){
     if(k==="pod"){el("podPanel").hidden=false; el("podPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadPods();}
     if(k==="dream"){el("dreamPanel").hidden=false; el("dreamPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadDreams();}
     if(k==="fav"){el("favPanel").hidden=false; el("favPanel").scrollIntoView({behavior:"smooth",block:"start"}); paintFav();}
-    if(k==="studio"){el("studioPanel").hidden=false; el("studioPanel").scrollIntoView({behavior:"smooth",block:"start"}); paintStudio();}
+    if(k==="studio"){el("studioPanel").hidden=false; el("studioPanel").scrollIntoView({behavior:"smooth",block:"start"}); paintStudio(); paintStudioArtists();}
+    if(k==="artists"){el("artistPanel").hidden=false; el("artistPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadArtists();}
     if(k==="guide"){el("guidePanel").hidden=false; el("guidePanel").scrollIntoView({behavior:"smooth",block:"start"}); loadGuide();}
     if(k==="cinema"){el("cinemaPanel").hidden=false; el("cinemaPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadCinema();}
     if(k==="matches"){el("matchesPanel").hidden=false; el("matchesPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadMatches();}
