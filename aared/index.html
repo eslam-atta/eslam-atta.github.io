@@ -57,10 +57,12 @@ header.brand{padding:22px 0 6px}
 .card img{width:58px;height:58px;border-radius:14px;background:#fff;display:block}
 .card .nm{font-size:14px;font-weight:700;text-align:center;line-height:1.25}
 .card .sub{font-size:11px;color:var(--mut);text-align:center;margin-top:-3px}
-.pill{position:absolute;inset-inline-start:8px;top:8px;font-size:9.5px;padding:2px 7px;border-radius:999px;font-weight:700;letter-spacing:.2px}
-.pill.live{background:rgba(61,220,151,.14);color:var(--green);border:1px solid rgba(61,220,151,.35)}
-.pill.paid{background:rgba(232,184,75,.14);color:var(--gold);border:1px solid rgba(232,184,75,.35)}
-.pill.none{background:rgba(147,166,194,.12);color:#8fa2bd;border:1px solid rgba(147,166,194,.25)}
+.pill{display:none}
+.st{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;margin-top:1px}
+.st .d{width:6px;height:6px;border-radius:50%;background:#5b6f8c}
+.st.live{color:var(--green)}.st.live .d{background:var(--green);box-shadow:0 0 0 3px rgba(61,220,151,.16)}
+.st.paid{color:var(--gold)}.st.paid .d{background:var(--gold)}
+.st.none{color:#8195b0}
 .empty{text-align:center;color:var(--mut);padding:40px 10px;font-size:14px}
 footer.note{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;color:#7f93ad;font-size:11.5px;line-height:1.75}
 footer.note b{color:#a9bcd4;font-weight:700}
@@ -178,9 +180,9 @@ function render(){
     var d=document.createElement("div");
     d.className="card";
     var lab=x.status==="live"?"بث مباشر":(x.status==="paid"?"اشتراك":"مفيش بث");
-    d.innerHTML='<span class="pill '+x.status+'">'+lab+'</span>'+
-      '<img loading="lazy" src="'+x.logo+'" alt="'+x.name+'">'+
-      '<div class="nm">'+x.name+'</div><div class="sub">'+(x.country||x.catAr||"")+'</div>';
+    d.innerHTML='<img loading="lazy" src="'+x.logo+'" alt="'+x.name+'">'+
+      '<div class="nm">'+x.name+'</div><div class="sub">'+(x.country||x.catAr||"")+'</div>'+
+      '<div class="st '+x.status+'"><span class="d"></span>'+lab+'</div>';
     d.onclick=function(){openSheet(x)};
     g.appendChild(d);
   });
