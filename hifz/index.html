@@ -2058,7 +2058,7 @@ function wcmpHTML(){
   '</div>';
 }
 /* ---------- بوصلة القبلة ---------- */
-var cHead=null,cTimer=null,cAligned=false,cOn=false;
+var cHead=null,cTimer=null,cAligned=false,cOn=false,cNear=false,cLastReward=0;
 function compassHTML(){
   var c=cityInfo(); if(!c)return '';
   var q=qiblaBearing(c.lat,c.lon);
@@ -2092,6 +2092,14 @@ function compassPaint(){
   if(k)k.classList.toggle('ok',aligned);
   if(aligned&&!cAligned&&navigator.vibrate){try{navigator.vibrate(40);}catch(e){}}
   cAligned=aligned;
+  if(d<5&&!cNear){
+    cNear=true;
+    var now=Date.now();
+    if(now-cLastReward>20000){
+      cLastReward=now;
+      if(typeof aPlay==='function')aPlay('assets/audio/qibla-right.mp3');
+    }
+  }else if(d>15&&cNear){cNear=false;}
 }
 function compassOri(e){
   var h=null;
@@ -2103,6 +2111,8 @@ function compassOri(e){
   compassPaint();
 }
 function compassStop(){
+  if(typeof aStop==='function')aStop();
+  cNear=false;
   if(cOn){
     window.removeEventListener('deviceorientationabsolute',compassOri,true);
     window.removeEventListener('deviceorientation',compassOri,true);
