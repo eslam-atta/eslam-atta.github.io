@@ -1265,6 +1265,13 @@ function startedSurahs(){
   if(!a.length)a=[1];
   return a;
 }
+function withTimeout(p,ms){
+  return new Promise(function(res,rej){
+    var done=false;
+    var t=setTimeout(function(){if(!done){done=true;rej(new Error('timeout'));}},ms);
+    p.then(function(v){if(!done){done=true;clearTimeout(t);res(v);}},function(e){if(!done){done=true;clearTimeout(t);rej(e);}});
+  });
+}
 function dayAyah(){
   try{
     var seed=hashStr(dkey());
@@ -1375,12 +1382,13 @@ function screenDay(){
   h+=dedicHTML();
   app.innerHTML=h;
 
-  $('#goSurahs').onclick=function(){go('#/surahs');};
-  $('#goGames').onclick=function(){go('#/games');};
-  $('#dhikrGo').onclick=function(){startDhikr(slot);};
-  $('#revGo').onclick=function(){startReview(revs);};
+  function bind(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
+  bind('goSurahs',function(){go('#/surahs');});
+  bind('goGames',function(){go('#/games');});
+  bind('dhikrGo',function(){startDhikr(slot);});
+  bind('revGo',function(){startReview(revs);});
 
-  loadText(ya.s).then(function(j){
+  withTimeout(loadText(ya.s),8000).then(function(j){
     var ay=j.ayat[ya.a-1];
     DAY.ayah=ya;
     $('#ayahTxt').textContent=ay.t;
@@ -1393,7 +1401,7 @@ function screenDay(){
     var sc=$('#ayahSrc'); if(sc)sc.textContent='';
   });
 
-  loadQuestions().then(function(list){
+  withTimeout(loadQuestions(),8000).then(function(list){
     var q=dayQuestion(list); DAY.q=q;
     $('#qTxt').textContent=q.q;
     $('#qBody').innerHTML='<div class="opts" id="dopts">'+q.options.map(function(o,i){
