@@ -994,7 +994,7 @@ function fmtTime(iso){
   return t.toLocaleDateString("ar-EG",{day:"numeric",month:"long"});
 }
 /* ---------- الأخبار ---------- */
-var newsOn=false, NW=[], FEEDS=[], newsRegion="all", newsSrc="all";
+var newsOn=false, NW=[], FEEDS=[], NW_META={}, newsRegion="all", newsSrc="all";
 function loadNews(){
   if(newsOn)return; newsOn=true;
   el("newsBody").innerHTML='<div class="empty">بيحمّل الأخبار…</div>';
@@ -1003,6 +1003,7 @@ function loadNews(){
   Promise.all([p1,p2]).then(function(r){
     var st=r[0], fl=r[1];
     NW=(st&&(st.stories||[]))||[];
+    NW_META=(st&&st.meta)||{};
     FEEDS=(fl&&(fl.feeds||[]))||[];
     if(!NW.length&&!FEEDS.length){
       el("newsBody").innerHTML='<div class="empty">قائمة المصادر لسه بتتجمع. مش هنحط أخبار من عندنا.</div>';
@@ -1015,7 +1016,10 @@ function paintNews(){
   var box=el("newsBody");
   if(!NW.length){ paintFeeds(box); return; }
   var outlets=[]; NW.forEach(function(s){var o=s.source||"مصادر"; if(outlets.indexOf(o)<0)outlets.push(o)});
-  box.innerHTML='<div class="sbar"><input id="nq" placeholder="دوّر في العناوين…"></div><div class="chips" id="nreg"></div><div class="chips" id="nsrc"></div><div class="list" id="nlist"></div>';
+  var upd=NW_META.browser_updated||NW_META.generated||"";
+  var updTxt="";
+  if(upd){ try{ updTxt=new Date(upd).toLocaleString("ar-EG",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Cairo"}); }catch(e){} }
+  box.innerHTML='<div class="snote">'+NW.length+' عنوان من '+outlets.length+' مصدر'+(updTxt?'، آخر تحديث '+updTxt+' بتوقيت القاهرة':'')+'. الأهرام والعربية بيمنعوا القراءة الآلية من السيرفر (حماية من البوتات)، فمش بنعرض عناوينهم بدل ما نعرض حاجة ناقصة.</div><div class="sbar"><input id="nq" placeholder="دوّر في العناوين…"></div><div class="chips" id="nreg"></div><div class="chips" id="nsrc"></div><div class="list" id="nlist"></div>';
   var reg=el("nreg");
   [["all","الكل"],["مصر","مصر"],["عربي","عربي"]].forEach(function(p){
     var b=document.createElement("button"); b.className="chip"+(newsRegion===p[0]?" on":""); b.textContent=p[1];
