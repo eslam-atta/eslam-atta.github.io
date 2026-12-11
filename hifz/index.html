@@ -1801,6 +1801,39 @@ a{color:inherit;text-decoration:none}
 .pnudge .pnx{margin-inline-start:auto;border:0;background:transparent;font-size:18px;color:#9db4c8;cursor:pointer;padding:0 4px}
 @keyframes pfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.pnudge{animation:none}}
+
+/* ---- وحدة الصلاة بألوان التطبيق ---- */
+.prayer-module{
+  --pm-bg-1:#fdf9f0; --pm-bg-2:#f8f0dd;
+  --pm-ink:#14352a; --pm-blue:#1f7a5a; --pm-gold:#e0b34a; --pm-mint:#8fcaa8;
+}
+.prayer-module .pm-tabs{background:rgba(20,53,42,.07)}
+.prayer-module .pm-tab{color:#14352a}
+.prayer-module .pm-tab.is-on{background:#fffdf6;box-shadow:0 2px 0 rgba(20,53,42,.08)}
+.prayer-module .pm-count{color:#1f7a5a}
+.prayer-module .pm-name{color:#14352a}
+.prayer-module .pm-saying{background:#fdf7ea;border:1px solid #ecdfc2;color:#14352a}
+.prayer-module .pm-source{color:rgba(20,53,42,.6)}
+.prayer-module .pm-note{background:rgba(20,53,42,.06);color:rgba(20,53,42,.75)}
+.prayer-module .pm-dot::before{background:rgba(20,53,42,.18)}
+.prayer-module .pm-dot.is-done::before{background:#cfe3d4}
+.prayer-module .pm-dot.is-on::before{background:#1f7a5a}
+.prayer-module .pm-btn-main{background:#1f7a5a;color:#fffdf6;box-shadow:0 4px 0 #14563e}
+.prayer-module .pm-btn-gold{background:#e0b34a;color:#3a2c12;box-shadow:0 4px 0 #c09635}
+.prayer-module .pm-btn-ghost{background:rgba(20,53,42,.08);color:#14352a}
+.prayer-module .pm-ground{fill:rgba(150,130,90,.14)}
+.prayer-module .pm-body [stroke="#12314a"]{stroke:#1f7a5a}
+.prayer-module .pm-body [fill="#12314a"]{fill:#1f7a5a}
+.prayer-module .pm-body [stroke="#2f9fe6"]{stroke:#fdf7ea}
+.prayer-module .pm-body [fill="#2f9fe6"]{fill:#fdf7ea}
+.prayer-module .pm-body [stroke="#d6eeff"]{stroke:#f3e6cc}
+.prayer-module .pm-body [fill="#d6eeff"]{fill:#f7edd8}
+.prayer-module .pm-body [stroke="#ffc94d"]{stroke:#e0b34a}
+.prayer-module .pm-body [fill="#ffc94d"]{fill:#e0b34a}
+.prayer-module .pm-overlay [stroke="#2f9fe6"]{stroke:#1f7a5a}
+.prayer-module .pm-overlay [fill="#2f9fe6"]{fill:#1f7a5a}
+.prayer-module .pm-overlay-front [stroke="#ffc94d"]{stroke:#e0b34a}
+.prayer-module .pm-overlay-front [fill="#ffc94d"]{fill:#e0b34a}
 </style>
 <footer id="credit" class="credit" aria-label="عن التطبيق"></footer>
 
