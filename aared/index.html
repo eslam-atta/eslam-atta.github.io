@@ -205,6 +205,15 @@ nav.tabs button.on{color:var(--gold)}
     <div id="radioBody"><div class="empty">قائمة المحطات لسه بتتجمع. القسم هيتفتح أول ما الملف يوصل.</div></div>
   </section>
 
+  <!-- ================= أخبار ================= -->
+  <section id="sec-news" hidden>
+    <div class="sect-head">
+      <h2>الأخبار والصحف</h2>
+      <p>عناوين من الجرايد والمواقع المصرية والعربية. الخبر يتقرا هنا، وفي زرار يفتحه عند صاحبه، والفيديو لو الخبر فيه فيديو.</p>
+    </div>
+    <div id="newsBody"><div class="empty">قائمة الأخبار لسه بتتجمع. القسم هيتفتح أول ما الملف يوصل — مش هنحط أخبار من عندنا.</div></div>
+  </section>
+
   <!-- ================= أكتر ================= -->
   <section id="sec-more" hidden>
     <div class="sect-head">
@@ -212,6 +221,10 @@ nav.tabs button.on{color:var(--gold)}
       <p>بنبنيها واحدة واحدة. اللي مكتوب «قيد التجهيز» معناه لسه مش جاهز، ومش هنحط فيه حاجة مخترعة.</p>
     </div>
     <div class="list" id="moreList"></div>
+    <div id="guidePanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
+      <b style="display:block;font-size:16px;margin-bottom:6px">دليل القنوات</b>
+      <div id="guideBody"></div>
+    </div>
     <div id="studioPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
       <b style="display:block;font-size:16px;margin-bottom:6px">استوديو التسجيل</b>
       <div id="studioBody"></div>
@@ -256,6 +269,7 @@ nav.tabs button.on{color:var(--gold)}
   <button data-sec="tv" class="on"><span class="g">▣</span>تلفزيون</button>
   <button data-sec="quran"><span class="g">﷽</span>قرآن</button>
   <button data-sec="radio"><span class="g">◉</span>راديو</button>
+  <button data-sec="news"><span class="g">📰</span>أخبار</button>
   <button data-sec="more"><span class="g">⋯</span>أكتر</button>
 </div></nav>
 
@@ -280,12 +294,13 @@ document.querySelectorAll("nav.tabs button").forEach(function(b){
   b.onclick=function(){
     document.querySelectorAll("nav.tabs button").forEach(function(x){x.classList.remove("on")});
     b.classList.add("on");
-    ["tv","quran","radio","more"].forEach(function(s){
+    ["tv","news","quran","radio","more"].forEach(function(s){
       var sec=el("sec-"+s); if(sec) sec.hidden=(s!==b.dataset.sec);
     });
     window.scrollTo(0,0);
     if(b.dataset.sec==="quran") loadQuran();
     if(b.dataset.sec==="radio") loadRadio();
+    if(b.dataset.sec==="news") loadNews();
   };
 });
 
@@ -950,6 +965,80 @@ function paintTakes(){
   }).catch(function(){box.innerHTML='<div class="empty">مش قادر أقرا التسجيلات من الجهاز.</div>'});
 }
 
+/* ---------- الأخبار ---------- */
+var newsOn=false, NW=[], newsCat="all";
+function loadNews(){
+  if(newsOn)return; newsOn=true;
+  el("newsBody").innerHTML='<div class="empty">بيحمّل الأخبار…</div>';
+  fetch("news.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    NW=d.stories||d.items||[];
+    if(!NW.length)throw 0;
+    paintNews();
+  }).catch(function(){
+    el("newsBody").innerHTML='<div class="empty">قائمة الأخبار لسه بتتجمع. القسم هيتفتح أول ما الملف يوصل — مش هنحط أخبار من عندنا.</div>';
+  });
+}
+function paintNews(){
+  var box=el("newsBody");
+  var cats=[]; NW.forEach(function(s){var c=s.source||"مصادر"; if(cats.indexOf(c)<0)cats.push(c)});
+  box.innerHTML='<div class="sbar"><input id="nq" placeholder="دوّر في العناوين…"></div><div class="chips" id="ncat"></div><div class="list" id="nlist"></div>';
+  var ch=el("ncat");
+  [["all","كل المصادر"]].concat(cats.map(function(c){return [c,c]})).forEach(function(p){
+    var b=document.createElement("button"); b.className="chip"+(newsCat===p[0]?" on":""); b.textContent=p[1];
+    b.onclick=function(){newsCat=p[0];paintNews()}; ch.appendChild(b);
+  });
+  var q="";
+  function paint(){
+    var L=NW.filter(function(s){
+      if(newsCat!=="all"&&(s.source||"مصادر")!==newsCat)return false;
+      return !q||norm((s.title||"")+" "+(s.summary||"")).indexOf(q)>=0;
+    });
+    if(!L.length){el("nlist").innerHTML='<div class="empty">مفيش خبر مطابق.</div>';return}
+    el("nlist").innerHTML=L.map(function(s,i){
+      return '<div class="row" data-nw="'+i+'" style="align-items:flex-start"><span class="ico">📰</span><span class="tx"><b>'+esc(s.title||"")+'</b><span>'+esc([s.source||"",s.time||""].filter(Boolean).join(" · "))+'</span>'+(s.summary?'<span style="margin-top:4px">'+esc(s.summary.slice(0,120))+(s.summary.length>120?"…":"")+'</span>':"")+'</span></div>';
+    }).join("");
+    el("nlist").querySelectorAll("[data-nw]").forEach(function(row){
+      row.onclick=function(){openStory(L[+row.dataset.nw])};
+    });
+  }
+  el("nq").addEventListener("input",function(e){q=norm(e.target.value);paint()});
+  paint();
+}
+function openStory(s){
+  var rd=el("read"); rd.hidden=false; document.body.style.overflow="hidden";
+  var body=s.body||s.content||"";
+  var paras=body?body.split(/\n+/).filter(function(t){return t.trim()}).map(function(t){return '<p style="font-size:16px;line-height:1.95;margin:0 0 12px">'+esc(t)+'</p>'}).join(""):'<div class="empty">النص الكامل مش متاح في المصدر، افتح الخبر عند صاحبه.</div>';
+  var extra="";
+  if(s.video) extra='<a class="lnk" href="'+esc(s.video)+'" target="_blank" rel="noopener noreferrer">شوف الفيديو</a>';
+  rd.innerHTML='<div class="rhead"><button id="rclose">✕</button><div><b>'+esc(s.title||"")+'</b><span>'+esc([s.source||"",s.time||""].filter(Boolean).join(" · "))+'</span></div></div>'
+   +'<div class="rbody">'+(s.image?'<img src="'+esc(s.image)+'" alt="" style="width:100%;border-radius:14px;margin-bottom:12px">':"")+paras+'</div>'
+   +'<div style="padding:0 14px 30px"><a class="lnk" href="'+esc(s.link||"#")+'" target="_blank" rel="noopener noreferrer">افتح عند المصدر</a>'+extra+'</div>';
+  el("rclose").onclick=closeRead;
+}
+
+/* ---------- دليل القنوات ---------- */
+var guideOn=false;
+function loadGuide(){
+  var box=el("guideBody"); if(!box||guideOn)return; guideOn=true;
+  box.innerHTML='<div class="empty">بيحمّل الدليل…</div>';
+  Promise.all([fetch("channels.json").then(function(r){return r.json()}),Promise.resolve(null)]).then(function(res){
+    var L=(res[0].channels||[]);
+    var withG=L.filter(function(c){return c.guide&&c.guide.url});
+    var html='<div class="snote">'+L.length+' قناة. القنوات اللي بتنشر جدول برامجها بنفسها ليها زرار يفتح الجدول الرسمي، والباقي مكتوب جنبه بصراحة إن القناة مش ناشرة جدول. مفيش جدول مخترع هنا.</div><div class="sbar"><input id="gq" placeholder="دوّر على قناة…"></div><div class="list" id="glist"></div>';
+    box.innerHTML=html;
+    function paint(){
+      var q=norm((el("gq")||{}).value||"");
+      var F=L.filter(function(c){return !q||norm(c.name).indexOf(q)>=0});
+      el("glist").innerHTML=F.map(function(c){
+        var g=c.guide&&c.guide.url;
+        return '<div class="row"><span class="ico">🗓️</span><span class="tx"><b>'+esc(c.name)+'</b><span>'+esc(c.catAr||"")+'</span></span>'+(g?'<a class="lnk" href="'+esc(g)+'" target="_blank" rel="noopener noreferrer">الجدول</a>':'<span class="go" style="color:#7f93ad">مفيش جدول منشور</span>')+'</div>';
+      }).join("")||'<div class="empty">مفيش قناة بالاسم ده.</div>';
+    }
+    el("gq").addEventListener("input",paint);
+    paint();
+  }).catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل الدليل دلوقتي.</div>'});
+}
+
 /* ---------- أكتر ---------- */
 var SOON=[
   ["📺","دليل القنوات (اللي بيتبث دلوقتي وبعده)","لكل قناة: البرنامج الحالي واللي بعده، مرتبين بالوقت"],
@@ -963,7 +1052,7 @@ var SOON=[
   ["🎚️","استوديو التسجيل","تسجيل صوتك من مايك الموبايل، تسمعه وتحفظه وتصدّره ملف. موسيقى رسمية مسموح بها بس، ومن غير أي فصل لصوت المطرب"],
   ["❤️","المفضلة واغنيتي","تحفظ اللي بتحبه في مكان واحد"]
 ];
-var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav","استوديو التسجيل":"studio"};
+var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav","استوديو التسجيل":"studio","دليل القنوات (اللي بيتبث دلوقتي وبعده)":"guide"};
 el("moreList").innerHTML=SOON.map(function(s){
   if(LIVE[s[1]]){
     return '<div class="row" data-live="'+LIVE[s[1]]+'"><span class="ico">'+s[0]+'</span><span class="tx"><b>'+s[1]+'</b><span>'+s[2]+'</span></span><span class="go">افتح ›</span></div>';
@@ -979,6 +1068,7 @@ document.querySelectorAll("[data-live]").forEach(function(row){
     if(k==="dream"){el("dreamPanel").hidden=false; el("dreamPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadDreams();}
     if(k==="fav"){el("favPanel").hidden=false; el("favPanel").scrollIntoView({behavior:"smooth",block:"start"}); paintFav();}
     if(k==="studio"){el("studioPanel").hidden=false; el("studioPanel").scrollIntoView({behavior:"smooth",block:"start"}); paintStudio();}
+    if(k==="guide"){el("guidePanel").hidden=false; el("guidePanel").scrollIntoView({behavior:"smooth",block:"start"}); loadGuide();}
   });
 });
 
