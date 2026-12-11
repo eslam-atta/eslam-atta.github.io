@@ -3113,7 +3113,7 @@ var DUAS_ALT={"before_eating":"سفرة فطار على الأرض، طبق رز
 })(typeof window !== 'undefined' ? window : this);
 
 /* ---------- شاشة السورة: اسمع وردد ---------- */
-var L={n:null,a:1,mode:'listen',data:null,repLeft:1,recorder:null,chunks:[],recUrl:null,countTimer:null,tickSecs:0,auto:false};
+var L={n:null,a:1,mode:'listen',data:null,repLeft:1,recorder:null,chunks:[],recUrl:null,countTimer:null,tickSecs:0,auto:false,stream:null,recMounted:false,recToken:0};
 function url(n,a){return 'https://everyayah.com/data/'+DB.reciter+'/'+pad3(n)+pad3(a)+'.mp3';}
 function stopAudio(){try{audio.pause();}catch(e){} clearInterval(L.countTimer); L.countTimer=null;}
 
@@ -3121,6 +3121,7 @@ function screenListen(n,a){
   var s=surah(n); if(!s){go('#/');return;}
   if(a<1)a=1; if(a>s.ayat)a=s.ayat;
   L.n=n; L.a=a; L.mode='listen';
+  L.recToken=(L.recToken||0)+1; L.recMounted=true;
   DB.last={s:n,a:a}; save();
   startClock(n);
   var lv=level();
@@ -3271,14 +3272,35 @@ function startCountdown(secs){
     }
   },1000);
 }
+function recStopAll(){
+  L.recMounted=false;
+  var mr=L.recorder; L.recorder=null;
+  if(mr){
+    try{mr.ondataavailable=null;mr.onstop=null;mr.onerror=null;if(mr.state!=='inactive')mr.stop();}catch(e){}
+  }
+  var st=L.stream; L.stream=null;
+  if(st){ try{ st.getTracks().forEach(function(t){try{t.stop();}catch(e){}}); }catch(e){} }
+  L.chunks=[];
+  var btn=document.getElementById('recBtn');
+  if(btn){ btn.classList.remove('coral'); btn.innerHTML=ICONS.mic+' سجّل صوتك'; }
+}
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden')recStopAll(); });
+window.addEventListener('pagehide',function(){recStopAll(); });
 function toggleRec(){
   if(L.recorder&&L.recorder.state==='recording'){L.recorder.stop();return;}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('الميكروفون مش متاح على الجهاز ده');return;}
+  var tok=L.recToken||0;
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    if(!L.recMounted||tok!==(L.recToken||0)){
+      try{ stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}}); }catch(e){}
+      return;
+    }
+    L.stream=stream;
     var mr=new MediaRecorder(stream); L.chunks=[];
     mr.ondataavailable=function(e){if(e.data&&e.data.size)L.chunks.push(e.data);};
     mr.onstop=function(){
-      stream.getTracks().forEach(function(t){t.stop();});
+      stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});
+      if(L.stream===stream)L.stream=null;
       var blob=new Blob(L.chunks,{type:mr.mimeType||'audio/webm'});
       if(L.recUrl)URL.revokeObjectURL(L.recUrl);
       L.recUrl=URL.createObjectURL(blob);
@@ -3733,6 +3755,7 @@ function dispatch(){
   if(!DB.level&&p[0]!=='start'&&p[0]!=='age'){location.replace('#/age');return;}
   applyStage();
   stopAudio();
+  if(typeof recStopAll==='function')recStopAll();
   if(typeof wuduUnmount==='function')wuduUnmount();
   if(typeof cmUnmount==='function')cmUnmount();
   if(typeof todUnmount==='function')todUnmount();
