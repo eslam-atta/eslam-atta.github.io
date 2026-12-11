@@ -1,7 +1,7 @@
 {
  "meta": {
   "checked": "2026-12-11",
-  "answer": "القناة العربية من beIN + ميعاد الماتش من ESPN. 279 ماتش في fixtures.json: 126 اتطابقوا مع ESPN وبقى ليهم kickoff_utc و kickoff_cairo (UTC+2) وقناة رئيسية وكل مرات البث، و153 ملهمش مطابقة وسايبين وقت البث بس ومعلّمين kickoff_status: unmatched.",
+  "answer": "القناة العربية من beIN + ميعاد الماتش من ESPN. 268 سجل في fixtures.json: 125 ماتش متطابق مع ESPN وليه kickoff_utc و kickoff_cairo وقناة رئيسية وكل مرات البث، و143 ملهمش مطابقة وسايبين وقت البث بس ومعلّمين kickoff_status: unmatched.",
   "note": "لو التطبيق عايز «القناة الناقلة» عربي، أحسن طريق جدول beIN نفسه بالمتصفح، لأن beIN ناقلة أغلب الدوريات في المنطقة.",
   "bein_attempt": {
    "result": "نجح — القناة العربية اتجابت",
@@ -10,12 +10,12 @@
   },
   "join": {
    "checked": "2026-12-11",
-   "bein_match_rows": 1292,
-   "rows_matched": 835,
-   "fixtures_matched": 126,
-   "rows_unmatched": 457,
-   "fixtures_unmatched": 153,
-   "total_records": 279,
+   "bein_match_rows": 1324,
+   "rows_matched": 827,
+   "fixtures_matched": 125,
+   "rows_unmatched": 453,
+   "fixtures_unmatched": 143,
+   "total_records": 268,
    "match_rate_rows": 64.6,
    "method": "مطابقة أسماء الفرق بعد تطبيع (شيل الأكسنت وFC/SC/AC، ومرادفات زي Internazionale→Inter Milan وSlavia Praha→Slavia Prague)، وشرط إن الفريقين يتطابقوا في نفس الاتجاه بنسبة 0.80+. kickoff من ESPN بـUTC ومتحول لـUTC+2.",
    "espn_window": "2026-12-08 لـ 2026-12-18، 34 دوري كورة + NBA",
@@ -72,9 +72,17 @@
      "records": 5
     }
    ],
-   "records_with_broadcast_near_kickoff": 106,
+   "records_with_broadcast_near_kickoff": 105,
    "records_without_broadcast_near_kickoff": 20,
-   "near_kickoff_rule": "البث القريب = من ساعتين قبل الصافرة لـ4 ساعات بعدها. القناة الرئيسية بتتاخد من البث القريب ده (المباشر الأول). لو مفيش، القناة بتتسايب أول بث وبتتعلم channel_near_kickoff: false."
+   "near_kickoff_rule": "البث القريب = من ساعتين قبل الصافرة لـ4 ساعات بعدها. القناة الرئيسية بتتاخد من البث القريب ده (المباشر الأول). لو مفيش، القناة بتتسايب أول بث وبتتعلم channel_near_kickoff: false.",
+   "dropped_studio_programme": 6,
+   "dropped_not_two_teams": 38,
+   "dropped_not_two_teams_detail": {
+    "no_separator": 32,
+    "side_too_short": 6
+   },
+   "rows_kept_as_matches": 1280,
+   "duplicate_unmatched_merged": 6
   }
  },
  "sources": [
@@ -4545,94 +4553,4 @@
     "competition": "الدوري الإنجليزي الممتاز",
     "match": "Newcastle United vs Sunderland - English Premier League 2026/2027",
     "start": "07:05",
-    "end": "08:55",
-    "live": false
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "الجمعة",
-    "channel": "beIN 4K",
-    "competition": "الدوري الإنجليزي الممتاز",
-    "match": "Arsenal v Manchester City - English Premier League 2026/2027",
-    "start": "10:55",
-    "end": "12:45",
-    "live": false
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "الجمعة",
-    "channel": "beIN 4K",
-    "competition": "الدوري الإنجليزي الممتاز",
-    "match": "Tottenham Hotspur vs Arsenal - English Premier League 2026/2027 - Week 14",
-    "start": "12:45",
-    "end": "14:35",
-    "live": false
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "الجمعة",
-    "channel": "beIN 4K",
-    "competition": "الدوري الإنجليزي الممتاز",
-    "match": "Newcastle United vs Sunderland - English Premier League 2026/2027",
-    "start": "14:35",
-    "end": "16:25",
-    "live": false
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "الجمعة",
-    "channel": "beIN 4K",
-    "competition": "الدوري الإنجليزي الممتاز",
-    "match": "Chelsea vs Liverpool - English Premier League 2026/2027 - Week 14",
-    "start": "18:25",
-    "end": "20:10",
-    "live": false
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "الجمعة",
-    "channel": "beIN 4K",
-    "competition": "الدوري الإنجليزي الممتاز",
-    "match": "Arsenal v Manchester City - English Premier League 2026/2027",
-    "start": "20:10",
-    "end": "21:55",
-    "live": false
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "الجمعة",
-    "channel": "beIN 4K",
-    "competition": "الدوري الإنجليزي الممتاز",
-    "match": "Tottenham Hotspur vs Arsenal - English Premier League 2026/2027 - Week 14",
-    "start": "21:55",
-    "end": "23:45",
-    "live": false
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "الجمعة",
-    "channel": "beIN SPORTS EN 1",
-    "competition": "دوري أبطال أوروبا لكرة القدم",
-    "match": "Borussia Dortmund vs Internazionale - UEFA Champions League MD6",
-    "start": "01:30",
-    "end": "02:00",
-    "live": false
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "الجمعة",
-    "channel": "beIN SPORTS EN 1",
-    "competition": "دوري أبطال أوروبا لكرة القدم",
-    "match": "Liverpool vs Porto - UEFA Champions League MD6",
-    "start": "02:00",
-    "end": "02:30",
-    "live": false
-   },
-   {
-    "date": "2026-12-11",
-    "weekday": "الجمعة",
-    "channel": "beIN SPORTS EN 1",
-    "competition": "الدوري الأميركي لكرة السلة",
-    "match": "Cleveland vs Miami - NBA Season - 2026",
-    "start": "02:30",
-    "end
+  
