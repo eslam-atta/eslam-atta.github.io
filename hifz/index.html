@@ -3012,6 +3012,17 @@ function loadHadiths(){
     return HADITH;
   });
 }
+function qShuffle(x){
+  if(!x||!x.options||!x.options.length)return x;
+  var idx=x.options.map(function(_,i){return i;});
+  idx=Quiz.shuffle(idx);
+  var out={};
+  for(var k in x)out[k]=x[k];
+  out.options=idx.map(function(i){return x.options[i];});
+  out.answer=idx.indexOf(x.answer);
+  if(out.answer<0)out.answer=x.answer;
+  return out;
+}
 function loadQuestions(){
   if(QUIZ)return Promise.resolve(QUIZ);
   return fetch('data/questions.json',{cache:'force-cache'}).then(function(r){
@@ -3152,7 +3163,9 @@ function screenQuiz(){
     save();
     QS.i=0; QS.score=0; QS.answered=false;
     if(!QS.list.length){$('#qbox').innerHTML='<p class="sub" style="text-align:center;margin:18px 0">مفيش أسئلة متاحة.</p>';return;}
-    paintQuizIntro();
+    var auto=false;
+    try{auto=new URLSearchParams(location.search).get('qs')==='1';}catch(e){}
+    if(auto){paintQuizQ();}else{paintQuizIntro();}
   }).catch(function(){
     $('#qbox').innerHTML='<p class="sub" style="text-align:center;margin:18px 0">مش قادر أحمّل الأسئلة. اتأكد من النت.</p>';
   });
@@ -3167,7 +3180,7 @@ function paintQuizIntro(){
 }
 function paintQuizQ(){
   if(QS.i>=QS.list.length)return paintQuizEnd();
-  var x=QS.list[QS.i]; QS.cur=x; QS.answered=false;
+  var x=qShuffle(QS.list[QS.i]); QS.cur=x; QS.answered=false;
   var lv=level();
   var h='<div class="card"><p class="mini" style="margin:0">سؤال '+ar(QS.i+1)+' من '+ar(QS.list.length)+' · '+esc(x.category||'')+'</p>'+
     '<h2 style="font-size:19px;margin-top:8px;line-height:1.5">'+esc(x.q)+'</h2>'+
@@ -3396,7 +3409,7 @@ function screenDay(){
   });
 
   withTimeout(loadQuestions(),8000).then(function(list){
-    var q=dayQuestion(list); DAY.q=q;
+    var q=dayQuestion(list); if(typeof qShuffle==='function')q=qShuffle(q); DAY.q=q;
     $('#qTxt').textContent=q.q;
     var qc=document.getElementById('qCat'); if(qc)qc.textContent=q.category||'';
     $('#qBody').innerHTML='<div class="opts" id="dopts">'+q.options.map(function(o,i){
