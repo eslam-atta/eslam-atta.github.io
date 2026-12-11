@@ -285,7 +285,16 @@ def main():
             stories.append(s)
             seen_links.add(s.get("link") or "")
     stories.sort(key=lambda s: s.get("time") or "", reverse=True)
-    stories = stories[:MAX_TOTAL]
+    uniq, seen_u = [], set()
+    for s in stories:
+        k = (s.get("link") or "").strip()
+        if k and k in seen_u:
+            continue  # نفس الخبر بيطلع في أكتر من خلاصة لنفس الموقع
+        if k:
+            seen_u.add(k)
+        uniq.append(s)
+    dupes = len(stories) - len(uniq)
+    stories = uniq[:MAX_TOTAL]
     out = {
         "meta": {
             "generated": datetime.now(timezone.utc).isoformat(),
@@ -293,6 +302,7 @@ def main():
             "feeds_ok": ok,
             "feeds_failed": failed,
             "count": len(stories),
+            "dupes_removed": dupes,
             "google_news": google_log,
             "note": "عناوين ومقتطفات من خلاصات المواقع نفسها. النص الكامل عند المصدر، ومفيش أي مقال منسوخ هنا.",
         },
