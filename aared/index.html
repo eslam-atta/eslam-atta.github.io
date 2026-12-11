@@ -151,6 +151,8 @@ nav.tabs button.on{color:var(--gold)}
 
 .attrnote{background:rgba(255,196,0,.08);border:1px solid rgba(255,196,0,.28);color:#f0d79a;font-size:12px;line-height:1.85;padding:11px 13px;border-radius:13px;margin:0 0 12px}
 .lnk{display:inline-block;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:#16263c;color:#cfe0f5;font-size:12px;text-decoration:none;margin:0 0 0 6px}
+.hbtn{background:#16263c;border:1px solid var(--line);color:#8fa4bd;border-radius:10px;width:34px;height:34px;font-size:16px;line-height:1;flex:0 0 34px}
+.hbtn.on{color:#ff5c8a;border-color:rgba(255,92,138,.5)}
 </style>
 </head>
 <body>
@@ -209,6 +211,10 @@ nav.tabs button.on{color:var(--gold)}
       <p>بنبنيها واحدة واحدة. اللي مكتوب «قيد التجهيز» معناه لسه مش جاهز، ومش هنحط فيه حاجة مخترعة.</p>
     </div>
     <div class="list" id="moreList"></div>
+    <div id="favPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
+      <b style="display:block;font-size:16px;margin-bottom:6px">المفضلة واغنيتي</b>
+      <div id="favBody"></div>
+    </div>
     <div id="dreamPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
       <b style="display:block;font-size:16px;margin-bottom:6px">تفسير الأحلام</b>
       <div id="dreamBody"></div>
@@ -342,6 +348,7 @@ function openSheet(x){
     if(x.site)btns.innerHTML='<a class="btn ghost" href="'+x.site+'" target="_blank" rel="noopener noreferrer">موقع القناة</a>';
     small.textContent="لو القناة نزلت بث رسمي بعد كده، هيتضاف هنا.";
   }
+  btns.innerHTML+=heart("ch",x.name,x.name,x.catAr||"قناة");
   el("bg").classList.add("on"); el("sheet").classList.add("on");
 }
 function closeSheet(){el("bg").classList.remove("on");el("sheet").classList.remove("on")}
@@ -435,7 +442,7 @@ function rReciters(body){
     });
     el("rlist").innerHTML=L.length?L.map(function(r){
       var stl={};(r.moshaf||[]).forEach(function(m){stl[m.style]=1});
-      return '<div class="row" data-r="'+r.id+'"><span class="ico">﴾</span><span class="tx"><b>'+esc(r.name)+'</b><span>'+Object.keys(stl).join(" · ")+'</span></span><span class="go">'+((r.moshaf||[]).length)+' مصحف ›</span></div>';
+      return '<div class="row" data-r="'+r.id+'"><span class="ico">﴾</span><span class="tx"><b>'+esc(r.name)+'</b><span>'+Object.keys(stl).join(" · ")+'</span></span>'+heart("rec",r.id,r.name,"قارئ")+'<span class="go">'+((r.moshaf||[]).length)+' مصحف ›</span></div>';
     }).join(""):'<div class="empty">مفيش قارئ بالاسم ده.</div>';
     el("rlist").querySelectorAll("[data-r]").forEach(function(row){
       row.onclick=function(){
@@ -556,7 +563,7 @@ function openReader(n,tafOn){
   var rd=el("read"); rd.hidden=false; document.body.style.overflow="hidden";
   var opts="";
   Q.reciters.forEach(function(r){(r.moshaf||[]).forEach(function(m,i){opts+='<option value="'+r.id+":"+i+'">'+esc(r.name)+' — '+esc(m.name)+'</option>'})});
-  rd.innerHTML='<div class="rhead"><button id="rclose">✕</button><div><b>سورة '+esc(s.name)+'</b><span>'+s.ayat+' آية · '+esc(s.place)+'</span></div></div>'
+  rd.innerHTML='<div class="rhead"><button id="rclose">✕</button><div><b>سورة '+esc(s.name)+'</b><span>'+s.ayat+' آية · '+esc(s.place)+'</span></div>'+heart("su",n,"سورة "+s.name,"سورة")+'</div>'
    +'<div class="rbar"><select id="rsel">'+opts+'</select><button class="btn main" id="rplay">▶ اسمع</button><button class="btn ghost" id="rtaf">'+(Q.tafOn?"اقفل التفسير":"تفسير ميسّر")+'</button></div>'
    +'<div class="rbody" id="rbody"><div class="empty">بيحمّل النص…</div></div>'
    +'<div class="rattr">النص العثماني: مشروع تنزيل (Tanzil.net) — الإصدار ١.١، رخصة CC-BY 3.0. النص زي ما هو من غير أي تعديل. التفسير: التفسير الميسر.</div>';
@@ -602,7 +609,7 @@ function loadRadio(){
     var pg=st.filter(function(s){return s.t!=="audio"});
     var html='<div class="snote">'+au.length+' محطة بتتسمع جوه التطبيق، و'+pg.length+' محطة مشغّلها جوه صفحتها الرسمية فبتفتح هناك.</div>';
     html+='<div class="shead">بتتسمع هنا</div><div class="list">'+au.map(function(s,i){
-      return '<div class="row" data-a="'+i+'"><span class="ico">◉</span><span class="tx"><b>'+esc(s.name)+'</b><span>'+esc([s.cat,s.country].filter(Boolean).join(" · "))+'</span></span><span class="go">شغّل ›</span></div>';
+      return '<div class="row" data-a="'+i+'"><span class="ico">◉</span><span class="tx"><b>'+esc(s.name)+'</b><span>'+esc([s.cat,s.country].filter(Boolean).join(" · "))+'</span></span>'+heart("rq",s.url,s.name,"محطة",s.url)+'<span class="go">شغّل ›</span></div>';
     }).join("")+'</div>';
     html+='<div class="shead">بتفتح على صفحتها الرسمية</div><div class="list">'+pg.map(function(s,i){
       return '<a class="row" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">↗</span><span class="tx"><b>'+esc(s.name)+'</b><span>'+esc([s.cat,s.country].filter(Boolean).join(" · "))+' · المشغّل جوه الصفحة</span></span><span class="go">افتح ›</span></a>';
@@ -668,7 +675,7 @@ function paintLitList(){
     var links='<a class="lnk" href="'+esc(w.url)+'" target="_blank" rel="noopener noreferrer">الصفحة</a>';
     if(w.epub)links+='<a class="lnk" href="'+esc(w.epub)+'" target="_blank" rel="noopener noreferrer">EPUB</a>';
     if(w.pdf)links+='<a class="lnk" href="'+esc(w.pdf)+'" target="_blank" rel="noopener noreferrer">PDF</a>';
-    html+='<div class="row" style="flex-wrap:wrap"><span class="ico">📚</span><span class="tx"><b>'+esc(w.title)+'</b><span>'+esc(sub)+'</span><span style="margin-top:7px;display:block">'+links+'</span></span></div>';
+    html+='<div class="row" style="flex-wrap:wrap"><span class="ico">📚</span><span class="tx"><b>'+esc(w.title)+'</b><span>'+esc(sub)+'</span><span style="margin-top:7px;display:block">'+links+'</span></span>'+heart("bk",w.url,w.title,(w.author||""),w.url)+'</div>';
   });
   html+='</div>';
   if(L.length>litShow){html+='<button class="btn ghost" id="lmore" style="width:100%;margin-top:10px">بيّن '+Math.min(60,L.length-litShow)+' كمان</button>'}
@@ -693,6 +700,7 @@ function loadPods(){
 
 /* ---------- تفسير الأحلام ---------- */
 var dreamOn=false, DD=null;
+var DREAM_ATTR="الكتاب منسوب لمحمد بن سيرين (ت ١١٠هـ)، لكن المحققين متفقين على إن النسبة دي مش صحيحة، والمكتبة الشاملة نفسها بتقول كده في مقدمة الكتاب.";
 function loadDreams(){
   var box=el("dreamBody"); if(!box)return;
   if(DD){ paintDreams(); return; }
@@ -715,7 +723,7 @@ function loadDreams(){
 }
 function paintDreams(){
   var box=el("dreamBody");
-  var attr=(DD.meta&&DD.meta.attribution)||"";
+  var attr=DREAM_ATTR;
   box.innerHTML='<div class="attrnote">'+esc(attr)+'</div>'
    +'<div class="sbar"><input id="dq" placeholder="دوّر على رمز… زي: الماء، الطيران، الثعبان"></div>'
    +'<div id="dres"></div>'
@@ -751,9 +759,89 @@ function openDreamSection(id){
   }).join("");
   rd.innerHTML='<div class="rhead"><button id="rclose">✕</button><div><b>'+esc(s.title.replace(/^\(الباب [^)]*\)\s*/,""))+'</b><span>الباب '+s.id+'</span></div></div>'
    +'<div class="rbody">'+paras+'</div>'
-   +'<div class="rattr">'+esc(((DD.meta&&DD.meta.attribution)||""))+'<br>المصدر: '+esc((DD.meta&&DD.meta.source)||"")+'</div>';
+   +'<div class="rattr">'+esc(DREAM_ATTR)+'<br>المصدر: '+esc((DD.meta&&DD.meta.source)||"")+'</div>';
   el("rclose").onclick=closeRead;
 }
+
+/* ---------- المفضلة واغنيتي ---------- */
+var FKEY="aared_fav_v1";
+function favAll(){try{return JSON.parse(localStorage.getItem(FKEY)||"[]")}catch(e){return []}}
+function favSave(a){try{localStorage.setItem(FKEY,JSON.stringify(a))}catch(e){}}
+function favIs(k,id){return favAll().some(function(x){return x.k===k&&String(x.id)===String(id)})}
+function favToggle(k,id,label,sub,extra){
+  var a=favAll(), i=-1;
+  a.forEach(function(x,n){if(x.k===k&&String(x.id)===String(id))i=n});
+  if(i>=0){a.splice(i,1)} else {a.unshift({k:k,id:id,label:label,sub:sub,extra:extra||""})}
+  favSave(a); syncHearts(); paintFav();
+}
+function syncHearts(){
+  document.querySelectorAll("[data-fav]").forEach(function(h){
+    var p=h.dataset.fav.split("|"), on=favIs(p[0],p[1]);
+    h.textContent=on?"♥":"♡";
+    h.classList.toggle("on",on);
+  });
+}
+document.addEventListener("click",function(e){
+  var h=e.target.closest?e.target.closest("[data-fav]"):null;
+  if(!h)return;
+  e.preventDefault(); e.stopPropagation();
+  var p=h.dataset.fav.split("|");
+  favToggle(p[0],p[1],h.dataset.label||"",h.dataset.sub||"",h.dataset.extra||"");
+},true);
+function heart(k,id,label,sub,extra){
+  return '<button class="hbtn" data-fav="'+k+'|'+esc(String(id))+'" data-label="'+esc(label)+'" data-sub="'+esc(sub)+'" data-extra="'+esc(extra||"")+'" aria-label="حفظ">♡</button>';
+}
+var favOpen=false;
+function paintFav(){
+  var box=el("favBody"); if(!box)return;
+  var a=favAll();
+  if(!a.length){box.innerHTML='<div class="empty">لسه مفيش حاجة محفوظة. دوس على القلب ♡ جنب أي قناة أو سورة أو قارئ أو محطة أو كتاب، وهتلاقيه هنا.</div>';return}
+  var groups={ch:"قنوات",su:"سور",rec:"قرّاء",rq:"محطات وإذاعات",bk:"كتب"};
+  var html="";
+  Object.keys(groups).forEach(function(g){
+    var L=a.filter(function(x){return x.k===g});
+    if(!L.length)return;
+    html+='<div class="shead">'+groups[g]+' ('+L.length+')</div><div class="list">';
+    L.forEach(function(x,i){
+      html+='<div class="row" data-fa="'+esc(x.k+"|"+x.id)+'"><span class="ico">♥</span><span class="tx"><b>'+esc(x.label)+'</b><span>'+esc(x.sub||"")+'</span></span><span class="go">افتح ›</span></div>';
+    });
+    html+='</div>';
+  });
+  box.innerHTML=html;
+  box.querySelectorAll("[data-fa]").forEach(function(row){
+    row.onclick=function(){
+      var p=row.dataset.fa.split("|"), k=p[0], id=p.slice(1).join("|");
+      var item=favAll().filter(function(x){return x.k===k&&String(x.id)===id})[0];
+      if(!item)return;
+      if(k==="ch"){
+        var c=DATA.filter(function(x){return x.name===item.label})[0];
+        if(c)openSheet(c);
+      } else if(k==="su"){
+        ensureQuran().then(function(){openReader(+id)});
+      } else if(k==="rec"){
+        ensureQuran().then(function(){
+          var r=Q.reciters.filter(function(x){return String(x.id)===String(id)})[0];
+          if(r)openMoshafPicker(r);
+        });
+      } else if(k==="rq"){
+        if(item.extra) playUrl(item.extra,item.label);
+      } else if(k==="bk"){
+        if(item.extra) window.open(item.extra,"_blank","noopener");
+      }
+    };
+  });
+}
+function ensureQuran(){
+  if(Q.surahs.length&&Q.reciters.length)return Promise.resolve();
+  return Promise.all([qf("surahs.json"),qf("reciters.json")]).then(function(r){
+    Q.surahs=r[0].surahs||[]; Q.reciters=r[1].reciters||[]; Q.on=true;
+  });
+}
+/* زرار القلب بيتحدّث لوحده مع أي رسم جديد */
+try{
+  var mo=new MutationObserver(function(){ if(window.__favT) clearTimeout(window.__favT); window.__favT=setTimeout(syncHearts,120); });
+  mo.observe(document.body,{childList:true,subtree:true});
+}catch(e){}
 
 /* ---------- أكتر ---------- */
 var SOON=[
@@ -768,7 +856,7 @@ var SOON=[
   ["🎚️","استوديو التسجيل","تسجيل صوتك من مايك الموبايل، تسمعه وتحفظه وتصدّره ملف. موسيقى رسمية مسموح بها بس، ومن غير أي فصل لصوت المطرب"],
   ["❤️","المفضلة واغنيتي","تحفظ اللي بتحبه في مكان واحد"]
 ];
-var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream"};
+var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav"};
 el("moreList").innerHTML=SOON.map(function(s){
   if(LIVE[s[1]]){
     return '<div class="row" data-live="'+LIVE[s[1]]+'"><span class="ico">'+s[0]+'</span><span class="tx"><b>'+s[1]+'</b><span>'+s[2]+'</span></span><span class="go">افتح ›</span></div>';
@@ -782,6 +870,7 @@ document.querySelectorAll("[data-live]").forEach(function(row){
     if(k==="lit"){el("litPanel").hidden=false; el("litPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadLit();}
     if(k==="pod"){el("podPanel").hidden=false; el("podPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadPods();}
     if(k==="dream"){el("dreamPanel").hidden=false; el("dreamPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadDreams();}
+    if(k==="fav"){el("favPanel").hidden=false; el("favPanel").scrollIntoView({behavior:"smooth",block:"start"}); paintFav();}
   });
 });
 
