@@ -248,7 +248,7 @@ a{color:inherit;text-decoration:none}
 .cmp{position:relative;width:168px;height:168px;margin:6px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffffff,#eef7fc);border:2px solid #e2eff8;box-shadow:0 8px 22px rgba(46,120,180,.10)}
 .crose{position:absolute;inset:0;transition:transform .12s linear}
 .cmark{position:absolute;left:50%;top:6px;transform-origin:50% 78px;margin-left:-8px;width:16px;text-align:center}
-.cmark b{font-family:Tajawal,sans-serif;font-size:11px;color:#9db4c8;font-weight:700}
+.cmark b{display:inline-block;font-family:Tajawal,sans-serif;font-size:11.5px;color:#9db4c8;font-weight:700}
 .ckaaba{position:absolute;left:50%;top:10px;transform-origin:50% 74px;margin-left:-9px;width:18px;height:18px;display:flex;align-items:center;justify-content:center}
 .ckaaba i{display:block;width:14px;height:14px;border-radius:3px;background:#33556e;box-shadow:0 0 0 2px #fff}
 .ckaaba.ok i{background:#2ec79b}
@@ -2065,7 +2065,7 @@ function compassHTML(){
   var marks='';
   var cards=[['ش',0],['ق',90],['ج',180],['غ',270]];
   cards.forEach(function(m){
-    marks+='<span class="cmark" style="transform:rotate('+m[1]+'deg)"><b>'+m[0]+'</b></span>';
+    marks+='<span class="cmark" style="transform:rotate('+m[1]+'deg)"><b style="transform:rotate('+(-m[1])+'deg)">'+m[0]+'</b></span>';
   });
   return '<div class="cmpbox"><div class="cmp">'+
       '<div class="cneedle" aria-hidden="true"></div>'+
