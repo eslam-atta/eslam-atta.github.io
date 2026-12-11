@@ -4175,7 +4175,7 @@ function screenContent(key){
     try{
       CM.inst=window.ContentModule.mount(m,{
         tab:CMTAB[key]||key,
-        data:window.CM_DATA||null,
+        data:(typeof CM_DATA!=='undefined'?CM_DATA:null),
         level:level(),
         onBack:function(){cmUnmount();go('#/din');},
         stickyTop:0
