@@ -998,8 +998,9 @@ var newsOn=false, NW=[], FEEDS=[], NW_META={}, newsRegion="all", newsSrc="all";
 function loadNews(){
   if(newsOn)return; newsOn=true;
   el("newsBody").innerHTML='<div class="empty">بيحمّل الأخبار…</div>';
-  var p1=fetch("news_stories.json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
-  var p2=fetch("news.json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
+  var nv="?v="+Math.floor(Date.now()/300000);
+  var p1=fetch("news_stories.json"+nv).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
+  var p2=fetch("news.json"+nv).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
   Promise.all([p1,p2]).then(function(r){
     var st=r[0], fl=r[1];
     NW=(st&&(st.stories||[]))||[];
