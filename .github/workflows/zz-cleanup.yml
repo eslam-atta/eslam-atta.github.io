@@ -11,19 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Remove the junk paths and place hifz-unpack.yml
+      - name: Delete the junk paths (own commit)
         run: |
-          set -e
-          git rm -q -r --ignore-unmatch ".github/workflows/.github" || true
-          git rm -q -r --ignore-unmatch ".github/workflows/hifz-unpack.yml/.github" || true
+          git config user.name "aared-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -q -r --ignore-unmatch ".github/workflows/.github" ".github/workflows/hifz-unpack.yml" || true
           rm -rf ".github/workflows/.github" ".github/workflows/hifz-unpack.yml"
+          git commit -m "chore: امسح المسارات الوهمية" || echo "nothing to commit"
+          git push || true
+          ls -la .github/workflows | head -30
+      - name: Place hifz-unpack.yml (second commit)
+        run: |
+          git config user.name "aared-bot"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p .github/workflows
           cp hifz_unpack_src.yml .github/workflows/hifz-unpack.yml
           git rm -q hifz_unpack_src.yml
           git add -f .github/workflows/hifz-unpack.yml
-          git rm -q .github/workflows/zz-cleanup.yml
-          git config user.name "aared-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git commit -m "chore: نضّف مسارات وهمية وحطّ wf فك حزمة hifz"
+          git commit -m "ci: حطّ wf فك حزمة hifz"
           git push
-          echo "--- tree ---"
-          ls -la .github/workflows | head -30
+          echo "--- final ---"
+          git show --stat --oneline HEAD
