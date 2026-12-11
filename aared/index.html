@@ -297,6 +297,8 @@ var DATA=[], state={q:"",cat:"all",reg:"all",liveOnly:false};
 function el(id){return document.getElementById(id)}
 function norm(s){return (s||"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ًٌٍَُِّْـ]/g,"")}
 
+function cairoToday(){try{return new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"})}catch(e){return new Date().toISOString().slice(0,10)}}
+
 /* ---------- تنقّل ---------- */
 document.querySelectorAll("nav.tabs button").forEach(function(b){
   b.onclick=function(){
@@ -1077,7 +1079,7 @@ function paintGuide(){
   var bs=GD.bein_schedule||{}, days=bs.days||{};
   var dates=Object.keys(days).sort();
   if(!dates.length){ box.innerHTML='<div class="empty">مفيش جدول متاح.</div>'; return; }
-  if(!gDay||dates.indexOf(gDay)<0) gDay=dates[0];
+  if(!gDay||dates.indexOf(gDay)<0){var gTd=cairoToday(); gDay=dates.indexOf(gTd)>=0?gTd:dates[0];}
   var chans=bs.channels||[];
   var html='<div class="snote">جدول beIN الرسمي: '+chans.length+' قناة، '+dates.length+' أيام. الأوقات زي ما هي في جدول beIN نفسه، وبتوقيت القاهرة.</div>';
   html+='<div class="chips" id="gdays">'+dates.map(function(d){
@@ -1153,7 +1155,7 @@ function paintMatches(){
     if(d) days[d]=1;
   });
   var dates=Object.keys(days).sort();
-  if(!fxDay||dates.indexOf(fxDay)<0) fxDay=dates[0];
+  if(!fxDay||dates.indexOf(fxDay)<0){var fTd=cairoToday(); fxDay=dates.indexOf(fTd)>=0?fTd:dates[0];}
   var comps={}; M.forEach(function(m){var c=m.competition||"غير معروف"; comps[c]=1});
   var html='<div class="snote">'+M.length+' ماتش. '+M.filter(function(m){return m.kickoff_cairo}).length+' منهم وقت ضربة بدايتها معروف وبيتكتب بتوقيت القاهرة، والباقي بنكتب وقت البث بتاعه بصراحة لأنه مش ضربة بداية.</div>';
   html+='<div class="chips" id="fxdays">'+dates.map(function(d){
@@ -1199,7 +1201,7 @@ function paintMatches(){
 /* ---------- أكتر ---------- */
 var SOON=[
   ["📺","دليل القنوات (اللي بيتبث دلوقتي وبعده)","لكل قناة: البرنامج الحالي واللي بعده، مرتبين بالوقت"],
-  ["📰","الأخبار والصحف","كل الجرايد المصرية والعربية في مكان واحد، والخبر يتقرا كامل"],
+  ["📰","الأخبار والصحف","موجودة في تاب «أخبار» تحت — عناوين الجرايد المصرية والعربية، والخبر كامل عند صاحبه"],
   ["🎬","السينما","إيه اللي معروض ودور العرض وأسماء السينمات"],
   ["⚽","مباريات اليوم","جدول كل الدوريات، والقناة اللي ناقلة كل ماتش"],
   ["📚","المكتبة الأدبية","الأدباء العرب وأعمالهم"],
@@ -1209,7 +1211,7 @@ var SOON=[
   ["🎚️","استوديو التسجيل","تسجيل صوتك من مايك الموبايل، تسمعه وتحفظه وتصدّره ملف. موسيقى رسمية مسموح بها بس، ومن غير أي فصل لصوت المطرب"],
   ["❤️","المفضلة واغنيتي","تحفظ اللي بتحبه في مكان واحد"]
 ];
-var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav","استوديو التسجيل":"studio","دليل القنوات (اللي بيتبث دلوقتي وبعده)":"guide","السينما":"cinema","مباريات اليوم":"matches"};
+var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav","استوديو التسجيل":"studio","دليل القنوات (اللي بيتبث دلوقتي وبعده)":"guide","الأخبار والصحف":"news","السينما":"cinema","مباريات اليوم":"matches"};
 el("moreList").innerHTML=SOON.map(function(s){
   if(LIVE[s[1]]){
     return '<div class="row" data-live="'+LIVE[s[1]]+'"><span class="ico">'+s[0]+'</span><span class="tx"><b>'+s[1]+'</b><span>'+s[2]+'</span></span><span class="go">افتح ›</span></div>';
@@ -1220,6 +1222,7 @@ document.querySelectorAll("[data-live]").forEach(function(row){
   row.addEventListener("click",function(){
     var k=row.dataset.live;
     if(k==="age"&&window.__openAge) window.__openAge();
+    if(k==="news"){var nb=document.querySelector('nav.tabs button[data-sec="news"]'); if(nb) nb.click();}
     if(k==="lit"){el("litPanel").hidden=false; el("litPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadLit();}
     if(k==="pod"){el("podPanel").hidden=false; el("podPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadPods();}
     if(k==="dream"){el("dreamPanel").hidden=false; el("dreamPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadDreams();}
