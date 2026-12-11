@@ -1,0 +1,1556 @@
+{
+ "meta": {
+  "generated_at": "2026-12-11",
+  "app": "اعرض",
+  "purpose": "صفحة لكل فنان عربي رئيسي: الاسم، البلد، النوع/الحقبة، صورة حرّة، ورابط قناته الرسمية",
+  "counts": {
+   "requested": 63,
+   "included": 63,
+   "dropped": 0,
+   "official_channels": 46,
+   "topic_catalogue_channels": 17,
+   "with_free_photo": 61
+  },
+  "verification_methods": {
+   "official_declared": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+   "wikidata_channel_id": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+   "topic_catalogue": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج"
+  },
+  "rules": {
+   "no_lyrics": true,
+   "no_audio_files": "لا يحتوي هذا الملف أي ملف صوتي ولا روابط تحميل؛ الروابط تشير إلى صفحات الفنان الرسمية على يوتيوب فقط",
+   "photos": "صور من ويكيميديا كومنز فقط (رخصة حرّة مذكورة لكل صورة)"
+  },
+  "dropped": [],
+  "notes": [
+   "لا يحتوي الملف أي ملف صوتي ولا كلمات أغانٍ ولا روابط تحميل؛ كل رابط هو صفحة الفنان الرسمية على يوتيوب",
+   "قنوات \"الموضوع\" (Topic) ينشئها يوتيوب تلقائيًا من كتالوج شركة الإنتاج وتُعد صفحة الفنان الرسمية على يوتيوب ميوزيك، وليست قناة يديرها الفنان",
+   "تحقق كل رابط باستجابة حيّة من يوتيوب في 2026-12-11: عنوان القناة يطابق اسم الفنان، ومعرّف القناة ثابت",
+   "الصور من ويكيميديا كومنز فقط، ورخصة كل صورة مذكورة في الحقل license",
+   "فنانان بلا صورة حرّة متاحة في كومنز: مروان بابلو، وفرقة وسط البلد (الحقل photo = null)"
+  ],
+  "excluded_artists": [
+   {
+    "name_ar": "—",
+    "reason": "لا شيء استُبعد في هذه النسخة؛ القائمة المبدئية تكونت من 63 فنانًا وكلهم تحققوا"
+   }
+  ],
+  "schema": {
+   "id": "معرّف لاتيني",
+   "name_ar": "الاسم بالعربية",
+   "name_en": "الاسم بالإنجليزية",
+   "country": "البلد",
+   "era_genre": "الحقبة/النوع",
+   "photo": "{url,page,license,credit,source} أو null",
+   "official": "{url,channel_id,handle,title,channel_type,verified_by,verified_at}",
+   "instrumental_focus": "صحيح للفنانين الآليين",
+   "free_audio_note": "ملاحظة عن الأعمال المتاحة رسميًا (بث فقط)"
+  }
+ },
+ "artists": [
+  {
+   "id": "umm-kulthum",
+   "name_ar": "أم كلثوم",
+   "name_en": "Umm Kulthum",
+   "country": "مصر",
+   "era_genre": "كلاسيكي - العصر الذهبي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Umm_Kulthum_as_Fatimah.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Umm_Kulthum_as_Fatimah.jpg",
+    "license": "Public domain",
+    "credit": "Production company",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCMi73zodlL6dMA8tyJDOClw",
+    "channel_id": "UCMi73zodlL6dMA8tyJDOClw",
+    "handle": "UCMi73zodlL6dMA8tyJDOClw",
+    "title": "الموضوع - أم كلثوم",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "mohamed-abdel-wahab",
+   "name_ar": "محمد عبد الوهاب",
+   "name_en": "Mohamed Abdel Wahab",
+   "country": "مصر",
+   "era_genre": "كلاسيكي - العصر الذهبي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Abdel_wahab.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Abdel_wahab.jpg",
+    "license": "Public domain",
+    "credit": "Unknown - probably dead the photo was first published in Egypt and taken by a government photographer working for the lo",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCfpEX-nBOXPu0h-hDnS8Kqg",
+    "channel_id": "UCfpEX-nBOXPu0h-hDnS8Kqg",
+    "handle": "UCfpEX-nBOXPu0h-hDnS8Kqg",
+    "title": "الموضوع - محمد عبد الوهاب",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "abdel-halim-hafez",
+   "name_ar": "عبد الحليم حافظ",
+   "name_en": "Abdel Halim Hafez",
+   "country": "مصر",
+   "era_genre": "كلاسيكي - العصر الذهبي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Abdel_Halim_Hafez.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Abdel_Halim_Hafez.jpg",
+    "license": "Public domain",
+    "credit": "Crimson2022 Alfred",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC2AunJnbADpAliYHtSOrnfw",
+    "channel_id": "UC2AunJnbADpAliYHtSOrnfw",
+    "handle": "UC2AunJnbADpAliYHtSOrnfw",
+    "title": "الموضوع - عبد الحليم حافظ",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "farid-al-atrash",
+   "name_ar": "فريد الأطرش",
+   "name_en": "Farid al-Atrash",
+   "country": "مصر",
+   "era_genre": "كلاسيكي - العصر الذهبي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/6464hoss.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:6464hoss.jpg",
+    "license": "Public domain",
+    "credit": "Cyrus243",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCOVwQu0y7N-nd_yB4GBrVgA",
+    "channel_id": "UCOVwQu0y7N-nd_yB4GBrVgA",
+    "handle": "@FaridAlAtrashOfficial",
+    "title": "Farid Al-Atrash - فريد الأطرش",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "layla-mourad",
+   "name_ar": "ليلى مراد",
+   "name_en": "Layla Mourad",
+   "country": "مصر",
+   "era_genre": "كلاسيكي - العصر الذهبي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Laila_Mourad.jpg/960px-Laila_Mourad.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Laila_Mourad.jpg",
+    "license": "Public domain",
+    "credit": "Unknown",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCPKk1gKY6FZ8Xlbs9BvdJyw",
+    "channel_id": "UCPKk1gKY6FZ8Xlbs9BvdJyw",
+    "handle": "UCPKk1gKY6FZ8Xlbs9BvdJyw",
+    "title": "الموضوع - ليلى مراد",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "mohamed-fawzi",
+   "name_ar": "محمد فوزي",
+   "name_en": "Mohamed Fawzi",
+   "country": "مصر",
+   "era_genre": "كلاسيكي - العصر الذهبي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Mohamed_Fawzi.gif",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Fawzi.gif",
+    "license": "Public domain",
+    "credit": "Unknown authorUnknown author",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCYga0Gu6wkSLbE188Ihvjeg",
+    "channel_id": "UCYga0Gu6wkSLbE188Ihvjeg",
+    "handle": "UCYga0Gu6wkSLbE188Ihvjeg",
+    "title": "الموضوع - محمد فوزي",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "asmahan",
+   "name_ar": "أسمهان",
+   "name_en": "Asmahan",
+   "country": "مصر",
+   "era_genre": "كلاسيكي - العصر الذهبي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Asmahan_photo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Asmahan_photo.jpg",
+    "license": "Public domain",
+    "credit": "Unknown authorUnknown author",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCgwO6ZZFEmSiFGuwIV6p9hA",
+    "channel_id": "UCgwO6ZZFEmSiFGuwIV6p9hA",
+    "handle": "UCgwO6ZZFEmSiFGuwIV6p9hA",
+    "title": "الموضوع - أسمهان",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "nagat-el-saghira",
+   "name_ar": "نجاة الصغيرة",
+   "name_en": "Nagat El Saghira",
+   "country": "مصر",
+   "era_genre": "كلاسيكي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Nagat_El-Sagheera.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nagat_El-Sagheera.jpg",
+    "license": "Public domain",
+    "credit": "Unknown authorUnknown author",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCNJ_K7TgMtP1-qIAjkjtHoA",
+    "channel_id": "UCNJ_K7TgMtP1-qIAjkjtHoA",
+    "handle": "UCNJ_K7TgMtP1-qIAjkjtHoA",
+    "title": "الموضوع - نجاة الصغيرة",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "amr-diab",
+   "name_ar": "عمرو دياب",
+   "name_en": "Amr Diab",
+   "country": "مصر",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Amr_Diab_With_World_Music_Awards.jpg/960px-Amr_Diab_With_World_Music_Awards.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Amr_Diab_With_World_Music_Awards.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Muhammed Rafaat",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCpui0-2JqcAcII4ybpB1q3w",
+    "channel_id": "UCpui0-2JqcAcII4ybpB1q3w",
+    "handle": "@AmrDiab",
+    "title": "عمرو دياب",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "mohamed-mounir",
+   "name_ar": "محمد منير",
+   "name_en": "Mohamed Mounir",
+   "country": "مصر",
+   "era_genre": "موسيقى نوبية / بوب",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Mohamed_Mounir%2C_b.jpg/960px-Mohamed_Mounir%2C_b.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Mounir,_b.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Euku",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCM83In31vTewfa8jOV-JjVw",
+    "channel_id": "UCM83In31vTewfa8jOV-JjVw",
+    "handle": "@MounirOfficial",
+    "title": "Mohamed Mounir | محمد منير",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "omar-khairat",
+   "name_ar": "عمر خيرت",
+   "name_en": "Omar Khairat",
+   "country": "مصر",
+   "era_genre": "موسيقى تصويرية / آلات",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Omar_Khairat_1.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Omar_Khairat_1.png",
+    "license": "CC BY 3.0",
+    "credit": "القناة الأولى المصرية",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCkCNs9VkDgTs1Fu8bdyEv4g",
+    "channel_id": "UCkCNs9VkDgTs1Fu8bdyEv4g",
+    "handle": "UCkCNs9VkDgTs1Fu8bdyEv4g",
+    "title": "الموضوع - عمر خيرت",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": true,
+   "free_audio_note": "أعمال آلية/عود منشورة رسميًا على القناة (بث، لا تحميل)"
+  },
+  {
+   "id": "sherine-abdel-wahab",
+   "name_ar": "شيرين عبد الوهاب",
+   "name_en": "Sherine Abdel Wahab",
+   "country": "مصر",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/%D8%B4%D9%8A%D8%B1%D9%8A%D9%86.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D8%B4%D9%8A%D8%B1%D9%8A%D9%86.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Arab Idol",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC4FPEho0zT1W9gftBydPWIw",
+    "channel_id": "UC4FPEho0zT1W9gftBydPWIw",
+    "handle": "@sherine",
+    "title": "Sherine",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "tamer-hosny",
+   "name_ar": "تامر حسني",
+   "name_en": "Tamer Hosny",
+   "country": "مصر",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Tamer_Hosny%27s_NYE_Concert_%282025%29_%28cropped%29.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Tamer_Hosny%27s_NYE_Concert_(2025)_(cropped).png",
+    "license": "CC BY 3.0",
+    "credit": "Benchmark ksa",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC0PClesNONq7W_h1Mvj1z2g",
+    "channel_id": "UC0PClesNONq7W_h1Mvj1z2g",
+    "handle": "@tamerhosny",
+    "title": "Tamer Hosny",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "mohamed-hamaki",
+   "name_ar": "محمد حماقي",
+   "name_en": "Mohamed Hamaki",
+   "country": "مصر",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Mohamed_Hamaki_2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Hamaki_2.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Lalla plus",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCwTGMDozfRy35__tkvlRc_g",
+    "channel_id": "UCwTGMDozfRy35__tkvlRc_g",
+    "handle": "@Hamaki",
+    "title": "Mohamed Hamaki",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "ramy-sabry",
+   "name_ar": "رامي صبري",
+   "name_en": "Ramy Sabry",
+   "country": "مصر",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Ramy_Sabry.jpg/960px-Ramy_Sabry.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ramy_Sabry.jpg",
+    "license": "CC BY 4.0",
+    "credit": "YoussefAbdallahEG",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCgco-cyIo51X1QWSVvb_bSw",
+    "channel_id": "UCgco-cyIo51X1QWSVvb_bSw",
+    "handle": "@Ramysabry",
+    "title": "Ramy Sabry",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "hakim",
+   "name_ar": "حكيم",
+   "name_en": "Hakim",
+   "country": "مصر",
+   "era_genre": "شعبي / جيل",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Hakim_%28Egyptian_singer%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hakim_(Egyptian_singer).jpg",
+    "license": "CC BY 3.0",
+    "credit": "https://arz.wikipedia.org/wiki/مستخدم:Raafat",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCUUp9UkbUhrkkqcpzLNH8iw",
+    "channel_id": "UCUUp9UkbUhrkkqcpzLNH8iw",
+    "handle": "@Hakim",
+    "title": "Hakim",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "bahaa-sultan",
+   "name_ar": "بهاء سلطان",
+   "name_en": "Bahaa Sultan",
+   "country": "مصر",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Bahaa_Sultan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bahaa_Sultan.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Egyptian Radio and Television Union",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC3hdtPa4oGUljVNU4MF-nVg",
+    "channel_id": "UC3hdtPa4oGUljVNU4MF-nVg",
+    "handle": "@BahaaSultan",
+    "title": "Bahaa Sultan FM",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "hisham-abbas",
+   "name_ar": "هشام عباس",
+   "name_en": "Hisham Abbas",
+   "country": "مصر",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Hisham_Abbas_2008-07-15_Cairo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hisham_Abbas_2008-07-15_Cairo.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Mohamed Al-Tantawi",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCTW2iIMQ4dexglDnG6OODEA",
+    "channel_id": "UCTW2iIMQ4dexglDnG6OODEA",
+    "handle": "@HeshamAbbasOfficial",
+    "title": "Hesham Abbas - هشام عباس",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "mohamed-ramadan",
+   "name_ar": "محمد رمضان",
+   "name_en": "Mohamed Ramadan",
+   "country": "مصر",
+   "era_genre": "مهرجانات / بوب",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%85%D8%B6%D8%A7%D9%86.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%85%D8%B6%D8%A7%D9%86.jpg",
+    "license": "CC BY 3.0",
+    "credit": "ET بالعربي",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCJCj2HtcnbOyCj1rmKaxwJg",
+    "channel_id": "UCJCj2HtcnbOyCj1rmKaxwJg",
+    "handle": "@MohamedRamadan",
+    "title": "Mohamed Ramadan I محمد رمضان",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "wegz",
+   "name_ar": "ويجز",
+   "name_en": "Wegz",
+   "country": "مصر",
+   "era_genre": "راب",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Wegz_2023.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wegz_2023.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Benchmark ksa",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC9gXps6xggAzxjjzquNXIaQ",
+    "channel_id": "UC9gXps6xggAzxjjzquNXIaQ",
+    "handle": "@Wegz",
+    "title": "Wegz - ويجز",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "marwan-pablo",
+   "name_ar": "مروان بابلو",
+   "name_en": "Marwan Pablo",
+   "country": "مصر",
+   "era_genre": "راب",
+   "photo": null,
+   "official": {
+    "url": "https://www.youtube.com/channel/UCeWJflQjkOS-kVxGcYRW-Bw",
+    "channel_id": "UCeWJflQjkOS-kVxGcYRW-Bw",
+    "handle": "@marwanpablo",
+    "title": "MARWAN PABLO",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "cairokee",
+   "name_ar": "كايروكي",
+   "name_en": "Cairokee",
+   "country": "مصر",
+   "era_genre": "روك بديل (فرقة)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Cairokee.band.jpg/960px-Cairokee.band.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cairokee.band.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Tamer Gunner",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCp-brkrLhdNTkAVoR1qHm3A",
+    "channel_id": "UCp-brkrLhdNTkAVoR1qHm3A",
+    "handle": "@Cairokeeofficial",
+    "title": "CairokeeOfficial",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "massar-egbari",
+   "name_ar": "مسار إجباري",
+   "name_en": "Massar Egbari",
+   "country": "مصر",
+   "era_genre": "روك بديل (فرقة)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Massar_Egbari.jpg/960px-Massar_Egbari.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Massar_Egbari.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Almal News",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC8HZkGE8OJBy3OMlGtoQBGg",
+    "channel_id": "UC8HZkGE8OJBy3OMlGtoQBGg",
+    "handle": "@MassarEgbari",
+    "title": "Massar Egbari",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "wust-el-balad",
+   "name_ar": "وسط البلد",
+   "name_en": "Wust El Balad",
+   "country": "مصر",
+   "era_genre": "روك بديل (فرقة)",
+   "photo": null,
+   "official": {
+    "url": "https://www.youtube.com/channel/UCfDaRZkKQE981NMO8hFPBrg",
+    "channel_id": "UCfDaRZkKQE981NMO8hFPBrg",
+    "handle": "@wustelbalad",
+    "title": "Wust El Balad | وسط البلد",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "mohammed-abdo",
+   "name_ar": "محمد عبده",
+   "name_en": "Mohammed Abdo",
+   "country": "السعودية",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Mohammed_Abdu.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohammed_Abdu.jpg",
+    "license": "CC BY 2.0",
+    "credit": "yahaycouture.com",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCP5HUUGzH9TNDDghvmk7h2w",
+    "channel_id": "UCP5HUUGzH9TNDDghvmk7h2w",
+    "handle": "@MohammedAbdoOfficial",
+    "title": "Mohammed Abdo",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "talal-maddah",
+   "name_ar": "طلال مداح",
+   "name_en": "Talal Maddah",
+   "country": "السعودية",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Talal_Maddah_-_al-jazirah_newspaper_1983.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Talal_Maddah_-_al-jazirah_newspaper_1983.jpg",
+    "license": "Public domain",
+    "credit": "Al-Jazirah Newspaper",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCANuQXWW4hhWmECZoJ38xhg",
+    "channel_id": "UCANuQXWW4hhWmECZoJ38xhg",
+    "handle": "UCANuQXWW4hhWmECZoJ38xhg",
+    "title": "الموضوع - طلال مداح",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "abadi-al-johar",
+   "name_ar": "عبادي الجوهر",
+   "name_en": "Abadi Al Johar",
+   "country": "السعودية",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Abadi_Al-Johar.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Abadi_Al-Johar.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Ahmed Zayer",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCIicuyubcAUZ--BQvYs4u4w",
+    "channel_id": "UCIicuyubcAUZ--BQvYs4u4w",
+    "handle": "UCIicuyubcAUZ--BQvYs4u4w",
+    "title": "الموضوع - عبادي الجوهر",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "rabeh-saqer",
+   "name_ar": "رابح صقر",
+   "name_en": "Rabeh Saqer",
+   "country": "السعودية",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Rabeh_Sager.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rabeh_Sager.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Ahmed Zayer",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCQnG0AftHJ95SO_HQ4T6nmw",
+    "channel_id": "UCQnG0AftHJ95SO_HQ4T6nmw",
+    "handle": "@RabehSaqer",
+    "title": "رابح صقر | Rabeh Saqer",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "abdul-majeed-abdullah",
+   "name_ar": "عبد المجيد عبد الله",
+   "name_en": "Abdul Majeed Abdullah",
+   "country": "السعودية",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Prince_Badr_bin_Abdulmohsen_bin_Abdulaziz_Al-Saud_with_Abdul_Majid_Abdullah.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Prince_Badr_bin_Abdulmohsen_bin_Abdulaziz_Al-Saud_with_Abdul_Majid_Abdullah.jpg",
+    "license": "CC BY 2.0",
+    "credit": "yahaycouture.com",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCYQ3DAllJiVy0YZfUm9K6Xw",
+    "channel_id": "UCYQ3DAllJiVy0YZfUm9K6Xw",
+    "handle": "@AbdulMajeedAbdullah",
+    "title": "عبدالمجيد عبدالله | Abdul Majeed Abdullah",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "rashed-al-majed",
+   "name_ar": "راشد الماجد",
+   "name_en": "Rashed Al Majed",
+   "country": "السعودية",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Rashed_Al-Majed.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rashed_Al-Majed.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Ahmed Zayer",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCpbRCTCwZHVQMqNRKCa8Wqw",
+    "channel_id": "UCpbRCTCwZHVQMqNRKCa8Wqw",
+    "handle": "@rashedalmajid",
+    "title": "Rashed AlMajid | راشد الماجد",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "ayed",
+   "name_ar": "عايض",
+   "name_en": "Ayed",
+   "country": "السعودية",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Ayed_%28Oct_2024%29_%28cropped%29.png/960px-Ayed_%28Oct_2024%29_%28cropped%29.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Ayed_(Oct_2024)_(cropped).png",
+    "license": "CC BY 3.0",
+    "credit": "Benchmark ksa",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC5qIR0rp9xg1VXJIbICKFGw",
+    "channel_id": "UC5qIR0rp9xg1VXJIbICKFGw",
+    "handle": "UC5qIR0rp9xg1VXJIbICKFGw",
+    "title": "الموضوع - عايض",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "majid-al-muhandis",
+   "name_ar": "ماجد المهندس",
+   "name_en": "Majid Al Muhandis",
+   "country": "العراق / السعودية",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Majid_al-Muhandis%2C_Tenadeek_-_Arab_Idol%2C_Feb_18%2C_2017_%2802%29.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Majid_al-Muhandis,_Tenadeek_-_Arab_Idol,_Feb_18,_2017_(02).png",
+    "license": "CC BY 3.0",
+    "credit": "Arab Idol",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC9FCkwbKLCLwjvoGRLg9mzQ",
+    "channel_id": "UC9FCkwbKLCLwjvoGRLg9mzQ",
+    "handle": "@MajedMohandes",
+    "title": "Majid Almohandis l ماجد المهندس ",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "nawal-al-kuwaitia",
+   "name_ar": "نوال الكويتية",
+   "name_en": "Nawal Al Kuwaitia",
+   "country": "الكويت",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Nawal_El_Kuwaitia.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Nawal_El_Kuwaitia.png",
+    "license": "CC BY 3.0",
+    "credit": "hozni sead",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCwVgrJNvq1pdrZ8xEPHVXFQ",
+    "channel_id": "UCwVgrJNvq1pdrZ8xEPHVXFQ",
+    "handle": "@Nawalofficialchannel",
+    "title": "نوال | Nawal",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "hussain-al-jassmi",
+   "name_ar": "حسين الجسمي",
+   "name_en": "Hussain Al Jassmi",
+   "country": "الإمارات",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Hussain_al-Jassmi%2C_Layali_Al_Qassim_concert%2C_Buraidah_-_Jan_15%2C_2020.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hussain_al-Jassmi,_Layali_Al_Qassim_concert,_Buraidah_-_Jan_15,_2020.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Benchmark ksa",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC3WI3Ut8Hvc6kzlLcG0IJHw",
+    "channel_id": "UC3WI3Ut8Hvc6kzlLcG0IJHw",
+    "handle": "@HussainAlJassmi",
+    "title": "Hussain Al Jassmi | حسين الجسمي",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "fahad-al-kubaisi",
+   "name_ar": "فهد الكبيسي",
+   "name_en": "Fahad Al Kubaisi",
+   "country": "قطر",
+   "era_genre": "طرب خليجي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/8bef0c062ca211e3ba0522000ae8030f_7_%D9%81%D9%87%D8%AF_%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B3%D9%8A_2013.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:8bef0c062ca211e3ba0522000ae8030f_7_%D9%81%D9%87%D8%AF_%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B3%D9%8A_2013.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "نوير فواز",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCclxzDcDgvYeZNu3-uttJ1Q",
+    "channel_id": "UCclxzDcDgvYeZNu3-uttJ1Q",
+    "handle": "@fahadalkubaisi",
+    "title": "Fahad Al Kubaisi | فهد الكبيسي",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "assala-nasri",
+   "name_ar": "أصالة نصري",
+   "name_en": "Assala Nasri",
+   "country": "سوريا",
+   "era_genre": "طرب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/%D8%A3%D8%B5%D8%A7%D9%84%D8%A9_%D9%86%D8%B5%D8%B1%D9%8A.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D8%A3%D8%B5%D8%A7%D9%84%D8%A9_%D9%86%D8%B5%D8%B1%D9%8A.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "أصالة نصري",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCkToh0AM-mn01WOT2TFR6JQ",
+    "channel_id": "UCkToh0AM-mn01WOT2TFR6JQ",
+    "handle": "@assala",
+    "title": "Assala Nasri",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "kadim-al-sahir",
+   "name_ar": "كاظم الساهر",
+   "name_en": "Kadim Al Sahir",
+   "country": "العراق",
+   "era_genre": "طرب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Kazem_Main.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kazem_Main.jpg",
+    "license": "Public domain",
+    "credit": "Original uploader was Y.Momani at en.wikipedia",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCU-PNFiD-ro6F6kXhnE5IAg",
+    "channel_id": "UCU-PNFiD-ro6F6kXhnE5IAg",
+    "handle": "@KadimAlSahirOfficial",
+    "title": "Kadim Al Sahir",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "fairuz",
+   "name_ar": "فيروز",
+   "name_en": "Fairuz",
+   "country": "لبنان",
+   "era_genre": "كلاسيكي لبناني",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Fairuz_in_btd_concert_2001.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fairuz_in_btd_concert_2001.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Wissam Chidiak",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCzixfFiEFMjhSB3R9UdUdsA",
+    "channel_id": "UCzixfFiEFMjhSB3R9UdUdsA",
+    "handle": "UCzixfFiEFMjhSB3R9UdUdsA",
+    "title": "الموضوع - فيروز",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "wadih-el-safi",
+   "name_ar": "وديع الصافي",
+   "name_en": "Wadih El Safi",
+   "country": "لبنان",
+   "era_genre": "كلاسيكي لبناني",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Wadih_El_Safi.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wadih_El_Safi.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Ayham tnnary",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCe7PHkb4a2Yd1PCnOzMyM2Q",
+    "channel_id": "UCe7PHkb4a2Yd1PCnOzMyM2Q",
+    "handle": "UCe7PHkb4a2Yd1PCnOzMyM2Q",
+    "title": "الموضوع - وديع الصافي",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "sabah-fakhri",
+   "name_ar": "صباح فخري",
+   "name_en": "Sabah Fakhri",
+   "country": "سوريا",
+   "era_genre": "قدود حلبية / طرب",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Sabah_Fakhri.png/960px-Sabah_Fakhri.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Sabah_Fakhri.png",
+    "license": "Public domain",
+    "credit": "Unknown authorUnknown author",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCCiAAqivl8fqPT5sZQ52ZZA",
+    "channel_id": "UCCiAAqivl8fqPT5sZQ52ZZA",
+    "handle": "UCCiAAqivl8fqPT5sZQ52ZZA",
+    "title": "الموضوع - صباح فخري",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "majida-el-roumi",
+   "name_ar": "ماجدة الرومي",
+   "name_en": "Majida El Roumi",
+   "country": "لبنان",
+   "era_genre": "طرب كلاسيكي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Majida_El_Roumi_in_a_portrait_from_1994.jpg/960px-Majida_El_Roumi_in_a_portrait_from_1994.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Majida_El_Roumi_in_a_portrait_from_1994.jpg",
+    "license": "CC BY-SA 1.0",
+    "credit": "Maya Kanakry",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCNevrb_HdiyHAouOpZ37A0Q",
+    "channel_id": "UCNevrb_HdiyHAouOpZ37A0Q",
+    "handle": "@magidaelroumi",
+    "title": "Magida El Roumi",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "george-wassouf",
+   "name_ar": "جورج وسوف",
+   "name_en": "George Wassouf",
+   "country": "سوريا",
+   "era_genre": "طرب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/George_Wassouf.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:George_Wassouf.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Ahmed Zayer",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCRpVH-l7I3j1bZHcrW1c-dg",
+    "channel_id": "UCRpVH-l7I3j1bZHcrW1c-dg",
+    "handle": "@GeorgesWassouf",
+    "title": "Georges Wassouf",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "ragheb-alama",
+   "name_ar": "راغب علامة",
+   "name_en": "Ragheb Alama",
+   "country": "لبنان",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Ragheb_Alama_2014-05-24_04-03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ragheb_Alama_2014-05-24_04-03.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "User:Karim wahdan",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCvRoxL3xFaXyU6w9o0lxGPQ",
+    "channel_id": "UCvRoxL3xFaXyU6w9o0lxGPQ",
+    "handle": "@RaghebAlama",
+    "title": "Ragheb Alama",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "elissa",
+   "name_ar": "إليسا",
+   "name_en": "Elissa",
+   "country": "لبنان",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Elissa_-_August_24%2C_2012_%282%29.jpg/960px-Elissa_-_August_24%2C_2012_%282%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Elissa_-_August_24,_2012_(2).jpg",
+    "license": "CC BY 3.0",
+    "credit": "listenarabic.com",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCwVXB9hCnLiarr3pZLmnr2w",
+    "channel_id": "UCwVXB9hCnLiarr3pZLmnr2w",
+    "handle": "@ElissaKh",
+    "title": "Elissa",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "nancy-ajram",
+   "name_ar": "نانسي عجرم",
+   "name_en": "Nancy Ajram",
+   "country": "لبنان",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Nancy_Ajram_signing_ceremony.jpg/960px-Nancy_Ajram_signing_ceremony.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nancy_Ajram_signing_ceremony.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Diana Farroukh",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UChnf7fs7mlfbzsJpwWnJBYA",
+    "channel_id": "UChnf7fs7mlfbzsJpwWnJBYA",
+    "handle": "@Nancyajram",
+    "title": "Nancy Ajram",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "haifa-wehbe",
+   "name_ar": "هيفاء وهبي",
+   "name_en": "Haifa Wehbe",
+   "country": "لبنان",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Haifa_Wehbe_2016_%28cropped%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Haifa_Wehbe_2016_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Sandra Nohra",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCUpLrHLtpJKplgkR__bZfMw",
+    "channel_id": "UCUpLrHLtpJKplgkR__bZfMw",
+    "handle": "@haifawehbe",
+    "title": "Haifa Wehbe",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "wael-kfoury",
+   "name_ar": "وائل كفوري",
+   "name_en": "Wael Kfoury",
+   "country": "لبنان",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Wael_Kfoury_in_Al_Bustan_Rotana_Hotel%2C_Dubai.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wael_Kfoury_in_Al_Bustan_Rotana_Hotel,_Dubai.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "listenarabic.com",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC1F4CV2YjvxKgNOOFqd_dfQ",
+    "channel_id": "UC1F4CV2YjvxKgNOOFqd_dfQ",
+    "handle": "@waelkfoury",
+    "title": "Wael Kfoury | وائل كفوري",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "assi-el-helani",
+   "name_ar": "عاصي الحلاني",
+   "name_en": "Assi El Helani",
+   "country": "لبنان",
+   "era_genre": "طرب / بوب",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Assi_El_Helani.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Assi_El_Helani.png",
+    "license": "CC BY 2.0",
+    "credit": "Magharebia",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCQmwrREWZ_RRxY_oLwj4Cmw",
+    "channel_id": "UCQmwrREWZ_RRxY_oLwj4Cmw",
+    "handle": "@AssiElHallani",
+    "title": "Assi El Hallani | عاصي الحلاني",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "melhem-zein",
+   "name_ar": "ملحم زين",
+   "name_en": "Melhem Zein",
+   "country": "لبنان",
+   "era_genre": "طرب / بوب",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Melhem_Zein%2C_MTV_Lebanon_-_Jun_27%2C_2019.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Melhem_Zein,_MTV_Lebanon_-_Jun_27,_2019.jpg",
+    "license": "CC BY 3.0",
+    "credit": "MTV Lebanon",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC63e5Kiuf8hYfPRFYDMJbzw",
+    "channel_id": "UC63e5Kiuf8hYfPRFYDMJbzw",
+    "handle": "@MelhemZeinOfficial",
+    "title": "Melhem Zein",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "nassif-zeytoun",
+   "name_ar": "ناصيف زيتون",
+   "name_en": "Nassif Zeytoun",
+   "country": "سوريا",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/%D9%86%D8%A7%D8%B5%D9%8A%D9%81_%D8%B2%D9%8A%D8%AA%D9%88%D9%86_07.jpg/960px-%D9%86%D8%A7%D8%B5%D9%8A%D9%81_%D8%B2%D9%8A%D8%AA%D9%88%D9%86_07.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D9%86%D8%A7%D8%B5%D9%8A%D9%81_%D8%B2%D9%8A%D8%AA%D9%88%D9%86_07.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Addustour, Jordan Press &amp; Publicatioon Co.",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCO4AjeljgqgiowEf2yfvYHg",
+    "channel_id": "UCO4AjeljgqgiowEf2yfvYHg",
+    "handle": "@NassifZeytoun",
+    "title": "Nassif Zeytoun",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "marwan-khoury",
+   "name_ar": "مروان خوري",
+   "name_en": "Marwan Khoury",
+   "country": "لبنان",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Marwan_Khoury%2C_Lalla_plus_-_Jun_24%2C_2018.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Marwan_Khoury,_Lalla_plus_-_Jun_24,_2018.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Lalla plus",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCfdwiI2BBzLo59asUCbJEBQ",
+    "channel_id": "UCfdwiI2BBzLo59asUCbJEBQ",
+    "handle": "@iMarwanKhoury",
+    "title": "Marwan Khoury | مروان خوري",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "marcel-khalife",
+   "name_ar": "مارسيل خليفة",
+   "name_en": "Marcel Khalife",
+   "country": "لبنان",
+   "era_genre": "موسيقى عربية / عود",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/%D9%85%D8%A7%D8%B1%D8%B3%D9%8A%D9%84_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%B9%D9%88%D8%AF-2.jpg/960px-%D9%85%D8%A7%D8%B1%D8%B3%D9%8A%D9%84_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%B9%D9%88%D8%AF-2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%A7%D8%B1%D8%B3%D9%8A%D9%84_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%B9%D9%88%D8%AF-2.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "عمرو بن كلثوم",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCv2Cuac1apnB0hBqQDOTRWg",
+    "channel_id": "UCv2Cuac1apnB0hBqQDOTRWg",
+    "handle": "@marcel-khalife",
+    "title": "Marcel Khalife",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": true,
+   "free_audio_note": "أعمال آلية/عود منشورة رسميًا على القناة (بث، لا تحميل)"
+  },
+  {
+   "id": "fadel-shaker",
+   "name_ar": "فضل شاكر",
+   "name_en": "Fadel Shaker",
+   "country": "لبنان",
+   "era_genre": "طرب / بوب",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Fadl_Shaker.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fadl_Shaker.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Ahmed Zayer",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCzKaBQDTjmqL1GLwJfxtqXg",
+    "channel_id": "UCzKaBQDTjmqL1GLwJfxtqXg",
+    "handle": "@fadelchaker",
+    "title": "Fadel Chaker",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "khaled",
+   "name_ar": "الشاب خالد",
+   "name_en": "Khaled",
+   "country": "الجزائر",
+   "era_genre": "راي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Cheb_khaled_Arab_Idol.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Cheb_khaled_Arab_Idol.png",
+    "license": "CC BY 3.0",
+    "credit": "Arab Idol",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCCcdzVT1LwAdD7pozFar8TA",
+    "channel_id": "UCCcdzVT1LwAdD7pozFar8TA",
+    "handle": "@ChebKhaledOfficielMusic",
+    "title": "Khaled",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "rachid-taha",
+   "name_ar": "رشيد طه",
+   "name_en": "Rachid Taha",
+   "country": "الجزائر",
+   "era_genre": "راي / روك",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Rachid_Taha.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rachid_Taha.jpg",
+    "license": "CC BY-SA 2.5",
+    "credit": "Unknown authorUnknown author",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCwqHHjw7Kw6R6z9kRn48k3Q",
+    "channel_id": "UCwqHHjw7Kw6R6z9kRn48k3Q",
+    "handle": "@RachidTahaOfficial",
+    "title": "RachidTahaOfficial",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "saber-rebai",
+   "name_ar": "صابر الرباعي",
+   "name_en": "Saber Rebai",
+   "country": "تونس",
+   "era_genre": "طرب عربي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Saber_Rebai%2C_chante_l%27hymne_tunisien_%C3%A0_El_Jem.png/960px-Saber_Rebai%2C_chante_l%27hymne_tunisien_%C3%A0_El_Jem.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Saber_Rebai,_chante_l%27hymne_tunisien_%C3%A0_El_Jem.png",
+    "license": "CC BY 3.0",
+    "credit": "Ministère de l'Intérieur - Tunisie / وزارة الداخلية - تونس",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC45zuiBjgLuNhOYtUDk9z1A",
+    "channel_id": "UC45zuiBjgLuNhOYtUDk9z1A",
+    "handle": "@SaberRebaiChannel",
+    "title": "Saber Rebai",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "latifa",
+   "name_ar": "لطيفة",
+   "name_en": "Latifa",
+   "country": "تونس",
+   "era_genre": "طرب / بوب",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Latifa_%282022%29_%282%29.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Latifa_(2022)_(2).png",
+    "license": "CC BY 3.0",
+    "credit": "EL Osboa الأسبوع",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCN0APTHRcIO4ffwaK2FMmRA",
+    "channel_id": "UCN0APTHRcIO4ffwaK2FMmRA",
+    "handle": "@LaTiFa",
+    "title": "Latifa",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "samira-said",
+   "name_ar": "سميرة سعيد",
+   "name_en": "Samira Said",
+   "country": "المغرب",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Beirut_International_Awards_Festivals_%28BIAF%29_honored_Samira_Said_in_2011.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Beirut_International_Awards_Festivals_(BIAF)_honored_Samira_Said_in_2011.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Samira Said",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCo3_H3VNVSvmixcNFRXY1Cg",
+    "channel_id": "UCo3_H3VNVSvmixcNFRXY1Cg",
+    "handle": "@SamiraSaid",
+    "title": "Samira Said",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "saad-lamjarred",
+   "name_ar": "سعد لمجرد",
+   "name_en": "Saad Lamjarred",
+   "country": "المغرب",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Saad_Lamjarred_Star_Academy_2015.jpg/960px-Saad_Lamjarred_Star_Academy_2015.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Saad_Lamjarred_Star_Academy_2015.jpg",
+    "license": "CC BY 3.0",
+    "credit": "Star Academy Arabia / Endemol",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UC9hJ5XcjHXYjwDOqrlQUuow",
+    "channel_id": "UC9hJ5XcjHXYjwDOqrlQUuow",
+    "handle": "@SaadLamjarred",
+    "title": "Saad Lamjarred | سعد لمجرد",
+    "channel_type": "official_channel",
+    "verified_by": "معرّف قناة يوتيوب مثبت في ويكي بيانات (خاصية P2397) وتطابق عنوان القناة مع اسم الفنان",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "dounia-batma",
+   "name_ar": "دنيا باطما",
+   "name_en": "Dounia Batma",
+   "country": "المغرب",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Dounia_Batma.jpg/960px-Dounia_Batma.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dounia_Batma.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Lalla plus",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCu8EZmwotKKcAJsa_-MAxvw",
+    "channel_id": "UCu8EZmwotKKcAJsa_-MAxvw",
+    "handle": "@duniabatmaofficial",
+    "title": "Dunia Batma | دنيا بطمة",
+    "channel_type": "official_channel",
+    "verified_by": "قناة رسمية أعلن عنها صاحبها في وصف القناة (أو في اسم الحساب)",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "hatim-ammor",
+   "name_ar": "حاتم عمور",
+   "name_en": "Hatim Ammor",
+   "country": "المغرب",
+   "era_genre": "بوب عربي",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Hatim_Ammor_discusses_perseverance_%D8%AD%D8%A7%D8%AA%D9%85_%D8%B9%D9%85%D9%88%D8%B1_%D9%8A%D8%AA%D8%AD%D8%AF%D8%AB_%D8%B9%D9%86_%D8%A7%D9%84%D9%85%D8%AB%D8%A7%D8%A8%D8%B1%D8%A9_Hatim_Ammor_pr%C3%B4ne_la_pers%C3%A9v%C3%A9rance.jpg/960px-Hatim_Ammor_discusses_perseverance_%D8%AD%D8%A7%D8%AA%D9%85_%D8%B9%D9%85%D9%88%D8%B1_%D9%8A%D8%AA%D8%AD%D8%AF%D8%AB_%D8%B9%D9%86_%D8%A7%D9%84%D9%85%D8%AB%D8%A7%D8%A8%D8%B1%D8%A9_Hatim_Ammor_pr%C3%B4ne_la_pers%C3%A9v%C3%A9rance.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hatim_Ammor_discusses_perseverance_%D8%AD%D8%A7%D8%AA%D9%85_%D8%B9%D9%85%D9%88%D8%B1_%D9%8A%D8%AA%D8%AD%D8%AF%D8%AB_%D8%B9%D9%86_%D8%A7%D9%84%D9%85%D8%AB%D8%A7%D8%A8%D8%B1%D8%A9_Hatim_Ammor_pr%C3%B4ne_la_pers%C3%A9v%C3%A9rance.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Magharebia",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCEqw3haVuDqiHqvhI3bibzg",
+    "channel_id": "UCEqw3haVuDqiHqvhI3bibzg",
+    "handle": "UCEqw3haVuDqiHqvhI3bibzg",
+    "title": "الموضوع - حاتم عمور",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": false
+  },
+  {
+   "id": "naseer-shamma",
+   "name_ar": "نصير شمة",
+   "name_en": "Naseer Shamma",
+   "country": "العراق",
+   "era_genre": "عود / آلات",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Naseer_Shamma_en_los_Encuentros_Averroes_de_C%C3%B3rdoba_%282011%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Naseer_Shamma_en_los_Encuentros_Averroes_de_C%C3%B3rdoba_(2011).jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Encuentros_Averroes_Córdoba._El_paradigma_de_Córdoba_(2011)_(02).jpg: Córdoba 2016\nderivative work: Ecemaml",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCM9qHN29MdPkWQ2hwX7NrMQ",
+    "channel_id": "UCM9qHN29MdPkWQ2hwX7NrMQ",
+    "handle": "UCM9qHN29MdPkWQ2hwX7NrMQ",
+    "title": "الموضوع - نصير شمة",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": true,
+   "free_audio_note": "أعمال آلية/عود منشورة رسميًا على القناة (بث، لا تحميل)"
+  },
+  {
+   "id": "riad-al-sunbati",
+   "name_ar": "رياض السنباطي",
+   "name_en": "Riad Al Sunbati",
+   "country": "مصر",
+   "era_genre": "كلاسيكي - تلحين",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Riad_Sunbati.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Riad_Sunbati.jpg",
+    "license": "Public domain",
+    "credit": "none",
+    "source": "Wikimedia Commons"
+   },
+   "official": {
+    "url": "https://www.youtube.com/channel/UCsYtfqCDmSDJJ8g-S5-yT4Q",
+    "channel_id": "UCsYtfqCDmSDJJ8g-S5-yT4Q",
+    "handle": "UCsYtfqCDmSDJJ8g-S5-yT4Q",
+    "title": "الموضوع - رياض السنباطي",
+    "channel_type": "topic_catalogue",
+    "verified_by": "قناة \"الموضوع\" (Topic) التي ينشئها يوتيوب تلقائيًا لكتالوج الفنان الرسمي من تسليمات شركات الإنتاج",
+    "verified_at": "2026-12-11"
+   },
+   "instrumental_focus": true,
+   "free_audio_note": "أعمال آلية/عود منشورة رسميًا على القناة (بث، لا تحميل)"
+  }
+ ]
+}
