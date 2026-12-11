@@ -614,14 +614,15 @@ function loadLit(){
   box.innerHTML='<div class="empty">بيحمّل المكتبة…</div>';
   fetch("literature.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var W=d.works||[];
-    var cats=[]; W.forEach(function(w){if(cats.indexOf(w.cat)<0)cats.push(w.cat)});
+    var cats=[]; W.forEach(function(w){var c=w.cat||'غير مصنّف'; if(cats.indexOf(c)<0)cats.push(c)});
     function paint(cat){
-      var L=W.filter(function(w){return cat==="all"||w.cat===cat});
+      var L=W.filter(function(w){return cat==="all"||(w.cat||'غير مصنّف')===cat});
       box.innerHTML='<div class="chips">'+[["all","الكل"]].concat(cats.map(function(c){return [c,c]})).map(function(p){
         return '<button class="chip'+(cat===p[0]?" on":"")+'" data-c="'+esc(p[0])+'">'+esc(p[1])+'</button>';
       }).join("")+'</div><div class="snote">'+W.length+' عمل من التراث العربي، كله ملك عام. كل عمل بيقولك بوضوح إذا كانت صفحته فيها النص الكامل ولا فهرس بيوصّلك للنص.</div><div class="list">'
       +L.map(function(w){
-        return '<a class="row" href="'+esc(w.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">📚</span><span class="tx"><b>'+esc(w.title)+'</b><span>'+esc(w.author)+' · '+esc(w.era)+' · '+esc(w.kind)+'</span></span><span class="go">افتح ›</span></a>';
+        var sub=[w.author,(w.death?("ت "+w.death):""),(w.era||""),(w.kind||"")].filter(Boolean).join(" · ");
+        return '<a class="row" href="'+esc(w.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">📚</span><span class="tx"><b>'+esc(w.title)+'</b><span>'+esc(sub)+'</span></span><span class="go">افتح ›</span></a>';
       }).join("")+'</div>';
       box.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){paint(b.dataset.c)}});
     }
