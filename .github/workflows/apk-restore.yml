@@ -1,0 +1,35 @@
+name: aared apk restore
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode the base64 APKs into place
+        run: |
+          set -e
+          python3 - <<'PY'
+          import base64, pathlib
+          for app in ("erfni", "mizan", "shamel", "aared"):
+              src = pathlib.Path(app) / "apk.b64"
+              if not src.exists():
+                  print("missing", src); continue
+              data = base64.b64decode(src.read_text().strip())
+              out = pathlib.Path(app) / (app + ".apk")
+              out.write_bytes(data)
+              print(out, len(data), "bytes")
+          PY
+      - name: Commit the APKs and drop the base64 copies
+        run: |
+          git config user.name "aared-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f erfni/erfni.apk mizan/mizan.apk shamel/shamel.apk aared/aared.apk
+          git rm -q erfni/apk.b64 mizan/apk.b64 shamel/apk.b64 aared/apk.b64 || true
+          git commit -m "chore: أضف ملفات APK للتطبيقات الأربعة"
+          git push
