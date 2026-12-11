@@ -7,6 +7,7 @@
 import json
 import re
 import urllib.request
+from datetime import datetime, timezone
 
 UA = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
@@ -52,6 +53,7 @@ def hints(name, txt):
 
 
 def main():
+    results = {}
     for name, url in TARGETS:
         try:
             st, body = get(url)
@@ -64,8 +66,17 @@ def main():
                     break
             print(f"{name} OK status={st} bytes={len(body)} blocked={blocked or '-'} title={(title.group(1).strip() if title else '')[:60]}")
             print(f"  hints: {hints(name, txt)}")
+            results[name] = {"url": url, "ok": True, "status": st, "bytes": len(body),
+                             "blocked": blocked, "title": (title.group(1).strip() if title else ""),
+                             "hints": hints(name, txt)}
         except Exception as e:
             print(f"{name} FAIL {type(e).__name__}: {str(e)[:160]}")
+            results[name] = {"url": url, "ok": False, "error": f"{type(e).__name__}: {str(e)[:200]}"}
+    out = {"meta": {"generated": datetime.now(timezone.utc).isoformat(), "note": "فاحص وصول للمصادر من سيرفر الأكشن. مفيش أي بيانات هنا غير الحالة والأحجام."},
+           "sources": results}
+    with open("aared/probe.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print("wrote aared/probe.json")
 
 
 if __name__ == "__main__":
