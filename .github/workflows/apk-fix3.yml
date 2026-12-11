@@ -1,0 +1,38 @@
+name: aared install bar placement
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin the install bar to the top and keep content clear of it
+        run: |
+          for f in erfni/index.html mizan/index.html shamel/index.html aared/index.html; do
+            python3 - "$f" <<'PY'
+          import sys, pathlib
+          p = pathlib.Path(sys.argv[1]); s = p.read_text(encoding="utf-8"); o = s
+          s = s.replace("#insBar{display:none;align-items:center;",
+                        "#insBar{display:none;position:fixed;top:0;left:0;right:0;z-index:80;align-items:center;", 1)
+          s = s.replace('bar.classList.add("on"); }',
+                        'bar.classList.add("on"); document.body.style.paddingTop=bar.offsetHeight+"px"; }', 1)
+          s = s.replace('if(b)b.classList.remove("on");',
+                        'if(b){b.classList.remove("on");document.body.style.paddingTop="";}', 1)
+          if s != o:
+              p.write_text(s, encoding="utf-8"); print("patched", sys.argv[1])
+          else:
+              print("no change", sys.argv[1])
+          PY
+          done
+      - name: Commit
+        run: |
+          git config user.name "aared-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add erfni/index.html mizan/index.html shamel/index.html aared/index.html
+          git commit -m "fix: شريط التثبيت ثابت فوق ومش بيغطي المحتوى" || echo "nothing to commit"
+          git push
