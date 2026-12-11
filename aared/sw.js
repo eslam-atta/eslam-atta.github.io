@@ -1,5 +1,5 @@
 /* اعرض — يشتغل من غير نت */
-var CACHE='aared-v1';
+var CACHE='aared-v2';
 var ASSETS=['./','index.html','channels.json','app.webmanifest','icon.svg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS)}).then(function(){return self.skipWaiting()}));
@@ -22,6 +22,14 @@ self.addEventListener('fetch',function(e){
       if(r&&r.ok){var cp=r.clone();caches.open(CACHE).then(function(c){c.put(req,cp)})}
       return r;
     }).catch(function(){return caches.match(req)}));
+    return;
+  }
+  var isDoc=(req.mode==='navigate')||/\.html$/.test(url.pathname)||url.pathname.slice(-1)==='/';
+  if(isDoc){
+    e.respondWith(fetch(req).then(function(r){
+      if(r&&r.ok){var cp=r.clone();caches.open(CACHE).then(function(c){c.put(req,cp)})}
+      return r;
+    }).catch(function(){return caches.match(req).then(function(h){return h||caches.match('index.html')})}));
     return;
   }
   e.respondWith(caches.match(req).then(function(hit){
