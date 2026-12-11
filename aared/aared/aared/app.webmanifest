@@ -1,0 +1,20 @@
+{
+  "id": "/aared/",
+  "name": "اعرض — دليل القنوات العربية",
+  "short_name": "اعرض",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "دليل القنوات العربية: اللوجو والتصنيف، وبث رسمي مجاني لو موجود، أو اشتراك القناة الرسمي.",
+  "start_url": "/aared/",
+  "scope": "/aared/",
+  "display": "standalone",
+  "display_override": ["standalone","minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#07101d",
+  "theme_color": "#07101d",
+  "categories": ["entertainment","news","utilities"],
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"maskable"}
+  ]
+}
