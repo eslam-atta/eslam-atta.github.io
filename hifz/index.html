@@ -6730,6 +6730,80 @@ function prAudioURL(p,scene){ return 'assets/audio/prophets/'+p.id+'-'+scene.n+'
 function prProbe(url){
   return fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok;}).catch(function(){return false;});
 }
+/* ---------- ناس المشهد: من ورا، بملابس العصر، من غير وشوش ---------- */
+var PR_CLOTH={
+  man:   {robe:'#8a7a5e',head:'#6f6350',sash:'#5c4a36'},
+  man2:  {robe:'#6c7a72',head:'#4f5a54',sash:'#3f4a45'},
+  woman: {robe:'#9c7f6a',head:'#8a6f5c',sash:'#6f5747'},
+  elder: {robe:'#a89b84',head:'#f2ece0',sash:'#8a7d68'},
+  child: {robe:'#b9a67f',head:'#a3906c',sash:'#8d7a58'}
+};
+function prPerson(kind,x,baseY,s){
+  var c=PR_CLOTH[kind]||PR_CLOTH.man;
+  var body='';
+  if(kind==='child'){
+    body+='<path d="M-26,0 L-20,-118 Q0,-128 20,-118 L26,0 Z" fill="'+c.robe+'"/>';
+    body+='<circle cx="0" cy="-140" r="17" fill="'+c.head+'"/>';
+    body+='<path d="M-18,-152 Q0,-166 18,-152 L20,-136 Q0,-146 -20,-136 Z" fill="'+c.head+'"/>';
+  }else if(kind==='woman'){
+    body+='<path d="M-50,0 L-32,-232 Q0,-246 32,-232 L50,0 Z" fill="'+c.robe+'"/>';
+    body+='<path d="M-34,-236 Q-30,-300 0,-302 Q30,-300 34,-236 Q18,-248 0,-248 Q-18,-248 -34,-236 Z" fill="'+c.head+'"/>';
+    body+='<path d="M-34,-236 Q-40,-170 -38,-120 L-28,-120 Q-30,-172 -26,-232 Z" fill="'+c.head+'" opacity=".9"/>';
+    body+='<path d="M34,-236 Q40,-170 38,-120 L28,-120 Q30,-172 26,-232 Z" fill="'+c.head+'" opacity=".9"/>';
+    body+='<path d="M-30,-140 L30,-140 L28,-128 L-28,-128 Z" fill="'+c.sash+'"/>';
+  }else{
+    var stoop=(kind==='elder')?6:0;
+    body+='<path d="M-44,0 L-34,'+(-244+stoop)+' Q0,'+(-258+stoop)+' 34,'+(-244+stoop)+' L44,0 Z" fill="'+c.robe+'"/>';
+    body+='<path d="M-46,0 L-36,'+(-236+stoop)+' L-28,'+(-236+stoop)+' L-36,0 Z" fill="'+c.robe+'" opacity=".55"/>';
+    body+='<circle cx="0" cy="'+(-272+stoop)+'" r="23" fill="'+c.head+'"/>';
+    body+='<path d="M-30,'+(-288+stoop)+' Q0,'+(-312+stoop)+' 30,'+(-288+stoop)+' L33,'+(-262+stoop)+' Q0,'+(-274+stoop)+' -33,'+(-262+stoop)+' Z" fill="'+c.head+'"/>';
+    body+='<path d="M-33,'+(-262+stoop)+' Q-40,'+(-200+stoop)+' -38,-140 L-28,-140 Q-30,'+(-200+stoop)+' -25,'+(-258+stoop)+' Z" fill="'+c.head+'" opacity=".92"/>';
+    body+='<path d="M-34,-132 L34,-132 L32,-118 L-32,-118 Z" fill="'+c.sash+'"/>';
+    if(kind==='elder'){
+      body+='<path d="M46,-150 L50,0" stroke="'+c.sash+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    }
+  }
+  return '<g transform="translate('+x+','+baseY+') scale('+s+')">'+
+    '<ellipse cx="0" cy="4" rx="52" ry="9" fill="rgba(40,30,20,.16)"/>'+body+'</g>';
+}
+var PR_PEOPLE={
+  '09-city-gate-at-dawn':[{k:'man',x:300,s:1.05},{k:'woman',x:430,s:1.0},{k:'child',x:520,s:.9},{k:'elder',x:1280,s:1.0}],
+  '15-dunes-drifting-sand':[{k:'man2',x:1240,s:.95},{k:'elder',x:1360,s:.9}],
+  '16-garden-with-fruit':[{k:'woman',x:400,s:1.0},{k:'child',x:490,s:.85}],
+  '17-scales-and-grain':[{k:'man',x:360,s:1.0},{k:'man2',x:1270,s:.95}],
+  '06-palm-shade-and-spring':[{k:'woman',x:1140,s:1.0},{k:'child',x:1230,s:.85}],
+  '05-well-in-desert-sand':[{k:'man',x:390,s:1.0},{k:'elder',x:1290,s:.95}],
+  '10-river-with-reeds':[{k:'woman',x:1260,s:1.0}],
+  '14-throne-hall':[{k:'man',x:400,s:1.1},{k:'man2',x:1200,s:1.1}],
+  '01-ark-on-rising-water':[],
+  '03-sea-splitting':[]
+};
+function prPeopleSVG(art){
+  var list=PR_PEOPLE[art];
+  if(!list||!list.length)return '';
+  return list.map(function(p){ return prPerson(p.k,p.x,862,p.s||1); }).join('');
+}
+function prMountArt(host,art){
+  if(!host)return;
+  fetch('assets/scenes/'+art+'.svg',{cache:'force-cache'}).then(function(r){return r.text();}).then(function(txt){
+    var doc=new DOMParser().parseFromString(txt,'image/svg+xml');
+    var svg=doc.documentElement;
+    if(!svg||svg.nodeName==='parsererror')return;
+    svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+    svg.setAttribute('style','display:block;width:100%;height:100%');
+    var pl=prPeopleSVG(art);
+    if(pl){
+      var g=doc.createElementNS('http://www.w3.org/2000/svg','g');
+      g.setAttribute('class','pr-people');
+      g.innerHTML=pl;
+      svg.appendChild(g);
+    }
+    host.innerHTML='';
+    host.appendChild(document.importNode(svg,true));
+  }).catch(function(){});
+}
+
 function screenProphets(){
   stopClock(); setTab('din');
   if(!PR.data){
@@ -6771,7 +6845,7 @@ function screenProphet(id,n){
   var sc=p.scenes[n-1];
   var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>'+esc(p.name)+'</b><span>مشهد '+ar(n)+' من '+ar(total)+'</span></div><span style="width:44px"></span></div>';
   h+='<section class="card" style="padding:0;overflow:hidden;margin-bottom:12px">'+
-      '<img class="prart" src="assets/scenes/'+esc(sc.art)+'.svg" alt="مشهد من قصة '+esc(p.name)+'" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#f8f0dd">'+
+      '<div class="prart" id="prart" role="img" aria-label="مشهد من قصة '+esc(p.name)+'" style="width:100%;aspect-ratio:16/9;background:#f8f0dd;overflow:hidden"></div>'+
      '</section>';
   h+='<div class="segs" style="margin-top:0">'+p.scenes.map(function(s){
       return '<button type="button" data-n="'+s.n+'" class="'+(s.n===n?'on':'')+'" aria-label="مشهد '+s.n+'">'+ar(s.n)+'</button>';
@@ -6793,6 +6867,7 @@ function screenProphet(id,n){
       '<button class="btn mint" id="prNext" style="flex:1"'+(n>=total?' disabled':'')+'>اللي بعده</button></div>';
   app.innerHTML=h;
   $('#back').onclick=function(){go('#/prophets');};
+  prMountArt(document.getElementById('prart'),sc.art);
   $$('.segs button').forEach(function(b){b.onclick=function(){prStop();go('#/prophets/'+p.id+'/'+b.getAttribute('data-n'));};});
   var pv=$('#prPrev'), nx=$('#prNext');
   if(pv)pv.onclick=function(){ if(n>1){prStop();go('#/prophets/'+p.id+'/'+(n-1));} };
