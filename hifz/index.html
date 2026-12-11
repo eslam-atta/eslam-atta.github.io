@@ -1250,7 +1250,7 @@ function paintQuizEnd(){
   if(!DB.q)DB.q={best:0,last:0,done:0};
   DB.q.done=(DB.q.done||0)+1;
   DB.q.last=pct; if(pct>(DB.q.best||0))DB.q.best=pct; if(pct===100)DB.perfect=(DB.perfect||0)+1; save(); checkBadges();
-  if(typeof playResult==='function')playResult(pct);
+  if(typeof playResult==='function')playResult(pct, pct>=80);
   $('#qbox').innerHTML='<div class="card" style="text-align:center;padding:24px 18px"><span class="i xl" style="color:#ffb400">'+ICONS.party+'</span>'+
     '<h2 style="margin-top:8px">'+ar(QS.score)+' من '+ar(n)+'</h2>'+
     '<p style="font-size:22px;color:#ffb400;margin:6px 0">'+starStr(st)+'</p>'+
@@ -1752,9 +1752,25 @@ function tabAudio(key){
   var f=TAB_AUDIO[key]; if(!f)return;
   aPlay('assets/audio/tabs/'+f+'.mp3');
 }
-function playResult(pct){
+function aStop(){
+  if(A_ONE){try{A_ONE.pause();A_ONE.currentTime=0;}catch(e){} A_ONE=null;}
+}
+function aChain(list){
+  aStop();
+  var i=0;
+  function next(){
+    if(i>=list.length)return;
+    try{
+      var a=new Audio(list[i++]); A_ONE=a; window.__hifzAudio=a; a.preload='auto';
+      a.onended=next; a.onerror=next;
+      var pr=a.play(); if(pr&&pr.catch)pr.catch(function(){});
+    }catch(e){}
+  }
+  next();
+}
+function playResult(pct,passed){
   var p=Math.round(pct||0); if(p<0)p=0; if(p>100)p=100;
-  aPlay('assets/audio/results/result-'+('00'+p).slice(-3)+'.mp3');
+  aChain(['assets/audio/nums/num-'+('000'+p).slice(-3)+'.mp3', passed?'assets/audio/say-pass.mp3':'assets/audio/say-fail.mp3']);
 }
 function welcomeAudio(){return aPlay('assets/audio/welcome-app.mp3');}
 function welcomeMaybe(){
