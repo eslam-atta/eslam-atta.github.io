@@ -1834,6 +1834,12 @@ a{color:inherit;text-decoration:none}
 .prayer-module .pm-overlay [fill="#2f9fe6"]{fill:#1f7a5a}
 .prayer-module .pm-overlay-front [stroke="#ffc94d"]{stroke:#e0b34a}
 .prayer-module .pm-overlay-front [fill="#ffc94d"]{fill:#e0b34a}
+
+.prayer-module.pm-static .pm-svg *{animation:none !important}
+.prayer-module.pm-static .pm-svg .pm-pulse,
+.prayer-module.pm-static .pm-svg .pm-arc,
+.prayer-module.pm-static .pm-svg .pm-wipe,
+.prayer-module.pm-static .pm-svg .pm-drop{opacity:.35}
 </style>
 <footer id="credit" class="credit" aria-label="عن التطبيق"></footer>
 
@@ -3245,6 +3251,7 @@ function mount(container, options) {
   root.innerHTML = '';
 
   var reduce = options.reducedMotion;
+  var staticSets = options.staticSets || [];
   if (reduce === undefined && global.matchMedia) {
     try { reduce = global.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduce = false; }
   }
@@ -3376,7 +3383,7 @@ function mount(container, options) {
     if (scene.hideFarArm) fig.gFarArm.setAttribute('opacity', 0);
     if (scene.hideFarLeg) fig.gFarLeg.setAttribute('opacity', 0);
     stopLoop();
-    if (reduce) { fig.draw(merge(scene.pose, scene.motion ? scene.motion(0.9) : null)); return; }
+    if (reduce || staticSets.indexOf(state.set) >= 0) { fig.draw(merge(scene.pose, scene.motion ? scene.motion(0.9) : null)); return; }
     t0 = 0;
     function frame(now) {
       if (!alive || state.practice === null) return;
@@ -6401,7 +6408,12 @@ function screenWudu(){
   var m=document.getElementById('pmount');
   if(window.PrayerModule&&typeof window.PrayerModule.mount==='function'){
     try{
-      PM.inst=window.PrayerModule.mount(m,{startSet:'wudu',audio:function(s){return 'assets/audio/prayer/'+s.set+'-'+s.order+'.mp3';}});
+      PM.inst=window.PrayerModule.mount(m,{startSet:'wudu',staticSets:['salah'],audio:function(s){return 'assets/audio/prayer/'+s.set+'-'+s.order+'.mp3';}});
+      try{
+        var setStatic=function(set){ m.classList.toggle('pm-static',set==='salah'); };
+        setStatic('wudu');
+        m.addEventListener('prayer:setchange',function(e){ setStatic((e.detail||{}).set); });
+      }catch(e){}
     }catch(e){
       m.innerHTML='<div class="card" style="text-align:center;padding:24px"><p class="sub">مش قادر أشغّل الدرس دلوقتي.</p></div>';
     }
