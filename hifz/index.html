@@ -5070,7 +5070,7 @@ function screenAge(){
     '<h2 style="margin-top:10px">عمر الطفل كام؟</h2>'+
     '<p class="sub" style="margin-top:6px">هنجهّز التطبيق على قد سنه.</p></div>';
   h+='<div class="dgrid" style="margin-top:12px">'+stageList().map(function(s){
-    return '<button class="dtile" type="button" data-stage="'+esc(s.id)+'"><span class="i xl" style="color:#ffb400">'+ICONS.star+'</span><b>'+ar(s.age.min)+' – '+ar(s.age.max)+' سنة</b></button>';
+    return '<button class="dtile" type="button" data-stage="'+esc(s.id)+'"><span class="i xl" style="color:#ffb400">'+ICONS.star+'</span><b>من '+ar(s.age.min)+' لـ '+ar(s.age.max)+' سنة</b></button>';
   }).join('')+'</div>';
   app.innerHTML=h;
   $$('.dtile').forEach(function(b){
