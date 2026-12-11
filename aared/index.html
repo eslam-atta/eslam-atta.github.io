@@ -1114,19 +1114,110 @@ function paintGuide(){
 
 
 /* ---------- السينما ---------- */
-var cinOn=false;
+var CIN=null, cinCountry="all", cinCity="all", cinQ="", cinFilm=null, cinShow=40, cinPerCinema=24, cinMore={};
 function loadCinema(){
-  var box=el("cinemaBody"); if(!box||cinOn)return; cinOn=true;
-  fetch("cinema.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    var html='<div class="snote">'+(d.meta&&d.meta.answer?esc(d.meta.answer):"")+'</div>';
-    var s=(d.sources||[]).filter(function(x){return x.verified});
-    html+='<div class="list">'+s.map(function(x){
-      return '<a class="row" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">🎬</span><span class="tx"><b>'+esc(x.name)+'</b><span>'+esc(x.gives||x.format||"")+'</span></span><span class="go">افتح ›</span></a>';
-    }).join("")+'</div>';
-    html+='<div class="snote" style="margin-top:10px">الفيلم اللي بيتعرض دلوقتي ومواعيده في السينمات بيتجمعوا في ملف، وأول ما يوصل هيتعرضوا هنا بالفيلم والسينما والمواعيد. مفيش قايمة سينمات مستقلة متاحة من المصدر، ومش هنخترعها.</div>';
-    box.innerHTML=html;
-  }).catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل بيانات السينما دلوقتي.</div>'});
+  var box=el("cinemaBody"); if(!box)return;
+  if(CIN){ paintCinema(); return; }
+  box.innerHTML='<div class="empty">بيحمّل مواعيد السينما… (أول مرة بس)</div>';
+  joinPack("cinema","cinema").then(function(j){
+    CIN=j;
+    var bk=0, bkcin={}, cc={};
+    CIN.films.forEach(function(f){f.s.forEach(function(x){ if(x[5]){bk++;bkcin[x[0]]=1} cc[CIN.cinemas[x[0]][2]]=1 })});
+    CIN._bk=bk; CIN._bkcin=Object.keys(bkcin).length;
+    paintCinema();
+  }).catch(function(){ box.innerHTML='<div class="empty">مش قادر أحمّل مواعيد السينما دلوقتي. اتأكد من النت وجرّب تاني.</div>'; });
 }
+function cinName(f){ return f.title_ar || f.title; }
+function cinPass(x){
+  var c=CIN.cinemas[x[0]];
+  if(cinCountry!=="all"&&c[2]!==cinCountry) return false;
+  if(cinCity!=="all"&&c[1]!==cinCity) return false;
+  return true;
+}
+function cinMatch(f){
+  if(cinQ){ var q=norm(cinQ); if(norm(f.title).indexOf(q)<0&&norm(f.title_ar).indexOf(q)<0) return false; }
+  if(cinCountry==="all"&&cinCity==="all") return true;
+  return f.s.some(cinPass);
+}
+function cinCounts(f){
+  var n=0, cn={};
+  f.s.forEach(function(x){ if(cinPass(x)){n++; cn[x[0]]=1} });
+  return {n:n, c:Object.keys(cn).length};
+}
+function cinPaint(){
+  var box=el("cinemaBody");
+  if(cinFilm){
+    var f=CIN.films.filter(function(x){return x.id===cinFilm})[0];
+    if(!f){ cinFilm=null; return cinPaint(); }
+    var head='<div class="row" data-cback="1"><span class="ico">‹</span><span class="tx"><b>رجوع لكل الأفلام</b></span></div>';
+    var t='<div style="display:flex;gap:12px;align-items:flex-start;margin:10px 0">'
+      +(f.poster?'<img src="'+esc(f.poster)+'" alt="" loading="lazy" style="width:78px;height:116px;object-fit:cover;border-radius:10px">':'')
+      +'<div><b style="font-size:15px;display:block">'+esc(cinName(f))+'</b>'
+      +(f.title_ar?'<span style="color:#9fb2c8;font-size:12px">'+esc(f.title)+'</span>':'')
+      +'<div style="color:#7f93ad;font-size:11.5px;margin-top:4px">'+f.n+' عرض في '+new Set(f.s.map(function(x){return x[0]})).size+' سينما</div></div></div>';
+    var note='<div class="snote">الأوقات بتوقيت البلد اللي فيه السينما زي ما هي عند elCinema — مصر والسعودية والإمارات مش نفس التوقيت، وكل سينما مكتوب جنبها بلدها.</div>';
+    var groups={};
+    f.s.forEach(function(x){ if(cinPass(x)){ (groups[x[0]]=groups[x[0]]||[]).push(x) } });
+    var keys=Object.keys(groups);
+    var body='';
+    if(!keys.length) body='<div class="empty">مفيش عروض للفيلم ده بالفلتر اللي مختاره.</div>';
+    keys.forEach(function(ci){
+      var c=CIN.cinemas[ci], list=groups[ci].slice().sort(function(a,b){return a[1]-b[1]||(a[2]<b[2]?-1:1)});
+      var showMore=cinMore[ci];
+      var shown=showMore?list:list.slice(0,cinPerCinema);
+      body+='<div style="margin:12px 0 4px"><b style="font-size:13.5px">'+esc(c[0])+'</b>'
+        +'<div style="color:#7f93ad;font-size:11.5px">'+esc(c[1])+' · '+esc(c[2])+' · الوقت بتوقيت '+esc(c[2])+' · '+list.length+' عرض</div></div>';
+      var lastDay=null;
+      shown.forEach(function(x){
+        if(x[1]!==lastDay){
+          lastDay=x[1];
+          body+='<div style="color:#9fb2c8;font-size:11.5px;margin:6px 0 3px">'+esc(CIN.days[x[1]]||"")+'</div>';
+        }
+        var pr=CIN.prices[x[4]], fm=CIN.formats[x[3]];
+        body+='<div style="display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px">'
+          +'<span dir="ltr" style="flex:0 0 46px;color:#e8eef7;font-weight:700">'+esc(x[2])+'</span>'
+          +'<span style="flex:1;color:#9fb2c8">'+esc(fm)+(pr?' · '+esc(pr):'')+'</span>'
+          +(x[5]?'<a class="lnk" style="font-size:11.5px" href="'+esc(CIN.bookings[x[5]-1])+'" target="_blank" rel="noopener noreferrer">احجز ›</a>':'<span style="color:#7f93ad;font-size:11px">مفيش حجز عند المصدر</span>')
+          +'</div>';
+      });
+      if(list.length>shown.length) body+='<button class="btn ghost" data-cmore="'+ci+'" style="width:100%;margin:8px 0 4px">بيّن '+Math.min(60,list.length-shown.length)+' كمان</button>';
+    });
+    var bkNote='<div class="snote" style="margin-top:10px">الحجز عند المصدر متاح في '+CIN._bk+' عرض في '+CIN._bkcin+' سينما، وكلها في مصر، لأن elCinema مش بيبيع تذاكر بره مصر. الباقي مواعيد بس من غير رابط حجز.</div>';
+    box.innerHTML=head+t+note+body+bkNote;
+    box.querySelectorAll("[data-cback]").forEach(function(r){r.onclick=function(){cinFilm=null;cinMore={};cinPaint()}});
+    box.querySelectorAll("[data-cmore]").forEach(function(b){b.onclick=function(){cinMore[b.dataset.cmore]=1;cinPaint()}});
+    return;
+  }
+  var films=CIN.films.filter(cinMatch);
+  var cc={}; CIN.films.forEach(function(f){f.s.forEach(function(x){var c=CIN.cinemas[x[0]];cc[c[2]]=(cc[c[2]]||0)+1})});
+  var html='<div class="snote">'+CIN.films.length+' فيلم في '+CIN.cinemas.length+' سينما، و'+CIN.films.reduce(function(a,f){return a+f.n},0)+' عرض من '+esc(CIN.days[0])+' لـ '+esc(CIN.days[CIN.days.length-1])+'. المصدر elCinema. الأوقات بتوقيت البلد نفسه مش موحّدة على توقيت واحد.</div>';
+  html+='<div class="chips"><button class="chip'+(cinCountry==="all"?" on":"")+'" data-cc="all">كل البلاد</button>'
+    +Object.keys(cc).map(function(k){return '<button class="chip'+(cinCountry===k?" on":"")+'" data-cc="'+esc(k)+'">'+esc(k)+'</button>'}).join("")+'</div>';
+  if(cinCountry!=="all"){
+    var cityN={}; CIN.films.forEach(function(f){f.s.forEach(function(x){var c=CIN.cinemas[x[0]];if(c[2]===cinCountry)cityN[c[1]]=(cityN[c[1]]||0)+1})});
+    var cities=Object.keys(cityN).sort(function(a,b){return cityN[b]-cityN[a]}).slice(0,16);
+    html+='<div class="chips"><button class="chip'+(cinCity==="all"?" on":"")+'" data-cy="all">كل المدن</button>'
+      +cities.map(function(k){return '<button class="chip'+(cinCity===k?" on":"")+'" data-cy="'+esc(k)+'">'+esc(k)+'</button>'}).join("")+'</div>';
+  }
+  html+='<div style="margin:8px 0"><input id="cinQ" class="inp" type="search" placeholder="دوّر على فيلم" value="'+esc(cinQ)+'" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e8eef7;font-family:inherit"></div>';
+  html+='<div class="list">';
+  if(!films.length) html+='<div class="empty">مفيش فيلم بالاسم ده.</div>';
+  films.slice(0,cinShow).forEach(function(f){
+    var k=cinCounts(f);
+    html+='<div class="row" data-cf="'+esc(f.id)+'">'
+      +(f.poster?'<img src="'+esc(f.poster)+'" alt="" loading="lazy" style="width:38px;height:56px;object-fit:cover;border-radius:7px;margin-inline-end:9px;flex:0 0 38px">':'<span class="ico">🎬</span>')
+      +'<span class="tx"><b>'+esc(cinName(f))+'</b><span>'+(f.n?(k.n+' عرض · '+k.c+' سينما'):'مفيش مواعيد منشورة للفيلم ده')+'</span></span><span class="go">افتح ›</span></div>';
+  });
+  html+='</div>';
+  if(films.length>cinShow) html+='<button class="btn ghost" id="cinMoreBtn" style="width:100%;margin-top:10px">بيّن '+Math.min(40,films.length-cinShow)+' كمان</button>';
+  box.innerHTML=html;
+  box.querySelectorAll("[data-cc]").forEach(function(b){b.onclick=function(){cinCountry=b.dataset.cc;cinCity="all";cinShow=40;cinPaint()}});
+  box.querySelectorAll("[data-cy]").forEach(function(b){b.onclick=function(){cinCity=b.dataset.cy;cinShow=40;cinPaint()}});
+  box.querySelectorAll("[data-cf]").forEach(function(r){r.onclick=function(){cinFilm=r.dataset.cf;cinMore={};cinPaint()}});
+  var q=el("cinQ"); if(q){ q.oninput=function(){cinQ=q.value;cinShow=40;var v=q.value;cinPaint();var q2=el("cinQ");if(q2){q2.focus();q2.setSelectionRange(v.length,v.length)}} }
+  var mb=el("cinMoreBtn"); if(mb) mb.onclick=function(){cinShow+=40;cinPaint()};
+}
+function paintCinema(){ cinPaint(); }
 
 /* ---------- ماتشات الدوريات ---------- */
 var fxOn=false, FX=null, fxDay=null, fxComp="all", fxOpen={}, fxShow=40;
