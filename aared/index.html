@@ -153,6 +153,7 @@ nav.tabs button.on{color:var(--gold)}
 .lnk{display:inline-block;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:#16263c;color:#cfe0f5;font-size:12px;text-decoration:none;margin:0 0 0 6px}
 .hbtn{background:#16263c;border:1px solid var(--line);color:#8fa4bd;border-radius:10px;width:34px;height:34px;font-size:16px;line-height:1;flex:0 0 34px}
 .hbtn.on{color:#ff5c8a;border-color:rgba(255,92,138,.5)}
+.rec-on{background:#b3261e!important;border-color:#b3261e!important}
 </style>
 </head>
 <body>
@@ -211,6 +212,10 @@ nav.tabs button.on{color:var(--gold)}
       <p>بنبنيها واحدة واحدة. اللي مكتوب «قيد التجهيز» معناه لسه مش جاهز، ومش هنحط فيه حاجة مخترعة.</p>
     </div>
     <div class="list" id="moreList"></div>
+    <div id="studioPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
+      <b style="display:block;font-size:16px;margin-bottom:6px">استوديو التسجيل</b>
+      <div id="studioBody"></div>
+    </div>
     <div id="favPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
       <b style="display:block;font-size:16px;margin-bottom:6px">المفضلة واغنيتي</b>
       <div id="favBody"></div>
@@ -843,6 +848,108 @@ try{
   mo.observe(document.body,{childList:true,subtree:true});
 }catch(e){}
 
+/* ---------- استوديو التسجيل ---------- */
+var REC={mr:null,chunks:[],stream:null,t0:0,timer:null,db:null};
+function dbOpen(){
+  return new Promise(function(res,rej){
+    if(REC.db)return res(REC.db);
+    var rq=indexedDB.open("aared_studio",1);
+    rq.onupgradeneeded=function(){rq.result.createObjectStore("takes",{keyPath:"id"})};
+    rq.onsuccess=function(){REC.db=rq.result;res(REC.db)};
+    rq.onerror=function(){rej(rq.error)};
+  });
+}
+function dbPut(t){return dbOpen().then(function(db){return new Promise(function(res,rej){var tx=db.transaction("takes","readwrite");tx.objectStore("takes").put(t);tx.oncomplete=function(){res(1)};tx.onerror=function(){rej(tx.error)}})})}
+function dbAll(){return dbOpen().then(function(db){return new Promise(function(res,rej){var tx=db.transaction("takes","readonly");var rq=tx.objectStore("takes").getAll();rq.onsuccess=function(){res(rq.result||[])};rq.onerror=function(){rej(rq.error)}})})}
+function dbDel(id){return dbOpen().then(function(db){return new Promise(function(res,rej){var tx=db.transaction("takes","readwrite");tx.objectStore("takes").delete(id);tx.oncomplete=function(){res(1)};tx.onerror=function(){rej(tx.error)}})})}
+function fmtDur(s){var m=Math.floor(s/60),r=Math.floor(s%60);return (m?m+":":"0:")+(r<10?"0":"")+r}
+function paintStudio(){
+  var box=el("studioBody"); if(!box)return;
+  box.innerHTML='<div class="snote">سجّل صوتك من مايك الموبايل، اسمعه، احفظه، وصدّره ملف تبعته لأي حد. التسجيلات بتتحفظ على جهازك.</div>'
+   +'<div style="display:flex;gap:10px;align-items:center;margin:6px 0 12px">'
+   +'<button class="btn main" id="recBtn" style="flex:1">● ابدأ التسجيل</button>'
+   +'<span id="recTime" style="color:#9fb2c8;font-size:13px;min-width:52px;text-align:center">0:00</span></div>'
+   +'<div id="recMsg" class="snote"></div>'
+   +'<div class="shead">تسجيلاتك</div><div id="takeList"></div>'
+   +'<div class="snote" style="margin-top:12px">الموسيقى اللي تسجّل عليها: النسخ الآلية الرسمية والأغاني الحرة اللي ناشرها سامح بالاستخدام لسه بتتجمع، وهتظهر هنا. ومن غير أي فصل لصوت المطرب من أي أغنية محفوظة الحقوق — الحاجة دي مش في التطبيق ومش هتتضاف.</div>';
+  el("recBtn").onclick=recToggle;
+  paintTakes();
+}
+function recToggle(){
+  var b=el("recBtn");
+  if(REC.mr&&REC.mr.state==="recording"){ REC.mr.stop(); return; }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    el("recMsg").textContent="المتصفح ده مش بيدعم التسجيل من المايك."; return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    REC.stream=stream; REC.chunks=[];
+    var mt="";
+    try{ if(window.MediaRecorder&&MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) mt="audio/webm;codecs=opus"; }catch(e){}
+    REC.mr=mt?new MediaRecorder(stream,{mimeType:mt}):new MediaRecorder(stream);
+    REC.mr.ondataavailable=function(e){if(e.data&&e.data.size)REC.chunks.push(e.data)};
+    REC.mr.onstop=function(){
+      var dur=(Date.now()-REC.t0)/1000;
+      clearInterval(REC.timer); el("recTime").textContent="0:00";
+      b.textContent="● ابدأ التسجيل"; b.classList.remove("rec-on");
+      try{REC.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+      var blob=new Blob(REC.chunks,{type:REC.mr.mimeType||"audio/webm"});
+      var t={id:"t"+Date.now(),name:"تسجيل "+new Date().toLocaleString("ar-EG"),ts:Date.now(),dur:Math.round(dur),blob:blob};
+      dbPut(t).then(function(){el("recMsg").textContent="اتحفظ. تقدر تسمعه أو تصدّره من تحت.";paintTakes()})
+        .catch(function(){el("recMsg").textContent="مش قادر أحفظ التسجيل على الجهاز."});
+    };
+    REC.t0=Date.now();
+    REC.mr.start();
+    b.textContent="■ وقّف التسجيل"; b.classList.add("rec-on");
+    el("recMsg").textContent="بيسجّل دلوقتي…";
+    REC.timer=setInterval(function(){el("recTime").textContent=fmtDur((Date.now()-REC.t0)/1000)},500);
+  }).catch(function(err){
+    var m="مش قادر أوصل للمايك. ";
+    if(err&&err.name==="NotAllowedError") m+="لازم تسمح للتطبيق باستخدام المايك من إعدادات المتصفح.";
+    else if(err&&err.name==="NotFoundError") m+="مفيش مايك متاح على الجهاز ده.";
+    else m+="جرّب تفتح الصفحة من متصفح تاني.";
+    el("recMsg").textContent=m;
+  });
+}
+function paintTakes(){
+  var box=el("takeList"); if(!box)return;
+  dbAll().then(function(L){
+    if(!L.length){box.innerHTML='<div class="empty">لسه مفيش تسجيلات.</div>';return}
+    L.sort(function(a,b){return b.ts-a.ts});
+    box.innerHTML='<div class="list">'+L.map(function(t){
+      return '<div class="row" style="flex-wrap:wrap"><span class="ico">🎙️</span><span class="tx"><b>'+esc(t.name)+'</b><span>'+fmtDur(t.dur)+' · '+new Date(t.ts).toLocaleDateString("ar-EG")+'</span>'
+        +'<span style="margin-top:8px;display:block">'
+        +'<button class="lnk" data-pl="'+t.id+'">اسمع</button>'
+        +'<button class="lnk" data-sh="'+t.id+'">ابعته</button>'
+        +'<button class="lnk" data-dl="'+t.id+'">نزّله</button>'
+        +'<button class="lnk" data-rm="'+t.id+'">امسح</button>'
+        +'</span></span></div>';
+    }).join("")+'</div>';
+    var byId={}; L.forEach(function(t){byId[t.id]=t});
+    box.querySelectorAll("[data-pl]").forEach(function(b){b.onclick=function(){
+      var t=byId[b.dataset.pl]; var url=URL.createObjectURL(t.blob);
+      playUrl(url,t.name);
+    }});
+    box.querySelectorAll("[data-dl]").forEach(function(b){b.onclick=function(){
+      var t=byId[b.dataset.dl]; var a=document.createElement("a");
+      a.href=URL.createObjectURL(t.blob); a.download=t.name.replace(/\s+/g,"_")+".webm";
+      document.body.appendChild(a); a.click(); a.remove();
+    }});
+    box.querySelectorAll("[data-sh]").forEach(function(b){b.onclick=function(){
+      var t=byId[b.dataset.sh];
+      var f=new File([t.blob],t.name.replace(/\s+/g,"_")+".webm",{type:t.blob.type||"audio/webm"});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){
+        navigator.share({files:[f],title:t.name}).catch(function(){});
+      } else {
+        el("recMsg").textContent="المتصفح ده مش بيدعم المشاركة. استخدم «نزّله» وهتلاقي الملف في التنزيلات.";
+      }
+    }});
+    box.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){
+      if(!confirm("تمسح التسجيل ده؟"))return;
+      dbDel(b.dataset.rm).then(function(){paintTakes()});
+    }});
+  }).catch(function(){box.innerHTML='<div class="empty">مش قادر أقرا التسجيلات من الجهاز.</div>'});
+}
+
 /* ---------- أكتر ---------- */
 var SOON=[
   ["📺","دليل القنوات (اللي بيتبث دلوقتي وبعده)","لكل قناة: البرنامج الحالي واللي بعده، مرتبين بالوقت"],
@@ -856,7 +963,7 @@ var SOON=[
   ["🎚️","استوديو التسجيل","تسجيل صوتك من مايك الموبايل، تسمعه وتحفظه وتصدّره ملف. موسيقى رسمية مسموح بها بس، ومن غير أي فصل لصوت المطرب"],
   ["❤️","المفضلة واغنيتي","تحفظ اللي بتحبه في مكان واحد"]
 ];
-var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav"};
+var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav","استوديو التسجيل":"studio"};
 el("moreList").innerHTML=SOON.map(function(s){
   if(LIVE[s[1]]){
     return '<div class="row" data-live="'+LIVE[s[1]]+'"><span class="ico">'+s[0]+'</span><span class="tx"><b>'+s[1]+'</b><span>'+s[2]+'</span></span><span class="go">افتح ›</span></div>';
@@ -871,6 +978,7 @@ document.querySelectorAll("[data-live]").forEach(function(row){
     if(k==="pod"){el("podPanel").hidden=false; el("podPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadPods();}
     if(k==="dream"){el("dreamPanel").hidden=false; el("dreamPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadDreams();}
     if(k==="fav"){el("favPanel").hidden=false; el("favPanel").scrollIntoView({behavior:"smooth",block:"start"}); paintFav();}
+    if(k==="studio"){el("studioPanel").hidden=false; el("studioPanel").scrollIntoView({behavior:"smooth",block:"start"}); paintStudio();}
   });
 });
 
