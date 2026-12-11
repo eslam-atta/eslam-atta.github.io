@@ -315,6 +315,7 @@ function mins(sec){var m=Math.round((sec||0)/60);if(m<1)return 'أقل من دق
 function go(h){if(location.hash===h){dispatch();}else location.hash=h;}
 function setTab(t){
   $$('.tabbar a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-tab')===t);});
+  if(typeof tabAudio==='function')tabAudio(t);
 }
 
 /* ---------- الشاشة الرئيسية ---------- */
@@ -1249,6 +1250,7 @@ function paintQuizEnd(){
   if(!DB.q)DB.q={best:0,last:0,done:0};
   DB.q.done=(DB.q.done||0)+1;
   DB.q.last=pct; if(pct>(DB.q.best||0))DB.q.best=pct; if(pct===100)DB.perfect=(DB.perfect||0)+1; save(); checkBadges();
+  if(typeof playResult==='function')playResult(pct);
   $('#qbox').innerHTML='<div class="card" style="text-align:center;padding:24px 18px"><span class="i xl" style="color:#ffb400">'+ICONS.party+'</span>'+
     '<h2 style="margin-top:8px">'+ar(QS.score)+' من '+ar(n)+'</h2>'+
     '<p style="font-size:22px;color:#ffb400;margin:6px 0">'+starStr(st)+'</p>'+
@@ -1357,6 +1359,7 @@ function screenDay(){
   var h='';
   h+='<header class="top"><div class="brand"><div class="mark">'+markSVG(46)+'</div>'+
      '<div><h1>يومي</h1><p>'+new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+'</p></div></div>'+
+     '<button class="iconbtn" id="welcomeBtn" type="button" aria-label="اسمع الترحيب">'+ICONS.speaker+'</button>'+
      '<div style="display:flex;gap:6px"><span class="pill" title="أيام متواصلة"><span class="i" style="color:#ff8a3d">'+ICONS.flame+'</span><span class="n">'+ar(st.n||1)+'</span></span>'+
      '<span class="pill"><span class="i" style="color:#ffb400">'+ICONS.star+'</span><span class="n">'+ar(totalStars())+'</span></span></div></header>';
 
@@ -1400,6 +1403,7 @@ function screenDay(){
   app.innerHTML=h;
 
   function bind(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
+  bind('welcomeBtn',function(){if(typeof welcomeAudio==='function')welcomeAudio();});
   bind('goSurahs',function(){go('#/surahs');});
   bind('goGames',function(){go('#/games');});
   bind('dhikrGo',function(){startDhikr(slot);});
@@ -1729,8 +1733,45 @@ function creditInit(){
   var av=document.getElementById('crAv'); if(av)av.onclick=openPortrait;
 }
 
+/* ---------- صوت التطبيق: تغيير التاب والنتايج والترحيب ---------- */
+var TAB_AUDIO={day:'tab-01',surahs:'tab-02',games:'tab-03',hadith:'tab-04',quiz:'tab-05',parent:'tab-06',adhkar:'tab-07',prayer:'tab-08',stories:'tab-09',akhlaq:'tab-10',asma:'tab-11',words:'tab-12'};
+var A_ONE=null, A_LAST_TAB=null;
+function aPlay(src){
+  try{
+    if(A_ONE){try{A_ONE.pause();A_ONE.currentTime=0;}catch(e){} A_ONE=null;}
+    var a=new Audio(src); a.preload='auto'; A_ONE=a; window.__hifzAudio=a;
+    var p=a.play();
+    if(p&&p.catch)p.catch(function(){});
+    a.onended=function(){if(A_ONE===a)A_ONE=null;};
+    return p||Promise.resolve();
+  }catch(e){return Promise.resolve();}
+}
+function tabAudio(key){
+  if(!key||key===A_LAST_TAB)return;
+  A_LAST_TAB=key;
+  var f=TAB_AUDIO[key]; if(!f)return;
+  aPlay('assets/audio/tabs/'+f+'.mp3');
+}
+function playResult(pct){
+  var p=Math.round(pct||0); if(p<0)p=0; if(p>100)p=100;
+  aPlay('assets/audio/results/result-'+('00'+p).slice(-3)+'.mp3');
+}
+function welcomeAudio(){return aPlay('assets/audio/welcome-app.mp3');}
+function welcomeMaybe(){
+  if(DB.welcomePlayed)return;
+  DB.welcomePlayed=true; save();
+  setTimeout(function(){
+    var pr=welcomeAudio();
+    if(pr&&pr.catch)pr.catch(function(){
+      var once=function(){document.removeEventListener('pointerdown',once);welcomeAudio();};
+      document.addEventListener('pointerdown',once,{once:true});
+    });
+  },700);
+}
+
 creditInit();
 dispatch();
+welcomeMaybe();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 })();
 
