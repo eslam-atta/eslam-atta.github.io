@@ -2,7 +2,7 @@ name: aared news
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,6 +22,12 @@ jobs:
           python-version: "3.11"
       - name: Pull headlines from the feeds
         run: python scripts/aared_news.py
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Read the pages that have no feed
+        run: python scripts/aared_news_browser.py
       - name: Commit news_stories.json
         run: |
           git config user.name "aared-bot"
