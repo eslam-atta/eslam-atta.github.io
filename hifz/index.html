@@ -3736,6 +3736,7 @@ function dispatch(){
   if(typeof wuduUnmount==='function')wuduUnmount();
   if(typeof cmUnmount==='function')cmUnmount();
   if(typeof todUnmount==='function')todUnmount();
+  if(typeof hikStop==='function')hikStop();
   if(p[0]==='surahs')return screenHome();
   if(p[0]==='games')return screenGames();
   if(p[0]==='g'&&p[1])return screenGame(p[1]);
@@ -3752,7 +3753,8 @@ function dispatch(){
   if(p[0]==='wudu')return screenWudu();
   if(p[0]==='duas'&&p[1])return screenDuaMoment(decodeURIComponent(p[1]));
   if(p[0]==='duas')return screenDuas();
-  if(['adhkar','asma','stories','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
+  if(p[0]==='stories')return screenHikayat(p[1],p[2]?decodeURIComponent(p[2]):null);
+  if(['adhkar','asma','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
   if(p[0]==='play')return screenPlay();
   if(p[0]==='start')return screenAge();
   var st=(typeof stage==='function')?stage():null;
@@ -5118,6 +5120,126 @@ function screenToddler(){
   }else{
     host.innerHTML='<div class="card" style="text-align:center;padding:30px 18px"><p style="font-size:16px;color:#5d84a3;font-weight:700">لسه بيتجهز</p></div>';
   }
+}
+/* ---------- حكايات: أربع أبواب ---------- */
+var HIK={data:null,sub:null,item:null,au:null};
+var HIKSUBS=[
+  {k:'caliphs',n:'الخلفاء الراشدين',s:'أربعة خلفاء'},
+  {k:'battles',n:'الغزوات',s:'أيام النبي ﷺ'},
+  {k:'hijras',n:'الهجرات',s:'الحبشة والمدينة'},
+  {k:'sahaba',n:'الصحابة',s:'أصحاب النبي ﷺ'}
+];
+function hikStop(){
+  if(HIK.au){try{HIK.au.pause();}catch(e){} HIK.au=null;}
+}
+function hikLoad(){
+  if(HIK.data)return Promise.resolve(HIK.data);
+  return fetch('data/hikayat.json',{cache:'force-cache'}).then(function(r){
+    if(!r.ok)throw new Error('x'); return r.json();
+  }).then(function(d){HIK.data=d;return d;});
+}
+function hikVisible(k){
+  var d=HIK.data||{}, lv=level(), arr=((d&&d[k])||[]).slice();
+  if(k==='sahaba')arr=arr.filter(function(x){return (+x.level||1)<=lv;});
+  if(k==='battles')arr=arr.filter(function(x){return x.id!=='banu-qurayza'||lv>=3;});
+  if(k==='caliphs')arr.sort(function(a,b){return (+a.order||0)-(+b.order||0);});
+  return arr;
+}
+function hikSubName(k){for(var i=0;i<HIKSUBS.length;i++){if(HIKSUBS[i].k===k)return HIKSUBS[i].n;}return 'حكايات';}
+function hikStoryURL(k,id){return k==='sahaba'?('assets/audio/sahaba/'+id+'-story.mp3'):('assets/audio/hikayat/'+k+'-'+id+'.mp3');}
+function hikNameURL(id){return 'assets/audio/sahaba/'+id+'.mp3';}
+function hikSections(k,x){
+  if(k==='caliphs')return [
+    ['مين هو',x.full_name],['حكم إمتى',(x.years_as_caliph||{}).text],
+    ['بقى خليفة إزاي',x.how_he_came_to_it],['معروف بإيه',x.known_for],
+    ['اللي تفتكره',x.child_remembers]];
+  if(k==='battles')return [
+    ['إمتى',x.year_text],['فين',x.place],['مين كان فيها',x.sides],
+    ['اللي حصل قبلها',x.lead_up],['اللي حصل',x.what_happened],
+    ['النتيجة',x.outcome],['الدرس',x.lesson]];
+  if(k==='hijras')return [
+    ['إمتى',x.year_text],['ليه سافروا',x.why_they_left],['مين سافر',x.who_went],
+    ['الطريق',x.on_the_way],['معناها إيه',x.what_it_meant],['الدرس',x.lesson]];
+  return [
+    ['مولده',x.born],['أصله',x.origin],['قبل الإسلام',x.before],['بعد ما أسلم',x.after],
+    ['مواقف تفتكرها',x.stances],['أثره',x.legacy],['الدرس',x.lesson]];
+}
+function hikTeaser(k,x){
+  if(k==='caliphs')return (x.years_as_caliph||{}).text||'';
+  if(k==='battles')return x.year_text||'';
+  if(k==='hijras')return x.year_text||'';
+  return x.origin||'';
+}
+function screenHikayat(sub,id){
+  stopClock(); setTab('din');
+  if(!HIK.data){
+    app.innerHTML='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>حكايات</b></div><span style="width:44px"></span></div>'+
+      '<div class="card" style="text-align:center;padding:26px"><p class="sub">بجيب الحكايات…</p></div>';
+    $('#back').onclick=function(){go('#/din');};
+    hikLoad().then(function(){screenHikayat(sub,id);}).catch(function(){
+      app.innerHTML='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>حكايات</b></div><span style="width:44px"></span></div>'+
+        '<div class="card" style="text-align:center;padding:26px"><p class="sub">مش قادر أجيب الحكايات دلوقتي. جرّب تاني بعدين.</p></div>';
+      $('#back').onclick=function(){go('#/din');};
+    });
+    return;
+  }
+  var cur=sub||'caliphs';
+  if(HIKSUBS.map(function(s){return s.k;}).indexOf(cur)<0)cur='caliphs';
+  var list=hikVisible(cur);
+  var one=id?list.filter(function(x){return x.id===id;})[0]:null;
+  if(id&&!one){go('#/stories/'+cur);return;}
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>'+(one?esc(one.name):'حكايات')+'</b><span>'+(one?esc(hikSubName(cur)):ar(list.length)+' حكاية')+'</span></div><span style="width:44px"></span></div>';
+  if(!one){
+    h+='<div class="segs">'+HIKSUBS.map(function(s){
+      return '<button type="button" data-sub="'+s.k+'" class="'+(s.k===cur?'on':'')+'">'+esc(s.n)+'</button>';
+    }).join('')+'</div>';
+    h+=list.map(function(x){
+      return '<div class="card" style="margin-bottom:12px;display:flex;align-items:center;gap:10px">'+
+        '<button class="hkopen" type="button" data-id="'+esc(x.id)+'" style="flex:1;text-align:right;background:none;border:0;padding:0">'+
+          '<b style="display:block;font-size:17px;color:var(--ink)">'+esc(x.name)+'</b>'+
+          '<span class="mini" style="display:block;margin-top:4px;line-height:1.6">'+esc(hikTeaser(cur,x))+'</span>'+
+        '</button>'+
+        (cur==='sahaba'?'<button class="btn ghost sm hkname" type="button" data-id="'+esc(x.id)+'" aria-label="اسمع الاسم">'+ICONS.speaker+'</button>':'')+
+      '</div>';
+    }).join('');
+  }else{
+    h+='<section class="card" style="margin-bottom:12px">';
+    h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">'+
+        '<button class="btn ghost sm hkstory" type="button" data-id="'+esc(one.id)+'" aria-label="اسمع الحكاية">'+ICONS.speaker+'</button>'+
+        '<span class="mini" style="flex:1">اسمع الحكاية</span></div>';
+    h+=hikSections(cur,one).map(function(sec){
+      if(!sec[1])return '';
+      return '<div style="margin-bottom:12px"><b style="display:block;font-size:13px;color:#0f8f68;margin-bottom:4px">'+esc(sec[0])+'</b>'+
+        '<p style="margin:0;line-height:1.9;font-size:16px;color:var(--ink)">'+esc(sec[1])+'</p></div>';
+    }).join('');
+    var srcs=(one.sources||[]);
+    if(srcs.length)h+='<p class="mini" style="margin-top:6px;color:#9db4c8">المصادر: '+esc(srcs.join(' · '))+'</p>';
+    h+='</section>';
+  }
+  app.innerHTML=h;
+  $('#back').onclick=function(){ if(one)go('#/stories/'+cur); else go('#/din'); };
+  $$('.segs button').forEach(function(b){b.onclick=function(){hikStop();go('#/stories/'+b.getAttribute('data-sub'));};});
+  $$('.hkopen').forEach(function(b){b.onclick=function(){hikStop();go('#/stories/'+cur+'/'+b.getAttribute('data-id'));};});
+  $$('.hkname').forEach(function(b){
+    b.onclick=function(e){
+      if(e&&e.stopPropagation)e.stopPropagation();
+      hikStop();
+      var u=hikNameURL(b.getAttribute('data-id'));
+      hikProbe(u).then(function(ok){
+        if(!ok){b.style.display='none';return;}
+        HIK.au=new Audio(u); HIK.au.play().catch(function(){b.style.display='none';});
+      });
+    };
+  });
+  var sb=$('.hkstory');
+  if(sb){
+    var su=hikStoryURL(cur,one.id);
+    hikProbe(su).then(function(ok){ if(!ok)sb.style.display='none'; });
+    sb.onclick=function(){ hikStop(); HIK.au=new Audio(su); HIK.au.play().catch(function(){sb.style.display='none';}); };
+  }
+}
+function hikProbe(url){
+  return fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok;}).catch(function(){return false;});
 }
 
 creditInit();
