@@ -1087,11 +1087,23 @@ function loadGuide(){
   joinPack("guide","guide").then(function(j){ GD=j; paintGuide(); })
    .catch(function(){ box.innerHTML='<div class="empty">مش قادر أحمّل الجدول دلوقتي. اتأكد من النت وجرّب تاني.</div>'; });
 }
+/* ---------- حالة البيانات المنتهية (مش بنعرض جدول قديم كأنه النهارده) ---------- */
+function fmtMD(iso){
+  try{ var t=new Date(iso+"T12:00:00+02:00"); if(!isNaN(t.getTime())) return t.toLocaleDateString("ar-EG",{day:"numeric",month:"numeric"}); }catch(e){}
+  return iso||"";
+}
+function dataExpired(lastDay){ return !!(lastDay && cairoToday()>lastDay); }
+function staleBlock(what,lastDay,srcName,srcUrl){
+  return '<div class="snote">'+what+' اللي عندنا بيغطي لحد '+fmtMD(lastDay)+' وخلص. مبنعرضش مواعيد قديمة على إنها بتاعت النهارده.</div>'
+   +'<div class="list"><a class="row" href="'+srcUrl+'" target="_blank" rel="noopener noreferrer"><span class="ico">🔗</span><span class="tx"><b>شوف المواعيد الحالية عند '+srcName+'</b><span>المصدر الرسمي</span></span><span class="go">›</span></a></div>';
+}
 function paintGuide(){
   var box=el("guideBody");
   var bs=GD.bein_schedule||{}, days=bs.days||{};
   var dates=Object.keys(days).sort();
   if(!dates.length){ box.innerHTML='<div class="empty">مفيش جدول متاح.</div>'; return; }
+  var gLast=dates[dates.length-1];
+  if(dataExpired(gLast)){ box.innerHTML=staleBlock("جدول beIN",gLast,"beIN","https://www.beinsports.com/ar-mena/%D8%AC%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%A8%D8%AB"); return; }
   if(!gDay||dates.indexOf(gDay)<0){var gTd=cairoToday(); gDay=dates.indexOf(gTd)>=0?gTd:dates[0];}
   var chans=bs.channels||[];
   var html='<div class="snote">جدول beIN الرسمي: '+chans.length+' قناة، '+dates.length+' أيام. الأوقات زي ما هي في جدول beIN نفسه، وبتوقيت القاهرة.</div>';
@@ -1164,6 +1176,8 @@ function cinCounts(f){
 }
 function cinPaint(){
   var box=el("cinemaBody");
+  var cLast=(CIN.days&&CIN.days.length)?CIN.days[CIN.days.length-1]:"";
+  if(dataExpired(cLast)){ box.innerHTML=staleBlock("مواعيد السينما",cLast,"elCinema","https://elcinema.com/now"); return; }
   if(cinFilm){
     var f=CIN.films.filter(function(x){return x.id===cinFilm})[0];
     if(!f){ cinFilm=null; return cinPaint(); }
@@ -1273,6 +1287,8 @@ function paintMatches(){
     (m.broadcasts||[]).forEach(function(b){ if(b.date) days[b.date]=1; });
   });
   var dates=Object.keys(days).sort();
+  var fLast=dates[dates.length-1];
+  if(dataExpired(fLast)){ box.innerHTML=staleBlock("جدول الماتشات",fLast,"ESPN","https://www.espn.com/soccer/scoreboard"); return; }
   if(!fxDay||dates.indexOf(fxDay)<0){var fTd=cairoToday(); fxDay=dates.indexOf(fTd)>=0?fTd:dates[0];}
   var comps={}; M.forEach(function(m){var c=m.competition||"غير معروف"; comps[c]=1});
   var html='<div class="snote">'+M.length+' ماتش. '+M.filter(function(m){return m.kickoff_cairo}).length+' منهم وقت ضربة بدايتها معروف وبيتكتب بتوقيت القاهرة، والباقي بنكتب وقت البث بتاعه بصراحة لأنه مش ضربة بداية.</div>';
