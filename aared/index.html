@@ -1136,14 +1136,22 @@ function loadMatches(){
   joinPack("fixtures","fixtures").then(function(j){ FX=j; paintMatches(); })
    .catch(function(){ box.innerHTML='<div class="empty">مش قادر أحمّل الماتشات دلوقتي. اتأكد من النت وجرّب تاني.</div>'; });
 }
-function fxTime(m){
+function fxAirings(m,day){
+  return (m.broadcasts||[]).filter(function(b){return b.date===day})
+    .slice().sort(function(a,b){return a.start<b.start?-1:1});
+}
+function fxPrimary(m,day){
   if(m.kickoff_cairo){
     var t=new Date(m.kickoff_cairo);
-    if(!isNaN(t.getTime())) return {label:"ضربة البداية "+t.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Cairo"}), kick:true};
+    if(!isNaN(t.getTime())){
+      var hh=t.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Africa/Cairo"});
+      return {time:hh,kind:"kickoff",label:"ضربة البداية "+hh};
+    }
   }
-  var b=m.kickoff_broadcast||(m.broadcasts&&m.broadcasts[0]);
-  if(b) return {label:"بث "+b.start+" (وقت البث مش ضربة البداية)", kick:false};
-  return {label:"الوقت مش متاح", kick:false};
+  var air=fxAirings(m,day), live=air.filter(function(b){return b.live})[0];
+  if(live) return {time:live.start,kind:"live",label:"بث مباشر دلوقتي "+live.start+" (مش ضربة البداية)"};
+  if(air.length) return {time:air[0].start,kind:"first",label:"أول بث النهارده "+air[0].start+" (مش ضربة البداية)"};
+  return {time:null,kind:"none",label:"مفيش بث في اليوم ده"};
 }
 function paintMatches(){
   var box=el("matchesBody");
@@ -1169,11 +1177,11 @@ function paintMatches(){
     if(fxComp!=="all"&&(m.competition||"غير معروف")!==fxComp) return false;
     return true;
   });
-  L.sort(function(a,b){return (a.kickoff_cairo||"")<(b.kickoff_cairo||"")?-1:1});
+  L.sort(function(a,b){var x=fxPrimary(a,fxDay).time||"99:99",y=fxPrimary(b,fxDay).time||"99:99";return x<y?-1:x>y?1:0});
   html+='<div class="list" id="fxlist">';
   if(!L.length) html+='<div class="empty">مفيش ماتشات في اليوم ده بالفلتر ده.</div>';
   L.slice(0,fxShow).forEach(function(m,i){
-    var t=fxTime(m);
+    var t=fxPrimary(m,fxDay);
     var key=m.match+"|"+fxDay;
     var chans=(m.channels&&m.channels.length?m.channels:[m.channel]).filter(Boolean).join(" · ");
     html+='<div class="row" data-fx="'+esc(key)+'"><span class="ico">⚽</span><span class="tx"><b>'+esc(m.match)+'</b><span>'+esc([m.competition,chans,t.label].filter(Boolean).join(" · "))+'</span>'
@@ -1181,16 +1189,21 @@ function paintMatches(){
       +(m.broadcast_count>1?'<span style="color:#7f93ad;font-size:11px">'+m.broadcast_count+' بث في الجدول — افتح تشوفهم</span>':'')
       +'</span><span class="go">'+(fxOpen[key]?"اقفل":"›")+'</span></div>';
     if(fxOpen[key]){
-      html+='<div style="padding:2px 6px 10px">'+(m.broadcasts||[]).map(function(b){
-        return '<div style="display:flex;gap:8px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px">'
-          +'<span dir="ltr" style="color:'+(b.live?"#8fe3b0":"#9fb2c8")+';flex:0 0 62px;text-align:right">'+esc(b.start)+'</span>'
-          +'<span style="flex:1">'+esc(b.channel)+(b.live?' · مباشر':'')+'</span><span style="color:#7f93ad">'+esc(b.date)+'</span></div>';
-      }).join("")+'</div>';
+      var dayAir=fxAirings(m,fxDay);
+      var otherDays={}; (m.broadcasts||[]).forEach(function(b){if(b.date!==fxDay)otherDays[b.date]=1});
+      html+='<div style="padding:2px 6px 10px">'
+        +(dayAir.length?dayAir.map(function(b){
+          return '<div style="display:flex;gap:8px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px">'
+            +'<span dir="ltr" style="color:'+(b.live?"#8fe3b0":"#9fb2c8")+';flex:0 0 96px;text-align:right">'+esc(b.start)+' – '+esc(b.end||"")+'</span>'
+            +'<span style="flex:1">'+esc(b.channel)+(b.live?' · مباشر':'')+(t.kind==="kickoff"?' · وقت البث':'')+'</span></div>';
+        }).join(""):'<div style="padding:6px 8px;color:#9fb2c8;font-size:12px">مفيش بث مسجّل في اليوم ده.</div>')
+        +(Object.keys(otherDays).length?'<div style="padding:4px 8px;color:#7f93ad;font-size:11px">وفيه '+Object.keys(otherDays).length+' يوم تاني فيه بث للماتش ده</div>':'')
+        +'</div>';
     }
   });
   html+='</div>';
   if(L.length>fxShow) html+='<button class="btn ghost" id="fxmore" style="width:100%;margin-top:10px">بيّن '+Math.min(40,L.length-fxShow)+' كمان</button>';
-  html+='<div class="snote" style="margin-top:10px">الأوقات اللي مكتوب عليها «ضربة البداية» جاية من ESPN محوّلة لتوقيت القاهرة. اللي مكتوب «بث» معناه إن الماتش مش متطابق في ESPN، فاللي عندنا هو وقت إذاعته على beIN بس.</div>';
+  html+='<div class="snote" style="margin-top:10px">وقت «ضربة البداية» جاي من ESPN محوّل لتوقيت القاهرة. لو مكتوب «أول بث» أو «بث مباشر» فالماتش مش متطابق في ESPN، والوقت اللي فوق هو وقت إذاعته على beIN في اليوم المختار، مش وقت بداية الماتش.</div>';
   box.innerHTML=html;
   box.querySelectorAll("[data-fd]").forEach(function(b){b.onclick=function(){fxDay=b.dataset.fd;fxShow=40;paintMatches()}});
   box.querySelectorAll("[data-fc]").forEach(function(b){b.onclick=function(){fxComp=b.dataset.fc;fxShow=40;paintMatches()}});
