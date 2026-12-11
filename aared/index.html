@@ -1160,8 +1160,8 @@ function paintMatches(){
   if(!M.length){ box.innerHTML='<div class="empty">مفيش ماتشات متاحة.</div>'; return; }
   var days={};
   M.forEach(function(m){
-    var d=(m.kickoff_cairo||"").slice(0,10) || ((m.broadcasts&&m.broadcasts[0]&&m.broadcasts[0].date)||"");
-    if(d) days[d]=1;
+    if(m.kickoff_cairo){ var d=(m.kickoff_cairo||"").slice(0,10); if(d) days[d]=1; return; }
+    (m.broadcasts||[]).forEach(function(b){ if(b.date) days[b.date]=1; });
   });
   var dates=Object.keys(days).sort();
   if(!fxDay||dates.indexOf(fxDay)<0){var fTd=cairoToday(); fxDay=dates.indexOf(fTd)>=0?fTd:dates[0];}
@@ -1173,8 +1173,8 @@ function paintMatches(){
   html+='<div class="chips" id="fxcomps"><button class="chip'+(fxComp==="all"?" on":"")+'" data-fc="all">كل المسابقات</button>'
     +Object.keys(comps).map(function(c){return '<button class="chip'+(fxComp===c?" on":"")+'" data-fc="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+'</div>';
   var L=M.filter(function(m){
-    var d=(m.kickoff_cairo||"").slice(0,10) || ((m.broadcasts&&m.broadcasts[0]&&m.broadcasts[0].date)||"");
-    if(d!==fxDay) return false;
+    if(m.kickoff_cairo){ if((m.kickoff_cairo||"").slice(0,10)!==fxDay) return false; }
+    else if(!fxAirings(m,fxDay).length) return false;
     if(fxComp!=="all"&&(m.competition||"غير معروف")!==fxComp) return false;
     return true;
   });
