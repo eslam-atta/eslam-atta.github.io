@@ -6789,7 +6789,7 @@ var PR_PEOPLE={
 function prPeopleSVG(art){
   var list=PR_PEOPLE[art];
   if(!list||!list.length)return '';
-  return list.map(function(p){ return prPerson(p.k,p.x,862,(p.s||1)*0.9); }).join('');
+  return list.map(function(p){ return prPerson(p.k,p.x,862,(p.s||1)*1.25); }).join('');
 }
 function prMountArt(host,art){
   if(!host)return;
@@ -6853,7 +6853,7 @@ function screenProphet(id,n){
   var sc=p.scenes[n-1];
   var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>'+esc(p.name)+'</b><span>مشهد '+ar(n)+' من '+ar(total)+'</span></div><span style="width:44px"></span></div>';
   h+='<section class="card" style="padding:0;overflow:hidden;margin-bottom:12px">'+
-      '<div class="prart" id="prart" role="img" aria-label="مشهد من قصة '+esc(p.name)+'" style="width:100%;aspect-ratio:16/9;background:#f8f0dd;overflow:hidden"></div>'+
+      '<div class="prart" id="prart" role="img" aria-label="مشهد من قصة '+esc(p.name)+'" style="width:100%;aspect-ratio:4/3;background:#f8f0dd;overflow:hidden"></div>'+
      '</section>';
   h+='<div class="segs" style="margin-top:0">'+p.scenes.map(function(s){
       return '<button type="button" data-n="'+s.n+'" class="'+(s.n===n?'on':'')+'" aria-label="مشهد '+s.n+'">'+ar(s.n)+'</button>';
