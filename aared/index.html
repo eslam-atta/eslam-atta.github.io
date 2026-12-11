@@ -1511,7 +1511,7 @@ if("serviceWorker" in navigator){
 
 <!-- ===== تثبيت التطبيق: PWA الأول، ولو مش متاح رابط APK ===== -->
 <style id="insCss">
-#insBar{display:none;align-items:center;gap:10px;padding:9px 12px;background:#111a2b;color:#fff;font:600 13px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;border-bottom:1px solid rgba(255,255,255,.14)}
+#insBar{display:none;position:fixed;top:0;left:0;right:0;z-index:80;align-items:center;gap:10px;padding:9px 12px;background:#111a2b;color:#fff;font:600 13px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;border-bottom:1px solid rgba(255,255,255,.14)}
 #insBar.on{display:flex}
 #insBar .t{flex:1;min-width:0}
 #insBar .go{background:#e8c07d;color:#20180a;border:0;border-radius:999px;padding:7px 14px;font:700 13px/1 system-ui,Tahoma,sans-serif}
@@ -1531,7 +1531,7 @@ if("serviceWorker" in navigator){
     try{ return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true; }catch(e){ return false; }
   }
   function hidden(){ try{ return localStorage.getItem(KEY)==="1"; }catch(e){ return false; } }
-  function hideAll(){ var b=document.getElementById("insBar"), f=document.getElementById("insBtn"); if(b)b.classList.remove("on"); if(f)f.classList.remove("on"); }
+  function hideAll(){ var b=document.getElementById("insBar"), f=document.getElementById("insBtn"); if(b){b.classList.remove("on");document.body.style.paddingTop="";} if(f)f.classList.remove("on"); }
   function dismiss(){ try{ localStorage.setItem(KEY,"1"); }catch(e){} hideAll(); }
   function go(){
     if(deferred){
@@ -1547,7 +1547,7 @@ if("serviceWorker" in navigator){
   function paint(){
     if(installed()||hidden()||done){ hideAll(); return; }
     var bar=document.getElementById("insBar"), btn=document.getElementById("insBtn");
-    if(bar){ document.getElementById("insTxt").textContent="ثبّت "+اعرض+" على الجهاز"; bar.classList.add("on"); }
+    if(bar){ document.getElementById("insTxt").textContent="ثبّت "+اعرض+" على الجهاز"; bar.classList.add("on"); document.body.style.paddingTop=bar.offsetHeight+"px"; }
     if(btn) btn.classList.add("on");
   }
   function mount(){
