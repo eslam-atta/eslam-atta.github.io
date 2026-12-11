@@ -614,26 +614,66 @@ function loadRadio(){
 }
 
 /* ---------- المكتبة الأدبية ---------- */
-var litOn=false;
+var litOn=false, LW=null, litCat="all", litQ="", litShow=60;
+function joinPack(base,key){
+  return fetch(base+"/manifest.json").then(function(r){return r.json()}).then(function(man){
+    var m=man[key], out=[];
+    return m.parts.reduce(function(chain,f){
+      return chain.then(function(){return fetch(base+"/"+f).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.charAt(t.length-1)==="\n")t=t.slice(0,-1);out.push(t)})});
+    },Promise.resolve()).then(function(){
+      var full=out.join("");
+      var bytes=new TextEncoder().encode(full);
+      return crypto.subtle.digest("SHA-256",bytes).then(function(d){
+        var hex=Array.prototype.map.call(new Uint8Array(d),function(b){return ("0"+b.toString(16)).slice(-2)}).join("");
+        if(hex!==m.sha256) throw new Error("hash");
+        return JSON.parse(full);
+      });
+    });
+  });
+}
 function loadLit(){
-  var box=el("litBody"); if(!box||litOn)return; litOn=true;
-  box.innerHTML='<div class="empty">بيحمّل المكتبة…</div>';
-  fetch("literature.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    var W=d.works||[];
-    var cats=[]; W.forEach(function(w){var c=w.cat||'غير مصنّف'; if(cats.indexOf(c)<0)cats.push(c)});
-    function paint(cat){
-      var L=W.filter(function(w){return cat==="all"||(w.cat||'غير مصنّف')===cat});
-      box.innerHTML='<div class="chips">'+[["all","الكل"]].concat(cats.map(function(c){return [c,c]})).map(function(p){
-        return '<button class="chip'+(cat===p[0]?" on":"")+'" data-c="'+esc(p[0])+'">'+esc(p[1])+'</button>';
-      }).join("")+'</div><div class="snote">'+W.length+' عمل من التراث العربي، كله ملك عام. كل عمل بيقولك بوضوح إذا كانت صفحته فيها النص الكامل ولا فهرس بيوصّلك للنص.</div><div class="list">'
-      +L.map(function(w){
-        var sub=[w.author,(w.death?("ت "+w.death):""),(w.era||""),(w.kind||"")].filter(Boolean).join(" · ");
-        return '<a class="row" href="'+esc(w.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">📚</span><span class="tx"><b>'+esc(w.title)+'</b><span>'+esc(sub)+'</span></span><span class="go">افتح ›</span></a>';
-      }).join("")+'</div>';
-      box.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){paint(b.dataset.c)}});
-    }
-    paint("all");
-  }).catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل المكتبة دلوقتي.</div>'});
+  var box=el("litBody"); if(!box)return;
+  if(LW){ paintLit(); return; }
+  box.innerHTML='<div class="empty">بيحمّل المكتبة… (أول مرة بس)</div>';
+  joinPack("literature","literature").then(function(j){LW=j.works||[];paintLit()})
+    .catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل المكتبة دلوقتي. اتأكد من النت وجرّب تاني.</div>'});
+}
+function paintLit(){
+  var box=el("litBody");
+  var cats=[]; LW.forEach(function(w){var c=w.cat||"غير مصنّف"; if(cats.indexOf(c)<0)cats.push(c)});
+  box.innerHTML='<div class="sbar"><input id="lq" placeholder="دوّر على كتاب أو مؤلف…" value="'+esc(litQ)+'"></div>'
+    +'<div class="chips" id="lcat"></div><div id="llist"></div>';
+  var ch=el("lcat");
+  [["all","الكل"]].concat(cats.map(function(c){return [c,c]})).forEach(function(p){
+    var b=document.createElement("button"); b.className="chip"+(litCat===p[0]?" on":""); b.textContent=p[1];
+    b.onclick=function(){litCat=p[0];litShow=60;paintLit()}; ch.appendChild(b);
+  });
+  el("lq").addEventListener("input",function(e){litQ=e.target.value;litShow=60;paintLit()});
+  paintLitList();
+}
+function paintLitList(){
+  var box=el("llist"); if(!box)return;
+  var q=norm(litQ);
+  var L=LW.filter(function(w){
+    if(litCat!=="all"&&(w.cat||"غير مصنّف")!==litCat)return false;
+    if(q&&norm(w.title+" "+(w.author||"")).indexOf(q)<0)return false;
+    return true;
+  });
+  if(!L.length){box.innerHTML='<div class="empty">مفيش كتاب بالاسم ده في القسم.</div>';return}
+  var shown=L.slice(0,litShow);
+  var html='<div class="snote">'+LW.length+' كتاب في المكتبة، و'+L.length+' في الاختيار الحالي. كل كتاب مكتوب جنبه حالته: تراث منتهي الحقوق، ولا منشور مجانًا من مؤسسة هنداوي، ولا نص حر.</div><div class="list">';
+  shown.forEach(function(w){
+    var sub=[w.author,(w.death?("ت "+w.death):""),(w.words||""),(w.rights||"")].filter(Boolean).join(" · ");
+    var links='<a class="btn ghost" style="padding:6px 10px;font-size:12px" href="'+esc(w.url)+'" target="_blank" rel="noopener noreferrer">الصفحة</a>';
+    if(w.epub)links+=' <a class="btn ghost" style="padding:6px 10px;font-size:12px" href="'+esc(w.epub)+'" target="_blank" rel="noopener noreferrer">EPUB</a>';
+    if(w.pdf)links+=' <a class="btn ghost" style="padding:6px 10px;font-size:12px" href="'+esc(w.pdf)+'" target="_blank" rel="noopener noreferrer">PDF</a>';
+    html+='<div class="row" style="flex-wrap:wrap"><span class="ico">📚</span><span class="tx"><b>'+esc(w.title)+'</b><span>'+esc(sub)+'</span><span style="margin-top:7px;display:block">'+links+'</span></span></div>';
+  });
+  html+='</div>';
+  if(L.length>litShow){html+='<button class="btn ghost" id="lmore" style="width:100%;margin-top:10px">بيّن '+Math.min(60,L.length-litShow)+' كمان</button>'}
+  box.innerHTML=html;
+  var mb=el("lmore");
+  if(mb)mb.onclick=function(){litShow+=60;paintLitList()};
 }
 
 /* ---------- بودكاست ---------- */
