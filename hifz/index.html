@@ -5189,6 +5189,7 @@ function dispatch(){
   if(typeof cmUnmount==='function')cmUnmount();
   if(typeof todUnmount==='function')todUnmount();
   if(typeof hikStop==='function')hikStop();
+  if(typeof prStop==='function')prStop();
   if(p[0]==='surahs')return screenHome();
   if(p[0]==='games')return screenGames();
   if(p[0]==='g'&&p[1])return screenGame(p[1]);
@@ -5205,6 +5206,8 @@ function dispatch(){
   if(p[0]==='wudu')return screenWudu();
   if(p[0]==='duas'&&p[1])return screenDuaMoment(decodeURIComponent(p[1]));
   if(p[0]==='duas')return screenDuas();
+  if(p[0]==='prophets')return screenProphets();
+  if(p[0]==='prophet')return screenProphet(p[1]||'',+(p[2]||1));
   if(p[0]==='stories')return screenHikayat(p[1],p[2]?decodeURIComponent(p[2]):null);
   if(['adhkar','asma','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
   if(p[0]==='play')return screenPlay();
@@ -6344,6 +6347,7 @@ function bindCompass(){
 }
 /* ---------- قسم ديني: شبكة مربعات ---------- */
 var DINTILES=[
+  {k:'prophets',name:'قصص الأنبياء',ic:'star',go:'#/prophets'},
   {k:'prayer',name:'الصلاة',ic:'sun',go:'#/prayer'},
   {k:'wudu',name:'الوضوء والصلاة',ic:'seed',go:'#/wudu'},
   {k:'adhkar',name:'الأذكار',ic:'beads',go:'#/adhkar'},
@@ -6692,6 +6696,101 @@ function screenHikayat(sub,id){
 }
 function hikProbe(url){
   return fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok;}).catch(function(){return false;});
+}
+/* ---------- قصص الأنبياء: مشاهد متحركة من غير رسم أي نبي ---------- */
+var PR={data:null,au:null};
+function prStop(){ if(PR.au){try{PR.au.pause();}catch(e){} PR.au=null;} }
+function prLoad(){
+  if(PR.data)return Promise.resolve(PR.data);
+  return fetch('data/prophets.json',{cache:'force-cache'}).then(function(r){
+    if(!r.ok)throw new Error('x'); return r.json();
+  }).then(function(d){PR.data=d;return d;});
+}
+function prVisible(){
+  var lv=level();
+  return (PR.data||[]).filter(function(p){return (+p.level||1)<=lv;});
+}
+function prById(id){
+  var l=(PR.data||[]).filter(function(p){return p.id===id;});
+  return l[0]||null;
+}
+function prAudioURL(p,scene){ return 'assets/audio/prophets/'+p.id+'-'+scene.n+'.mp3'; }
+function prProbe(url){
+  return fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok;}).catch(function(){return false;});
+}
+function screenProphets(){
+  stopClock(); setTab('din');
+  if(!PR.data){
+    app.innerHTML='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>قصص الأنبياء</b></div><span style="width:44px"></span></div>'+
+      '<div class="card" style="text-align:center;padding:26px"><p class="sub">بجيب القصص…</p></div>';
+    $('#back').onclick=function(){go('#/din');};
+    prLoad().then(function(){screenProphets();}).catch(function(){
+      app.innerHTML='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>قصص الأنبياء</b></div><span style="width:44px"></span></div>'+
+        '<div class="card" style="text-align:center;padding:26px"><p class="sub">مش قادر أجيب القصص دلوقتي. جرّب تاني بعدين.</p></div>';
+      $('#back').onclick=function(){go('#/din');};
+    });
+    return;
+  }
+  var list=prVisible();
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>قصص الأنبياء</b><span>'+ar(list.length)+' قصة</span></div><span style="width:44px"></span></div>';
+  h+='<p class="sub" style="margin:0 0 10px">قصص مصوّرة، من غير رسم أي نبي</p>';
+  h+=list.map(function(p){
+    return '<button class="card prrow" type="button" data-id="'+esc(p.id)+'" style="display:flex;align-items:center;gap:10px;width:100%;text-align:right;margin-bottom:10px">'+
+      '<img src="assets/scenes/'+esc(p.scenes[0].art)+'.svg" alt="" style="width:74px;height:52px;object-fit:cover;border-radius:12px;flex:0 0 auto" loading="lazy">'+
+      '<span style="flex:1"><b style="display:block;font-size:17px">'+esc(p.name)+'</b>'+
+      '<span class="mini" style="display:block;margin-top:2px">'+esc(p.quran)+' · '+ar(p.scenes.length)+' مشاهد</span></span>'+
+      '</button>';
+  }).join('');
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/din');};
+  $$('.prrow').forEach(function(b){b.onclick=function(){go('#/prophets/'+b.getAttribute('data-id')+'/1');};});
+}
+function screenProphet(id,n){
+  stopClock(); setTab('din');
+  if(!PR.data){
+    app.innerHTML='<div class="card" style="text-align:center;padding:26px"><p class="sub">لحظة…</p></div>';
+    prLoad().then(function(){screenProphet(id,n);}).catch(function(){go('#/prophets');});
+    return;
+  }
+  var p=prById(id);
+  if(!p){go('#/prophets');return;}
+  var total=p.scenes.length;
+  n=Math.max(1,Math.min(total,n||1));
+  var sc=p.scenes[n-1];
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>'+esc(p.name)+'</b><span>مشهد '+ar(n)+' من '+ar(total)+'</span></div><span style="width:44px"></span></div>';
+  h+='<section class="card" style="padding:0;overflow:hidden;margin-bottom:12px">'+
+      '<img class="prart" src="assets/scenes/'+esc(sc.art)+'.svg" alt="مشهد من قصة '+esc(p.name)+'" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#f8f0dd">'+
+     '</section>';
+  h+='<div class="segs" style="margin-top:0">'+p.scenes.map(function(s){
+      return '<button type="button" data-n="'+s.n+'" class="'+(s.n===n?'on':'')+'" aria-label="مشهد '+s.n+'">'+ar(s.n)+'</button>';
+    }).join('')+'</div>';
+  h+='<section class="card" style="margin-bottom:12px">';
+  h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+
+      '<button class="btn ghost sm prplay" type="button" aria-label="اسمع المشهد">'+ICONS.speaker+'</button>'+
+      '<span class="mini" style="flex:1">اسمع المشهد</span></div>';
+  h+=sc.lines.map(function(t){
+      return '<p style="margin:0 0 8px;line-height:1.95;font-size:17px;color:var(--ink)">'+esc(t)+'</p>';
+    }).join('');
+  h+='<div style="margin-top:10px;padding:10px 12px;border-radius:14px;background:#fdf7ea;border:1px solid #ecdfc2">'+
+      '<b style="display:block;font-size:12px;color:#1f7a5a;margin-bottom:3px">الدرس</b>'+
+      '<p style="margin:0;line-height:1.8;font-size:15px;color:#14352a">'+esc(p.lesson)+'</p></div>';
+  h+='<p class="mini" style="margin:8px 0 0;color:#9db4c8">'+esc(p.quran)+'</p>';
+  h+='</section>';
+  h+='<div style="display:flex;gap:8px">'+
+      '<button class="btn ghost" id="prPrev" style="flex:1"'+(n<=1?' disabled':'')+'>اللي قبل</button>'+
+      '<button class="btn mint" id="prNext" style="flex:1"'+(n>=total?' disabled':'')+'>اللي بعده</button></div>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/prophets');};
+  $$('.segs button').forEach(function(b){b.onclick=function(){prStop();go('#/prophets/'+p.id+'/'+b.getAttribute('data-n'));};});
+  var pv=$('#prPrev'), nx=$('#prNext');
+  if(pv)pv.onclick=function(){ if(n>1){prStop();go('#/prophets/'+p.id+'/'+(n-1));} };
+  if(nx)nx.onclick=function(){ if(n<total){prStop();go('#/prophets/'+p.id+'/'+(n+1));} };
+  var pb=$('.prplay');
+  if(pb){
+    var u=prAudioURL(p,sc);
+    prProbe(u).then(function(ok){ if(!ok)pb.style.display='none'; });
+    pb.onclick=function(){ prStop(); PR.au=new Audio(u); PR.au.play().catch(function(){pb.style.display='none';}); };
+  }
 }
 
 creditInit();

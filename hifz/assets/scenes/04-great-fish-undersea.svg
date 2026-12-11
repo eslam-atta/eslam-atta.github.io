@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">The great fish in deep water</title>
+  <desc id="sceneDesc">A large fish drifts through dark blue water while soft light reaches down from the surface. No people are shown.</desc>
+  <defs>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d8394"/><stop offset="0.18" stop-color="#1d5266"/><stop offset="0.5" stop-color="#10303f"/><stop offset="0.8" stop-color="#0a202c"/><stop offset="1" stop-color="#05131c"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b6ecf0" stop-opacity="0.34"/><stop offset="0.6" stop-color="#b6ecf0" stop-opacity="0.1"/><stop offset="1" stop-color="#b6ecf0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="surfaceGlow" cx="0.5" cy="0" r="0.75">
+      <stop offset="0" stop-color="#c7f2f2" stop-opacity="0.45"/><stop offset="1" stop-color="#c7f2f2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2430"/><stop offset="0.55" stop-color="#071820"/><stop offset="1" stop-color="#041017"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <linearGradient id="bottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04121b" stop-opacity="0"/><stop offset="1" stop-color="#04121b" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .sway{animation:sway 18s ease-in-out infinite;transform-box:fill-box;transform-origin:62% 50%}
+    .shaft{animation:shaft 30s ease-in-out infinite}
+    .shaft.b{animation-duration:38s;animation-delay:-10s}
+    .shaft.c{animation-duration:46s;animation-delay:-20s}
+    .bub{animation:bub 24s linear infinite}
+    .bub.b2{animation-duration:30s;animation-delay:-8s}
+    .bub.b3{animation-duration:36s;animation-delay:-16s}
+    .bub.b4{animation-duration:28s;animation-delay:-22s}
+    @keyframes sway{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-9px)}}
+    @keyframes shaft{0%,100%{transform:translateX(0) skewX(0deg);opacity:0.7}50%{transform:translateX(28px) skewX(2.5deg);opacity:1}}
+    @keyframes bub{0%{transform:translate(0,0);opacity:0}14%{opacity:0.5}82%{opacity:0.3}100%{transform:translate(20px,-460px);opacity:0}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#deep)"/>
+  <ellipse cx="800" cy="0" rx="900" ry="250" fill="url(#surfaceGlow)"/>
+
+  <g opacity="0.55" filter="url(#soft)">
+    <g class="shaft"><path d="M290 0 L430 0 L580 560 L350 560 Z" fill="url(#shaft)"/></g>
+    <g class="shaft b"><path d="M740 0 L890 0 L1000 500 L790 500 Z" fill="url(#shaft)"/></g>
+    <g class="shaft c"><path d="M1170 0 L1300 0 L1390 470 L1195 470 Z" fill="url(#shaft)"/></g>
+  </g>
+
+  <g transform="translate(1050,310)">
+    <ellipse cx="0" cy="120" rx="240" ry="40" fill="#03101a" opacity="0.4" filter="url(#soft)"/>
+    <g class="sway">
+      <path d="M-280 0 C -278 -46 -230 -84 -150 -100 C -40 -122 90 -108 156 -66 C 186 -46 196 -22 196 0 C 196 22 186 46 156 66 C 90 108 -40 122 -150 100 C -230 84 -278 46 -280 0 Z" fill="url(#body)"/>
+      <path d="M186 0 C 220 -16 244 -58 254 -76 C 268 -40 268 40 254 76 C 244 58 220 16 186 0 Z" fill="url(#body)"/>
+      <path d="M34 -102 C 54 -128 78 -140 98 -136 C 88 -122 80 -110 72 -100 Z" fill="url(#body)"/>
+      <path d="M-186 62 C -152 98 -104 118 -58 122 C -104 102 -148 86 -186 62 Z" fill="url(#body)"/>
+      <path d="M-276 0 C -272 -44 -228 -82 -150 -98 C -56 -117 44 -108 114 -80 C 42 -94 -70 -90 -166 -64 C -222 -46 -256 -22 -276 0 Z" fill="#5aa6b6" opacity="0.2"/>
+      <path d="M-240 44 C -206 78 -150 96 -96 102 C -152 84 -200 66 -240 44 Z" fill="#3f8798" opacity="0.16"/>
+    </g>
+  </g>
+
+  <g fill="#bfeef0">
+    <circle class="bub" cx="940" cy="480" r="6.5" opacity="0"/>
+    <circle class="bub b2" cx="1010" cy="530" r="4.6" opacity="0"/>
+    <circle class="bub b3" cx="880" cy="580" r="3.4" opacity="0"/>
+    <circle class="bub b4" cx="1050" cy="520" r="2.8" opacity="0"/>
+    <circle class="bub b2" cx="400" cy="620" r="4" opacity="0"/>
+    <circle class="bub" cx="510" cy="660" r="3" opacity="0"/>
+    <circle class="bub b3" cx="1250" cy="600" r="3.2" opacity="0"/>
+  </g>
+  <rect x="0" y="600" width="1600" height="300" fill="url(#bottom)" opacity="0.85"/>
+</svg>

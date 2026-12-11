@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">The sea standing open</title>
+  <desc id="sceneDesc">Two walls of water rise on either side of a dry open path, with calm sky between them. No people are shown.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22384f"/><stop offset="0.55" stop-color="#5c8099"/><stop offset="1" stop-color="#c9b79b"/>
+    </linearGradient>
+    <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#0d2b38"/><stop offset="0.5" stop-color="#1b4a5c"/><stop offset="1" stop-color="#3d7c8b"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="1" y1="0" x2="0" y2="0.35">
+      <stop offset="0" stop-color="#0d2b38"/><stop offset="0.5" stop-color="#1b4a5c"/><stop offset="1" stop-color="#3d7c8b"/>
+    </linearGradient>
+    <linearGradient id="faceL" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#5fa3ae" stop-opacity="0.55"/><stop offset="1" stop-color="#5fa3ae" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="faceR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5fa3ae" stop-opacity="0.55"/><stop offset="1" stop-color="#5fa3ae" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9d8f7c"/><stop offset="0.3" stop-color="#8e8170"/><stop offset="1" stop-color="#6b6153"/>
+    </linearGradient>
+    <linearGradient id="pathShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d4a52" stop-opacity="0.34"/><stop offset="0.55" stop-color="#3d4a52" stop-opacity="0.12"/><stop offset="1" stop-color="#3d4a52" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a35" stop-opacity="0"/><stop offset="1" stop-color="#1b2a35" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .drift{animation:drift 30s ease-in-out infinite}
+    .drift.b{animation-duration:40s;animation-delay:-10s}
+    .drift.c{animation-duration:50s;animation-delay:-20s}
+    .spray circle{animation:spray 12s linear infinite}
+    .spray circle:nth-child(2n){animation-duration:15s;animation-delay:-4s}
+    .spray circle:nth-child(3n){animation-duration:18s;animation-delay:-9s}
+    .breath{animation:breath 22s ease-in-out infinite}
+    @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    @keyframes spray{0%{transform:translate(0,0);opacity:0}20%{opacity:0.55}80%{opacity:0.2}100%{transform:translate(0,140px);opacity:0}}
+    @keyframes breath{0%,100%{opacity:0.55}50%{opacity:0.85}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <!-- dry path between the walls -->
+  <path d="M640 286 L960 286 L1180 900 L420 900 Z" fill="url(#path)"/>
+  <path d="M700 300 L900 300 L1040 900 L560 900 Z" fill="#c2b298" opacity="0.16"/>
+  <path d="M640 286 L960 286 L1180 900 L420 900 Z" fill="url(#pathShade)"/>
+  <g fill="#0c2a33" opacity="0.3">
+    <path d="M640 286 L960 286 L1000 380 L600 380 Z" opacity="0.5"/>
+    <path d="M470 700 L1130 700 L1180 900 L420 900 Z"/>
+  </g>
+  <g stroke="#4f4638" stroke-opacity="0.12" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M760 330 Q790 392 776 470"/><path d="M840 330 Q812 400 830 480"/>
+    <path d="M700 470 Q740 560 716 660"/><path d="M900 470 Q866 566 892 680"/>
+    <path d="M660 700 Q706 800 676 900"/><path d="M950 700 Q906 806 940 900"/>
+  </g>
+
+  <!-- left wall -->
+  <g class="drift">
+    <path d="M0 148 C 150 190 330 176 470 214 C 560 238 610 264 640 286 L420 900 L0 900 Z" fill="url(#wallL)"/>
+    <path d="M470 214 C 560 238 610 264 640 286 L420 900 L120 900 C 260 640 330 400 470 214 Z" fill="url(#faceL)"/>
+    <g class="breath" fill="none" stroke="#a9d3d8" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round">
+      <path d="M96 300 C 200 280 300 300 380 330"/>
+      <path d="M150 420 C 240 400 330 424 396 452"/>
+      <path d="M180 560 C 260 542 330 566 388 590"/>
+      <path d="M210 700 C 280 686 330 706 380 726"/>
+    </g>
+    <g fill="#e2f2f3" opacity="0.4">
+      <ellipse cx="150" cy="184" rx="70" ry="10" transform="rotate(6 150 184)"/>
+      <ellipse cx="330" cy="182" rx="58" ry="9" transform="rotate(-4 330 182)"/>
+      <ellipse cx="500" cy="226" rx="52" ry="8" transform="rotate(14 500 226)"/>
+    </g>
+    <path d="M0 148 C 150 190 330 176 470 214 C 560 238 610 264 640 286" fill="none" stroke="#dceff1" stroke-opacity="0.42" stroke-width="3"/>
+  </g>
+
+  <!-- right wall -->
+  <g class="drift b">
+    <path d="M1600 148 C 1450 190 1270 176 1130 214 C 1040 238 990 264 960 286 L1180 900 L1600 900 Z" fill="url(#wallR)"/>
+    <path d="M1130 214 C 1040 238 990 264 960 286 L1180 900 L1480 900 C 1340 640 1270 400 1130 214 Z" fill="url(#faceR)"/>
+    <g class="breath" fill="none" stroke="#a9d3d8" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round">
+      <path d="M1504 300 C 1400 280 1300 300 1220 330"/>
+      <path d="M1450 420 C 1360 400 1270 424 1204 452"/>
+      <path d="M1420 560 C 1340 542 1270 566 1212 590"/>
+      <path d="M1390 700 C 1320 686 1270 706 1220 726"/>
+    </g>
+    <g fill="#e2f2f3" opacity="0.4">
+      <ellipse cx="1450" cy="184" rx="70" ry="10" transform="rotate(-6 1450 184)"/>
+      <ellipse cx="1270" cy="182" rx="58" ry="9" transform="rotate(4 1270 182)"/>
+      <ellipse cx="1100" cy="226" rx="52" ry="8" transform="rotate(-14 1100 226)"/>
+    </g>
+    <path d="M1600 148 C 1450 190 1270 176 1130 214 C 1040 238 990 264 960 286" fill="none" stroke="#dceff1" stroke-opacity="0.42" stroke-width="3"/>
+  </g>
+
+  <g class="drift c">
+    <path d="M0 150 C 150 192 330 178 470 216 C 545 236 600 258 632 280 L596 292 C 566 272 520 252 460 236 C 330 200 150 212 0 176 Z" fill="#e6f4f5" opacity="0.3"/>
+    <path d="M1600 150 C 1450 192 1270 178 1130 216 C 1055 236 1000 258 968 280 L1004 292 C 1034 272 1080 252 1140 236 C 1270 200 1450 212 1600 176 Z" fill="#e6f4f5" opacity="0.3"/>
+  </g>
+
+  <g class="spray" fill="#dff0f2" opacity="0.7">
+    <circle cx="640" cy="300" r="3"/><circle cx="600" cy="360" r="2.4"/><circle cx="676" cy="330" r="2"/>
+    <circle cx="960" cy="300" r="3"/><circle cx="1000" cy="366" r="2.4"/><circle cx="924" cy="336" r="2"/>
+    <circle cx="520" cy="420" r="2.2"/><circle cx="1080" cy="430" r="2.2"/>
+  </g>
+
+  <rect x="0" y="470" width="1600" height="430" fill="url(#scrim)"/>
+</svg>

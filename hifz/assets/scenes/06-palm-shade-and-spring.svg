@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">Palm shade and a small spring</title>
+  <desc id="sceneDesc">A date palm leans over a shallow spring in warm afternoon light, its fronds moving slowly. No people are shown.</desc>
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="360">
+      <stop offset="0" stop-color="#93b5b8"/><stop offset="0.45" stop-color="#c8d4bd"/><stop offset="1" stop-color="#eee0bd"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6c396"/><stop offset="0.4" stop-color="#c4ab7d"/><stop offset="1" stop-color="#9d8358"/>
+    </linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fa8a4"/><stop offset="1" stop-color="#4e7b7c"/>
+    </linearGradient>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4d3520"/><stop offset="0.35" stop-color="#8a6240"/><stop offset="0.7" stop-color="#6f4c2f"/><stop offset="1" stop-color="#402b19"/>
+    </linearGradient>
+    <radialGradient id="lightPool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6da" stop-opacity="0.5"/><stop offset="1" stop-color="#fff6da" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b5334" stop-opacity="0.3"/><stop offset="1" stop-color="#6b5334" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b5334" stop-opacity="0"/><stop offset="1" stop-color="#6b5334" stop-opacity="0.26"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+    <!-- one drooping frond: arcs up and out, tip dips -->
+    <path id="frond" d="M0 0 C 58 -52 148 -58 222 8 C 202 -38 140 -80 58 -64 C 22 -57 6 -28 0 0 Z"/>
+    <g id="palmcrown">
+      <g fill="#3c6144">
+        <use href="#frond" transform="rotate(2) scale(0.92)"/><use href="#frond" transform="rotate(-178) scale(0.9)"/>
+        <use href="#frond" transform="rotate(-26) scale(0.86)"/><use href="#frond" transform="rotate(-154) scale(0.84)"/>
+      </g>
+      <g fill="#4a7150">
+        <use href="#frond" transform="rotate(-12) scale(1.02)"/><use href="#frond" transform="rotate(-168) scale(1)"/>
+        <use href="#frond" transform="rotate(-44) scale(0.96)"/><use href="#frond" transform="rotate(-136) scale(0.94)"/>
+      </g>
+      <g fill="#578159">
+        <use href="#frond" transform="rotate(-28) scale(1.1)"/><use href="#frond" transform="rotate(-152) scale(1.08)"/>
+        <use href="#frond" transform="rotate(-60) scale(1.04)"/><use href="#frond" transform="rotate(-120) scale(1.02)"/>
+        <use href="#frond" transform="rotate(-90) scale(1.06)"/>
+      </g>
+      <g fill="#67916a">
+        <use href="#frond" transform="rotate(-46) scale(0.9)"/><use href="#frond" transform="rotate(-134) scale(0.88)"/>
+        <use href="#frond" transform="rotate(-76) scale(0.84)"/><use href="#frond" transform="rotate(-104) scale(0.84)"/>
+      </g>
+      <g fill="#a9762f">
+        <circle cx="-14" cy="36" r="10"/><circle cx="6" cy="42" r="9"/><circle cx="24" cy="34" r="9"/>
+        <circle cx="-4" cy="52" r="8"/><circle cx="14" cy="52" r="7"/><circle cx="-20" cy="50" r="7"/>
+        <circle cx="34" cy="46" r="6"/>
+      </g>
+    </g>
+  </defs>
+  <style>
+    .crown{animation:sway 19s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 92%}
+    .crown.b{animation-duration:26s;animation-delay:-9s}
+    .crown.c{animation-duration:23s;animation-delay:-14s}
+    .ripple{animation:ripple 17s ease-in-out infinite}
+    .ripple.b{animation-duration:23s;animation-delay:-8s}
+    .glint{animation:glint 13s ease-in-out infinite}
+    @keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+    @keyframes ripple{0%,100%{transform:translateX(-9px);opacity:0.45}50%{transform:translateX(9px);opacity:0.75}}
+    @keyframes glint{0%,100%{opacity:0.18}50%{opacity:0.5}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <ellipse cx="1240" cy="140" rx="480" ry="300" fill="url(#lightPool)"/>
+  <path d="M0 356 C 240 332 480 342 760 354 C 1040 366 1320 346 1600 330 L1600 900 L0 900 Z" fill="url(#ground)"/>
+  <path d="M0 404 C 280 382 560 396 860 408 C 1120 418 1400 400 1600 386 L1600 466 L0 466 Z" fill="#cbb385" opacity="0.26"/>
+
+  <g opacity="0.34">
+    <g transform="translate(250,366) scale(0.26)">
+      <path d="M-16 0 C -24 -70 -12 -130 4 -180 L26 -180 C 16 -120 18 -60 16 0 Z" fill="#6f7a56"/>
+      <g transform="translate(4,-180)"><g class="crown b"><use href="#palmcrown"/></g></g>
+    </g>
+    <g transform="translate(430,370) scale(0.19)">
+      <path d="M-16 0 C -24 -70 -12 -130 4 -180 L26 -180 C 16 -120 18 -60 16 0 Z" fill="#6f7a56"/>
+      <g transform="translate(4,-180)"><g class="crown c"><use href="#palmcrown"/></g></g>
+    </g>
+  </g>
+
+  <g transform="translate(640,516)">
+    <ellipse cx="0" cy="6" rx="330" ry="86" fill="#8f7449" opacity="0.32" filter="url(#soft)"/>
+    <path d="M-300 6 C -268 -40 -166 -62 -46 -58 C 62 -54 170 -44 244 -16 C 296 4 292 34 232 50 C 148 70 34 74 -70 64 C -180 54 -274 36 -300 6 Z" fill="#a48c60"/>
+    <path d="M-278 4 C -248 -32 -156 -52 -44 -48 C 58 -44 158 -34 226 -10 C 270 6 266 30 214 42 C 136 58 30 62 -64 54 C -166 44 -254 30 -278 4 Z" fill="url(#pool)"/>
+    <g class="ripple" fill="none" stroke="#dcefe6" stroke-opacity="0.34" stroke-width="2">
+      <ellipse cx="-80" cy="-10" rx="104" ry="15"/>
+    </g>
+    <g class="ripple b" fill="none" stroke="#dcefe6" stroke-opacity="0.24" stroke-width="1.8">
+      <ellipse cx="76" cy="8" rx="132" ry="18"/>
+    </g>
+    <ellipse class="glint" cx="-46" cy="-8" rx="88" ry="10" fill="#f4faf0" opacity="0.16"/>
+    <g fill="#8a7550" opacity="0.8">
+      <ellipse cx="-286" cy="-14" rx="26" ry="13"/><ellipse cx="-224" cy="-34" rx="18" ry="9"/>
+      <ellipse cx="252" cy="-16" rx="22" ry="11"/><ellipse cx="188" cy="-38" rx="16" ry="8"/>
+    </g>
+    <g stroke="#7f8a52" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75">
+      <path d="M-250 30 C -254 6 -250 -14 -242 -30"/><path d="M-238 32 C -238 12 -230 -6 -220 -18"/>
+      <path d="M210 34 C 214 12 212 -6 206 -22"/><path d="M226 30 C 232 10 234 -8 232 -24"/>
+      <path d="M-120 52 C -124 34 -120 18 -112 6"/>
+    </g>
+  </g>
+
+  <g transform="translate(1240,510)">
+    <ellipse cx="0" cy="10" rx="190" ry="30" fill="url(#shade)" filter="url(#soft)"/>
+    <path d="M-54 4 C -66 -60 -52 -140 -26 -206 C -12 -240 34 -244 44 -212 C 34 -150 26 -70 30 4 Z" fill="url(#trunk)"/>
+    <g stroke="#402b19" stroke-opacity="0.28" stroke-width="2.4" fill="none">
+      <path d="M-50 -20 C -28 -16 8 -16 34 -22"/><path d="M-52 -66 C -30 -62 10 -62 38 -68"/>
+      <path d="M-50 -112 C -28 -108 12 -108 40 -114"/><path d="M-44 -158 C -22 -154 16 -154 42 -160"/>
+      <path d="M-34 -196 C -14 -192 18 -192 40 -198"/>
+    </g>
+    <g transform="translate(20,-214)"><g class="crown"><use href="#palmcrown"/></g></g>
+  </g>
+
+  <rect x="0" y="520" width="1600" height="380" fill="url(#scrim)"/>
+</svg>

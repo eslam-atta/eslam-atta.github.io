@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">Quiet throne hall</title>
+  <desc id="sceneDesc">A high hall of stone columns and arches holds an empty throne on a low dais, lit from above. No people are shown.</desc>
+  <defs>
+    <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a5c3b"/><stop offset="0.4" stop-color="#5d452c"/><stop offset="1" stop-color="#3a2b1b"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4d3a25"/><stop offset="0.35" stop-color="#3a2c1c"/><stop offset="1" stop-color="#241a11"/>
+    </linearGradient>
+    <linearGradient id="colL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3d2d1b"/><stop offset="0.35" stop-color="#8a6a45"/><stop offset="0.7" stop-color="#6b5134"/><stop offset="1" stop-color="#33261a"/>
+    </linearGradient>
+    <linearGradient id="colR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#3d2d1b"/><stop offset="0.35" stop-color="#8a6a45"/><stop offset="0.7" stop-color="#6b5134"/><stop offset="1" stop-color="#33261a"/>
+    </linearGradient>
+    <linearGradient id="daisLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffdca8" stop-opacity="0.42"/><stop offset="1" stop-color="#ffdca8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe6b8" stop-opacity="0.4"/><stop offset="1" stop-color="#ffe6b8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1209" stop-opacity="0"/><stop offset="1" stop-color="#1a1209" stop-opacity="0.42"/>
+    </linearGradient>
+    <filter id="soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <style>
+    .dust{animation:dust 34s linear infinite}
+    .dust.d2{animation-duration:42s;animation-delay:-12s}
+    .dust.d3{animation-duration:50s;animation-delay:-24s}
+    .breath{animation:breath 22s ease-in-out infinite}
+    @keyframes dust{0%{transform:translate(0,0);opacity:0}18%{opacity:0.35}80%{opacity:0.15}100%{transform:translate(-30px,-90px);opacity:0}}
+    @keyframes breath{0%,100%{opacity:0.8}50%{opacity:1}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#hall)"/>
+
+  <!-- back wall arches -->
+  <g fill="#4a3722" opacity="0.85">
+    <path d="M300 470 L300 200 C 300 150 380 120 460 120 C 540 120 620 150 620 200 L620 470 Z"/>
+    <path d="M980 470 L980 200 C 980 150 1060 120 1140 120 C 1220 120 1300 150 1300 200 L1300 470 Z"/>
+  </g>
+  <g fill="#3a2b1b" opacity="0.7">
+    <path d="M380 470 L380 220 C 380 180 420 160 460 160 C 500 160 540 180 540 220 L540 470 Z"/>
+    <path d="M1060 470 L1060 220 C 1060 180 1100 160 1140 160 C 1180 160 1220 180 1220 220 L1220 470 Z"/>
+  </g>
+
+  <!-- central lit niche behind the throne -->
+  <g class="breath">
+    <ellipse cx="800" cy="300" rx="360" ry="260" fill="url(#halo)"/>
+    <path d="M660 470 L660 230 C 660 170 720 130 800 130 C 880 130 940 170 940 230 L940 470 Z" fill="url(#daisLight)"/>
+  </g>
+
+  <!-- floor -->
+  <path d="M0 470 L1600 470 L1600 900 L0 900 Z" fill="url(#floor)"/>
+  <path d="M0 470 L1600 470 L1600 492 L0 492 Z" fill="#8a6a45" opacity="0.35"/>
+  <ellipse cx="800" cy="524" rx="620" ry="44" fill="#ffd9a4" opacity="0.07" filter="url(#soft2)"/>
+
+  <!-- dais and throne -->
+  <g transform="translate(800,470)">
+    <path d="M-230 0 L230 0 L206 -34 L-206 -34 Z" fill="#5d452c"/>
+    <path d="M-170 -34 L170 -34 L150 -64 L-150 -64 Z" fill="#6b5134"/>
+    <path d="M-110 -64 L110 -64 L96 -90 L-96 -90 Z" fill="#7a5c3b"/>
+    <g transform="translate(0,-90)">
+      <path d="M-58 0 L58 0 L50 -96 C 50 -120 -50 -120 -50 -96 Z" fill="#8a6a45"/>
+      <path d="M-58 0 L58 0 L50 -14 L-50 -14 Z" fill="#a07d52"/>
+      <path d="M-62 -96 C -62 -140 62 -140 62 -96 L56 -96 C 56 -130 -56 -130 -56 -96 Z" fill="#c8a267"/>
+      <path d="M-50 -40 L50 -40" stroke="#c8a267" stroke-width="3" opacity="0.55"/>
+      <circle cx="0" cy="-116" r="7" fill="#d8b478"/>
+      <path d="M-46 0 L-40 -30 L40 -30 L46 0 Z" fill="#6b5134"/>
+    </g>
+  </g>
+
+  <!-- columns at the edges -->
+  <g>
+    <path d="M40 0 L212 0 L212 900 L40 900 Z" fill="url(#colL)"/>
+    <path d="M236 0 L346 0 L346 900 L236 900 Z" fill="url(#colL)" opacity="0.82"/>
+    <path d="M1404 0 L1514 0 L1514 900 L1404 900 Z" fill="url(#colR)" opacity="0.82"/>
+    <path d="M1538 0 L1710 0 L1710 900 L1538 900 Z" fill="url(#colR)"/>
+    <g fill="#b08a56" opacity="0.5">
+      <rect x="26" y="120" width="200" height="24"/><rect x="22" y="144" width="208" height="12"/>
+      <rect x="222" y="126" width="138" height="20"/><rect x="219" y="146" width="144" height="10"/>
+      <rect x="1390" y="126" width="138" height="20"/><rect x="1387" y="146" width="144" height="10"/>
+      <rect x="1524" y="120" width="200" height="24"/><rect x="1520" y="144" width="208" height="12"/>
+    </g>
+    <g fill="#3a2b1a" opacity="0.5">
+      <rect x="26" y="392" width="200" height="20"/><rect x="222" y="392" width="138" height="18"/>
+      <rect x="1390" y="392" width="138" height="18"/><rect x="1524" y="392" width="200" height="20"/>
+    </g>
+    <g stroke="#2f2314" stroke-opacity="0.32" stroke-width="2.5" fill="none">
+      <path d="M96 0 L96 900"/><path d="M140 0 L140 900"/><path d="M172 0 L172 900"/>
+      <path d="M1428 0 L1428 900"/><path d="M1460 0 L1460 900"/><path d="M1504 0 L1504 900"/>
+    </g>
+  </g>
+
+  <g fill="#ffe9c4">
+    <circle class="dust" cx="700" cy="360" r="2" opacity="0"/>
+    <circle class="dust d2" cx="900" cy="400" r="1.7" opacity="0"/>
+    <circle class="dust d3" cx="800" cy="330" r="1.9" opacity="0"/>
+    <circle class="dust d2" cx="860" cy="480" r="1.6" opacity="0"/>
+  </g>
+
+  <rect x="0" y="480" width="1600" height="420" fill="url(#scrim)"/>
+</svg>

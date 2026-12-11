@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">Cave mouth</title>
+  <desc id="sceneDesc">From inside a dark cave the rough mouth opens onto bright dawn light over distant hills. No people are shown.</desc>
+  <defs>
+    <linearGradient id="outside" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="660">
+      <stop offset="0" stop-color="#a4bccb"/><stop offset="0.35" stop-color="#dccbae"/><stop offset="0.62" stop-color="#efd2a8"/><stop offset="1" stop-color="#c2a482"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#33353b"/><stop offset="0.45" stop-color="#202227"/><stop offset="1" stop-color="#111317"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c3831"/><stop offset="0.3" stop-color="#25231e"/><stop offset="1" stop-color="#101114"/>
+    </linearGradient>
+    <linearGradient id="litRock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d8577" stop-opacity="0.55"/><stop offset="1" stop-color="#4a4740" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lightPool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f0d3a4" stop-opacity="0.26"/><stop offset="1" stop-color="#f0d3a4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+    <clipPath id="mouth">
+      <path d="M244 672 C 228 520 258 396 296 312 C 330 236 404 186 476 152 C 546 118 622 100 702 96 C 748 126 786 124 872 100 C 950 98 1012 130 1082 154 C 1170 184 1252 232 1288 320 C 1328 416 1354 540 1340 672 Z"/>
+    </clipPath>
+  </defs>
+  <style>
+    .dust{animation:dust 32s linear infinite}
+    .dust.d2{animation-duration:40s;animation-delay:-11s}
+    .dust.d3{animation-duration:48s;animation-delay:-24s}
+    .dust.d4{animation-duration:36s;animation-delay:-17s}
+    .breath{animation:breath 26s ease-in-out infinite}
+    @keyframes dust{0%{transform:translate(0,0);opacity:0}18%{opacity:0.45}80%{opacity:0.2}100%{transform:translate(46px,-80px);opacity:0}}
+    @keyframes breath{0%,100%{opacity:0.85}50%{opacity:1}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#outside)"/>
+  <g class="breath">
+    <path d="M0 440 C 200 410 340 430 500 452 C 680 476 860 448 1060 452 C 1240 456 1420 430 1600 440 L1600 700 L0 700 Z" fill="#c2a888"/>
+    <path d="M0 470 C 220 448 420 470 620 490 C 840 512 1080 486 1300 486 C 1440 486 1540 478 1600 474 L1600 700 L0 700 Z" fill="#a88d71" opacity="0.75"/>
+  </g>
+
+  <!-- rock: everything except the mouth -->
+  <path fill-rule="evenodd" fill="url(#rock)" d="M0 0 L1600 0 L1600 900 L0 900 Z
+     M244 672 C 228 520 258 396 296 312 C 330 236 404 186 476 152 C 546 118 622 100 702 96 C 748 126 786 124 872 100 C 950 98 1012 130 1082 154 C 1170 184 1252 232 1288 320 C 1328 416 1354 540 1340 672 Z"/>
+
+  <!-- lit inner lip of the mouth -->
+  <g clip-path="url(#mouth)">
+    <path d="M0 0 L1600 0 L1600 900 L0 900 Z" fill="none"/>
+  </g>
+  <path d="M244 672 C 228 520 258 396 296 312 C 330 236 404 186 476 152 C 546 118 622 100 702 96 C 748 126 786 124 872 100"
+        fill="none" stroke="url(#litRock)" stroke-width="30" opacity="0.45"/>
+  <path d="M872 100 C 950 98 1012 130 1082 154 C 1170 184 1252 232 1288 320 C 1328 416 1354 540 1340 672"
+        fill="none" stroke="url(#litRock)" stroke-width="26" opacity="0.38"/>
+  <g fill="#2a2c31" opacity="0.7">
+    <path d="M180 260 C 240 240 300 262 330 300 C 300 336 232 344 190 320 Z"/>
+    <path d="M1220 280 C 1270 252 1330 264 1360 300 C 1330 340 1262 350 1222 330 Z"/>
+  </g>
+
+  <!-- cave floor -->
+  <path d="M0 660 C 300 640 620 654 900 662 C 1180 670 1420 648 1600 634 L1600 900 L0 900 Z" fill="url(#floor)"/>
+  <ellipse cx="800" cy="760" rx="520" ry="140" fill="url(#lightPool)" filter="url(#soft)"/>
+
+  <g fill="#ffe9c4">
+    <circle class="dust" cx="640" cy="430" r="2.4" opacity="0"/>
+    <circle class="dust d2" cx="880" cy="390" r="1.8" opacity="0"/>
+    <circle class="dust d3" cx="760" cy="480" r="2" opacity="0"/>
+    <circle class="dust d4" cx="1000" cy="450" r="1.6" opacity="0"/>
+    <circle class="dust d2" cx="560" cy="510" r="2.2" opacity="0"/>
+    <circle class="dust d3" cx="920" cy="530" r="1.7" opacity="0"/>
+  </g>
+</svg>

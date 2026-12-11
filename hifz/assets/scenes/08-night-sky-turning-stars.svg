@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">Night sky with turning stars</title>
+  <desc id="sceneDesc">A wide field of stars turns slowly around a high point in a deep blue sky above a dark horizon. No people are shown.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050b18"/><stop offset="0.34" stop-color="#0b1830"/><stop offset="0.62" stop-color="#132741"/><stop offset="0.84" stop-color="#1c3350"/><stop offset="1" stop-color="#233c58"/>
+    </linearGradient>
+    <radialGradient id="milky" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#cfdff4" stop-opacity="0.1"/><stop offset="0.55" stop-color="#bfd3ee" stop-opacity="0.04"/><stop offset="1" stop-color="#bfd3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowLow" cx="0.5" cy="1" r="0.7">
+      <stop offset="0" stop-color="#6d90b8" stop-opacity="0.34"/><stop offset="1" stop-color="#6d90b8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="horizon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1420" stop-opacity="0"/><stop offset="0.45" stop-color="#0a1420" stop-opacity="0.5"/><stop offset="1" stop-color="#080f19" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="starGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  </defs>
+  <style>
+    .tw{animation:tw 15s ease-in-out infinite}
+    .tw.a{animation-duration:19s;animation-delay:-6s}
+    .tw.b{animation-duration:26s;animation-delay:-14s}
+    .tw.c{animation-duration:33s;animation-delay:-3s}
+    @keyframes tw{0%,100%{opacity:0.45}50%{opacity:1}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#night)"/>
+  <g opacity="0.85">
+    <ellipse cx="640" cy="140" rx="720" ry="96" fill="url(#milky)" transform="rotate(-11 640 140)"/>
+    <ellipse cx="820" cy="190" rx="600" ry="58" fill="url(#milky)" transform="rotate(-11 820 190)"/>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 800 110" to="360 800 110" dur="520s" repeatCount="indefinite"/>
+    <g fill="#eef5fd">
+      <circle class="tw a" cx="257" cy="232" r="2.4" opacity="0.79"/>
+      <circle class="tw a" cx="1593" cy="136" r="2.8" opacity="0.67"/>
+      <circle class="tw a" cx="1267" cy="-9" r="2.7" opacity="0.77"/>
+      <circle class="tw c" cx="1276" cy="46" r="2.0" opacity="0.62"/>
+      <circle class="tw" cx="988" cy="-6" r="2.1" opacity="0.80"/>
+      <circle class="tw" cx="1041" cy="357" r="1.7" opacity="0.90"/>
+      <circle class="tw b" cx="192" cy="352" r="2.2" opacity="0.82"/>
+      <circle class="tw a" cx="640" cy="21" r="2.4" opacity="0.79"/>
+      <circle class="tw" cx="111" cy="35" r="2.4" opacity="0.92"/>
+      <circle class="tw a" cx="188" cy="137" r="2.6" opacity="0.68"/>
+      <circle class="tw c" cx="1428" cy="110" r="2.1" opacity="0.78"/>
+      <circle class="tw a" cx="505" cy="140" r="2.0" opacity="0.93"/>
+      <circle class="tw a" cx="1153" cy="386" r="2.2" opacity="0.80"/>
+      <circle class="tw a" cx="916" cy="75" r="2.8" opacity="0.65"/>
+      <circle class="tw b" cx="1005" cy="303" r="2.1" opacity="0.90"/>
+      <circle class="tw c" cx="388" cy="26" r="2.7" opacity="0.67"/>
+      <circle class="tw a" cx="597" cy="229" r="2.4" opacity="0.96"/>
+      <circle class="tw b" cx="649" cy="384" r="2.8" opacity="0.84"/>
+      <circle class="tw a" cx="785" cy="97" r="2.0" opacity="0.95"/>
+      <circle class="tw" cx="900" cy="122" r="2.1" opacity="0.90"/>
+      <circle class="tw c" cx="1346" cy="-3" r="2.0" opacity="0.72"/>
+      <circle class="tw a" cx="393" cy="104" r="2.7" opacity="0.86"/>
+      <circle class="tw c" cx="1583" cy="259" r="2.2" opacity="0.70"/>
+      <circle class="tw b" cx="36" cy="39" r="2.6" opacity="0.92"/>
+      <circle class="tw b" cx="964" cy="116" r="2.3" opacity="0.94"/>
+      <circle class="tw c" cx="215" cy="185" r="1.9" opacity="0.89"/>
+    </g>
+    <g fill="#dbe8f7">
+      <circle class="tw a" cx="1100" cy="431" r="0.9" opacity="0.67"/>
+      <circle class="tw a" cx="1370" cy="218" r="1.1" opacity="0.58"/>
+      <circle class="tw c" cx="206" cy="10" r="1.0" opacity="0.41"/>
+      <circle class="tw b" cx="1264" cy="3" r="1.0" opacity="0.53"/>
+      <circle class="tw a" cx="863" cy="93" r="1.3" opacity="0.50"/>
+      <circle class="tw" cx="284" cy="372" r="1.1" opacity="0.73"/>
+      <circle class="tw" cx="968" cy="177" r="1.5" opacity="0.43"/>
+      <circle class="tw a" cx="618" cy="376" r="1.2" opacity="0.66"/>
+      <circle class="tw c" cx="400" cy="279" r="1.2" opacity="0.42"/>
+      <circle class="tw c" cx="243" cy="295" r="1.7" opacity="0.77"/>
+      <circle class="tw b" cx="1526" cy="11" r="1.4" opacity="0.63"/>
+      <circle class="tw a" cx="1557" cy="87" r="1.5" opacity="0.64"/>
+      <circle class="tw b" cx="93" cy="346" r="1.7" opacity="0.56"/>
+      <circle class="tw c" cx="1056" cy="136" r="1.6" opacity="0.69"/>
+      <circle class="tw c" cx="808" cy="427" r="1.4" opacity="0.72"/>
+      <circle class="tw" cx="828" cy="122" r="1.2" opacity="0.50"/>
+      <circle class="tw c" cx="1062" cy="-3" r="1.1" opacity="0.67"/>
+      <circle class="tw c" cx="1162" cy="153" r="1.1" opacity="0.57"/>
+      <circle class="tw a" cx="359" cy="407" r="1.4" opacity="0.42"/>
+      <circle class="tw b" cx="787" cy="290" r="1.6" opacity="0.75"/>
+      <circle class="tw" cx="387" cy="408" r="1.2" opacity="0.68"/>
+      <circle class="tw" cx="252" cy="44" r="1.6" opacity="0.72"/>
+      <circle class="tw c" cx="886" cy="5" r="1.1" opacity="0.82"/>
+      <circle class="tw b" cx="1582" cy="454" r="1.0" opacity="0.59"/>
+      <circle class="tw" cx="593" cy="216" r="1.1" opacity="0.44"/>
+      <circle class="tw a" cx="512" cy="64" r="1.6" opacity="0.47"/>
+      <circle class="tw c" cx="376" cy="274" r="1.5" opacity="0.47"/>
+      <circle class="tw a" cx="746" cy="144" r="1.4" opacity="0.53"/>
+      <circle class="tw a" cx="1072" cy="237" r="1.0" opacity="0.84"/>
+      <circle class="tw" cx="46" cy="344" r="1.6" opacity="0.72"/>
+      <circle class="tw c" cx="111" cy="215" r="1.2" opacity="0.60"/>
+      <circle class="tw b" cx="379" cy="-9" r="1.3" opacity="0.44"/>
+      <circle class="tw c" cx="298" cy="113" r="0.9" opacity="0.47"/>
+      <circle class="tw a" cx="848" cy="-2" r="1.1" opacity="0.58"/>
+      <circle class="tw" cx="355" cy="339" r="1.6" opacity="0.82"/>
+      <circle class="tw a" cx="1057" cy="4" r="1.2" opacity="0.77"/>
+      <circle class="tw c" cx="236" cy="173" r="1.3" opacity="0.64"/>
+      <circle class="tw b" cx="753" cy="338" r="1.2" opacity="0.52"/>
+      <circle class="tw" cx="457" cy="247" r="0.9" opacity="0.76"/>
+      <circle class="tw b" cx="292" cy="10" r="1.6" opacity="0.56"/>
+      <circle class="tw c" cx="85" cy="-4" r="1.3" opacity="0.71"/>
+      <circle class="tw c" cx="246" cy="12" r="1.6" opacity="0.64"/>
+      <circle class="tw b" cx="312" cy="41" r="1.7" opacity="0.59"/>
+      <circle class="tw a" cx="1330" cy="49" r="0.9" opacity="0.56"/>
+      <circle class="tw c" cx="24" cy="112" r="1.3" opacity="0.79"/>
+      <circle class="tw" cx="1297" cy="402" r="1.4" opacity="0.50"/>
+      <circle class="tw b" cx="1562" cy="122" r="1.7" opacity="0.82"/>
+      <circle class="tw c" cx="8" cy="105" r="1.4" opacity="0.67"/>
+      <circle class="tw c" cx="1038" cy="30" r="1.6" opacity="0.64"/>
+      <circle class="tw b" cx="325" cy="459" r="1.3" opacity="0.75"/>
+      <circle class="tw b" cx="1464" cy="58" r="1.4" opacity="0.56"/>
+      <circle class="tw" cx="918" cy="456" r="1.6" opacity="0.83"/>
+      <circle class="tw b" cx="1585" cy="303" r="1.5" opacity="0.50"/>
+      <circle class="tw c" cx="1440" cy="181" r="1.0" opacity="0.51"/>
+      <circle class="tw a" cx="984" cy="157" r="1.3" opacity="0.49"/>
+      <circle class="tw b" cx="400" cy="140" r="1.2" opacity="0.62"/>
+      <circle class="tw b" cx="56" cy="373" r="1.1" opacity="0.76"/>
+      <circle class="tw a" cx="940" cy="339" r="1.5" opacity="0.73"/>
+      <circle class="tw b" cx="601" cy="123" r="0.9" opacity="0.70"/>
+      <circle class="tw c" cx="924" cy="459" r="1.1" opacity="0.50"/>
+      <circle class="tw b" cx="1080" cy="-6" r="1.6" opacity="0.46"/>
+      <circle class="tw" cx="738" cy="122" r="1.4" opacity="0.67"/>
+      <circle class="tw c" cx="1392" cy="309" r="1.2" opacity="0.51"/>
+      <circle class="tw" cx="1275" cy="415" r="1.1" opacity="0.78"/>
+    </g>
+    <g fill="#c2d6ea">
+      <circle class="tw b" cx="1199" cy="76" r="0.5" opacity="0.50"/>
+      <circle class="tw a" cx="159" cy="282" r="0.8" opacity="0.41"/>
+      <circle class="tw b" cx="796" cy="345" r="0.6" opacity="0.47"/>
+      <circle class="tw b" cx="1483" cy="223" r="0.5" opacity="0.54"/>
+      <circle class="tw" cx="84" cy="334" r="0.7" opacity="0.25"/>
+      <circle class="tw b" cx="1604" cy="68" r="0.8" opacity="0.40"/>
+      <circle class="tw c" cx="691" cy="-7" r="0.9" opacity="0.26"/>
+      <circle class="tw a" cx="1213" cy="294" r="0.7" opacity="0.41"/>
+      <circle class="tw a" cx="701" cy="68" r="0.9" opacity="0.56"/>
+      <circle class="tw a" cx="1245" cy="477" r="0.8" opacity="0.34"/>
+      <circle class="tw a" cx="257" cy="404" r="0.6" opacity="0.33"/>
+      <circle class="tw a" cx="1553" cy="184" r="0.6" opacity="0.20"/>
+      <circle class="tw" cx="1363" cy="63" r="0.5" opacity="0.41"/>
+      <circle class="tw a" cx="1008" cy="23" r="0.5" opacity="0.48"/>
+      <circle class="tw" cx="863" cy="10" r="0.6" opacity="0.44"/>
+      <circle class="tw" cx="386" cy="170" r="0.8" opacity="0.57"/>
+      <circle class="tw c" cx="637" cy="520" r="0.9" opacity="0.47"/>
+      <circle class="tw c" cx="46" cy="209" r="0.9" opacity="0.51"/>
+      <circle class="tw c" cx="285" cy="495" r="0.5" opacity="0.59"/>
+      <circle class="tw c" cx="1156" cy="228" r="0.5" opacity="0.34"/>
+      <circle class="tw b" cx="1053" cy="147" r="0.9" opacity="0.22"/>
+      <circle class="tw a" cx="937" cy="202" r="0.9" opacity="0.26"/>
+      <circle class="tw a" cx="495" cy="147" r="0.6" opacity="0.47"/>
+      <circle class="tw" cx="69" cy="367" r="0.9" opacity="0.41"/>
+      <circle class="tw a" cx="1007" cy="194" r="0.7" opacity="0.35"/>
+      <circle class="tw" cx="66" cy="288" r="0.8" opacity="0.37"/>
+      <circle class="tw b" cx="679" cy="54" r="0.5" opacity="0.29"/>
+      <circle class="tw a" cx="11" cy="386" r="0.9" opacity="0.59"/>
+      <circle class="tw a" cx="1183" cy="227" r="0.6" opacity="0.31"/>
+      <circle class="tw a" cx="1110" cy="198" r="0.6" opacity="0.56"/>
+      <circle class="tw" cx="456" cy="370" r="0.8" opacity="0.49"/>
+      <circle class="tw c" cx="1414" cy="74" r="0.9" opacity="0.33"/>
+      <circle class="tw b" cx="1320" cy="392" r="0.8" opacity="0.21"/>
+      <circle class="tw a" cx="1474" cy="59" r="0.9" opacity="0.51"/>
+      <circle class="tw a" cx="1270" cy="456" r="0.9" opacity="0.53"/>
+      <circle class="tw c" cx="799" cy="337" r="0.7" opacity="0.59"/>
+      <circle class="tw" cx="607" cy="497" r="0.8" opacity="0.41"/>
+      <circle class="tw c" cx="212" cy="-10" r="0.5" opacity="0.38"/>
+      <circle class="tw b" cx="69" cy="294" r="0.5" opacity="0.40"/>
+      <circle class="tw" cx="1047" cy="456" r="0.6" opacity="0.51"/>
+      <circle class="tw b" cx="442" cy="-9" r="0.7" opacity="0.52"/>
+      <circle class="tw b" cx="741" cy="481" r="0.9" opacity="0.31"/>
+      <circle class="tw a" cx="209" cy="123" r="0.9" opacity="0.34"/>
+      <circle class="tw b" cx="1316" cy="90" r="0.8" opacity="0.20"/>
+      <circle class="tw" cx="60" cy="397" r="0.8" opacity="0.40"/>
+      <circle class="tw a" cx="1291" cy="43" r="0.7" opacity="0.42"/>
+      <circle class="tw" cx="1362" cy="285" r="0.5" opacity="0.50"/>
+      <circle class="tw c" cx="272" cy="357" r="0.7" opacity="0.33"/>
+      <circle class="tw" cx="612" cy="401" r="0.6" opacity="0.57"/>
+      <circle class="tw a" cx="385" cy="111" r="0.6" opacity="0.37"/>
+      <circle class="tw c" cx="1603" cy="10" r="0.9" opacity="0.57"/>
+      <circle class="tw c" cx="1143" cy="500" r="0.5" opacity="0.49"/>
+      <circle class="tw c" cx="1580" cy="462" r="0.9" opacity="0.23"/>
+      <circle class="tw" cx="1455" cy="500" r="0.9" opacity="0.56"/>
+      <circle class="tw" cx="1161" cy="-5" r="0.6" opacity="0.26"/>
+      <circle class="tw c" cx="1011" cy="3" r="0.9" opacity="0.59"/>
+      <circle class="tw c" cx="136" cy="157" r="0.9" opacity="0.55"/>
+      <circle class="tw a" cx="781" cy="83" r="0.7" opacity="0.46"/>
+      <circle class="tw b" cx="479" cy="496" r="0.5" opacity="0.57"/>
+      <circle class="tw b" cx="894" cy="383" r="0.6" opacity="0.50"/>
+      <circle class="tw a" cx="854" cy="0" r="0.5" opacity="0.28"/>
+      <circle class="tw c" cx="735" cy="194" r="0.7" opacity="0.30"/>
+      <circle class="tw c" cx="443" cy="52" r="0.7" opacity="0.33"/>
+      <circle class="tw b" cx="856" cy="371" r="0.8" opacity="0.57"/>
+      <circle class="tw a" cx="320" cy="45" r="0.7" opacity="0.58"/>
+      <circle class="tw c" cx="143" cy="352" r="0.6" opacity="0.50"/>
+      <circle class="tw" cx="957" cy="86" r="0.7" opacity="0.23"/>
+      <circle class="tw a" cx="1363" cy="248" r="0.5" opacity="0.60"/>
+      <circle class="tw a" cx="1118" cy="216" r="0.7" opacity="0.59"/>
+      <circle class="tw c" cx="1028" cy="335" r="0.9" opacity="0.54"/>
+      <circle class="tw b" cx="413" cy="331" r="0.7" opacity="0.21"/>
+      <circle class="tw b" cx="1559" cy="162" r="0.9" opacity="0.46"/>
+      <circle class="tw a" cx="1499" cy="290" r="0.9" opacity="0.40"/>
+      <circle class="tw c" cx="87" cy="132" r="0.6" opacity="0.34"/>
+      <circle class="tw a" cx="822" cy="83" r="0.5" opacity="0.56"/>
+      <circle class="tw a" cx="157" cy="306" r="0.9" opacity="0.27"/>
+      <circle class="tw" cx="501" cy="226" r="0.9" opacity="0.44"/>
+      <circle class="tw a" cx="1540" cy="438" r="0.7" opacity="0.54"/>
+      <circle class="tw" cx="263" cy="151" r="0.9" opacity="0.39"/>
+      <circle class="tw c" cx="1580" cy="32" r="0.9" opacity="0.35"/>
+      <circle class="tw a" cx="256" cy="406" r="0.6" opacity="0.25"/>
+      <circle class="tw" cx="1034" cy="425" r="0.5" opacity="0.59"/>
+      <circle class="tw c" cx="176" cy="142" r="0.8" opacity="0.42"/>
+      <circle class="tw b" cx="432" cy="413" r="0.9" opacity="0.22"/>
+      <circle class="tw c" cx="228" cy="219" r="0.5" opacity="0.54"/>
+      <circle class="tw" cx="635" cy="307" r="0.9" opacity="0.50"/>
+      <circle class="tw b" cx="656" cy="299" r="0.5" opacity="0.52"/>
+      <circle class="tw a" cx="381" cy="83" r="0.7" opacity="0.42"/>
+      <circle class="tw b" cx="1255" cy="493" r="0.8" opacity="0.35"/>
+      <circle class="tw b" cx="1432" cy="460" r="0.9" opacity="0.33"/>
+    </g>
+    <g fill="#f4f9ff">
+      <circle class="tw a" cx="520" cy="188" r="3.6" filter="url(#starGlow)"/>
+      <circle class="tw b" cx="1046" cy="150" r="3.2" filter="url(#starGlow)"/>
+      <circle class="tw" cx="760" cy="286" r="3" filter="url(#starGlow)"/>
+      <circle class="tw c" cx="1300" cy="96" r="2.8" filter="url(#starGlow)"/>
+    </g>
+  </g>
+
+  <ellipse cx="800" cy="900" rx="940" ry="240" fill="url(#glowLow)"/>
+  <path d="M-20 720 C 280 700 600 714 900 724 C 1200 734 1420 716 1620 702 L1620 920 L-20 920 Z" fill="url(#horizon)"/>
+</svg>

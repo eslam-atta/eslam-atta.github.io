@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">A staff lying in soft light</title>
+  <desc id="sceneDesc">A wooden staff lies on open ground at night, glowing gently, with small lights drifting above it. No people are shown.</desc>
+  <defs>
+    <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="250">
+      <stop offset="0" stop-color="#0a1220"/><stop offset="0.6" stop-color="#152238"/><stop offset="1" stop-color="#2a3a4c"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f3a44"/><stop offset="0.3" stop-color="#232c36"/><stop offset="1" stop-color="#111821"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6238"/><stop offset="0.5" stop-color="#6b4a2a"/><stop offset="1" stop-color="#4a321c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9b8" stop-opacity="0.4"/><stop offset="0.35" stop-color="#f5c078" stop-opacity="0.16"/><stop offset="1" stop-color="#f5c078" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lightLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff3d2" stop-opacity="0"/><stop offset="0.5" stop-color="#fff3d2" stop-opacity="0.85"/><stop offset="1" stop-color="#fff3d2" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <style>
+    .glow{animation:glow 12s ease-in-out infinite}
+    .mote{animation:mote 26s linear infinite}
+    .mote.m2{animation-duration:34s;animation-delay:-9s}
+    .mote.m3{animation-duration:44s;animation-delay:-19s}
+    .mote.m4{animation-duration:30s;animation-delay:-14s}
+    .rise{animation:rise 30s ease-in-out infinite}
+    @keyframes glow{0%,100%{opacity:0.78}50%{opacity:1}}
+    @keyframes mote{0%{transform:translate(0,0);opacity:0}20%{opacity:0.8}80%{opacity:0.4}100%{transform:translate(40px,-120px);opacity:0}}
+    @keyframes rise{0%,100%{transform:translateY(0);opacity:0.7}50%{transform:translateY(-14px);opacity:1}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#night)"/>
+  <g fill="#dfe8f2">
+    <circle cx="200" cy="70" r="1.8" opacity="0.4"/><circle cx="520" cy="46" r="1.4" opacity="0.3"/>
+    <circle cx="900" cy="60" r="1.6" opacity="0.35"/><circle cx="1280" cy="80" r="1.9" opacity="0.4"/>
+    <circle cx="1460" cy="140" r="1.3" opacity="0.28"/><circle cx="340" cy="150" r="1.2" opacity="0.24"/>
+    <circle cx="1100" cy="130" r="1.4" opacity="0.3"/>
+  </g>
+  <path d="M0 246 C 300 226 640 238 940 246 C 1200 252 1420 240 1600 230 L1600 900 L0 900 Z" fill="url(#ground)"/>
+  <ellipse cx="800" cy="256" rx="900" ry="46" fill="#3a4756" opacity="0.28" filter="url(#soft)"/>
+
+  <!-- glow pool under the staff -->
+  <ellipse class="glow" cx="800" cy="340" rx="620" ry="280" fill="url(#glow)" filter="url(#soft)" opacity="0.8"/>
+  <ellipse class="glow" cx="800" cy="336" rx="330" ry="130" fill="#ffe2ac" opacity="0.1" filter="url(#soft)"/>
+
+  <!-- the staff, lying at a slight angle, no hand holding it -->
+  <g transform="translate(800,330) rotate(-5)">
+    <g class="rise">
+      <path d="M-330 14 C -160 4 60 -2 300 -10" stroke="#0c1118" stroke-width="20" stroke-linecap="round" fill="none" opacity="0.5"/>
+      <path d="M-330 6 C -160 -4 60 -10 300 -18" stroke="url(#wood)" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M-330 2 C -160 -8 60 -14 300 -22" stroke="#b98a52" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+      <path d="M292 -18 C 320 -20 340 -34 352 -54 C 340 -56 320 -48 306 -30 Z" fill="#5a3d22"/>
+      <path d="M-330 6 C -348 4 -360 -6 -366 -20 C -352 -20 -338 -14 -328 0 Z" fill="#4a321c"/>
+    </g>
+    <path d="M-330 4 C -160 -6 60 -12 300 -20" stroke="url(#lightLine)" stroke-width="3" fill="none" filter="url(#soft2)" opacity="0.7"/>
+  </g>
+
+  <g fill="#ffe6b4">
+    <circle class="mote" cx="760" cy="290" r="2.6" opacity="0"/>
+    <circle class="mote m2" cx="880" cy="276" r="2" opacity="0"/>
+    <circle class="mote m3" cx="700" cy="306" r="2.2" opacity="0"/>
+    <circle class="mote m4" cx="940" cy="300" r="1.8" opacity="0"/>
+    <circle class="mote m2" cx="620" cy="286" r="2" opacity="0"/>
+  </g>
+
+  <rect x="0" y="480" width="1600" height="420" fill="#080d14" opacity="0.28"/>
+</svg>

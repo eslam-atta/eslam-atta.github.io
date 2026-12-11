@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">Ark on rising water</title>
+  <desc id="sceneDesc">A small wooden ark rests on slow deep water under soft rain. No people are shown.</desc>
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="272">
+      <stop offset="0" stop-color="#0a1523"/><stop offset="0.5" stop-color="#183550"/><stop offset="1" stop-color="#31536c"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#31536c"/><stop offset="0.2" stop-color="#264860"/><stop offset="0.55" stop-color="#17324a"/><stop offset="1" stop-color="#0a1a29"/>
+    </linearGradient>
+    <radialGradient id="haze" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9fbdd6" stop-opacity="0.3"/><stop offset="1" stop-color="#9fbdd6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08131f" stop-opacity="0"/><stop offset="1" stop-color="#08131f" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .rain line{animation:rain 8s linear infinite}
+    .rain line:nth-child(2n){animation-duration:10s;animation-delay:-3s}
+    .rain line:nth-child(3n){animation-duration:12.5s;animation-delay:-6s}
+    .shimmer{animation:shimmer 30s ease-in-out infinite}
+    .shimmer.s2{animation-duration:42s;animation-delay:-9s}
+    .shimmer.s3{animation-duration:52s;animation-delay:-20s}
+    .bob{animation:bob 18s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+    .swell{animation:swell 24s ease-in-out infinite}
+    .haze{animation:haze 34s ease-in-out infinite}
+    @keyframes rain{0%{transform:translate(0,-60px);opacity:0}15%{opacity:0.42}80%{opacity:0.3}100%{transform:translate(-18px,240px);opacity:0}}
+    @keyframes shimmer{0%,100%{transform:translateX(-26px)}50%{transform:translateX(26px)}}
+    @keyframes bob{0%,100%{transform:translateY(0) rotate(-0.7deg)}50%{transform:translateY(6px) rotate(0.8deg)}}
+    @keyframes swell{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+    @keyframes haze{0%,100%{opacity:0.5}50%{opacity:0.8}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect x="0" y="268" width="1600" height="632" fill="url(#water)"/>
+  <ellipse cx="800" cy="282" rx="820" ry="120" fill="url(#haze)" opacity="0.5"/>
+
+
+  <g class="swell">
+    <ellipse cx="760" cy="360" rx="760" ry="24" fill="#356081" opacity="0.32"/>
+    <ellipse cx="840" cy="430" rx="860" ry="28" fill="#2a5473" opacity="0.26"/>
+  </g>
+  <g class="shimmer">
+    <ellipse cx="420" cy="500" rx="340" ry="8" fill="#9dc2dc" opacity="0.08"/>
+    <ellipse cx="1130" cy="548" rx="390" ry="10" fill="#9dc2dc" opacity="0.06"/>
+  </g>
+  <g class="shimmer s2">
+    <ellipse cx="800" cy="640" rx="470" ry="12" fill="#9dc2dc" opacity="0.05"/>
+    <ellipse cx="290" cy="712" rx="310" ry="9" fill="#9dc2dc" opacity="0.045"/>
+  </g>
+  <g class="shimmer s3">
+    <ellipse cx="1260" cy="780" rx="430" ry="13" fill="#9dc2dc" opacity="0.04"/>
+  </g>
+
+  <!-- ark, small on a wide sea -->
+  <g transform="translate(1000,312)">
+    <ellipse cx="90" cy="26" rx="150" ry="12" fill="#0a1826" opacity="0.45"/>
+    <g stroke="#9dc2dc" stroke-opacity="0.1" stroke-width="2" fill="none">
+      <path d="M-140 18 Q -60 8 20 14"/><path d="M180 14 Q 260 6 330 12"/>
+    </g>
+    <g class="bob">
+      <path d="M-14 0 L196 0 L180 34 Q90 46 0 34 Z" fill="#0a1420"/>
+      <path d="M-14 0 L196 0 L193 6 L-11 6 Z" fill="#16283a"/>
+      <path d="M40 -44 L142 -44 L142 0 L40 0 Z" fill="#0c1926"/>
+      <path d="M32 -44 L91 -68 L150 -44 Z" fill="#091320"/>
+      <path d="M92 -68 L92 -44" stroke="#4e6f8c" stroke-opacity="0.4" stroke-width="1.5"/>
+      <path d="M40 -44 L142 -44" stroke="#5c7f9d" stroke-opacity="0.2" stroke-width="1.5"/>
+      <path d="M-14 0 L196 0" stroke="#7fa2bf" stroke-opacity="0.3" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <g class="rain" stroke="#c4dcee" stroke-width="1.2" stroke-linecap="round" opacity="0.55">
+    <line x1="180" y1="40" x2="175" y2="96"/><line x1="360" y1="10" x2="355" y2="66"/>
+    <line x1="540" y1="60" x2="535" y2="116"/><line x1="700" y1="20" x2="695" y2="76"/>
+    <line x1="880" y1="70" x2="875" y2="126"/><line x1="1040" y1="30" x2="1035" y2="86"/>
+    <line x1="1220" y1="90" x2="1215" y2="146"/><line x1="1400" y1="40" x2="1395" y2="96"/>
+    <line x1="260" y1="150" x2="255" y2="206"/><line x1="620" y1="170" x2="615" y2="226"/>
+    <line x1="980" y1="140" x2="975" y2="196"/><line x1="1320" y1="180" x2="1315" y2="236"/>
+    <line x1="80" y1="200" x2="75" y2="256"/><line x1="780" y1="200" x2="775" y2="256"/>
+    <line x1="1480" y1="120" x2="1475" y2="176"/><line x1="460" y1="240" x2="455" y2="296"/>
+    <line x1="1120" y1="250" x2="1115" y2="306"/>
+  </g>
+
+  <rect x="0" y="460" width="1600" height="440" fill="url(#scrim)"/>
+</svg>

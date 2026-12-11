@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">Niche with a lamp</title>
+  <desc id="sceneDesc">A tall arched niche holds a small hanging lamp whose warm light falls on a quiet floor. No people are shown.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3b2c"/><stop offset="0.45" stop-color="#3a2e22"/><stop offset="1" stop-color="#241c15"/>
+    </linearGradient>
+    <linearGradient id="niche" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="440">
+      <stop offset="0" stop-color="#f7dfae"/><stop offset="0.5" stop-color="#e2b97c"/><stop offset="1" stop-color="#a97c4d"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3a28"/><stop offset="0.4" stop-color="#33281c"/><stop offset="1" stop-color="#1c1610"/>
+    </linearGradient>
+    <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffdca6" stop-opacity="0.34"/><stop offset="1" stop-color="#ffdca6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe7bb" stop-opacity="0.5"/><stop offset="1" stop-color="#ffe7bb" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <style>
+    .lamp{animation:lamp 13s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}
+    .flame{animation:flame 8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+    .halo{animation:halo 16s ease-in-out infinite}
+    .dust{animation:dust 32s linear infinite}
+    .dust.d2{animation-duration:40s;animation-delay:-11s}
+    @keyframes lamp{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+    @keyframes flame{0%,100%{transform:scale(1,1)}40%{transform:scale(0.94,1.08)}70%{transform:scale(1.04,0.95)}}
+    @keyframes halo{0%,100%{opacity:0.78}50%{opacity:1}}
+    @keyframes dust{0%{transform:translate(0,0);opacity:0}20%{opacity:0.35}80%{opacity:0.15}100%{transform:translate(26px,120px);opacity:0}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#wall)"/>
+
+  <!-- niche -->
+  <g>
+    <path d="M620 470 L620 240 C 620 150 700 100 800 100 C 900 100 980 150 980 240 L980 470 Z" fill="#2a2118"/>
+    <path d="M648 470 L648 244 C 648 164 716 124 800 124 C 884 124 952 164 952 244 L952 470 Z" fill="url(#niche)"/>
+    <path d="M648 470 L648 244 C 648 164 716 124 800 124 C 884 124 952 164 952 244 L952 470 Z" fill="none" stroke="#f3d9a8" stroke-opacity="0.5" stroke-width="5"/>
+  </g>
+  <ellipse class="halo" cx="800" cy="290" rx="420" ry="320" fill="url(#halo)"/>
+
+  <!-- floor and light spill -->
+  <path d="M0 470 L1600 470 L1600 900 L0 900 Z" fill="url(#floor)"/>
+  <path d="M0 470 L1600 470 L1600 492 L0 492 Z" fill="#8a6a45" opacity="0.35"/>
+  <path d="M620 470 L980 470 L1080 900 L520 900 Z" fill="url(#spill)" filter="url(#soft)"/>
+
+  <!-- hanging lamp -->
+  <g transform="translate(800,150)">
+    <g class="lamp">
+      <path d="M0 0 L0 96" stroke="#3a2b1a" stroke-width="3"/>
+      <path d="M-30 96 L30 96 L24 122 L-24 122 Z" fill="#8a6a3a"/>
+      <path d="M-24 122 C -24 156 24 156 24 122 Z" fill="#f6d69c" opacity="0.9"/>
+      <g class="flame">
+        <path d="M0 150 C -9 138 -12 126 -6 114 C -2 122 2 122 4 116 C 7 126 8 138 6 148 Z" fill="#fff0c8"/>
+      </g>
+      <path d="M-30 96 L30 96" stroke="#3a2b1a" stroke-width="3"/>
+      <circle cx="0" cy="164" r="4" fill="#c8a267"/>
+    </g>
+  </g>
+
+  <g fill="#ffe9c4">
+    <circle class="dust" cx="740" cy="330" r="2.2" opacity="0"/>
+    <circle class="dust d2" cx="870" cy="370" r="1.8" opacity="0"/>
+    <circle class="dust d2" cx="780" cy="430" r="2" opacity="0"/>
+    <circle class="dust" cx="840" cy="520" r="1.7" opacity="0"/>
+  </g>
+
+  <rect x="0" y="500" width="1600" height="400" fill="#140f09" opacity="0.3"/>
+</svg>

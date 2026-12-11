@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">High window and a shaft of light</title>
+  <desc id="sceneDesc">A small barred window high in a dark stone wall lets a soft beam fall across a quiet floor. No people are shown.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2b2f"/><stop offset="0.45" stop-color="#212226"/><stop offset="1" stop-color="#15161a"/>
+    </linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffeec6"/><stop offset="0.6" stop-color="#f4d49b"/><stop offset="1" stop-color="#d7ae74"/>
+    </linearGradient>
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="900">
+      <stop offset="0" stop-color="#ffe9bd" stop-opacity="0.3"/><stop offset="0.45" stop-color="#ffe9bd" stop-opacity="0.12"/><stop offset="1" stop-color="#ffe9bd" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe3b0" stop-opacity="0.34"/><stop offset="1" stop-color="#ffe3b0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9c2" stop-opacity="0.5"/><stop offset="1" stop-color="#ffe9c2" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <style>
+    .beam{animation:beam 26s ease-in-out infinite}
+    .dust{animation:dust 28s linear infinite}
+    .dust.d2{animation-duration:36s;animation-delay:-9s}
+    .dust.d3{animation-duration:44s;animation-delay:-19s}
+    .dust.d4{animation-duration:32s;animation-delay:-14s}
+    @keyframes beam{0%,100%{opacity:0.75}50%{opacity:1}}
+    @keyframes dust{0%{transform:translate(0,0);opacity:0}20%{opacity:0.45}80%{opacity:0.2}100%{transform:translate(24px,150px);opacity:0}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#wall)"/>
+
+  <!-- stone courses, very low contrast -->
+  <g stroke="#3a3a40" stroke-opacity="0.35" stroke-width="2" fill="none">
+    <path d="M0 200 L1600 200"/><path d="M0 300 L1600 300"/><path d="M0 400 L1600 400"/>
+    <path d="M0 520 L1600 520"/><path d="M0 660 L1600 660"/><path d="M0 800 L1600 800"/>
+    <path d="M180 200 L180 300"/><path d="M520 200 L520 300"/><path d="M880 200 L880 300"/><path d="M1240 200 L1240 300"/>
+    <path d="M340 300 L340 400"/><path d="M700 300 L700 400"/><path d="M1060 300 L1060 400"/>
+    <path d="M200 520 L200 660"/><path d="M600 520 L600 660"/><path d="M1000 520 L1000 660"/><path d="M1380 520 L1380 660"/>
+    <path d="M400 660 L400 800"/><path d="M820 660 L820 800"/><path d="M1200 660 L1200 800"/>
+  </g>
+
+  <!-- the window -->
+  <g transform="translate(800,120)">
+    <ellipse cx="0" cy="10" rx="230" ry="200" fill="url(#halo)"/>
+    <path d="M-84 -54 L84 -54 L84 66 L-84 66 Z" fill="url(#win)"/>
+    <path d="M-84 -54 C -84 -96 84 -96 84 -54 Z" fill="url(#win)"/>
+    <path d="M-92 -58 L92 -58 L92 74 L-92 74 Z" fill="none" stroke="#3d3d44" stroke-width="10"/>
+    <g stroke="#3a3a41" stroke-width="7">
+      <path d="M-84 -20 L84 -20"/><path d="M-84 20 L84 20"/>
+      <path d="M-28 -58 L-28 74"/><path d="M28 -58 L28 74"/>
+    </g>
+    <path d="M-84 -54 C -84 -96 84 -96 84 -54" fill="none" stroke="#3d3d44" stroke-width="9"/>
+  </g>
+
+  <!-- beam -->
+  <g class="beam">
+    <path d="M740 66 L860 66 L1010 900 L560 900 Z" fill="url(#beam)"/>
+    <ellipse cx="780" cy="820" rx="230" ry="70" fill="url(#pool)"/>
+  </g>
+
+  <g fill="#ffe9c4">
+    <circle class="dust" cx="740" cy="200" r="2.2" opacity="0"/>
+    <circle class="dust d2" cx="820" cy="260" r="1.7" opacity="0"/>
+    <circle class="dust d3" cx="700" cy="340" r="1.9" opacity="0"/>
+    <circle class="dust d4" cx="860" cy="420" r="1.6" opacity="0"/>
+    <circle class="dust d2" cx="760" cy="520" r="2" opacity="0"/>
+    <circle class="dust d3" cx="820" cy="620" r="1.8" opacity="0"/>
+  </g>
+
+  <rect x="0" y="520" width="1600" height="380" fill="#0d0e11" opacity="0.3"/>
+</svg>

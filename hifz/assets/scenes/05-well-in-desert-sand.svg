@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">A well in the desert</title>
+  <desc id="sceneDesc">An old stone well with a wooden frame stands among warm dunes at sunset, sand drifting past. No people are shown.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a87054"/><stop offset="0.4" stop-color="#d99a6c"/><stop offset="0.72" stop-color="#efc48f"/><stop offset="1" stop-color="#f7dfb6"/>
+    </linearGradient>
+    <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3b184"/><stop offset="1" stop-color="#cf9569"/>
+    </linearGradient>
+    <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c88f60"/><stop offset="1" stop-color="#b0774c"/>
+    </linearGradient>
+    <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9734a"/><stop offset="1" stop-color="#8d5c39"/>
+    </linearGradient>
+    <linearGradient id="d4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5a38"/><stop offset="1" stop-color="#6d4529"/>
+    </linearGradient>
+    <linearGradient id="lee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c3a22" stop-opacity="0.4"/><stop offset="1" stop-color="#5c3a22" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff5d8" stop-opacity="0.9"/><stop offset="0.45" stop-color="#ffdfae" stop-opacity="0.4"/><stop offset="1" stop-color="#ffdfae" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wellIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e2116"/><stop offset="1" stop-color="#120c07"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a5794f"/><stop offset="0.4" stop-color="#8f6540"/><stop offset="1" stop-color="#6d4a2d"/>
+    </linearGradient>
+    <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c3a22" stop-opacity="0"/><stop offset="1" stop-color="#5c3a22" stop-opacity="0.3"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <style>
+    .sand{animation:sand 26s linear infinite}
+    .sand.b{animation-duration:36s;animation-delay:-10s}
+    .sand.c{animation-duration:46s;animation-delay:-20s}
+    .bucket{animation:bucket 13s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}
+    .glint{animation:glint 15s ease-in-out infinite}
+    @keyframes sand{0%{transform:translateX(-70px);opacity:0}22%{opacity:0.45}78%{opacity:0.3}100%{transform:translateX(220px);opacity:0}}
+    @keyframes bucket{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+    @keyframes glint{0%,100%{opacity:0.22}50%{opacity:0.55}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <ellipse cx="300" cy="240" rx="360" ry="220" fill="url(#sun)"/>
+
+  <path d="M-40 336 C 180 286 380 300 560 322 C 760 346 940 300 1140 282 C 1320 266 1480 288 1640 300 L1640 900 L-40 900 Z" fill="url(#d1)"/>
+  <path d="M-40 340 C 180 290 380 304 560 326 C 660 338 740 330 800 322 L800 400 C 700 410 600 404 470 392 C 300 376 120 372 -40 392 Z" fill="url(#lee)" opacity="0.5"/>
+
+  <path d="M-40 442 C 220 372 470 388 700 418 C 900 444 1080 404 1260 380 C 1420 358 1540 372 1640 386 L1640 900 L-40 900 Z" fill="url(#d2)"/>
+  <path d="M-40 446 C 220 376 470 392 700 422 C 820 438 900 436 980 426 L980 520 C 860 534 740 528 590 508 C 400 482 180 470 -40 496 Z" fill="url(#lee)" opacity="0.45"/>
+
+  <path d="M-40 600 C 260 512 580 542 880 578 C 1120 606 1360 570 1640 536 L1640 900 L-40 900 Z" fill="url(#d3)"/>
+  <path d="M-40 604 C 260 516 580 546 880 582 C 1040 602 1180 592 1300 576 L1300 690 C 1140 712 960 706 780 682 C 500 644 200 632 -40 664 Z" fill="url(#lee)" opacity="0.4"/>
+
+  <path d="M-40 742 C 300 690 700 716 1040 744 C 1280 764 1480 738 1640 718 L1640 900 L-40 900 Z" fill="url(#d4)"/>
+
+  <g transform="translate(1080,352)">
+    <ellipse cx="0" cy="112" rx="170" ry="30" fill="#4a2e1a" opacity="0.28" filter="url(#soft)"/>
+    <path d="M-124 0 L124 0 L116 96 C 74 114 -74 114 -116 96 Z" fill="url(#stone)"/>
+    <path d="M-124 0 L-20 0 L-22 100 C -74 102 -100 100 -116 96 Z" fill="#b08657" opacity="0.5"/>
+    <g stroke="#5d3f26" stroke-opacity="0.4" stroke-width="2.5">
+      <path d="M-122 24 L122 24"/><path d="M-120 50 L120 50"/><path d="M-118 76 L118 76"/>
+      <path d="M-62 4 L-62 96"/><path d="M0 4 L0 100"/><path d="M62 4 L62 96"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="124" ry="34" fill="#c99a6b"/>
+    <ellipse cx="0" cy="-2" rx="100" ry="25" fill="url(#wellIn)"/>
+    <ellipse class="glint" cx="-12" cy="6" rx="36" ry="8" fill="#79b0be" opacity="0.3"/>
+    <rect x="-136" y="-206" width="18" height="210" rx="6" fill="#6f4a2a"/>
+    <rect x="118" y="-206" width="18" height="210" rx="6" fill="#6f4a2a"/>
+    <rect x="-150" y="-214" width="300" height="18" rx="4" fill="#8a5f38"/>
+    <path d="M-140 -206 L140 -206" stroke="#5d3d22" stroke-width="2" opacity="0.5"/>
+    <g class="bucket">
+      <path d="M0 -200 L0 -110" stroke="#43301c" stroke-width="3"/>
+      <path d="M-26 -110 L26 -110 L20 -70 C 8 -64 -8 -64 -20 -70 Z" fill="#6b4526"/>
+      <path d="M-26 -110 L26 -110" stroke="#33240f" stroke-width="3"/>
+      <path d="M-18 -104 L-16 -74" stroke="#4a3319" stroke-width="2" opacity="0.6"/>
+    </g>
+  </g>
+
+  <g stroke="#f6dcb4" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round">
+    <g class="sand"><path d="M160 660 Q 320 644 480 662"/></g>
+    <g class="sand b"><path d="M660 740 Q 840 720 1020 742"/></g>
+    <g class="sand c"><path d="M220 820 Q 420 800 620 822"/></g>
+  </g>
+
+  <rect x="0" y="480" width="1600" height="420" fill="url(#scrim)"/>
+</svg>

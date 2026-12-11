@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">River among reeds</title>
+  <desc id="sceneDesc">A slow wide river moves between tall reeds under a pale sky, a small woven basket drifting. No people are shown.</desc>
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="300">
+      <stop offset="0" stop-color="#8fa8ad"/><stop offset="0.6" stop-color="#c3d3cd"/><stop offset="1" stop-color="#e4e6cf"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb8b4"/><stop offset="0.18" stop-color="#7fa2a2"/><stop offset="0.6" stop-color="#5d8289"/><stop offset="1" stop-color="#3f606b"/>
+    </linearGradient>
+    <linearGradient id="reedA" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#5d7048"/><stop offset="1" stop-color="#8b9a63"/>
+    </linearGradient>
+    <linearGradient id="reedB" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#43563a"/><stop offset="1" stop-color="#6d7f52"/>
+    </linearGradient>
+    <path id="blade" d="M0 0 C -9 -76 -4 -150 8 -226 C 15 -150 14 -76 12 0 Z"/>
+    <g id="clump">
+      <use href="#blade" transform="translate(-16,0) rotate(-7) scale(1.02)" fill="url(#reedB)"/>
+      <use href="#blade" transform="translate(-4,0) rotate(-3) scale(1.14)" fill="url(#reedA)"/>
+      <use href="#blade" transform="translate(8,0) rotate(4) scale(0.98)" fill="url(#reedB)"/>
+      <use href="#blade" transform="translate(20,0) rotate(9) scale(0.86)" fill="url(#reedA)"/>
+      <use href="#blade" transform="translate(-28,0) rotate(-13) scale(0.78)" fill="url(#reedA)"/>
+      <use href="#blade" transform="translate(30,0) rotate(15) scale(0.7)" fill="url(#reedB)"/>
+      <g fill="#8a7a48">
+        <ellipse cx="-24" cy="-232" rx="6" ry="16" transform="rotate(-7 -24 -232)"/>
+        <ellipse cx="12" cy="-258" rx="6" ry="17" transform="rotate(-3 12 -258)"/>
+        <ellipse cx="26" cy="-206" rx="5" ry="14" transform="rotate(6 26 -206)"/>
+      </g>
+    </g>
+    <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22414a" stop-opacity="0"/><stop offset="1" stop-color="#22414a" stop-opacity="0.34"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .reed{animation:reed 14s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+    .reed.b{animation-duration:19s;animation-delay:-4s}
+    .reed.c{animation-duration:24s;animation-delay:-9s}
+    .reed.d{animation-duration:17s;animation-delay:-13s}
+    .shim{animation:shim 26s ease-in-out infinite}
+    .shim.b{animation-duration:36s;animation-delay:-11s}
+    .shim.c{animation-duration:46s;animation-delay:-22s}
+    .float{animation:float 20s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+    @keyframes reed{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+    @keyframes shim{0%,100%{transform:translateX(-16px);opacity:0.5}50%{transform:translateX(16px);opacity:0.9}}
+    @keyframes float{0%,100%{transform:translate(0,0) rotate(-1.2deg)}50%{transform:translate(14px,4px) rotate(1.2deg)}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <path d="M0 300 C 300 292 700 296 1000 300 C 1250 304 1450 298 1600 294 L1600 900 L0 900 Z" fill="url(#water)"/>
+  <path d="M0 296 C 200 286 420 292 640 296 C 820 300 1000 294 1200 290 C 1360 287 1480 292 1600 296 L1600 306 C 1400 302 1200 306 1000 310 C 780 314 420 310 0 306 Z" fill="#849573" opacity="0.35"/>
+
+  <g class="shim"><ellipse cx="700" cy="360" rx="420" ry="7" fill="#dff0ea" opacity="0.16"/></g>
+  <g class="shim b"><ellipse cx="1100" cy="430" rx="360" ry="9" fill="#dff0ea" opacity="0.12"/></g>
+  <g class="shim c"><ellipse cx="500" cy="520" rx="480" ry="12" fill="#dff0ea" opacity="0.1"/></g>
+  <g class="shim b"><ellipse cx="900" cy="650" rx="520" ry="14" fill="#dff0ea" opacity="0.07"/></g>
+  <g class="shim c"><ellipse cx="400" cy="790" rx="420" ry="16" fill="#dff0ea" opacity="0.06"/></g>
+
+  <g transform="translate(560,352)">
+    <g class="float">
+      <ellipse cx="0" cy="14" rx="42" ry="7" fill="#3d5a60" opacity="0.45"/>
+      <path d="M-34 0 L34 0 L27 21 C 10 28 -10 28 -27 21 Z" fill="#a8823f"/>
+      <path d="M-34 0 L34 0 L32 5 L-32 5 Z" fill="#c39c55"/>
+      <g stroke="#7d5c26" stroke-opacity="0.55" stroke-width="1.6">
+        <path d="M-38 6 L-32 28"/><path d="M-26 6 L-22 30"/><path d="M-13 6 L-11 32"/>
+        <path d="M0 6 L0 33"/><path d="M13 6 L11 32"/><path d="M26 6 L22 30"/><path d="M38 6 L32 28"/>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(150,900)">
+    <g class="reed"><use href="#clump" transform="scale(1.5)"/></g>
+    <g class="reed b" transform="translate(120,4)"><use href="#clump" transform="scale(1.15)"/></g>
+    <g class="reed c" transform="translate(-96,8)"><use href="#clump" transform="scale(0.95)"/></g>
+    <g class="reed d" transform="translate(230,14)"><use href="#clump" transform="scale(0.78)"/></g>
+  </g>
+  <g transform="translate(1450,900)">
+    <g class="reed b"><use href="#clump" transform="scale(1.4)"/></g>
+    <g class="reed" transform="translate(-130,4)"><use href="#clump" transform="scale(1.1)"/></g>
+    <g class="reed d" transform="translate(96,10)"><use href="#clump" transform="scale(0.9)"/></g>
+    <g class="reed c" transform="translate(-240,16)"><use href="#clump" transform="scale(0.7)"/></g>
+  </g>
+
+  <rect x="0" y="440" width="1600" height="460" fill="url(#scrim)"/>
+</svg>

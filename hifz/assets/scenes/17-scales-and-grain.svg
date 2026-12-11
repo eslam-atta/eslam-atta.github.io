@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">Balance and grain</title>
+  <desc id="sceneDesc">A brass balance stands on a quiet market ground with wheat growing at the edges in warm light. No people are shown.</desc>
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="380">
+      <stop offset="0" stop-color="#b98a63"/><stop offset="0.5" stop-color="#dcb182"/><stop offset="1" stop-color="#f2d8ab"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9a06c"/><stop offset="0.4" stop-color="#a97e4e"/><stop offset="1" stop-color="#7d5734"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eec881"/><stop offset="0.45" stop-color="#c69c54"/><stop offset="1" stop-color="#8a6832"/>
+    </linearGradient>
+    <linearGradient id="brassV" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a6832"/><stop offset="0.35" stop-color="#e2b96e"/><stop offset="0.7" stop-color="#b98f49"/><stop offset="1" stop-color="#7a5b2b"/>
+    </linearGradient>
+    <linearGradient id="wheat" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#9d7a37"/><stop offset="1" stop-color="#e0bd6e"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff0cd" stop-opacity="0.42"/><stop offset="1" stop-color="#fff0cd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3018" stop-opacity="0"/><stop offset="1" stop-color="#4a3018" stop-opacity="0.34"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <path id="ear" d="M0 0 C -5 -30 -3 -60 2 -88 C 8 -60 8 -30 4 0 Z"/>
+    <g id="sheaf">
+      <path d="M0 0 C -10 -110 -6 -220 4 -310" stroke="#a08040" stroke-width="4" fill="none"/>
+      <g fill="url(#wheat)">
+        <use href="#ear" transform="translate(2,-310) rotate(-10)"/>
+        <use href="#ear" transform="translate(-10,-282) rotate(-30)"/>
+        <use href="#ear" transform="translate(12,-276) rotate(8)"/>
+        <use href="#ear" transform="translate(-16,-246) rotate(-46)"/>
+        <use href="#ear" transform="translate(18,-240) rotate(24)"/>
+        <use href="#ear" transform="translate(-4,-256) rotate(-14)"/>
+      </g>
+    </g>
+  </defs>
+  <style>
+    .swing{animation:swing 13s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}
+    .swing.b{animation-duration:16s;animation-delay:-4s}
+    .sway{animation:sway 10s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+    .sway.b{animation-duration:13s;animation-delay:-3s}
+    .sway.c{animation-duration:16s;animation-delay:-7s}
+    .glow{animation:glow 18s ease-in-out infinite}
+    @keyframes swing{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+    @keyframes sway{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+    @keyframes glow{0%,100%{opacity:0.72}50%{opacity:1}}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}}
+  </style>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <ellipse class="glow" cx="800" cy="250" rx="560" ry="320" fill="url(#halo)"/>
+  <path d="M0 400 C 300 386 640 394 940 400 C 1200 404 1420 394 1600 386 L1600 900 L0 900 Z" fill="url(#ground)"/>
+  <path d="M0 448 C 300 432 620 444 920 452 C 1180 458 1420 448 1600 438 L1600 530 L0 530 Z" fill="#d0a878" opacity="0.2"/>
+
+  <!-- balance standing on the ground -->
+  <g transform="translate(800,424) scale(1.22)">
+    <ellipse cx="0" cy="10" rx="120" ry="20" fill="#6b4a2a" opacity="0.35" filter="url(#soft)"/>
+    <path d="M-64 0 L64 0 L50 -26 L-50 -26 Z" fill="#8a6832"/>
+    <path d="M-22 -26 L22 -26 L14 -262 L-14 -262 Z" fill="url(#brassV)"/>
+    <path d="M-8 -262 L8 -262 L8 -292 L-8 -292 Z" fill="#c69c54"/>
+    <g class="swing" transform="translate(0,-292)">
+      <path d="M-200 0 L200 0" stroke="url(#brass)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M-200 -5 L200 -5" stroke="#e2b96e" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+      <circle cx="0" cy="0" r="12" fill="#eec881"/>
+      <circle cx="0" cy="-18" r="7" fill="#c69c54"/>
+      <g class="swing b">
+        <path d="M-196 0 L-196 8" stroke="#8a6832" stroke-width="3"/>
+        <path d="M-196 8 L-236 108" stroke="#8a6832" stroke-width="2"/>
+        <path d="M-196 8 L-156 108" stroke="#8a6832" stroke-width="2"/>
+        <path d="M-196 8 L-196 108" stroke="#8a6832" stroke-width="2"/>
+        <path d="M-248 108 C -248 146 -144 146 -144 108 Z" fill="url(#brass)"/>
+        <path d="M-248 108 L-144 108" stroke="#8a6832" stroke-width="4"/>
+        <ellipse cx="-196" cy="108" rx="52" ry="7" fill="#8a6832" opacity="0.45"/>
+      </g>
+      <g class="swing">
+        <path d="M196 0 L196 8" stroke="#8a6832" stroke-width="3"/>
+        <path d="M196 8 L236 108" stroke="#8a6832" stroke-width="2"/>
+        <path d="M196 8 L156 108" stroke="#8a6832" stroke-width="2"/>
+        <path d="M196 8 L196 108" stroke="#8a6832" stroke-width="2"/>
+        <path d="M144 108 C 144 146 248 146 248 108 Z" fill="url(#brass)"/>
+        <path d="M144 108 L248 108" stroke="#8a6832" stroke-width="4"/>
+        <ellipse cx="196" cy="108" rx="52" ry="7" fill="#8a6832" opacity="0.45"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- wheat at the edges -->
+  <g transform="translate(130,760)">
+    <g class="sway"><use href="#sheaf"/></g>
+    <g class="sway b" transform="translate(78,6) scale(0.84)"><use href="#sheaf"/></g>
+    <g class="sway c" transform="translate(-64,10) scale(0.7)"><use href="#sheaf"/></g>
+    <g class="sway b" transform="translate(140,16) scale(0.56)"><use href="#sheaf"/></g>
+  </g>
+  <g transform="translate(1470,770)">
+    <g class="sway b"><use href="#sheaf"/></g>
+    <g class="sway" transform="translate(-80,6) scale(0.82)"><use href="#sheaf"/></g>
+    <g class="sway c" transform="translate(64,10) scale(0.68)"><use href="#sheaf"/></g>
+    <g class="sway" transform="translate(-146,18) scale(0.54)"><use href="#sheaf"/></g>
+  </g>
+
+  <rect x="0" y="480" width="1600" height="420" fill="url(#scrim)"/>
+</svg>
