@@ -973,6 +973,18 @@ function paintTakes(){
   }).catch(function(){box.innerHTML='<div class="empty">مش قادر أقرا التسجيلات من الجهاز.</div>'});
 }
 
+function fmtTime(iso){
+  if(!iso)return "";
+  var t=new Date(iso); if(isNaN(t.getTime()))return "";
+  var mins=Math.round((Date.now()-t.getTime())/60000);
+  if(mins<1)return "الآن";
+  if(mins<60)return "منذ "+mins+" دقيقة";
+  var hrs=Math.round(mins/60);
+  if(hrs<24)return "منذ "+hrs+" ساعة";
+  var d=Math.round(hrs/24);
+  if(d<7)return "منذ "+d+" يوم";
+  return t.toLocaleDateString("ar-EG",{day:"numeric",month:"long"});
+}
 /* ---------- الأخبار ---------- */
 var newsOn=false, NW=[], FEEDS=[], newsRegion="all", newsSrc="all";
 function loadNews(){
@@ -1016,7 +1028,7 @@ function paintNews(){
     if(!L.length){el("nlist").innerHTML='<div class="empty">مفيش خبر مطابق.</div>';return}
     el("nlist").innerHTML=L.map(function(s,i){
       var img=s.image?'<img loading="lazy" src="'+esc(s.image)+'" alt="" style="width:74px;height:56px;object-fit:cover;border-radius:10px;flex:0 0 74px">':'<span class="ico">📰</span>';
-      return '<div class="row" data-nw="'+i+'">'+img+'<span class="tx"><b>'+esc(s.title||"")+'</b><span>'+esc([s.source||"",s.time||""].filter(Boolean).join(" · "))+'</span></span>'+(s.video?'<span class="go">فيديو</span>':'')+'</div>';
+      return '<div class="row" data-nw="'+i+'">'+img+'<span class="tx"><b>'+esc(s.title||"")+'</b><span>'+esc([s.source||"",fmtTime(s.time)].filter(Boolean).join(" · "))+'</span></span>'+(s.video?'<span class="go">فيديو</span>':'')+'</div>';
     }).join("");
     el("nlist").querySelectorAll("[data-nw]").forEach(function(row){
       row.onclick=function(){openStory(L[+row.dataset.nw])};
@@ -1044,7 +1056,7 @@ function openStory(s){
   var paras=body?body.split(/\n+/).filter(function(t){return t.trim()}).map(function(t){return '<p style="font-size:16px;line-height:1.95;margin:0 0 12px">'+esc(t)+'</p>'}).join(""):'';
   var extra="";
   if(s.video) extra='<a class="lnk" href="'+esc(s.video)+'" target="_blank" rel="noopener noreferrer">شوف الفيديو</a>';
-  rd.innerHTML='<div class="rhead"><button id="rclose">✕</button><div><b>'+esc(s.title||"")+'</b><span>'+esc([s.source||"",s.time||""].filter(Boolean).join(" · "))+'</span></div></div>'
+  rd.innerHTML='<div class="rhead"><button id="rclose">✕</button><div><b>'+esc(s.title||"")+'</b><span>'+esc([s.source||"",fmtTime(s.time)].filter(Boolean).join(" · "))+'</span></div></div>'
    +'<div class="rbody">'+(s.image?'<img src="'+esc(s.image)+'" alt="" style="width:100%;border-radius:14px;margin-bottom:12px">':"")+paras+'</div>'
    +'<div class="snote" style="padding:0 14px">الخلاصة اللي فوق جاية من الخلاصة الرسمية للموقع. الخبر كامل عند صاحبه.</div>'
    +'<div style="padding:10px 14px 30px"><a class="lnk" href="'+esc(s.link||"#")+'" target="_blank" rel="noopener noreferrer">اقرأ الخبر كامل عند المصدر</a>'+extra+'</div>';
