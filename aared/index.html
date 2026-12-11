@@ -635,7 +635,7 @@ function loadLit(){
   var box=el("litBody"); if(!box)return;
   if(LW){ paintLit(); return; }
   box.innerHTML='<div class="empty">بيحمّل المكتبة… (أول مرة بس)</div>';
-  joinPack("literature","literature").then(function(j){LW=j.works||[];paintLit()})
+  joinPack("library","literature").then(function(j){LW=j.works||[];paintLit()})
     .catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل المكتبة دلوقتي. اتأكد من النت وجرّب تاني.</div>'});
 }
 function paintLit(){
