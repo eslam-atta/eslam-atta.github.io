@@ -953,6 +953,10 @@ function dispatch(){
   var h=(location.hash||'#/').replace(/^#/,'');
   var p=h.split('/').filter(Boolean);
   if(p[0]==='play'&&p[1]==='run'){renderMatch();return;}
+  try{
+    var lvq=new URLSearchParams(location.search).get('level');
+    if(lvq&&[1,2,3].indexOf(+lvq)>=0&&DB.level!==+lvq){DB.level=+lvq;save();}
+  }catch(e){}
   if(!DB.level&&p[0]!=='start'){location.replace('#/start');return;}
   stopAudio();
   if(p[0]==='s'&&p[1])return screenListen(+p[1],+(p[2]||1));
