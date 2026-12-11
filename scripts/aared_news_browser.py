@@ -75,6 +75,7 @@ def main():
     stories = data.get("stories", [])
     have = {s.get("link") for s in stories}
     have_t = {ntitle(s.get("title")) for s in stories}
+    by_title = {ntitle(s.get("title")): s for s in stories}
 
     ok, failed, diag = [], [], []
     with sync_playwright() as p:
@@ -120,7 +121,12 @@ def main():
                 link = it.get("url") or ""
                 if not link or link in have:
                     continue
-                if ntitle(it.get("title")) in have_t:
+                key = ntitle(it.get("title"))
+                if key in by_title:
+                    # نفس الخبر موجود (غالبًا من خلاصة جوجل): بناخد منه الصورة بس
+                    ex = by_title[key]
+                    if not ex.get("image") and it.get("img"):
+                        ex["image"] = it["img"]
                     continue
                 raw_time = it.get("time") or ""
                 iso = ""
@@ -130,7 +136,8 @@ def main():
                     except Exception:
                         iso = ""
                 have.add(link)
-                have_t.add(ntitle(it.get("title")))
+                have_t.add(key)
+                by_title[key] = stories[-1]
                 stories.append({
                     "title": it.get("title", ""),
                     "summary": "",
