@@ -1,0 +1,44 @@
+{
+ "meta": {
+  "generated": "2026-12-11T09:19:47.490375+00:00",
+  "note": "فاحص وصول للمصادر من سيرفر الأكشن. مفيش أي بيانات هنا غير الحالة والأحجام."
+ },
+ "sources": {
+  "bein_guide": {
+   "url": "https://www.beinsports.com/ar-mena/%D8%AC%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%A8%D8%AB",
+   "ok": true,
+   "status": 200,
+   "bytes": 363489,
+   "blocked": "",
+   "title": "جدول البث - جدول المباريات - beIN SPORTS | beIN SPORTS",
+   "hints": "برنامج=0 __NEXT_DATA__=1 self.__next_f=0 dates=272:2022-10-20,2022-10-21,2023-03-23,2023-05-02"
+  },
+  "elcinema_now": {
+   "url": "https://elcinema.com/now",
+   "ok": true,
+   "status": 200,
+   "bytes": 102615,
+   "blocked": "",
+   "title": "يعرض حاليًا في سينمات مصر",
+   "hints": "/movie/=0 /theater/=0 time-ish=0"
+  },
+  "elcinema_theater": {
+   "url": "https://elcinema.com/theater/1/",
+   "ok": true,
+   "status": 200,
+   "bytes": 62443,
+   "blocked": "",
+   "title": "سينمات مصر - مواعيد حفلات، دليل دور عرض، أسعار تذاكر",
+   "hints": "/movie/=0 /theater/=10 time-ish=0"
+  },
+  "espn_scoreboard": {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",
+   "ok": true,
+   "status": 200,
+   "bytes": 548743,
+   "blocked": "",
+   "title": "",
+   "hints": "events=51 first=2026-12-11T20:00Z"
+  }
+ }
+}
