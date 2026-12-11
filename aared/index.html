@@ -1020,7 +1020,7 @@ function paintNews(){
   var updTxt="";
   if(upd){ try{ updTxt=new Date(upd).toLocaleString("ar-EG",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Cairo"}); }catch(e){} }
   var gN=NW.filter(function(s){return s.via==="google_news_site"}).length;
-  var gNote=gN?' عناوين '+gN+' منهم من خلاصة جوجل لمواقع بتمنع القراءة الآلية من السيرفر (زي الأهرام والعربية)، فبنجيب منهم العنوان والوقت واللينك بس، من غير صورة أو مقتطف، والخبر بيفتح عند صاحبه.':'';
+  var gNote=gN?' عناوين '+gN+' منهم من خلاصة جوجل لمواقع بتمنع القراءة الآلية من السيرفر (زي الأهرام والعربية)، فبنجيب منهم العنوان والوقت واللينك، وأغلبهم من غير صورة أو مقتطف، والخبر بيفتح عند صاحبه.':'';
   box.innerHTML='<div class="snote">'+NW.length+' عنوان من '+outlets.length+' مصدر'+(updTxt?'، آخر تحديث '+updTxt+' بتوقيت القاهرة':'')+'.'+gNote+'</div><div class="sbar"><input id="nq" placeholder="دوّر في العناوين…"></div><div class="chips" id="nreg"></div><div class="chips" id="nsrc"></div><div class="list" id="nlist"></div>';
   var reg=el("nreg");
   [["all","الكل"],["مصر","مصر"],["عربي","عربي"]].forEach(function(p){
