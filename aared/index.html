@@ -1095,7 +1095,7 @@ function paintGuide(){
     if(gOpen[c]){
       html+='<div style="padding:2px 6px 10px">'+L.map(function(p){
         return '<div style="display:flex;gap:8px;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12.5px">'
-          +'<span style="color:'+(p.live?"#8fe3b0":"#9fb2c8")+';flex:0 0 74px">'+esc(p.start)+' – '+esc(p.end)+'</span>'
+          +'<span dir="ltr" style="color:'+(p.live?"#8fe3b0":"#9fb2c8")+';flex:0 0 84px;text-align:right">'+esc(p.start)+' – '+esc(p.end)+'</span>'
           +'<span style="flex:1"><b style="font-weight:600">'+esc(p.title)+'</b>'+(p.comp?'<span style="display:block;color:#7f93ad;font-size:11px">'+esc(p.comp)+'</span>':'')+'</span>'
           +'</div>';
       }).join("")+'</div>';
@@ -1183,7 +1183,7 @@ function paintMatches(){
     if(fxOpen[key]){
       html+='<div style="padding:2px 6px 10px">'+(m.broadcasts||[]).map(function(b){
         return '<div style="display:flex;gap:8px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px">'
-          +'<span style="color:'+(b.live?"#8fe3b0":"#9fb2c8")+';flex:0 0 62px">'+esc(b.start)+'</span>'
+          +'<span dir="ltr" style="color:'+(b.live?"#8fe3b0":"#9fb2c8")+';flex:0 0 62px;text-align:right">'+esc(b.start)+'</span>'
           +'<span style="flex:1">'+esc(b.channel)+(b.live?' · مباشر':'')+'</span><span style="color:#7f93ad">'+esc(b.date)+'</span></div>';
       }).join("")+'</div>';
     }
