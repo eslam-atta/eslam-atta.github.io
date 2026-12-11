@@ -1128,6 +1128,11 @@ function loadCinema(){
   }).catch(function(){ box.innerHTML='<div class="empty">مش قادر أحمّل مواعيد السينما دلوقتي. اتأكد من النت وجرّب تاني.</div>'; });
 }
 function cinName(f){ return f.title_ar || f.title; }
+function cinDayLabel(i){
+  var iso=(CIN&&CIN.days&&CIN.days[i])||"";
+  try{ var d=new Date(iso+"T12:00:00"); if(!isNaN(d.getTime())) return d.toLocaleDateString("ar-EG",{weekday:"long",day:"2-digit",month:"2-digit"}); }catch(e){}
+  return iso;
+}
 function cinPass(x){
   var c=CIN.cinemas[x[0]];
   if(cinCountry!=="all"&&c[2]!==cinCountry) return false;
@@ -1172,7 +1177,7 @@ function cinPaint(){
       shown.forEach(function(x){
         if(x[1]!==lastDay){
           lastDay=x[1];
-          body+='<div style="color:#9fb2c8;font-size:11.5px;margin:6px 0 3px">'+esc(CIN.days[x[1]]||"")+'</div>';
+          body+='<div style="color:#9fb2c8;font-size:11.5px;margin:6px 0 3px">'+esc(cinDayLabel(x[1]))+'</div>';
         }
         var pr=CIN.prices[x[4]], fm=CIN.formats[x[3]];
         body+='<div style="display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px">'
@@ -1191,7 +1196,7 @@ function cinPaint(){
   }
   var films=CIN.films.filter(cinMatch);
   var cc={}; CIN.films.forEach(function(f){f.s.forEach(function(x){var c=CIN.cinemas[x[0]];cc[c[2]]=(cc[c[2]]||0)+1})});
-  var html='<div class="snote">'+CIN.films.length+' فيلم في '+CIN.cinemas.length+' سينما، و'+CIN.films.reduce(function(a,f){return a+f.n},0)+' عرض من '+esc(CIN.days[0])+' لـ '+esc(CIN.days[CIN.days.length-1])+'. المصدر elCinema. الأوقات بتوقيت البلد نفسه مش موحّدة على توقيت واحد.</div>';
+  var html='<div class="snote">'+CIN.films.length+' فيلم في '+CIN.cinemas.length+' سينما، و'+CIN.films.reduce(function(a,f){return a+f.n},0)+' عرض من '+esc(cinDayLabel(0))+' لـ '+esc(cinDayLabel(CIN.days.length-1))+'. المصدر elCinema. الأوقات بتوقيت البلد نفسه مش موحّدة على توقيت واحد.</div>';
   html+='<div class="chips"><button class="chip'+(cinCountry==="all"?" on":"")+'" data-cc="all">كل البلاد</button>'
     +Object.keys(cc).map(function(k){return '<button class="chip'+(cinCountry===k?" on":"")+'" data-cc="'+esc(k)+'">'+esc(k)+'</button>'}).join("")+'</div>';
   if(cinCountry!=="all"){
