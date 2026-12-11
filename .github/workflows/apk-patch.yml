@@ -1,0 +1,37 @@
+name: aared erfni install patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert the install block into erfni/index.html
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          page = pathlib.Path("erfni/index.html")
+          block = pathlib.Path("erfni/ins-block.html").read_text(encoding="utf-8")
+          s = page.read_text(encoding="utf-8")
+          if "insBar" in s:
+              print("already patched")
+          else:
+              i = s.lower().rfind("</body>")
+              if i < 0:
+                  raise SystemExit("no </body> in erfni/index.html")
+              page.write_text(s[:i] + block + s[i:], encoding="utf-8")
+              print("patched", len(s), "->", len(s) + len(block))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "aared-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add erfni/index.html
+          git rm -q erfni/ins-block.html || true
+          git commit -m "feat(erfni): زرار تثبيت التطبيق + شريط أندرويد" || echo "nothing to commit"
+          git push
