@@ -3,6 +3,9 @@ name: aared source probe
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -13,3 +16,9 @@ jobs:
           python-version: "3.11"
       - name: Probe the three refresh sources
         run: python scripts/aared_probe.py
+      - name: Commit probe.json
+        run: |
+          git config user.name "aared-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aared/probe.json
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "chore(aared): فاحص وصول المصادر" && git push; fi
