@@ -13,6 +13,7 @@
 """
 import json
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -122,6 +123,18 @@ def parse_feed(raw):
 
 
 # ---------- خلاصة جوجل لموقع واحد ----------
+
+def fetch_google_feed(url, tries=3):
+    """جوجل بترد 429 لو الطلبات كتير ورا بعض، فبنعيد المحاولة بهدوء."""
+    last = None
+    for i in range(tries):
+        try:
+            return fetch(url, headers=UA_BROWSER, timeout=30)
+        except Exception as e:
+            last = e
+            time.sleep(4 * (i + 1))
+    raise last
+
 
 def is_google_feed(url):
     return GOOGLE_MARK in (url or "")
@@ -242,7 +255,7 @@ def main():
         name = f.get("name", "")
         try:
             if is_google_feed(f.get("feed")):
-                raw = fetch(f["feed"], headers=UA_BROWSER, timeout=30)
+                raw = fetch_google_feed(f["feed"])
                 got = parse_google_feed(raw)
                 if not got:
                     failed.append({"name": name, "feed": f.get("feed", ""), "error": "no fresh items"})
@@ -268,6 +281,7 @@ def main():
                     stories.append(s)
                     n += 1
                 google_log.append({"name": name, "items": n, "resolved": resolved, "google_link_fallback": fallback})
+                time.sleep(1.2)
                 continue
             raw = fetch(f["feed"])
             got = parse_feed(raw)
