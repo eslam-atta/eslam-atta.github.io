@@ -17,7 +17,7 @@ jobs:
           tr -d ' \n' < "$SRC" | base64 -d > /tmp/hifz.tgz
           rm -rf hifz
           mkdir -p hifz
-          tar -xzf /tmp/hifz.tgz -C hifz
+          tar -xzf /tmp/hifz.tgz -C hifz --strip-components=1
           find hifz -type f | wc -l
       - name: Commit
         run: |
