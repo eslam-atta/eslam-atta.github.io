@@ -1,5 +1,5 @@
 /* اعرض — يشتغل من غير نت */
-var CACHE='aared-v3';
+var CACHE='aared-v4';
 var ASSETS=['./','index.html','channels.json','radio.json','app.webmanifest','icon.svg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS)}).then(function(){return self.skipWaiting()}));
@@ -25,6 +25,13 @@ self.addEventListener('fetch',function(e){
         return r;
       });
     }));
+    return;
+  }
+  if(url.pathname.indexOf('.part')!==-1){
+    e.respondWith(fetch(req).then(function(r){
+      if(r&&r.ok){var cp=r.clone();caches.open(CACHE).then(function(c){c.put(req,cp)})}
+      return r;
+    }).catch(function(){return caches.match(req)}));
     return;
   }
   if(url.pathname.indexOf('.json')!==-1){
