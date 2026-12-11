@@ -199,7 +199,912 @@ a{color:inherit;text-decoration:none}
 .dedic b{display:block;font-weight:700;color:#5d84a3;font-size:12.5px}
 </style>
 </head>
-<body>
+<style>/* ==========================================================================
+   حِفظي — content-module.css
+   كل الاستايل هنا متحوّط تحت .content-module. مفيش أي سيلكتور برّاه.
+   مفيش خطوط خارجية: بس خط النظام العربي.
+   ========================================================================== */
+
+.content-module {
+  --cm-bg: #eaf7ff;
+  --cm-bg-soft: #d6eeff;
+  --cm-ink: #12314a;
+  --cm-blue: #2f9fe6;
+  --cm-gold: #ffc94d;
+  --cm-mint: #2ec79b;
+  --cm-card: #ffffff;
+  --cm-ink-soft: rgba(18, 49, 74, 0.72);
+  --cm-ink-faint: rgba(18, 49, 74, 0.55);
+  --cm-radius: 18px;
+  --cm-font: system-ui, -apple-system, "Segoe UI", "Noto Naskh Arabic",
+    "Geeza Pro", "Traditional Arabic", "Noto Sans Arabic", Tahoma, Arial,
+    sans-serif;
+
+  box-sizing: border-box;
+  direction: rtl;
+  text-align: right;
+  font-family: var(--cm-font);
+  color: var(--cm-ink);
+  background: var(--cm-bg);
+  -webkit-text-size-adjust: 100%;
+  width: 100%;
+  min-height: 100%;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.content-module *,
+.content-module *::before,
+.content-module *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- الهيدر ---------- */
+.content-module .cm-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 10px;
+  background: var(--cm-bg);
+  position: sticky;
+  top: var(--cm-sticky-top, 0px);
+  z-index: 5;
+}
+
+.content-module .cm-back {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cm-card);
+  color: var(--cm-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(18, 49, 74, 0.08);
+}
+
+.content-module .cm-back:active {
+  transform: translateY(1px);
+}
+
+.content-module .cm-header-titles {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.content-module .cm-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--cm-ink);
+}
+
+.content-module .cm-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cm-ink-soft);
+}
+
+/* ---------- فلتر المستوى ---------- */
+.content-module .cm-levelbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px 10px;
+  background: var(--cm-bg);
+}
+
+.content-module .cm-levelbar-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cm-ink-faint);
+  margin-inline-end: 2px;
+}
+
+.content-module .cm-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--cm-bg-soft);
+  border-radius: 999px;
+  background: var(--cm-card);
+  color: var(--cm-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.content-module .cm-chip[aria-pressed="true"],
+.content-module .cm-chip.cm-chip-on {
+  background: var(--cm-blue);
+  border-color: var(--cm-blue);
+  color: #ffffff;
+}
+
+/* ---------- الهيكل ---------- */
+.content-module .cm-body {
+  padding: 0 14px 28px;
+}
+
+.content-module .cm-section-note {
+  margin: 0 2px 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--cm-bg-soft);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--cm-ink-soft);
+}
+
+/* ---------- كارت العنصر ---------- */
+.content-module .cm-card {
+  position: relative;
+  background: var(--cm-card);
+  border: 1.5px solid var(--cm-bg-soft);
+  border-radius: var(--cm-radius);
+  padding: 14px 14px 12px;
+  margin: 0 0 12px;
+  box-shadow: 0 3px 0 rgba(18, 49, 74, 0.05);
+  overflow-wrap: anywhere;
+}
+
+.content-module .cm-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.content-module .cm-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.6;
+  color: var(--cm-ink);
+}
+
+.content-module .cm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+/* ---------- نص الذكر/الدعاء ---------- */
+.content-module .cm-text {
+  margin: 0;
+  font-weight: 600;
+  line-height: 2.15;
+  letter-spacing: 0;
+  color: var(--cm-ink);
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-align: right;
+}
+
+.content-module .cm-lv1 .cm-text,
+.content-module .cm-text.cm-lv1 {
+  font-size: 23px;
+}
+
+.content-module .cm-lv2 .cm-text,
+.content-module .cm-text.cm-lv2 {
+  font-size: 21px;
+}
+
+.content-module .cm-lv3 .cm-text,
+.content-module .cm-text.cm-lv3 {
+  font-size: 19px;
+}
+
+/* ---------- شارات ---------- */
+.content-module .cm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.content-module .cm-badge-repeat {
+  background: var(--cm-gold);
+  color: var(--cm-ink);
+}
+
+.content-module .cm-badge-grade {
+  background: rgba(46, 199, 155, 0.16);
+  color: #157a5d;
+}
+
+.content-module .cm-badge-cat {
+  background: var(--cm-bg);
+  color: var(--cm-ink-soft);
+  font-weight: 700;
+}
+
+.content-module .cm-badge-type {
+  background: rgba(47, 159, 230, 0.14);
+  color: #16608f;
+}
+
+/* ---------- سطر المصدر: ظاهر دايمًا ---------- */
+.content-module .cm-source {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--cm-blue);
+  border-radius: 10px;
+  background: var(--cm-bg);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.75;
+  color: var(--cm-ink);
+  overflow-wrap: anywhere;
+}
+
+.content-module .cm-source-label {
+  color: var(--cm-ink-faint);
+  font-weight: 700;
+}
+
+.content-module .cm-virtue {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--cm-ink-soft);
+}
+
+.content-module .cm-virtue-label {
+  color: var(--cm-blue);
+  font-weight: 800;
+}
+
+.content-module .cm-daleel .cm-source {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 12.5px;
+}
+
+/* ---------- جروبات الأذكار ---------- */
+.content-module .cm-group {
+  margin: 0 0 18px;
+}
+
+.content-module .cm-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 2px 10px;
+}
+
+.content-module .cm-group-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--cm-ink);
+}
+
+.content-module .cm-group-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--cm-bg-soft);
+  color: var(--cm-ink-soft);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.content-module .cm-group-rule {
+  flex: 1 1 auto;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cm-bg-soft);
+}
+
+/* ---------- شبكة أسماء الله ---------- */
+.content-module .cm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.content-module .cm-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 74px;
+  padding: 8px 6px;
+  border: 1.5px solid var(--cm-bg-soft);
+  border-radius: 16px;
+  background: var(--cm-card);
+  color: var(--cm-ink);
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.9;
+  cursor: pointer;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.content-module .cm-name-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--cm-ink-faint);
+}
+
+.content-module .cm-name:active {
+  background: var(--cm-bg-soft);
+}
+
+/* ---------- تفاصيل الاسم ---------- */
+.content-module .cm-detail {
+  background: var(--cm-card);
+  border: 1.5px solid var(--cm-bg-soft);
+  border-radius: 20px;
+  padding: 18px 16px;
+  box-shadow: 0 3px 0 rgba(18, 49, 74, 0.05);
+}
+
+.content-module .cm-detail-name {
+  margin: 0 0 4px;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--cm-ink);
+}
+
+.content-module .cm-detail-kicker {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--cm-ink-faint);
+}
+
+.content-module .cm-block {
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--cm-bg);
+}
+
+.content-module .cm-block:last-child {
+  margin-bottom: 0;
+}
+
+.content-module .cm-block-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cm-blue);
+}
+
+.content-module .cm-block-text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.95;
+  color: var(--cm-ink);
+}
+
+.content-module .cm-detail-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--cm-ink-faint);
+  text-align: center;
+}
+
+/* ---------- أزرار عامة ---------- */
+.content-module .cm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cm-blue);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.content-module .cm-btn-ghost {
+  background: var(--cm-card);
+  color: var(--cm-ink);
+  border: 1.5px solid var(--cm-bg-soft);
+}
+
+.content-module .cm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- تبويب فرعي (حكايات) ---------- */
+.content-module .cm-subtabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--cm-bg-soft);
+}
+
+.content-module .cm-subtab {
+  flex: 1 1 0;
+  min-height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--cm-ink-soft);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.content-module .cm-subtab[aria-pressed="true"] {
+  background: var(--cm-card);
+  color: var(--cm-ink);
+  box-shadow: 0 2px 0 rgba(18, 49, 74, 0.08);
+}
+
+/* ---------- قائمة الحكايات ---------- */
+.content-module .cm-story {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid var(--cm-bg-soft);
+  border-radius: 16px;
+  background: var(--cm-card);
+  color: var(--cm-ink);
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+  margin-bottom: 10px;
+  box-shadow: 0 3px 0 rgba(18, 49, 74, 0.05);
+}
+
+.content-module .cm-story-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: var(--cm-bg);
+  color: var(--cm-blue);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.content-module .cm-story-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.content-module .cm-story-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.65;
+}
+
+.content-module .cm-story-when {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--cm-ink-faint);
+}
+
+/* ---------- صفحة الحكاية ---------- */
+.content-module .cm-story-page {
+  background: var(--cm-card);
+  border: 1.5px solid var(--cm-bg-soft);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 3px 0 rgba(18, 49, 74, 0.05);
+}
+
+.content-module .cm-story-page-title {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.65;
+}
+
+.content-module .cm-story-page-when {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cm-ink-faint);
+}
+
+/* مكان الصورة (فاضي لحد ما التطبيق يحط الصورة) */
+.content-module .cm-slot {
+  margin: 0 0 12px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.content-module .cm-slot:empty {
+  display: none;
+}
+
+.content-module .cm-slot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.content-module .cm-slot-audio:empty {
+  display: none;
+}
+
+.content-module .cm-slot-audio audio {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+}
+
+.content-module .cm-story-body {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 2.05;
+  color: var(--cm-ink);
+  overflow-wrap: anywhere;
+}
+
+.content-module .cm-story-body.cm-lv1 {
+  font-size: 18px;
+}
+
+.content-module .cm-story-body.cm-lv3 {
+  font-size: 16px;
+}
+
+.content-module .cm-lesson {
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 201, 77, 0.22);
+  border-inline-start: 3px solid var(--cm-gold);
+}
+
+.content-module .cm-lesson-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #8a6100;
+}
+
+.content-module .cm-lesson-text {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.85;
+  color: var(--cm-ink);
+}
+
+.content-module .cm-quran {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(46, 199, 155, 0.16);
+  color: #157a5d;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* ---------- أخلاق ---------- */
+.content-module .cm-daleel {
+  margin: 0 0 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--cm-bg);
+  border: 1.5px solid var(--cm-bg-soft);
+}
+
+.content-module .cm-daleel-text {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 2.1;
+  color: var(--cm-ink);
+}
+
+.content-module .cm-scenario {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.9;
+  color: var(--cm-ink);
+}
+
+.content-module .cm-scenario-label,
+.content-module .cm-question-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cm-ink-faint);
+}
+
+.content-module .cm-question {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.8;
+  color: var(--cm-ink);
+}
+
+.content-module .cm-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.content-module .cm-answer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--cm-bg-soft);
+  border-radius: 14px;
+  background: var(--cm-card);
+  color: var(--cm-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: right;
+  cursor: pointer;
+}
+
+.content-module .cm-answer:disabled {
+  cursor: default;
+}
+
+.content-module .cm-answer-mark {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cm-bg);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--cm-ink-faint);
+}
+
+.content-module .cm-answer.cm-right {
+  border-color: var(--cm-mint);
+  background: rgba(46, 199, 155, 0.14);
+}
+
+.content-module .cm-answer.cm-right .cm-answer-mark {
+  background: var(--cm-mint);
+  color: #ffffff;
+}
+
+.content-module .cm-answer.cm-wrong {
+  border-color: var(--cm-gold);
+  background: rgba(255, 201, 77, 0.22);
+}
+
+.content-module .cm-answer.cm-wrong .cm-answer-mark {
+  background: var(--cm-gold);
+  color: var(--cm-ink);
+}
+
+.content-module .cm-answer.cm-muted {
+  opacity: 0.62;
+}
+
+.content-module .cm-verdict {
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.9;
+  background: var(--cm-bg);
+  border: 1.5px solid var(--cm-bg-soft);
+}
+
+.content-module .cm-verdict.cm-verdict-right {
+  background: rgba(46, 199, 155, 0.14);
+  border-color: var(--cm-mint);
+}
+
+.content-module .cm-verdict.cm-verdict-wrong {
+  background: rgba(255, 201, 77, 0.2);
+  border-color: var(--cm-gold);
+}
+
+.content-module .cm-verdict-head {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.content-module .cm-verdict-why {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.85;
+  color: var(--cm-ink-soft);
+}
+
+/* ---------- كلمات ---------- */
+.content-module .cm-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--cm-card);
+  border: 1.5px solid var(--cm-bg-soft);
+}
+
+.content-module .cm-filter-label {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--cm-ink-soft);
+}
+
+.content-module .cm-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--cm-bg-soft);
+  border-radius: 12px;
+  background: var(--cm-bg);
+  color: var(--cm-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+  direction: rtl;
+}
+
+.content-module .cm-word {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--cm-card);
+  border: 1.5px solid var(--cm-bg-soft);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 3px 0 rgba(18, 49, 74, 0.05);
+}
+
+.content-module .cm-word-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.content-module .cm-word-text {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 14px;
+  border-radius: 12px;
+  background: var(--cm-bg);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.95;
+  color: var(--cm-ink);
+}
+
+.content-module .cm-word-ref {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cm-ink-faint);
+}
+
+.content-module .cm-word-meaning {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--cm-ink-soft);
+}
+
+.content-module .cm-empty {
+  margin: 24px 0;
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: var(--cm-card);
+  border: 1.5px dashed var(--cm-bg-soft);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cm-ink-faint);
+}
+
+/* ---------- تجاوب مع شاشات أوسع ---------- */
+@media (min-width: 620px) {
+  .content-module .cm-body {
+    padding: 0 22px 32px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .content-module .cm-header {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .content-module .cm-levelbar {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+}
+</style><body>
 <div class="sky" aria-hidden="true">
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
   <svg viewBox="0 0 390 844" preserveAspectRatio="none">
@@ -421,6 +1326,1012 @@ function ringSVG(pct,sz){
   '<circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="#2ec79b" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/>'+
   '<text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" font-family="Tajawal,sans-serif" font-size="'+(sz*0.3)+'" font-weight="700" fill="#0f8f68">'+ar(Math.round(pct))+'٪</text></svg>';
 }
+var CM_DATA={"adhkar":[{"id":"adhkar-01","category":"صباح","title":"آية الكرسي","repeat":1,"source":"القرآن الكريم — سورة البقرة، الآية ٢٥٥","grade":"قرآن","sunnah_url":null,"virtue":"آية عظيمة، بنقراها الصبح عشان نفتكر إن ربنا هو الحي القيوم اللي بيحفظنا.","level":3,"text":"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ"},{"id":"adhkar-02","category":"صباح","title":"المعوذات الثلاث","repeat":3,"source":"سنن أبي داود ٥٠٨٢، جامع الترمذي ٣٥٧٥","grade":"حسن","sunnah_url":"https://sunnah.com/abudawud:5082","virtue":"النبي ﷺ كان بيقراهم الصبح والمساء تلات مرات، وقال إنهم بيكفوك من كل حاجة.","level":3,"text":"قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ\n\nقُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ\n\nقُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"},{"id":"adhkar-03","category":"صباح","title":"سيد الاستغفار","text":"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","repeat":1,"source":"صحيح البخاري ٦٣٠٦","grade":"صحيح","sunnah_url":"https://sunnah.com/bukhari:6306","virtue":"أفضل طريقة نطلب بيها المغفرة، واللي يقولها الصبح وهو مصدّق فيها ربنا بيغفر له.","level":3},{"id":"adhkar-04","category":"صباح","title":"دعاء الصباح","text":"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ","repeat":1,"source":"جامع الترمذي ٣٣٩١، سنن أبي داود ٥٠٦٨","grade":"حسن","sunnah_url":"https://sunnah.com/tirmidhi:3391","virtue":"بنقولها الصبح عشان نفتكر إن حياتنا كلها بإيد ربنا.","level":2},{"id":"adhkar-05","category":"صباح","title":"بسم الله الذي لا يضر مع اسمه شيء","text":"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","repeat":3,"source":"سنن أبي داود ٥٠٨٨، جامع الترمذي ٣٣٨٨","grade":"حسن صحيح","sunnah_url":"https://sunnah.com/abudawud:5088","virtue":"اللي يقولها تلات مرات الصبح والمساء مفيش حاجة تضره.","level":2},{"id":"adhkar-06","category":"صباح","title":"الرضا بالله","text":"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا","repeat":3,"source":"سنن ابن ماجه ٣٨٧٠","grade":"حسن","sunnah_url":"https://sunnah.com/ibnmajah:3870","virtue":"بنقولها عشان نعلن إننا راضيين بربنا ودينا ونبينا.","level":1},{"id":"adhkar-07","category":"صباح","title":"سبحان الله وبحمده","text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","repeat":100,"source":"صحيح مسلم ٢٦٩١","grade":"صحيح","sunnah_url":"https://sunnah.com/muslim:2691","virtue":"كلمة خفيفة على اللسان، واللي يقولها مية مرة في اليوم ربنا بيغفر له.","level":1},{"id":"adhkar-08","category":"مساء","title":"دعاء المساء","text":"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ","repeat":1,"source":"جامع الترمذي ٣٣٩١، سنن أبي داود ٥٠٦٨","grade":"حسن","sunnah_url":"https://sunnah.com/tirmidhi:3391","virtue":"زي دعاء الصباح، بنقوله بالليل عشان نفتكر إن مرجعنا لربنا.","level":2},{"id":"adhkar-09","category":"مساء","title":"أعوذ بكلمات الله التامات","text":"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","repeat":3,"source":"صحيح مسلم ٢٧٠٨","grade":"صحيح","sunnah_url":"https://sunnah.com/muslim:2708","virtue":"اللي يقولها لما يمسي مفيش حاجة تضره.","level":2},{"id":"adhkar-10","category":"مساء","title":"المعوذات الثلاث","repeat":3,"source":"سنن أبي داود ٥٠٨٢، جامع الترمذي ٣٥٧٥","grade":"حسن","sunnah_url":"https://sunnah.com/abudawud:5082","virtue":"زي الصبح، تلات مرات بالليل بيكفوك من كل حاجة.","level":3,"text":"قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ\n\nقُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ\n\nقُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"},{"id":"adhkar-11","category":"نوم","title":"باسمك اللهم أموت وأحيا","text":"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","repeat":1,"source":"صحيح البخاري ٦٣٢٤","grade":"صحيح","sunnah_url":"https://sunnah.com/bukhari:6324","virtue":"بنقولها قبل النوم، لأن النوم زي الموت الصغير والصحوة زي الحياة.","level":1},{"id":"adhkar-12","category":"نوم","title":"دعاء قبل النوم","text":"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ","repeat":3,"source":"سنن أبي داود ٥٠٤٥، جامع الترمذي ٣٣٩٨","grade":"صحيح","sunnah_url":"https://sunnah.com/abudawud:5045","virtue":"النبي ﷺ كان بيحط إيده تحت خده ويقولها تلات مرات.","level":3},{"id":"adhkar-13","category":"نوم","title":"تسبيح قبل النوم","text":"سُبْحَانَ اللَّهِ (٣٣) — الْحَمْدُ لِلَّهِ (٣٣) — اللَّهُ أَكْبَرُ (٣٤)","repeat":1,"source":"صحيح البخاري ٦٣١٨، صحيح مسلم ٢٧٢٧","grade":"صحيح","sunnah_url":"https://sunnah.com/bukhari:6318","virtue":"النبي ﷺ علّم بنته فاطمة تقولهم قبل النوم.","level":2},{"id":"adhkar-14","category":"نوم","title":"آية الكرسي قبل النوم","repeat":1,"source":"صحيح البخاري ٢٣١١","grade":"صحيح","sunnah_url":"https://sunnah.com/bukhari:2311","virtue":"اللي يقراها قبل ما ينام يبقى عليه حافظ من ربنا لحد ما يصحى.","level":3,"text":"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ"},{"id":"adhkar-15","category":"استيقاظ","title":"دعاء الاستيقاظ","text":"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ","repeat":1,"source":"صحيح البخاري ٦٣١٢","grade":"صحيح","sunnah_url":"https://sunnah.com/bukhari:6312","virtue":"أول حاجة نقولها لما نصصحى: شكرًا لله إنه رجّعنا للحياة.","level":1},{"id":"adhkar-16","category":"قبل الأكل","title":"التسمية قبل الأكل","text":"بِسْمِ اللَّهِ","repeat":1,"source":"سنن أبي داود ٣٧٦٧، جامع الترمذي ١٨٥٨","grade":"صحيح","sunnah_url":"https://sunnah.com/abudawud:3767","virtue":"بنبدأ الأكل باسم الله، واللي ينسى يقول: بسم الله أوله وآخره.","level":1},{"id":"adhkar-17","category":"قبل الأكل","title":"لو نسيت التسمية","text":"بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ","repeat":1,"source":"سنن أبي داود ٣٧٦٧، جامع الترمذي ١٨٥٨","grade":"صحيح","sunnah_url":"https://sunnah.com/abudawud:3767","virtue":"لو افتكرت في نص الأكل إنك ما قلتش بسم الله، تقولها كده.","level":1},{"id":"adhkar-18","category":"بعد الأكل","title":"الحمد بعد الأكل","text":"الْحَمْدُ لِلَّهِ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ","repeat":1,"source":"صحيح البخاري ٥٤٥٨","grade":"صحيح","sunnah_url":"https://sunnah.com/bukhari:5458","virtue":"بنشكر ربنا على الأكل بكلام النبي ﷺ نفسه.","level":1},{"id":"adhkar-19","category":"الخروج من البيت","title":"دعاء الخروج","text":"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","repeat":1,"source":"سنن أبي داود ٥٠٩٥، جامع الترمذي ٣٤٢٦","grade":"صحيح","sunnah_url":"https://sunnah.com/abudawud:5095","virtue":"لما تخرج من البيت تقولها، وربنا بيحفظك في طريقك.","level":2},{"id":"adhkar-20","category":"دخول البيت","title":"دعاء الدخول","text":"بِسْمِ اللَّهِ","repeat":1,"source":"صحيح مسلم ٢٠١٨","grade":"صحيح","sunnah_url":"https://sunnah.com/muslim:2018","virtue":"لما تدخل البيت وانت بتسمّي، ربنا بيحفظ بيتك، والشيطان ما يباتش فيه.","level":2},{"id":"adhkar-21","category":"دخول الخلاء","title":"دعاء دخول الحمام","text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ","repeat":1,"source":"صحيح البخاري ١٤٢، صحيح مسلم ٣٧٥","grade":"صحيح","sunnah_url":"https://sunnah.com/bukhari:142","virtue":"بنقولها قبل ما ندخل الحمام، وبنستعيذ بالله من الشيطان.","level":2},{"id":"adhkar-22","category":"الخروج من الخلاء","title":"دعاء الخروج من الحمام","text":"غُفْرَانَكَ","repeat":1,"source":"سنن أبي داود ٣٠، جامع الترمذي ٧","grade":"حسن","sunnah_url":"https://sunnah.com/abudawud:30","virtue":"بنقولها لما نخرج من الحمام، بنطلب من ربنا يغفر لنا.","level":2}],"duas":[{"id":"dua-01","category":"الدنيا والآخرة","title":"خير الدنيا والآخرة","text":"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","repeat":1,"source":"القرآن الكريم — سورة البقرة، الآية ٢٠١","grade":"قرآن","sunnah_url":null,"virtue":"أكتر دعاء كان النبي ﷺ بيقوله، بيجمع خير الدنيا والآخرة.","level":2},{"id":"dua-02","category":"العلم","title":"دعاء طلب العلم","text":"رَبِّ زِدْنِي عِلْمًا","repeat":1,"source":"القرآن الكريم — سورة طه، الآية ١١٤","grade":"قرآن","sunnah_url":null,"virtue":"أقصر دعاء للعلم، بنقوله قبل ما نذاكر أو نحفظ.","level":1},{"id":"dua-03","category":"الوالدين","title":"دعاء للوالدين","text":"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","repeat":1,"source":"القرآن الكريم — سورة الإسراء، الآية ٢٤","grade":"قرآن","sunnah_url":null,"virtue":"بنطلب من ربنا يرحم بابا وماما زي ما ربونا ونحن صغيرين.","level":1},{"id":"dua-04","category":"الخوف والتوكل","title":"حسبنا الله ونعم الوكيل","text":"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ","repeat":1,"source":"القرآن الكريم — سورة آل عمران، الآية ١٧٣","grade":"قرآن","sunnah_url":null,"virtue":"بنقولها لما نخاف، يعني ربنا كفايتنا وهو اللي يتوكل عليه.","level":2},{"id":"dua-05","category":"السفر","title":"دعاء الركوب والسفر","text":"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ","repeat":1,"source":"القرآن الكريم — سورة الزخرف، الآيتان ١٣ و١٤","grade":"قرآن","sunnah_url":null,"virtue":"بنقولها لما نركب عربية أو طيارة، شكرًا لله اللي سخرها لنا.","level":2},{"id":"dua-06","category":"قبل الدراسة","title":"دعاء شرح الصدر","text":"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","repeat":1,"source":"القرآن الكريم — سورة طه، الآيتان ٢٥ و٢٦","grade":"قرآن","sunnah_url":null,"virtue":"دعاء موسى عليه السلام، بنقوله لما نحس إن الحفظ صعب.","level":2},{"id":"dua-07","category":"المغفرة","title":"دعاء المغفرة للوالدين","text":"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَن دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ","repeat":1,"source":"القرآن الكريم — سورة نوح، الآية ٢٨","grade":"قرآن","sunnah_url":null,"virtue":"دعاء نوح عليه السلام، بيغفر ليه ولوالديه وللمؤمنين.","level":3},{"id":"dua-08","category":"المغفرة","title":"رب اغفر وارحم","text":"رَبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ","repeat":1,"source":"القرآن الكريم — سورة المؤمنون، الآية ١١٨","grade":"قرآن","sunnah_url":null,"virtue":"دعاء قصير سهل، بيجمع المغفرة والرحمة.","level":1},{"id":"dua-09","category":"التوبة","title":"دعاء آدم وحواء","text":"رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ","repeat":1,"source":"القرآن الكريم — سورة الأعراف، الآية ٢٣","grade":"قرآن","sunnah_url":null,"virtue":"لما نغلط، بنقول زي ما قال آدم وحواء عليهما السلام.","level":3},{"id":"dua-10","category":"الأسرة","title":"دعاء الأسرة الصالحة","text":"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا","repeat":1,"source":"القرآن الكريم — سورة الفرقان، الآية ٧٤","grade":"قرآن","sunnah_url":null,"virtue":"بنطلب من ربنا أهل بيت يفرحوا قلبنا.","level":3},{"id":"dua-11","category":"الثبات","title":"دعاء الثبات","text":"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ","repeat":1,"source":"القرآن الكريم — سورة آل عمران، الآية ٨","grade":"قرآن","sunnah_url":null,"virtue":"بنطلب من ربنا يثبتنا على الدين.","level":3},{"id":"dua-12","category":"الهدى","title":"اللهم إني أسألك الهدى والتقى","text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى","repeat":1,"source":"صحيح مسلم ٢٧٢١","grade":"صحيح","sunnah_url":"https://sunnah.com/muslim:2721","virtue":"دعاء قصير بيسأل ربنا أربع حاجات: الهداية والتقوى والعفة والغنى.","level":3},{"id":"dua-13","category":"الذكر والشكر","title":"اللهم أعني على ذكرك وشكرك","text":"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ","repeat":1,"source":"سنن أبي داود ١٥٢٢","grade":"صحيح","sunnah_url":"https://sunnah.com/abudawud:1522","virtue":"النبي ﷺ وصّى بيها معاذ، يعني ربنا يعينك تذكره وتشكره وتعبدها صح.","level":2},{"id":"dua-14","category":"الهم والحزن","title":"دعاء الهم والحزن","text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَغَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ","repeat":1,"source":"صحيح البخاري ٦٣٦٩","grade":"صحيح","sunnah_url":"https://sunnah.com/bukhari:6369","virtue":"بنقولها لما نبقى مضايقين أو تعبانين، ربنا يبعّد عننا الهم.","level":3},{"id":"dua-15","category":"المرض","title":"دعاء الشفاء","text":"اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ، اشْفِ أَنْتَ الشَّافِي","repeat":1,"source":"صحيح البخاري ٥٦٧٥","grade":"صحيح","sunnah_url":"https://sunnah.com/bukhari:5675","virtue":"بنقولها للمريض، وبنطلب من ربنا يشيل عنه المرض.","level":2},{"id":"dua-16","category":"المرض","title":"دعاء زيارة المريض","text":"أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ","repeat":1,"source":"سنن أبي داود ٣١٠٦، جامع الترمذي ٢٠٨٣","grade":"صحيح","sunnah_url":"https://sunnah.com/abudawud:3106","virtue":"بنقولها للمريض سبع مرات، ودعاء ربنا فيه شفاء.","level":2},{"id":"dua-17","category":"الجنة","title":"دعاء الجنة","text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ","repeat":1,"source":"سنن أبي داود ٧٩٢","grade":"حسن صحيح","sunnah_url":"https://sunnah.com/abudawud:792","virtue":"بنطلب من ربنا الجنة ونستعيذ بيه من النار.","level":2},{"id":"dua-18","category":"الصحة","title":"دعاء العافية","text":"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي","repeat":1,"source":"سنن أبي داود ٥٠٩٠","grade":"حسن","sunnah_url":"https://sunnah.com/abudawud:5090","virtue":"بنطلب من ربنا الصحة في جسمنا وسمعنا وبصرنا.","level":1},{"id":"dua-19","category":"الشكر","title":"دعاء دوام النعمة","text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ","repeat":1,"source":"صحيح مسلم ٢٧٣٩","grade":"صحيح","sunnah_url":"https://sunnah.com/muslim:2739","virtue":"بنطلب من ربنا النعمة تفضل معانا وما تروحش.","level":3},{"id":"dua-20","category":"الثبات","title":"يا مقلب القلوب","text":"يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ","repeat":1,"source":"جامع الترمذي ٣٥٢٢","grade":"حسن","sunnah_url":"https://sunnah.com/tirmidhi:3522","virtue":"دعاء قصير بنقوله كتير، ربنا يثبت قلبنا على الدين.","level":2},{"id":"dua-21","category":"المغفرة","title":"دعاء سورة البقرة","text":"رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا","repeat":1,"source":"القرآن الكريم — سورة البقرة، الآية ٢٨٦","grade":"قرآن","sunnah_url":null,"virtue":"بنطلب من ربنا ما يحاسبش على النسيان والغلط.","level":2},{"id":"dua-22","category":"الشكر","title":"اذكروني أذكركم","text":"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ","repeat":1,"source":"القرآن الكريم — سورة البقرة، الآية ١٥٢","grade":"قرآن","sunnah_url":null,"virtue":"لما تذكر ربنا، ربنا بيذكرك، والشكر بيديم النعمة.","level":1},{"id":"dua-23","category":"الكرب","title":"دعاء الكرب","text":"لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ","repeat":1,"source":"صحيح البخاري ٦٣٤٥","grade":"صحيح","sunnah_url":"https://sunnah.com/bukhari:6345","virtue":"النبي ﷺ كان بيقولها وقت الشدة والكرب.","level":3},{"id":"dua-24","category":"الهداية","title":"اللهم اهدني وسددني","text":"اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي","repeat":1,"source":"صحيح مسلم ٢٧٢٥","grade":"صحيح","sunnah_url":"https://sunnah.com/muslim:2725","virtue":"دعاء قصير جدًا: اهدني للصح وسدّدني في كلامي وشغلي.","level":1}],"asma":[{"id":"asma-01","name":"الرَّحْمَنُ","meaning":"بيرحم كل الناس، المؤمن واللي مش مؤمن، في الدنيا","example":"ربنا بيرزق حتى اللي مش بيشكره، وده رحمته","level":1},{"id":"asma-02","name":"الرَّحِيمُ","meaning":"رحيم بالمؤمنين، بيرحمهم في الدنيا والآخرة","example":"لما تتعب وتدعي، ربنا بيرحمك ويخفف عنك","level":1},{"id":"asma-03","name":"الْمَلِكُ","meaning":"هو المالك لكل حاجة في الكون","example":"السما والأرض والشمس كلهم بتاعينه هو","level":1},{"id":"asma-04","name":"الْقُدُّوسُ","meaning":"الطاهر اللي مفيش فيه أي عيب ولا نقص","example":"بنقول في الصلاة: سبوح قدوس، يعني منزّه عن كل عيب","level":1},{"id":"asma-05","name":"السَّلَامُ","meaning":"هو اللي بيسلّم عباده من كل خوف","example":"لما تخاف، افتكر إن ربنا هو السلام","level":1},{"id":"asma-06","name":"الْمُؤْمِنُ","meaning":"بيصدّق عباده وبيأمّنهم من الخوف","example":"بيطمّن قلبك لما تقلق","level":1},{"id":"asma-07","name":"الْمُهَيْمِنُ","meaning":"الرقيب على كل حاجة، بيحفظ الكون","example":"مفيش حاجة في الكون تغيب عنه","level":1},{"id":"asma-08","name":"الْعَزِيزُ","meaning":"الغالب القوي اللي مفيش حد يقدر عليه","example":"مفيش حد أقوى منه ولا يغلبه","level":1},{"id":"asma-09","name":"الْجَبَّارُ","meaning":"بيجبر الكسير وبيقوّم اللي اتظلم","example":"لو حسيت إنك اتظلمت، ربنا بيجبر بخاطرك","level":1},{"id":"asma-10","name":"الْمُتَكَبِّرُ","meaning":"الكبير اللي كل حاجة صغيرة قدامه","example":"لما تشوف جبل كبير، افتكر إن ربنا أكبر منه","level":1},{"id":"asma-11","name":"الْخَالِقُ","meaning":"اللي خلق كل حاجة من العدم","example":"هو خلق السما والأرض والحيوانات","level":1},{"id":"asma-12","name":"الْبَارِئُ","meaning":"اللي خلق الخلق كل واحد بشكل مختلف","example":"بص على وشوش الناس، كل واحد فيهم مختلف","level":1},{"id":"asma-13","name":"الْمُصَوِّرُ","meaning":"اللي صوّر كل مخلوق في أحسن شكل","example":"العينين والأذن والوش، كلها هو اللي صوّرها","level":1},{"id":"asma-14","name":"الْغَفَّارُ","meaning":"بيسامح الذنوب مرة ورا مرة","example":"لو غلطت وقلت أستغفر الله، بيسامحك","level":1},{"id":"asma-15","name":"الْقَهَّارُ","meaning":"كل حاجة في الكون خاضعة له","example":"مفيش حد يعصاه ويغلب","level":1},{"id":"asma-16","name":"الْوَهَّابُ","meaning":"بيدّي من غير ما حد يطلب","example":"بيديك أكل وشرب وصحة من غير ما تطلب","level":1},{"id":"asma-17","name":"الرَّزَّاقُ","meaning":"اللي بيرزق كل مخلوق","example":"العصفورة بتلاقي أكلها لأنه بيرزقها","level":1},{"id":"asma-18","name":"الْفَتَّاحُ","meaning":"بيفتح أبواب الخير ويفرّج عن الناس","example":"لما تتقفل في وشك حاجة، ادعي: يا فتاح","level":1},{"id":"asma-19","name":"الْعَلِيمُ","meaning":"يعرف كل حاجة، سرّك وجهرك","example":"بيعرف اللي في قلبك قبل ما تتكلم","level":1},{"id":"asma-20","name":"الْقَابِضُ","meaning":"بيقبض الرزق على حكمة","example":"لو حاجة نقصت، ده مش لأنه ناسيك","level":1},{"id":"asma-21","name":"الْبَاسِطُ","meaning":"بيبسط الرزق والفرح","example":"لما تلاقي خير، ده بسط من ربنا","level":1},{"id":"asma-22","name":"الْخَافِضُ","meaning":"بيخفض اللي يتكبر","example":"اللي بيتكبر على الناس بيرجع تحت","level":1},{"id":"asma-23","name":"الرَّافِعُ","meaning":"بيرفع اللي يستاهل","example":"بيرفع أهل العلم والطاعة","level":1},{"id":"asma-24","name":"الْمُعِزُّ","meaning":"بيعزّ اللي يطيعه","example":"عزّ الإسلام بأصحاب النبي","level":1},{"id":"asma-25","name":"الْمُذِلُّ","meaning":"بيذل اللي يعاند الحق","example":"اللي بيعاند ربنا بيرجع ضعيف","level":1},{"id":"asma-26","name":"السَّمِيعُ","meaning":"بيسمع كل حاجة، حتى الهمس","example":"بيسمعك لما بتدعي حتى لو مقلتش بصوت عالي","level":1},{"id":"asma-27","name":"الْبَصِيرُ","meaning":"بيشوف كل حاجة","example":"شايفك في الصلاة وفي اللعب","level":1},{"id":"asma-28","name":"الْحَكَمُ","meaning":"بيحكم بالعدل","example":"حكمه دايماً صح","level":1},{"id":"asma-29","name":"الْعَدْلُ","meaning":"مفيش ظلم عنده","example":"بيدّي كل واحد حقه","level":1},{"id":"asma-30","name":"اللَّطِيفُ","meaning":"بيعمل الخير بأسلوب خفي جميل","example":"لما حاجة تيجي في وقتها من غير ما تحسب","level":1},{"id":"asma-31","name":"الْخَبِيرُ","meaning":"يعرف تفاصيل كل حاجة","example":"يعرف إيه اللي جواك وإيه اللي هتعمله","level":1},{"id":"asma-32","name":"الْحَلِيمُ","meaning":"بيصبر على الغلط ومش بيعاجل بالعقوبة","example":"بيستناك تتوب","level":1},{"id":"asma-33","name":"الْعَظِيمُ","meaning":"كبير فوق كل تصور","example":"لما تقول الله أكبر، يعني أكبر من كل حاجة","level":1},{"id":"asma-34","name":"الْغَفُورُ","meaning":"كثير المغفرة","example":"بيغفر الذنب الكبير لو رجعت له","level":2},{"id":"asma-35","name":"الشَّكُورُ","meaning":"بيشكر العمل الصغير","example":"لو عملت حسنة صغيرة، بيديك عليها أجر كبير","level":2},{"id":"asma-36","name":"الْعَلِيُّ","meaning":"العالي فوق كل شيء","example":"هو فوق السما كلها","level":2},{"id":"asma-37","name":"الْكَبِيرُ","meaning":"الكبير اللي مفيش أكبر منه","example":"كل حاجة قدامه صغيرة","level":2},{"id":"asma-38","name":"الْحَفِيظُ","meaning":"بيحفظ عباده والكون","example":"بيحفظك في الطريق","level":2},{"id":"asma-39","name":"الْمُقِيتُ","meaning":"بيوصل القوت لكل مخلوق","example":"بيوصل الأكل لكل واحد في وقته","level":2},{"id":"asma-40","name":"الْحَسِيبُ","meaning":"كافي عباده وبحاسبهم","example":"كفاية إنه معاك","level":2},{"id":"asma-41","name":"الْجَلِيلُ","meaning":"عظيم الشأن","example":"لازم نتكلم عنه باحترام","level":2},{"id":"asma-42","name":"الْكَرِيمُ","meaning":"كريم بيعطي بلا حساب","example":"بيديك أكتر من اللي تستاهل","level":2},{"id":"asma-43","name":"الرَّقِيبُ","meaning":"بيراقب كل حاجة","example":"حتى لما تكون لوحدك، هو شايفك","level":2},{"id":"asma-44","name":"الْمُجِيبُ","meaning":"بيجيب الدعاء","example":"لما تدعي، بيسمع وبيجيب","level":2},{"id":"asma-45","name":"الْوَاسِعُ","meaning":"وسع علمه ورحمته كل شيء","example":"رحمته أوسع من ذنوبنا","level":2},{"id":"asma-46","name":"الْحَكِيمُ","meaning":"كل حاجة بيعملها بحكمة","example":"كل اللي بيحصل فيه خير لينا","level":2},{"id":"asma-47","name":"الْوَدُودُ","meaning":"بيحب عباده الصالحين","example":"لو عملت حاجة يحبها، بيحبك","level":2},{"id":"asma-48","name":"الْمَجِيدُ","meaning":"عظيم الكرم والشرف","example":"شرفه فوق كل شرف","level":2},{"id":"asma-49","name":"الْبَاعِثُ","meaning":"بيبعث الخلق يوم القيامة","example":"هيبعثنا تاني بعد الموت","level":2},{"id":"asma-50","name":"الشَّهِيدُ","meaning":"شاهد على كل حاجة","example":"شاهد على كل حاجة عملتها","level":2},{"id":"asma-51","name":"الْحَقُّ","meaning":"هو الحق","example":"كلامه حق ووعده حق","level":2},{"id":"asma-52","name":"الْوَكِيلُ","meaning":"كافي اللي يتوكل عليه","example":"لو توكلت عليه، بيكفيك","level":2},{"id":"asma-53","name":"الْقَوِيُّ","meaning":"قوي مفيش أضعف منه","example":"بيقدر على كل حاجة","level":2},{"id":"asma-54","name":"الْمَتِينُ","meaning":"شديد القوة","example":"وعده ما يتغيرش","level":2},{"id":"asma-55","name":"الْوَلِيُّ","meaning":"بيوالي عباده المؤمنين","example":"هو وليك اللي يحميك","level":2},{"id":"asma-56","name":"الْحَمِيدُ","meaning":"محمود على كل حال","example":"بنقول الحمد لله على كل حال","level":2},{"id":"asma-57","name":"الْمُحْصِي","meaning":"بيعدّ كل حاجة","example":"شعر راسك معدود عنده","level":2},{"id":"asma-58","name":"الْمُبْدِئُ","meaning":"بيبدأ الخلق","example":"هو اللي بدأ خلقك","level":2},{"id":"asma-59","name":"الْمُعِيدُ","meaning":"بيعيد الخلق بعد الموت","example":"هيرجعنا له تاني","level":2},{"id":"asma-60","name":"الْمُحْيِي","meaning":"بيحيي ويدّي الحياة","example":"هو اللي إداك الحياة","level":2},{"id":"asma-61","name":"الْمُمِيتُ","meaning":"بيقضي الموت على كل حي","example":"كل مخلوق بيرجع له","level":2},{"id":"asma-62","name":"الْحَيُّ","meaning":"حي لا يموت","example":"هو دايماً موجود","level":2},{"id":"asma-63","name":"الْقَيُّومُ","meaning":"قائم على كل شيء","example":"هو اللي بيمسك السما والأرض","level":2},{"id":"asma-64","name":"الْوَاجِدُ","meaning":"بلا حاجة لأي حاجة","example":"مش محتاج منك حاجة، إنت اللي محتاجه","level":2},{"id":"asma-65","name":"الْمَاجِدُ","meaning":"عظيم الكرم","example":"كرمه ما ينتهيش","level":2},{"id":"asma-66","name":"الْوَاحِدُ","meaning":"واحد مفيش تاني معه","example":"مفيش إله غيره","level":2},{"id":"asma-67","name":"الْأَحَدُ","meaning":"الفرد اللي مفيش مثله","example":"قل هو الله أحد","level":3},{"id":"asma-68","name":"الصَّمَدُ","meaning":"اللي كل الناس محتاجينه وهو مش محتاج حد","example":"الكل بيدعوه، وهو مش محتاج حد","level":3},{"id":"asma-69","name":"الْقَادِرُ","meaning":"قادر على كل حاجة","example":"بيقدر يعمل أي حاجة يريدها","level":3},{"id":"asma-70","name":"الْمُقْتَدِرُ","meaning":"شديد القدرة","example":"مفيش حاجة تعجزه","level":3},{"id":"asma-71","name":"الْمُقَدِّمُ","meaning":"بيقدم اللي يريد","example":"بيقدم أنبياءه وأولياءه","level":3},{"id":"asma-72","name":"الْمُؤَخِّرُ","meaning":"بيأخر اللي يريد","example":"كل حاجة في وقتها عنده","level":3},{"id":"asma-73","name":"الْأَوَّلُ","meaning":"مفيش حاجة قبله","example":"كان قبل كل حاجة","level":3},{"id":"asma-74","name":"الْآخِرُ","meaning":"مفيش حاجة بعده","example":"باقي بعد كل حاجة","level":3},{"id":"asma-75","name":"الظَّاهِرُ","meaning":"ظاهر بأدلته","example":"كل حاجة في الكون بتدل عليه","level":3},{"id":"asma-76","name":"الْبَاطِنُ","meaning":"قريب عالم بالخفي","example":"أقرب لك من نفسك","level":3},{"id":"asma-77","name":"الْوَالِي","meaning":"بيتولى أمر عباده","example":"بيدبّر أمورك","level":3},{"id":"asma-78","name":"الْمُتَعَالِي","meaning":"عالي فوق كل شيء","example":"مفيش حد يوصل لمقامه","level":3},{"id":"asma-79","name":"الْبَرُّ","meaning":"محسن لعباده","example":"دايماً بيعمل معاك الخير","level":3},{"id":"asma-80","name":"التَّوَّابُ","meaning":"بيقبل التوبة","example":"لو رجعت له، بيقبلك","level":3},{"id":"asma-81","name":"الْمُنْتَقِمُ","meaning":"بياخد حق المظلوم من الظالم","example":"حقك مش هيضيع","level":3},{"id":"asma-82","name":"الْعَفُوُّ","meaning":"بيعفو عن الذنوب","example":"بيمسح الذنب لو تبت","level":3},{"id":"asma-83","name":"الرَّءُوفُ","meaning":"رحيم رفيق","example":"بيرفق بيك في كل حال","level":3},{"id":"asma-84","name":"مَالِكُ الْمُلْكِ","meaning":"بيدّي الملك للي يريد","example":"كل ملك في إيده","level":3},{"id":"asma-85","name":"ذُو الْجَلَالِ وَالْإِكْرَامِ","meaning":"صاحب العظمة والكرم","example":"لازم تعظّمه وتشكره","level":3},{"id":"asma-86","name":"الْمُقْسِطُ","meaning":"بيعدل في حكمه","example":"بيعطي كل واحد حقه بالعدل","level":3},{"id":"asma-87","name":"الْجَامِعُ","meaning":"بيجمع الخلق والناس","example":"هيجمعنا كلنا يوم القيامة","level":3},{"id":"asma-88","name":"الْغَنِيُّ","meaning":"مش محتاج حد","example":"مش محتاج منك حاجة","level":3},{"id":"asma-89","name":"الْمُغْنِي","meaning":"بيغني عباده","example":"بيدّيك أكتر من اللي محتاجه","level":3},{"id":"asma-90","name":"الْمَانِعُ","meaning":"بيمنع على حكمة","example":"لو منع عنك حاجة، ده خير ليك","level":3},{"id":"asma-91","name":"الضَّارُّ","meaning":"مفيش ضرر يحصل من غير علمه وإذنه","example":"حتى الشوكة اللي بتوجعك ليها حكمة","level":3},{"id":"asma-92","name":"النَّافِعُ","meaning":"كل نفع منه","example":"الصحة والقوة والعلم كله منه","level":3},{"id":"asma-93","name":"النُّورُ","meaning":"هو نور السماوات والأرض","example":"بيهدي القلوب للنور","level":3},{"id":"asma-94","name":"الْهَادِي","meaning":"بيهدي عباده","example":"هو اللي هداك تعرف طريق المسجد","level":3},{"id":"asma-95","name":"الْبَدِيعُ","meaning":"بيخلق بلا مثال قبله","example":"خلق السما بشكل مفيش مثله","level":3},{"id":"asma-96","name":"الْبَاقِي","meaning":"باقي لا يفنى","example":"كل حاجة بتبوظ، وهو باقي","level":3},{"id":"asma-97","name":"الْوَارِثُ","meaning":"بيرث كل شيء","example":"كل حاجة بترجع له","level":3},{"id":"asma-98","name":"الرَّشِيدُ","meaning":"بيهدي للرشد والصواب","example":"بيوجهك للصح","level":3},{"id":"asma-99","name":"الصَّبُورُ","meaning":"بيصبر على عباده","example":"بيستناك تصلي وتتوب","level":3}],"seerah":[{"id":"seerah-01","order":1,"title":"مولده ﷺ في مكة","text":"اتولد النبي محمد ﷺ في مكة، في السنة اللي اتسمت عام الفيل. أبوه عبد الله كان مات وهو في بطن أمه. جده عبد المطلب هو اللي سمّاه محمد.","when":"عام الفيل، حوالي سنة ٥٧٠ ميلادية","source":"السيرة النبوية لابن هشام — ذكر مولد رسول الله","level":1},{"id":"seerah-02","order":2,"title":"رضاعه عند حليمة السعدية","text":"ربّته حليمة السعدية في بني سعد بن بكر في الصحرا. عاش هناك أول سنين حياته، والجو هناك كان نضيف وهادي.","when":"أول سنتين من عمره","source":"السيرة النبوية لابن هشام — رضاعته ﷺ","level":1},{"id":"seerah-03","order":3,"title":"وفاة أمه آمنة","text":"أمه آمنة بنت وهب ماتت وهو عنده ست سنين، في الأبواء وهي راجعة بيه للمدينة. فضل بعدها مع جده عبد المطلب.","when":"عمره ٦ سنين","source":"السيرة النبوية لابن هشام — وفاة أمه","level":1},{"id":"seerah-04","order":4,"title":"جده ثم عمه يكفلانه","text":"جده عبد المطلب كفله سنتين، وبعدها مات. عمه أبو طالب أخده ورباه، وفضل معاه يحميه طول عمره.","when":"من ٦ لـ ٨ سنين","source":"السيرة النبوية لابن هشام — كفالة عبد المطلب وأبي طالب","level":1},{"id":"seerah-05","order":5,"title":"رعيه الغنم","text":"اشتغل ﷺ وهو صغير يرعى الغنم في مكة. الرعي علّمه الصبر والراحة والرفق بالحيوان. النبي ﷺ قال: «ما بعث الله نبيًا إلا رعى الغنم».","when":"صغره قبل الشباب","source":"صحيح البخاري ٢٢٦٢ — «ما بعث الله نبيًا إلا رعى الغنم»","level":2},{"id":"seerah-06","order":6,"title":"رحلته مع عمه للشام","text":"سافر مع عمه أبو طالب في تجارة للشام وهو عنده ١٢ سنة. في الطريق شافوه علامات النبوة. الرحلة دي فتحت عينه على الدنيا وطريقة التجارة.","when":"عمره ١٢ سنة","source":"السيرة النبوية لابن هشام — خروجه ﷺ إلى الشام","level":2},{"id":"seerah-07","order":7,"title":"حلف الفضول","text":"اشترك ﷺ مع أهل مكة في حلف اتفقوا فيه إنهم ينصروا المظلوم. النبي ﷺ بعد النبوة قال إنه لو اتدعي له في الإسلام كان هيجي.","when":"عمره حوالي ٢٠ سنة","source":"السيرة النبوية لابن هشام — حلف الفضول","level":3},{"id":"seerah-08","order":8,"title":"زواجه من خديجة","text":"اشتغل ﷺ في تجارة خديجة بنت خويلد، ولما شافت أمانته وصدقه طلبت الزواج منه. اتجوزها وهو عنده ٢٥ سنة، وعاشت معاه ٢٥ سنة. أول واحدة آمنت بيه.","when":"عمره ٢٥ سنة","source":"السيرة النبوية لابن هشام — زواجه بخديجة","level":2},{"id":"seerah-09","order":9,"title":"بناء الكعبة وحكمه في الحجر","text":"لما جدّدت قريش بناء الكعبة، اختلفوا مين يحط الحجر الأسود في مكانه. اقترح ﷺ إنهم يحطوه على ثوب وتشيله القبائل كلها مع بعض. حكمته منعت خناقة كبيرة.","when":"عمره ٣٥ سنة","source":"السيرة النبوية لابن هشام — بناء الكعبة","level":3},{"id":"seerah-10","order":10,"title":"نزول الوحي في غار حراء","text":"كان ﷺ بيطلع غار حراء يتعبد ويتفكر. جبريل عليه السلام جاله وقال له: «اقرأ». ونزلت أول آيات سورة العلق. كان عمره ٤٠ سنة، وده بداية النبوة.","when":"عمره ٤٠ سنة","source":"صحيح البخاري ٣ — بدء الوحي","level":1},{"id":"seerah-11","order":11,"title":"أول من أسلم","text":"أول اللي آمن بيه كانت مراته خديجة. وبعدها ابن عمه علي بن أبي طالب، وصاحبه أبو بكر الصديق، وابنه بالتبني زيد بن حارثة. الدعوة في الأول كانت سر بين الناس.","when":"بعد الوحي مباشرة","source":"السيرة النبوية لابن هشام — أول من أسلم","level":2},{"id":"seerah-12","order":12,"title":"الجهر بالدعوة","text":"بعد تلات سنين من الدعوة السرية، أمره ربنا يجهر بالدعوة. طلع على جبل الصفا ونادى قريش كلها. قال لهم: إني نذير لكم بين يدي عذاب شديد.","when":"بعد ٣ سنين من البعثة","source":"صحيح البخاري ٤٧٧٠ — حديث الصفا","level":2},{"id":"seerah-13","order":13,"title":"أذى قريش وصبره","text":"قريش آذت النبي ﷺ وأصحابه، وحطّوا عليه الشوك، وسبّوه. هو صبر وما ردّش بالأذى. علّم أصحابه إن الصبر والصبر على الحق هو الطريق.","when":"السنين الأولى من الدعوة","source":"السيرة النبوية لابن هشام — أذى قريش للمسلمين","level":2},{"id":"seerah-14","order":14,"title":"الهجرة إلى الحبشة","text":"لما اشتد الأذى، قال النبي ﷺ لأصحابه: اذهبوا إلى الحبشة، فيها ملك ما بيظلمش حد. هاجر ناس منهم للملك النجاشي، وعاشوا عنده في أمان.","when":"السنة ٥ من البعثة","source":"السيرة النبوية لابن هشام — هجرة الحبشة الأولى","level":2},{"id":"seerah-15","order":15,"title":"حصار بني هاشم في الشعب","text":"قريش اتفقت إنها تقاطع بني هاشم: ما تبيع لهم ولا تشتري منهم ولا تجوّزهم. قعدوا في شعب أبي طالب تلات سنين، وأكلوا ورق الشجر. في الآخر ربنا كشف أمرهم واتشال الحصار.","when":"السنة ٧ إلى ١٠ من البعثة","source":"السيرة النبوية لابن هشام — حصار بني هاشم","level":3},{"id":"seerah-16","order":16,"title":"عام الحزن","text":"في نفس السنة ماتت خديجة رضي الله عنها، ومات عمه أبو طالب اللي كان بيحميه. النبي ﷺ سموها عام الحزن. وبعدها ربنا فرّج عنه بالإسراء والمعراج.","when":"السنة ١٠ من البعثة، عمره ٥٠ سنة","source":"السيرة النبوية لابن هشام — عام الحزن","level":2},{"id":"seerah-17","order":17,"title":"الإسراء والمعراج","text":"ربنا أسرى بالنبي ﷺ بالليل من المسجد الحرام للمسجد الأقصى، وبعدها عرج بيه للسما. فرض الله في الليلة دي الصلوات الخمس. والمراجعة دي كانت تسلية ليه بعد التعب.","when":"السنة ١٠ أو ١١ من البعثة","source":"صحيح البخاري ٣٤٩ — حديث الإسراء","level":3},{"id":"seerah-18","order":18,"title":"بيعتي العقبة","text":"وفد من أهل المدينة (يثرب) قابله ﷺ في العقبة، وآمنوا بيه. البيعة الأولى كانت على الإسلام، والتانية على إنهم يحموه. البيعة التانية هي اللي فتحت طريق الهجرة.","when":"السنة ١١ و١٢ من البعثة","source":"السيرة النبوية لابن هشام — بيعة العقبة الأولى والثانية","level":3},{"id":"seerah-19","order":19,"title":"الهجرة إلى المدينة","text":"النبي ﷺ هاجر من مكة للمدينة مع أبو بكر الصديق. قعدوا في غار ثور تلات أيام، وبعدها سافروا. المدينة استقبلتهم استقبال كبير، وسموها المدينة المنورة.","when":"سنة ١ هجرية، عمره ٥٣ سنة","source":"صحيح البخاري ٣٦٥٣ — حديث الهجرة","level":2},{"id":"seerah-20","order":20,"title":"بناء المسجد النبوي","text":"أول حاجة عملها النبي ﷺ في المدينة إنه بنى المسجد. المسجد كان مكان الصلاة والتعليم والاجتماع. وكان ﷺ بيشارك بنفسه في البناء.","when":"السنة ١ هجرية","source":"صحيح البخاري ٤٢٩ — بناء المسجد","level":2},{"id":"seerah-21","order":21,"title":"المؤاخاة بين المهاجرين والأنصار","text":"النبي ﷺ آخى بين كل مهاجر وأنصاري، يبقوا إخوات يتقاسموا البيت والمال. الأنصار قسّموا فلوسهم مع إخواتهم المهاجرين. ده كان أول مجتمع متكافل.","when":"السنة ١ هجرية","source":"السيرة النبوية لابن هشام — المؤاخاة","level":3},{"id":"seerah-22","order":22,"title":"غزوة بدر","text":"في رمضان السنة التانية للهجرة، حصلت غزوة بدر. المسلمين كانوا قليلين والعدو كان أكتر منهم بكتير. ربنا نصر المسلمين، وكان النصر ده بداية قوة الإسلام.","when":"٢ هجرية، رمضان","source":"القرآن الكريم — سورة آل عمران ١٢٣، والسيرة لابن هشام","level":3},{"id":"seerah-23","order":23,"title":"غزوة أحد","text":"في السنة التالتة للهجرة حصلت غزوة أحد. المسلمين اتعلموا منها درس مهم: طاعة أوامر النبي ﷺ هي اللي بتحمي المجموعة. القرآن نزل يعلّمهم الدرس ده.","when":"٣ هجرية","source":"القرآن الكريم — سورة آل عمران ١٥٢، والسيرة لابن هشام","level":3},{"id":"seerah-24","order":24,"title":"صلح الحديبية","text":"في السنة السادسة، النبي ﷺ راح يعتمر مع أصحابه، فمنعتهم قريش. اتعمل صلح بينهم. المسلمين شافوا إنه مش في صالحهم، لكنه كان فتح كبير، ونزلت سورة الفتح.","when":"٦ هجرية","source":"صحيح البخاري ٢٧٣١ — صلح الحديبية","level":3},{"id":"seerah-25","order":25,"title":"فتح مكة","text":"في السنة الثامنة، دخل النبي ﷺ مكة منتصر. دخل وهو حاطط راسه تواضع لله. سامح أهل مكة وقال لهم: اذهبوا فأنتم طلقاء. مكة رجعت للمسلمين من غير خناقة كبيرة.","when":"٨ هجرية","source":"السيرة النبوية لابن هشام — فتح مكة","level":2},{"id":"seerah-26","order":26,"title":"حجة الوداع وخطبة عرفة","text":"في السنة العاشرة، حج النبي ﷺ حجة الوداع مع أكثر من مية ألف مسلم. وقف على عرفة وخطب فيهم خطبة عظيمة. أوصاهم بالصلاة والنساء وحقوق الناس، وقال: «ألا هل بلغت؟».","when":"١٠ هجرية","source":"صحيح مسلم ١٢١٨ — حجة الوداع","level":3},{"id":"seerah-27","order":27,"title":"وفاته ﷺ","text":"النبي ﷺ مات في المدينة في شهر ربيع الأول، وعمره ٦٣ سنة. آخر كلامه كان: «الصلاة الصلاة وما ملكت أيمانكم». اتدفن في بيته، والمسجد النبوي حواليه.","when":"١١ هجرية، عمره ٦٣ سنة","source":"صحيح البخاري، كتاب المغازي — باب مرض النبي ﷺ ووفاته","level":2}],"prophets":[{"id":"prophet-01","name":"آدم عليه السلام","story":"آدم عليه السلام أول إنسان خلقه الله. ربنا خلقه بيديه وأسجد له الملائكة، وعلّمه الأسماء كلها. عاش هو ومراته حواء في الجنة، وبعدين ربنا أنزلهم الأرض. آدم استغفر ربنا بعد الغلط، وربنا غفر له.","lesson":"اللي يغلط ويرجع لربه ويتوب، ربنا بيغفر له.","quran":"سورة البقرة ٣٠","level":1},{"id":"prophet-02","name":"إدريس عليه السلام","story":"إدريس عليه السلام كان نبي صادق ورفعه الله مكانًا عاليًا. القرآن وصفه بأنه كان صديقًا نبيًا. اتعلم الكتابة والحكمة، وكان بيدعو الناس لعبادة الله.","lesson":"الصدق مع الله بيرفع الإنسان.","quran":"سورة مريم ٥٦","level":2},{"id":"prophet-03","name":"نوح عليه السلام","story":"نوح عليه السلام دعا قومه لعبادة الله ٩٥٠ سنة. قليل اللي آمنوا بيه، فربنا أمره يبني سفينة. ركب السفينة هو والمؤمنين ومعاهم من كل حيوان زوجين. وبعد الطوفان بدأت حياة جديدة على الأرض.","lesson":"الصبر على الدعوة سنة طويلة بيثمر لو كان صادق.","quran":"سورة نوح ١","level":2},{"id":"prophet-04","name":"هود عليه السلام","story":"هود عليه السلام اتبعت لقوم عاد اللي كانوا أقوياء وعندهم مباني عالية. دعاهم لعبادة الله وحده. اتكبروا وقالوا: مفيش حد أقوى مننا. ربنا أهلكهم بريح شديدة، ونجّى هود والمؤمنين.","lesson":"القوة من غير شكر نعمة بتضيع.","quran":"سورة هود ٥٠","level":3},{"id":"prophet-05","name":"صالح عليه السلام","story":"صالح عليه السلام اتبعت لقوم ثمود. طلبوا منه معجزة، فربنا طلّع لهم ناقة من الصخر. أمرهم صالح إنهم ما يأذوهاش. هم خالفوا الأمر وأذوها، فعاقبهم الله.","lesson":"المعجزة مش بتفيد اللي قلبه مقفول.","quran":"سورة هود ٦١","level":3},{"id":"prophet-06","name":"إبراهيم عليه السلام","story":"إبراهيم عليه السلام كان بيدوّر على رب حقيقي، وفهم إن الشمس والقمر مش أرباب لأنهم بيغيبوا. كسّر الأصنام عشان يوري قومه إنها ما تنفعش. ربنا نجّاه من النار وخلاها بردًا وسلامًا. وهو اللي بنى الكعبة مع ابنه إسماعيل.","lesson":"التفكير والتدبر بيوصل الإنسان لمعرفة ربنا.","quran":"سورة الأنبياء ٥١","level":2},{"id":"prophet-07","name":"لوط عليه السلام","story":"لوط عليه السلام كان في قوم بيعملوا حاجات وحشة ما عملهاش حد قبلهم. دعاهم للطريق الصح وما سمعوش. ربنا نجّى لوط وأهله المؤمنين.","lesson":"الطريق الصح ما بيتغيرش لو الناس كلها غلطت.","quran":"سورة الأنبياء ٧١","level":3},{"id":"prophet-08","name":"إسماعيل عليه السلام","story":"إسماعيل عليه السلام ابن إبراهيم، سابه أبوه هو وأمه هاجر في وادي مكة. طلع له ماء زمزم بفضل ربنا. كبر وبنى الكعبة مع أبوه. وكان صادق الوعد.","lesson":"الصدق في الوعد من صفات الأنبياء.","quran":"سورة مريم ٥٤","level":2},{"id":"prophet-09","name":"إسحاق عليه السلام","story":"إسحاق عليه السلام ابن إبراهيم من مراته سارة. ربنا بشّر إبراهيم بيه وهو كبير في السن. من نسله جاء يعقوب والأنبياء من بني إسرائيل.","lesson":"ربنا بيدّي في وقته هو، مش في وقتنا إحنا.","quran":"سورة هود ٧١","level":2},{"id":"prophet-10","name":"يعقوب عليه السلام","story":"يعقوب عليه السلام ابن إسحاق، وعنده ١٢ ابن. كان بيحب يوسف أكتر، فحصلت القصة اللي في سورة يوسف. صبر على فقد يوسف سنين طويلة. وفي الآخر ربنا جمعهم تاني.","lesson":"الصبر على الفراق بيرجّع الفرح في الآخر.","quran":"سورة يوسف ٦","level":2},{"id":"prophet-11","name":"يوسف عليه السلام","story":"يوسف عليه السلام شاف في المنام أحد عشر كوكب والشمس والقمر بيسجدوا له. إخواته رموه في البئر. بقى عبد في مصر، وبعدها بقى وزير على الخزائن. سامح إخواته في الآخر.","lesson":"العفو عند المقدرة من أجمل الصفات.","quran":"سورة يوسف ٤","level":2},{"id":"prophet-12","name":"أيوب عليه السلام","story":"أيوب عليه السلام كان غني وعنده أولاد كتير، وبعدين خسر كل حاجة ومرض. صبر وما شكاش. ربنا شفاه ورجّع له أكتر من اللي كان عنده.","lesson":"الصبر على البلاء أجر عظيم عند ربنا.","quran":"سورة الأنبياء ٨٣","level":2},{"id":"prophet-13","name":"شعيب عليه السلام","story":"شعيب عليه السلام اتبعت لأهل مدين. كانوا بينقصوا الميزان لما يبيعوا. دعاهم إنهم يعدلوا في الكيل والميزان. اتكبروا، وربنا أخذهم بالعقاب.","lesson":"الأمانة في البيع والشراء عبادة.","quran":"سورة هود ٨٤","level":3},{"id":"prophet-14","name":"موسى عليه السلام","story":"موسى عليه السلام اتولد في وقت كان فيه فرعون بيقتل الأولاد. ربنا حفظه وربّاه في بيت فرعون نفسه. ربنا كلّمه في وادي طوى وأعطاه معجزات. طلّع بني إسرائيل من مصر وانشق له البحر.","lesson":"ربنا بيحمي اللي يريد يحميه من غير ما حد يتوقع.","quran":"سورة طه ٩","level":2},{"id":"prophet-15","name":"هارون عليه السلام","story":"هارون عليه السلام أخو موسى، وربنا بعته معاه معين ومساعد. كان فصيح في الكلام، فموسى طلب من ربنا إنه يبقى معاه. وقف معاه قدام فرعون.","lesson":"التعاون بين الإخوات بيقوّي الحق.","quran":"سورة طه ٣٠","level":2},{"id":"prophet-16","name":"ذو الكفل عليه السلام","story":"ذو الكفل عليه السلام القرآن ذكره مع الصابرين والأخيار. وعد قومه إنه يعدل بينهم فوفى بوعده. ربنا مدحه إنه كان من الصابرين.","lesson":"الوفاء بالوعد والعدل بين الناس خلق عظيم.","quran":"سورة الأنبياء ٨٥","level":3},{"id":"prophet-17","name":"داود عليه السلام","story":"داود عليه السلام كان ملك ونبي، وربنا أعطاه صوت حلو كان بسبح بيه والجبال والطيور بتسبح معاه. ربنا علّمه صناعة الدروع. وكان بيصوم يوم ويفطر يوم.","lesson":"القوة مع العبادة والصوت الحلو نعمة من ربنا.","quran":"سورة سبأ ١٠","level":3},{"id":"prophet-18","name":"سليمان عليه السلام","story":"سليمان عليه السلام ابن داود، وربنا أعطاه ملك عظيم وعلّمه لغة الطير. سمع النملة وهي بتحذّر النمل. والملكة بلقيس آمنت بالله لما شافت ملكه.","lesson":"النعمة الكبيرة بتحتاج شكر كبير.","quran":"سورة النمل ١٥","level":2},{"id":"prophet-19","name":"إلياس عليه السلام","story":"إلياس عليه السلام دعا قومه إنهم يبعدوا عن عبادة الأصنام ويرجعوا لله. قومه كذّبوه، وربنا نجّاه هو واللي آمنوا معاه.","lesson":"الدعوة للتوحيد هي رسالة كل الأنبياء.","quran":"سورة الصافات ١٢٣","level":3},{"id":"prophet-20","name":"اليسع عليه السلام","story":"اليسع عليه السلام القرآن ذكره مع الأنبياء الأخيار. دعا قومه لعبادة الله. ربنا مدحه وذكره بالخير.","lesson":"الذكر الحسن من ربنا أعظم من ذكر الناس.","quran":"سورة ص ٤٨","level":3},{"id":"prophet-21","name":"يونس عليه السلام","story":"يونس عليه السلام اتبعت لقومه، وزعل لما ما آمنوش، فخرج من غير أمر ربنا. ركب سفينة، وطلع في بطن الحوت. نادى في الظلمات: «لَا إِلَهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ». ربنا نجّاه، وقومه آمنوا كلهم.","lesson":"الدعاء في الشدة بيطلعك من أي ظلمة.","quran":"سورة الأنبياء ٨٧","level":2},{"id":"prophet-22","name":"زكريا عليه السلام","story":"زكريا عليه السلام كان كبير في السن ومراته ما بتخلفش. دعا ربنا في السر: «رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً». ربنا بشّره بيحيى.","lesson":"مفيش حاجة صعبة على ربنا لو دعيت بيقين.","quran":"سورة مريم ٢","level":2},{"id":"prophet-23","name":"يحيى عليه السلام","story":"يحيى عليه السلام ابن زكريا، ربنا أعطاه الحكم وهو صغير. كان تقي وصادق، وبار بوالديه. القرآن وصفه إنه كان سيدًا وحصورًا ونبيًا من الصالحين.","lesson":"البر بالوالدين والتقوى من صغر السن.","quran":"سورة مريم ١٢","level":2},{"id":"prophet-24","name":"عيسى عليه السلام","story":"عيسى عليه السلام اتولد من غير أب بمعجزة من ربنا، وأمه مريم الصديقة. ربنا أعطاه معجزات: كلّم الناس وهو في المهد، وشفى المرضى بإذن الله. وربنا رفعه للسما.","lesson":"معجزات الأنبياء كلها بإذن الله، مش بقوتهم.","quran":"سورة آل عمران ٤٥","level":2},{"id":"prophet-25","name":"محمد ﷺ","story":"محمد ﷺ خاتم الأنبياء، اتبعت للناس كلهم. القرآن نزل عليه في مكة وهو عنده ٤٠ سنة. علّم الناس التوحيد والأخلاق. ربنا وصفه إنه رحمة للعالمين.","lesson":"خير الناس اللي بينفع الناس ويرحمهم.","quran":"سورة الأحزاب ٤٠","level":1}],"manners":[{"id":"manners-01","title":"الصدق","daleel":"يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ","daleel_type":"آية","source":"القرآن الكريم — سورة التوبة، الآية ١١٩","scenario":"كسرت كوباية بالغلط، وماما سألتك: مين كسرها؟","question":"تقول إيه؟","answers":[{"text":"أقول الحقيقة: أنا اللي كسرتها","correct":true},{"text":"أقول مش أنا","correct":false},{"text":"أسكت ومقولش حاجة","correct":false}],"level":1},{"id":"manners-02","title":"الأمانة","daleel":"إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا","daleel_type":"آية","source":"القرآن الكريم — سورة النساء، الآية ٥٨","scenario":"صاحبك ساب معاك لعبة وقال لك: رجّعهالي بكرة.","question":"تعمل إيه؟","answers":[{"text":"أحافظ عليها وأرجّعها له زي ما هي","correct":true},{"text":"ألعب بيها وأخبيها","correct":false},{"text":"أدّيها لحد تاني","correct":false}],"level":1},{"id":"manners-03","title":"بر الوالدين","daleel":"وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا","daleel_type":"آية","source":"القرآن الكريم — سورة الإسراء، الآية ٢٣","scenario":"ماما نادت عليك وإنت بتلعب.","question":"تعمل إيه؟","answers":[{"text":"أرد عليها وأروح أشوف عايزة إيه","correct":true},{"text":"أعمل نفسي مش سامع","correct":false},{"text":"أزعّق وأقول مشغول","correct":false}],"level":1},{"id":"manners-04","title":"احترام الكبير","daleel":"لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا وَيَعْرِفْ شَرَفَ كَبِيرِنَا","daleel_type":"حديث","source":"جامع الترمذي ١٩١٩","scenario":"دخل جدك الغرفة وإنت قاعد على الكرسي.","question":"تعمل إيه؟","answers":[{"text":"أقوم أسلم عليه وأقعدوه مكاني","correct":true},{"text":"أكمل لعب وكأنه مش موجود","correct":false},{"text":"أقوله اقعد على الأرض","correct":false}],"level":2},{"id":"manners-05","title":"الإحسان","daleel":"إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ","daleel_type":"آية","source":"القرآن الكريم — سورة النحل، الآية ٩٠","scenario":"شوفت زميلك في الفصل بيلمّ كراسي وحده.","question":"تعمل إيه؟","answers":[{"text":"أساعده من غير ما يطلب","correct":true},{"text":"أقعد أتفرج عليه","correct":false},{"text":"أقول للفصل إنه ضعيف","correct":false}],"level":2},{"id":"manners-06","title":"صلة الرحم","daleel":"مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ وَيُنْسَأَ لَهُ فِي أَثَرِهِ فَلْيَصِلْ رَحِمَهُ","daleel_type":"حديث","source":"صحيح البخاري ٥٩٨٦","scenario":"عمتك اتصلت تسأل عليك.","question":"تعمل إيه؟","answers":[{"text":"أكلّمها وأسألها عن حالها","correct":true},{"text":"أقوله لماما تقول لها مش موجود","correct":false},{"text":"أقفل وأنا بتكلم","correct":false}],"level":2},{"id":"manners-07","title":"الحياء","daleel":"الْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ","daleel_type":"حديث","source":"صحيح البخاري ٩، صحيح مسلم ٣٥","scenario":"أصحابك بيقولوا كلام مش كويس عن حد.","question":"تعمل إيه؟","answers":[{"text":"أبعد عن الكلام ده ومشاركش فيه","correct":true},{"text":"أضحك معاهم وأكمّل","correct":false},{"text":"أروح أقول للولد التاني","correct":false}],"level":2},{"id":"manners-08","title":"النظافة","daleel":"إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ","daleel_type":"آية","source":"القرآن الكريم — سورة البقرة، الآية ٢٢٢","scenario":"خلصت لعب في الشارع وإيديك مليانة تراب.","question":"تعمل إيه؟","answers":[{"text":"أغسل إيديّ قبل ما آكل","correct":true},{"text":"آكل على طول","correct":false},{"text":"أمسح إيدي في هدومي","correct":false}],"level":1},{"id":"manners-09","title":"الرفق بالحيوان","daleel":"الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ، ارْحَمُوا مَنْ فِي الْأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ","daleel_type":"حديث","source":"جامع الترمذي ١٩٢٤","scenario":"قط صغير واقف جنب الباب وعايز ياكل.","question":"تعمل إيه؟","answers":[{"text":"أحط له أكل وما أخوفوش","correct":true},{"text":"أرميه بحاجة عشان يبعد","correct":false},{"text":"أشده من ذيله","correct":false}],"level":1},{"id":"manners-10","title":"الكلمة الطيبة","daleel":"وَقُولُوا لِلنَّاسِ حُسْنًا","daleel_type":"آية","source":"القرآن الكريم — سورة البقرة، الآية ٨٣","scenario":"صاحبك جه عليك متأخر في المدرسة.","question":"تقول له إيه؟","answers":[{"text":"أقوله: الحمد لله إنك جيت، تعال نلعب","correct":true},{"text":"أقوله: إنت دايمًا بتتأخر","correct":false},{"text":"أبصلوا وأسيبوا","correct":false}],"level":1},{"id":"manners-11","title":"الابتسامة","daleel":"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ","daleel_type":"حديث","source":"جامع الترمذي ١٩٥٦","scenario":"دخلت الفصل الصبح وزميلك قاعد لوحده.","question":"تعمل إيه؟","answers":[{"text":"أسلّم عليه وأبتسم","correct":true},{"text":"أعدّي من جنبه ومقولش حاجة","correct":false},{"text":"أقعد بعيد عنه","correct":false}],"level":1},{"id":"manners-12","title":"الأكل باليمين","daleel":"يَا غُلَامُ سَمِّ اللَّهَ وَكُلْ بِيَمِينِكَ","daleel_type":"حديث","source":"صحيح البخاري ٥٣٧٦، صحيح مسلم ٢٠٢٢","scenario":"قعدت تاكل والطبق قدامك.","question":"تبدأ إزاي؟","answers":[{"text":"أقول بسم الله وأكل بإيدي اليمين","correct":true},{"text":"أكل بإيدي الشمال","correct":false},{"text":"أبدأ من غير ما أسمّي","correct":false}],"level":1},{"id":"manners-13","title":"إماطة الأذى","daleel":"كُلُّ مَعْرُوفٍ صَدَقَةٌ","daleel_type":"حديث","source":"صحيح البخاري ٦٠٢١","scenario":"لقيت زجاجة مكسورة في طريق الناس.","question":"تعمل إيه؟","answers":[{"text":"أشيلها من الطريق وأحطها في مكان آمن","correct":true},{"text":"أسيبها وأمشي","correct":false},{"text":"أزوقها لحد تاني","correct":false}],"level":2},{"id":"manners-14","title":"عدم الغش","daleel":"مَنْ غَشَّنَا فَلَيْسَ مِنَّا","daleel_type":"حديث","source":"صحيح مسلم ١٠١","scenario":"في الامتحان زميلك بيقولك: وريني الإجابة.","question":"تعمل إيه؟","answers":[{"text":"أقول له: مينفعش، ذاكر وأنا أساعدك","correct":true},{"text":"أوريه الإجابة","correct":false},{"text":"أقوله الإجابة بصوت واطي","correct":false}],"level":3},{"id":"manners-15","title":"التحكم في الغضب","daleel":"لَا تَغْضَبْ","daleel_type":"حديث","source":"صحيح البخاري ٦١١٦","scenario":"أخوك خد اللعبة بتاعتك من غير ما يستأذن.","question":"تعمل إيه؟","answers":[{"text":"أهدّي نفسي وأقوله: استأذن الأول","correct":true},{"text":"أضربه","correct":false},{"text":"أزعّق وأكسر اللعبة","correct":false}],"level":2},{"id":"manners-16","title":"الرحمة","daleel":"مَنْ لَا يَرْحَمُ لَا يُرْحَمُ","daleel_type":"حديث","source":"صحيح البخاري ٥٩٩٧","scenario":"ولد صغير وقع في الشارع وبكى.","question":"تعمل إيه؟","answers":[{"text":"أساعده وأطمّنه","correct":true},{"text":"أضحك عليه","correct":false},{"text":"أمشي وأسيبه","correct":false}],"level":1},{"id":"manners-17","title":"حب الخير للغير","daleel":"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","daleel_type":"حديث","source":"صحيح البخاري ١٣","scenario":"صاحبك خد درجة حلوة في الحفظ.","question":"تقول له إيه؟","answers":[{"text":"أبارك له وأفرح له","correct":true},{"text":"أزعل وأقول الدرجة جتله بالحظ","correct":false},{"text":"أقول له أنا أحفظ منك","correct":false}],"level":2},{"id":"manners-18","title":"شكر الناس","daleel":"لَا يَشْكُرُ اللَّهَ مَنْ لَا يَشْكُرُ النَّاسَ","daleel_type":"حديث","source":"سنن أبي داود ٤٨١١","scenario":"مدرّسك ساعدك تفهم درس صعب.","question":"تعمل إيه؟","answers":[{"text":"أقوله شكرًا يا أستاذ","correct":true},{"text":"أمشي من غير كلام","correct":false},{"text":"أقول ده واجبه","correct":false}],"level":1},{"id":"manners-19","title":"الصبر","daleel":"وَاللَّهُ مَعَ الصَّابِرِينَ","daleel_type":"آية","source":"القرآن الكريم — سورة البقرة، الآية ١٥٣","scenario":"حاولت تحفظ آية كذا مرة ونسيتها.","question":"تعمل إيه؟","answers":[{"text":"أحاول تاني وأصبر","correct":true},{"text":"أسيب الحفظ خالص","correct":false},{"text":"أقول أنا مش هعرف","correct":false}],"level":2},{"id":"manners-20","title":"حسن الخلق","daleel":"أَكْمَلُ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا","daleel_type":"حديث","source":"جامع الترمذي ١١٦٢","scenario":"وإنت بتلعب، زميلك غلط عليك.","question":"تعمل إيه؟","answers":[{"text":"أرد عليه بالكلام الحلو وأكمّل لعب","correct":true},{"text":"أشتمه","correct":false},{"text":"أضربه","correct":false}],"level":2}],"words":[{"id":"word-01","word":"عَمَّ","surah":"النبأ","surah_number":78,"ayah":1,"meaning":"عن أي حاجة بيتساءلوا؟","level":1},{"id":"word-02","word":"النَّبَإِ","surah":"النبأ","surah_number":78,"ayah":2,"meaning":"الخبر الكبير، يعني يوم القيامة","level":1},{"id":"word-03","word":"مِهَادًا","surah":"النبأ","surah_number":78,"ayah":6,"meaning":"فراشًا مفروشًا","level":1},{"id":"word-04","word":"أَوْتَادًا","surah":"النبأ","surah_number":78,"ayah":7,"meaning":"حاجات بتثبّت، زي أوتاد الخيمة","level":1},{"id":"word-05","word":"سُبَاتًا","surah":"النبأ","surah_number":78,"ayah":9,"meaning":"راحة للنوم","level":1},{"id":"word-06","word":"لِبَاسًا","surah":"النبأ","surah_number":78,"ayah":10,"meaning":"غطاء يستر زي اللبس","level":1},{"id":"word-07","word":"وَهَّاجًا","surah":"النبأ","surah_number":78,"ayah":13,"meaning":"مضيء حرّاق، يعني الشمس","level":2},{"id":"word-08","word":"الْمُعْصِرَاتِ","surah":"النبأ","surah_number":78,"ayah":14,"meaning":"السحاب اللي بينزل منه المطر","level":2},{"id":"word-09","word":"ثَجَّاجًا","surah":"النبأ","surah_number":78,"ayah":14,"meaning":"منصبّ بقوة","level":2},{"id":"word-10","word":"أَلْفَافًا","surah":"النبأ","surah_number":78,"ayah":16,"meaning":"ملتفّة على بعضها","level":2},{"id":"word-11","word":"سَرَابًا","surah":"النبأ","surah_number":78,"ayah":20,"meaning":"خيال زي اللي بيبان في الصحرا ومش حقيقي","level":2},{"id":"word-16","word":"طُوًى","surah":"النازعات","surah_number":79,"ayah":16,"meaning":"اسم وادٍ مقدّس","level":2},{"id":"word-18","word":"ضُحَاهَا","surah":"النازعات","surah_number":79,"ayah":29,"meaning":"نور الصبح","level":2},{"id":"word-19","word":"دَحَاهَا","surah":"النازعات","surah_number":79,"ayah":30,"meaning":"بسطها ومهّدها","level":2},{"id":"word-20","word":"عَبَسَ","surah":"عبس","surah_number":80,"ayah":1,"meaning":"قطّب وشه وضايق","level":1},{"id":"word-21","word":"غُلْبًا","surah":"عبس","surah_number":80,"ayah":30,"meaning":"ملتفّة كثيفة","level":2},{"id":"word-22","word":"أَبًّا","surah":"عبس","surah_number":80,"ayah":31,"meaning":"عشب بتأكله البهايم","level":2},{"id":"word-23","word":"تَزَكَّى","surah":"الأعلى","surah_number":87,"ayah":14,"meaning":"تطهّر من الذنوب","level":2},{"id":"word-24","word":"تُؤْثِرُونَ","surah":"الأعلى","surah_number":87,"ayah":16,"meaning":"تفضّلون","level":2},{"id":"word-25","word":"عَشْرٍ","surah":"الفجر","surah_number":89,"ayah":2,"meaning":"عشر ليال، يعني أول ذي الحجة","level":1},{"id":"word-26","word":"الشَّفْعِ","surah":"الفجر","surah_number":89,"ayah":3,"meaning":"الزوج، يعني اللي بيتشفّع","level":1},{"id":"word-27","word":"كَبَدٍ","surah":"البلد","surah_number":90,"ayah":4,"meaning":"تعب ومشقة","level":1},{"id":"word-28","word":"الْعَقَبَةَ","surah":"البلد","surah_number":90,"ayah":11,"meaning":"الطريق الصعب اللي محتاج مجهود","level":2},{"id":"word-29","word":"مَسْغَبَةٍ","surah":"البلد","surah_number":90,"ayah":14,"meaning":"جوع","level":2},{"id":"word-30","word":"مَتْرَبَةٍ","surah":"البلد","surah_number":90,"ayah":16,"meaning":"فقر شديد","level":2},{"id":"word-31","word":"طَحَاهَا","surah":"الشمس","surah_number":91,"ayah":6,"meaning":"بسطها","level":1},{"id":"word-32","word":"سَوَّاهَا","surah":"الشمس","surah_number":91,"ayah":7,"meaning":"عدّلها وسوّى خلقها","level":1},{"id":"word-33","word":"أَلْهَمَهَا","surah":"الشمس","surah_number":91,"ayah":8,"meaning":"عرّفها وعلّمها","level":1},{"id":"word-34","word":"تَجَلَّى","surah":"الليل","surah_number":92,"ayah":2,"meaning":"ظهر وبيّن","level":1},{"id":"word-36","word":"سَجَى","surah":"الضحى","surah_number":93,"ayah":2,"meaning":"سكن وغطّى بظلامه","level":1},{"id":"word-37","word":"قَلَى","surah":"الضحى","surah_number":93,"ayah":3,"meaning":"كره","level":1},{"id":"word-38","word":"عَائِلًا","surah":"الضحى","surah_number":93,"ayah":8,"meaning":"فقير محتاج","level":1},{"id":"word-39","word":"وِزْرَكَ","surah":"الشرح","surah_number":94,"ayah":2,"meaning":"الحمل اللي على ظهرك","level":1},{"id":"word-41","word":"الْأَمِينِ","surah":"التين","surah_number":95,"ayah":3,"meaning":"مكة المكرمة","level":1},{"id":"word-42","word":"عَلَقٍ","surah":"العلق","surah_number":96,"ayah":2,"meaning":"دم متجمّع","level":1},{"id":"word-43","word":"بِالْقَلَمِ","surah":"العلق","surah_number":96,"ayah":4,"meaning":"بالقلم اللي بنكتب بيه","level":1},{"id":"word-44","word":"طَغَى","surah":"العلق","surah_number":96,"ayah":6,"meaning":"تجاوز الحد وتكبّر","level":1},{"id":"word-45","word":"الْقَدْرِ","surah":"القدر","surah_number":97,"ayah":1,"meaning":"الشرف والمكانة","level":1},{"id":"word-46","word":"قَيِّمَةٌ","surah":"البينة","surah_number":98,"ayah":3,"meaning":"مستقيمة فيها الحق","level":1},{"id":"word-47","word":"الْبَرِيَّةِ","surah":"البينة","surah_number":98,"ayah":7,"meaning":"الخلق كلهم","level":1},{"id":"word-48","word":"أَثْقَالَهَا","surah":"الزلزلة","surah_number":99,"ayah":2,"meaning":"اللي جواها من أعمال","level":1},{"id":"word-49","word":"أَشْتَاتًا","surah":"الزلزلة","surah_number":99,"ayah":6,"meaning":"جماعات مختلفة","level":1},{"id":"word-50","word":"قَدْحًا","surah":"العاديات","surah_number":100,"ayah":2,"meaning":"ضرب بحوافرها","level":1},{"id":"word-51","word":"نَقْعًا","surah":"العاديات","surah_number":100,"ayah":4,"meaning":"غبار","level":1},{"id":"word-52","word":"كَنُودٌ","surah":"العاديات","surah_number":100,"ayah":6,"meaning":"جحود لنعمة ربه","level":1},{"id":"word-53","word":"خُسْرٍ","surah":"العصر","surah_number":103,"ayah":2,"meaning":"خسارة","level":1},{"id":"word-54","word":"أَبَابِيلَ","surah":"الفيل","surah_number":105,"ayah":3,"meaning":"جماعات متتابعة","level":1},{"id":"word-55","word":"سِجِّيلٍ","surah":"الفيل","surah_number":105,"ayah":4,"meaning":"حجارة من طين متحجّر","level":1},{"id":"word-56","word":"عَصْفٍ","surah":"الفيل","surah_number":105,"ayah":5,"meaning":"ورق زرع يابس","level":1},{"id":"word-57","word":"إِيلَافِهِمْ","surah":"قريش","surah_number":106,"ayah":2,"meaning":"تعويدهم وأمانهم","level":1},{"id":"word-59","word":"يُرَاءُونَ","surah":"الماعون","surah_number":107,"ayah":6,"meaning":"يعملون للناس يشوفوهم","level":1},{"id":"word-61","word":"أَفْوَاجًا","surah":"النصر","surah_number":110,"ayah":2,"meaning":"جماعات","level":1},{"id":"word-62","word":"الصَّمَدُ","surah":"الإخلاص","surah_number":112,"ayah":2,"meaning":"اللي كل الخلق محتاجينه وهو مش محتاج حد","level":1},{"id":"word-63","word":"كُفُوًا","surah":"الإخلاص","surah_number":112,"ayah":4,"meaning":"مثيل ونظير","level":1},{"id":"word-64","word":"الْفَلَقِ","surah":"الفلق","surah_number":113,"ayah":1,"meaning":"الصبح","level":1},{"id":"word-65","word":"غَاسِقٍ","surah":"الفلق","surah_number":113,"ayah":3,"meaning":"الليل لما يظلم","level":1},{"id":"word-66","word":"حَسَدٍ","surah":"الفلق","surah_number":113,"ayah":5,"meaning":"الحسد اللي يتمنى زوال النعمة","level":1},{"id":"word-67","word":"الْوَسْوَاسِ","surah":"الناس","surah_number":114,"ayah":4,"meaning":"اللي بيوسوس ويزيّن الشر","level":1},{"id":"word-68","word":"الْخَنَّاسِ","surah":"الناس","surah_number":114,"ayah":4,"meaning":"اللي يتراجع ويختفي لما تذكر ربنا","level":1},{"id":"word-69","word":"صُدُورِ","surah":"الناس","surah_number":114,"ayah":5,"meaning":"القلوب","level":1}]};/* ==========================================================================
+   حِفظي — content-module.js
+   موديول محتوى مستقل: مفيش فريمورك، مفيش build، مفيش أي طلب شبكة.
+   بيعرض قسم واحد بس في المرة، وبياخد الداتا من الملفات اللي بتتدّيله.
+
+   الاستخدام:
+     ContentModule.mount(el, { tab: 'adhkar', onBack: fn, data: {...} })
+     ContentModule.randomWordPairs(10)
+
+   كل تفاصيل العقد في INTEGRATION.md
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  /* ------------------------------------------------------------------ */
+  /* ثوابت                                                               */
+  /* ------------------------------------------------------------------ */
+
+  var LEVELS = [
+    { value: 1, label: '٣–٥', aria: 'سنين ٣ إلى ٥' },
+    { value: 2, label: '٦–٧', aria: 'سنين ٦ إلى ٧' },
+    { value: 3, label: '٧ وأكبر', aria: 'سنين ٧ وأكبر' }
+  ];
+
+  /* الأقسام الستة الأساسية. حكايات فيها تبويبين فرعيين. */
+  var TABS = [
+    { key: 'adhkar', label: 'الأذكار', subtitle: 'أذكار الصبح والليل والنوم والأكل والبيت' },
+    { key: 'duas', label: 'الأدعية', subtitle: 'أدعية بسيطة من القرآن والسنة' },
+    { key: 'asma', label: 'أسماء الله', subtitle: '٩٩ اسم، مع شرح مبسط لكل اسم' },
+    { key: 'stories', label: 'حكايات', subtitle: 'حكايات السيرة وحكايات الأنبياء' },
+    { key: 'manners', label: 'أخلاق', subtitle: 'كل خلق بدليله وموقف من يومك' },
+    { key: 'words', label: 'كلمات', subtitle: 'كلمات جزء عمّ بمعانيها' }
+  ];
+
+  var TAB_ALIASES = {
+    adhkar: { tab: 'adhkar' },
+    duas: { tab: 'duas' },
+    asma: { tab: 'asma' },
+    stories: { tab: 'stories' },
+    hikayat: { tab: 'stories' },
+    seerah: { tab: 'stories', sub: 'seerah' },
+    prophets: { tab: 'stories', sub: 'prophets' },
+    anbiya: { tab: 'stories', sub: 'prophets' },
+    manners: { tab: 'manners' },
+    akhlaq: { tab: 'manners' },
+    words: { tab: 'words' },
+    kalimat: { tab: 'words' }
+  };
+
+  /* جروبات الأذكار: ست مناسبات، وكل مناسبة بتلم الفئات اللي تحتها */
+  var ADHKAR_GROUPS = [
+    { key: 'morning', label: 'الصبح', cats: ['صباح'] },
+    { key: 'evening', label: 'بالليل', cats: ['مساء'] },
+    { key: 'sleep', label: 'النوم والاستيقاظ', cats: ['نوم', 'استيقاظ'] },
+    { key: 'eating', label: 'قبل وبعد الأكل', cats: ['قبل الأكل', 'بعد الأكل'] },
+    { key: 'house', label: 'الخروج والدخول', cats: ['الخروج من البيت', 'دخول البيت'] },
+    { key: 'toilet', label: 'الحمام', cats: ['دخول الخلاء', 'الخروج من الخلاء'] }
+  ];
+
+  var AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+  /* ------------------------------------------------------------------ */
+  /* أدوات صغيرة                                                          */
+  /* ------------------------------------------------------------------ */
+
+  function arNum(n) {
+    return String(n).replace(/[0-9]/g, function (d) {
+      return AR_DIGITS[Number(d)];
+    });
+  }
+
+  function isBlank(v) {
+    if (v === null || v === undefined) return true;
+    if (typeof v === 'string') return v.trim() === '';
+    if (Array.isArray(v)) return v.length === 0;
+    return false;
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function lvClass(level) {
+    var n = Number(level);
+    if (n === 1 || n === 2 || n === 3) return 'cm-lv' + n;
+    return 'cm-lv2';
+  }
+
+  function asArray(v) {
+    return Array.isArray(v) ? v : [];
+  }
+
+  function repeatLabel(repeat) {
+    var n = Number(repeat);
+    if (!isFinite(n) || n <= 0) return '';
+    if (n === 1) return 'مرة واحدة';
+    return arNum(n) + ' مرات';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* التحقق: العنصر الناقص بيتشال قبل الرسم خالص                          */
+  /* ------------------------------------------------------------------ */
+
+  var REQUIRED = {
+    adhkar: ['id', 'category', 'title', 'text', 'repeat', 'source', 'grade', 'virtue', 'level'],
+    duas: ['id', 'category', 'title', 'text', 'repeat', 'source', 'grade', 'virtue', 'level'],
+    asma: ['id', 'name', 'meaning', 'example', 'level'],
+    seerah: ['id', 'order', 'title', 'text', 'when', 'source', 'level'],
+    prophets: ['id', 'name', 'story', 'lesson', 'quran', 'level'],
+    manners: ['id', 'title', 'daleel', 'daleel_type', 'source', 'scenario', 'question', 'answers', 'level'],
+    words: ['id', 'word', 'surah', 'surah_number', 'ayah', 'meaning', 'level']
+  };
+
+  function answersAreSound(answers) {
+    if (!Array.isArray(answers)) return false;
+    if (answers.length < 2 || answers.length > 3) return false;
+    var correct = 0;
+    for (var i = 0; i < answers.length; i++) {
+      var a = answers[i];
+      if (!a || typeof a !== 'object') return false;
+      if (isBlank(a.text)) return false;
+      if (a.correct === true) correct++;
+    }
+    return correct === 1;
+  }
+
+  function itemIsValid(section, item) {
+    if (!item || typeof item !== 'object') return false;
+    var req = REQUIRED[section];
+    for (var i = 0; i < req.length; i++) {
+      if (isBlank(item[req[i]])) return false;
+    }
+    if (section === 'manners' && !answersAreSound(item.answers)) return false;
+    if (section === 'words') {
+      if (!isFinite(Number(item.surah_number)) || !isFinite(Number(item.ayah))) return false;
+    }
+    return true;
+  }
+
+  /* بترجّع { valid: [...], dropped: [{id, missing}] } */
+  function filterSection(section, list) {
+    var valid = [];
+    var dropped = [];
+    asArray(list).forEach(function (item, index) {
+      if (itemIsValid(section, item)) {
+        valid.push(item);
+      } else {
+        dropped.push({
+          section: section,
+          index: index,
+          id: item && item.id ? item.id : '(بدون id)',
+          reason: dropReason(section, item)
+        });
+      }
+    });
+    return { valid: valid, dropped: dropped };
+  }
+
+  function dropReason(section, item) {
+    if (!item || typeof item !== 'object') return 'العنصر مش كائن';
+    var missing = [];
+    REQUIRED[section].forEach(function (k) {
+      if (isBlank(item[k])) missing.push(k);
+    });
+    if (missing.length) return 'ناقص: ' + missing.join(', ');
+    if (section === 'manners' && !answersAreSound(item.answers)) {
+      return 'الإجابات مش ٢–٣، أو مش فيها إجابة صح واحدة بالظبط';
+    }
+    if (section === 'words' && (!isFinite(Number(item.surah_number)) || !isFinite(Number(item.ayah)))) {
+      return 'رقم السورة أو الآية مش رقم';
+    }
+    return 'غير صالح';
+  }
+
+  /* بتحضّر نسخة نظيفة من كل ملف: العناصر الصالحة بس */
+  function prepare(raw) {
+    var out = { data: {}, report: { dropped: [], counts: {} } };
+    ['adhkar', 'duas', 'asma', 'seerah', 'prophets', 'manners', 'words'].forEach(function (section) {
+      var res = filterSection(section, raw ? raw[section] : null);
+      out.data[section] = res.valid;
+      out.report.counts[section] = res.valid.length;
+      out.report.dropped = out.report.dropped.concat(res.dropped);
+    });
+    out.data.seerah.sort(function (a, b) { return Number(a.order) - Number(b.order); });
+    out.data.words.sort(function (a, b) {
+      return Number(a.surah_number) - Number(b.surah_number) || Number(a.ayah) - Number(b.ayah);
+    });
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* حالة الموديول                                                        */
+  /* ------------------------------------------------------------------ */
+
+  var configured = { raw: null, prepared: null, media: {} };
+
+  function resolveRaw(explicit) {
+    if (explicit && typeof explicit === 'object') return explicit;
+    if (configured.raw) return configured.raw;
+    if (global.HIFZI_CONTENT_DATA) return global.HIFZI_CONTENT_DATA;
+    return null;
+  }
+
+  function getPrepared(explicit) {
+    var raw = resolveRaw(explicit);
+    if (!raw) return prepare({});
+    if (raw === configured.raw && configured.prepared) return configured.prepared;
+    var prep = prepare(raw);
+    if (!explicit) {
+      configured.raw = raw;
+      configured.prepared = prep;
+    }
+    return prep;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* المونتاج                                                             */
+  /* ------------------------------------------------------------------ */
+
+  function resolveTab(tab) {
+    var key = String(tab || 'adhkar');
+    var alias = TAB_ALIASES[key];
+    if (!alias) return { tab: 'adhkar', sub: 'seerah' };
+    return { tab: alias.tab, sub: alias.sub || null };
+  }
+
+  function tabMeta(key) {
+    for (var i = 0; i < TABS.length; i++) {
+      if (TABS[i].key === key) return TABS[i];
+    }
+    return TABS[0];
+  }
+
+  function mount(container, options) {
+    if (!container || !container.appendChild) {
+      throw new Error('ContentModule.mount: محتاج عنصر DOM تشيل فيه المحتوى');
+    }
+    var opts = options || {};
+    var start = resolveTab(opts.tab);
+    var prep = getPrepared(opts.data);
+
+    var state = {
+      tab: start.tab,
+      sub: start.sub || 'seerah',
+      level: opts.level ? Number(opts.level) : null,
+      openStoryId: null,
+      openAsmaId: null,
+      surah: null,
+      answers: {}
+    };
+
+    /* ---- الهيكل ---- */
+    clear(container);
+    var root = el('div', 'content-module');
+    /* لو التطبيق عنده هيدر ثابت فوق، بيمرّر ارتفاعه هنا عشان هيدر الموديول يثبت تحته */
+    if (opts.stickyTop !== undefined && opts.stickyTop !== null) {
+      root.style.setProperty('--cm-sticky-top', Number(opts.stickyTop) + 'px');
+    }
+    root.setAttribute('dir', 'rtl');
+    root.setAttribute('lang', 'ar');
+    root.setAttribute('data-cm-tab', state.tab);
+
+    var header = el('div', 'cm-header');
+    var backBtn = null;
+    if (typeof opts.onBack === 'function') {
+      backBtn = el('button', 'cm-back', 'رجوع');
+      backBtn.type = 'button';
+      backBtn.setAttribute('aria-label', 'رجوع');
+      backBtn.addEventListener('click', function () { opts.onBack(); });
+      header.appendChild(backBtn);
+    }
+    var headerTitles = el('div', 'cm-header-titles');
+    var titleEl = el('h2', 'cm-title');
+    var subEl = el('p', 'cm-subtitle');
+    headerTitles.appendChild(titleEl);
+    headerTitles.appendChild(subEl);
+    header.appendChild(headerTitles);
+
+    var levelBar = el('div', 'cm-levelbar');
+    var body = el('div', 'cm-body');
+
+    root.appendChild(header);
+    root.appendChild(levelBar);
+    root.appendChild(body);
+    container.appendChild(root);
+
+    /* ---- فلتر المستوى ---- */
+    function buildLevelBar() {
+      clear(levelBar);
+      /* الأسماء الـ٩٩ بتتعرض كلها دايمًا، فمفيش فلتر مستوى هنا */
+      if (state.tab === 'asma') {
+        levelBar.hidden = true;
+        return;
+      }
+      levelBar.hidden = false;
+      levelBar.appendChild(el('span', 'cm-levelbar-label', 'سنين:'));
+      var all = el('button', 'cm-chip', 'الكل');
+      all.type = 'button';
+      all.setAttribute('aria-pressed', state.level === null ? 'true' : 'false');
+      all.addEventListener('click', function () {
+        state.level = null;
+        render();
+      });
+      levelBar.appendChild(all);
+      LEVELS.forEach(function (lv) {
+        var chip = el('button', 'cm-chip', lv.label);
+        chip.type = 'button';
+        chip.setAttribute('aria-label', lv.aria);
+        chip.setAttribute('aria-pressed', state.level === lv.value ? 'true' : 'false');
+        chip.addEventListener('click', function () {
+          state.level = state.level === lv.value ? null : lv.value;
+          render();
+        });
+        levelBar.appendChild(chip);
+      });
+    }
+
+    /* ---- فلترة المستوى ---- */
+    function levelFiltered(list) {
+      if (state.level === null) return list;
+      return list.filter(function (item) {
+        return Number(item.level) <= state.level;
+      });
+    }
+
+    /* ---- الهيدر ---- */
+    function paintHeader() {
+      var meta = tabMeta(state.tab);
+      if (state.tab === 'stories' && state.openStoryId) {
+        var story = findStory(state.openStoryId);
+        titleEl.textContent = story ? story.title : meta.label;
+        subEl.textContent = state.sub === 'prophets' ? 'حكايات الأنبياء' : 'حكايات السيرة';
+      } else if (state.tab === 'asma' && state.openAsmaId) {
+        titleEl.textContent = 'أسماء الله';
+        subEl.textContent = 'شرح مبسط للطفل';
+      } else {
+        titleEl.textContent = meta.label;
+        subEl.textContent = meta.subtitle;
+      }
+      if (backBtn) backBtn.textContent = 'رجوع';
+    }
+
+    /* ---- الرسم ---- */
+    function render() {
+      root.setAttribute('data-cm-tab', state.tab);
+      buildLevelBar();
+      paintHeader();
+      clear(body);
+      if (state.tab === 'adhkar') renderAdhkar(body);
+      else if (state.tab === 'duas') renderDuas(body);
+      else if (state.tab === 'asma') renderAsma(body);
+      else if (state.tab === 'stories') renderStories(body);
+      else if (state.tab === 'manners') renderManners(body);
+      else if (state.tab === 'words') renderWords(body);
+      root.setAttribute('data-cm-ready', '1');
+    }
+
+    function findStory(id) {
+      var list = state.sub === 'prophets' ? prep.data.prophets : prep.data.seerah;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) return list[i];
+      }
+      return null;
+    }
+
+    /* ---- كارت الذكر/الدعاء (نفس الشكل في القسمين) ---- */
+    function makeQuoteCard(item, opts2) {
+      var o = opts2 || {};
+      var card = el('article', 'cm-card ' + lvClass(item.level));
+      card.setAttribute('data-id', item.id);
+
+      var head = el('div', 'cm-card-head');
+      head.appendChild(el('h3', 'cm-card-title', item.title));
+      card.appendChild(head);
+
+      var badges = el('div', 'cm-badges');
+      if (o.showCategory && item.category) {
+        badges.appendChild(el('span', 'cm-badge cm-badge-cat', item.category));
+      }
+      if (o.showRepeat !== false) {
+        var rep = repeatLabel(item.repeat);
+        if (rep) badges.appendChild(el('span', 'cm-badge cm-badge-repeat', rep));
+      }
+      if (item.grade) badges.appendChild(el('span', 'cm-badge cm-badge-grade', item.grade));
+      if (badges.children.length) card.appendChild(badges);
+
+      card.appendChild(el('p', 'cm-text', item.text));
+
+      if (item.virtue) {
+        var v = el('p', 'cm-virtue');
+        v.appendChild(el('span', 'cm-virtue-label', 'ليه بنقولها؟ '));
+        v.appendChild(document.createTextNode(item.virtue));
+        card.appendChild(v);
+      }
+
+      /* المصدر ظاهر دايمًا: مش مخفي ورا أي تاب */
+      var src = el('p', 'cm-source');
+      src.appendChild(el('span', 'cm-source-label', 'المصدر: '));
+      src.appendChild(document.createTextNode(item.source));
+      card.appendChild(src);
+
+      return card;
+    }
+
+    /* ---- ١) الأذكار: مجمّعة بالمناسبة ---- */
+    function renderAdhkar(host) {
+      var items = levelFiltered(prep.data.adhkar);
+      if (!items.length) {
+        host.appendChild(el('p', 'cm-empty', 'مفيش أذكار في المستوى ده.'));
+        return;
+      }
+
+      var used = {};
+      var groups = ADHKAR_GROUPS.map(function (g) {
+        var list = items.filter(function (item) {
+          return g.cats.indexOf(item.category) !== -1;
+        });
+        list.forEach(function (item) { used[item.id] = true; });
+        return { label: g.label, cats: g.cats, items: list };
+      }).filter(function (g) { return g.items.length > 0; });
+
+      /* أي فئة مش معروفة بتظهر في جروب زيادة، عشان مفيش ذكر يضيع */
+      var rest = items.filter(function (item) { return !used[item.id]; });
+      if (rest.length) groups.push({ label: 'أذكار تانية', cats: [], items: rest });
+
+      groups.forEach(function (g) {
+        var sec = el('section', 'cm-group');
+        var head = el('div', 'cm-group-head');
+        head.appendChild(el('h3', 'cm-group-title', g.label));
+        head.appendChild(el('span', 'cm-group-count', arNum(g.items.length)));
+        head.appendChild(el('span', 'cm-group-rule'));
+        sec.appendChild(head);
+
+        var multiCat = g.items.some(function (i) { return i.category !== g.items[0].category; });
+        g.items.forEach(function (item) {
+          sec.appendChild(makeQuoteCard(item, { showCategory: multiCat }));
+        });
+        host.appendChild(sec);
+      });
+    }
+
+    /* ---- ٢) الأدعية: ليستة بسيطة بنفس شكل الكارت ---- */
+    function renderDuas(host) {
+      var items = levelFiltered(prep.data.duas);
+      if (!items.length) {
+        host.appendChild(el('p', 'cm-empty', 'مفيش أدعية في المستوى ده.'));
+        return;
+      }
+      items.forEach(function (item) {
+        host.appendChild(makeQuoteCard(item, { showCategory: true }));
+      });
+    }
+
+    /* ---- ٣) أسماء الله: شبكة الـ٩٩، والضغط بيفتح الشرح ---- */
+    function renderAsma(host) {
+      var all = prep.data.asma;
+      if (!all.length) {
+        host.appendChild(el('p', 'cm-empty', 'مفيش أسماء متاحة.'));
+        return;
+      }
+
+      if (state.openAsmaId) {
+        var idx = -1;
+        for (var i = 0; i < all.length; i++) {
+          if (all[i].id === state.openAsmaId) { idx = i; break; }
+        }
+        if (idx === -1) { state.openAsmaId = null; render(); return; }
+        host.appendChild(buildAsmaDetail(all, idx));
+        return;
+      }
+
+      host.appendChild(el('p', 'cm-section-note', 'دوس على أي اسم تشوف شرحه المبسط للطفل ومثال من حياته.'));
+
+      var grid = el('div', 'cm-grid');
+      all.forEach(function (item, i) {
+        var btn = el('button', 'cm-name');
+        btn.type = 'button';
+        btn.setAttribute('data-id', item.id);
+        btn.appendChild(el('span', 'cm-name-num', arNum(i + 1)));
+        btn.appendChild(document.createTextNode(item.name));
+        btn.addEventListener('click', function () {
+          state.openAsmaId = item.id;
+          render();
+          root.scrollIntoView ? root.scrollIntoView({ block: 'start' }) : null;
+        });
+        grid.appendChild(btn);
+      });
+      host.appendChild(grid);
+    }
+
+    function buildAsmaDetail(all, idx) {
+      var item = all[idx];
+      var wrap = el('div');
+
+      var back = el('button', 'cm-btn cm-btn-ghost', 'كل الأسماء');
+      back.type = 'button';
+      back.addEventListener('click', function () {
+        state.openAsmaId = null;
+        render();
+      });
+      var top = el('div', 'cm-actions');
+      top.style.marginTop = '0';
+      top.style.marginBottom = '12px';
+      top.appendChild(back);
+      wrap.appendChild(top);
+
+      var card = el('div', 'cm-detail ' + lvClass(item.level));
+      card.setAttribute('data-id', item.id);
+      card.appendChild(el('h3', 'cm-detail-name', item.name));
+      card.appendChild(el('p', 'cm-detail-kicker', 'الاسم رقم ' + arNum(idx + 1) + ' من ' + arNum(all.length)));
+
+      var b1 = el('div', 'cm-block');
+      b1.appendChild(el('span', 'cm-block-label', 'شرح مبسط للطفل'));
+      b1.appendChild(el('p', 'cm-block-text cm-meaning', item.meaning));
+      card.appendChild(b1);
+
+      var b2 = el('div', 'cm-block');
+      b2.appendChild(el('span', 'cm-block-label', 'مثال من حياتك'));
+      b2.appendChild(el('p', 'cm-block-text', item.example));
+      card.appendChild(b2);
+
+      card.appendChild(el('p', 'cm-detail-note', 'ده شرح مبسط للطفل عشان يفهم، مش تعريف كامل للاسم.'));
+      wrap.appendChild(card);
+
+      var nav = el('div', 'cm-actions');
+      if (idx > 0) {
+        var prev = el('button', 'cm-btn cm-btn-ghost', 'الاسم اللي قبله');
+        prev.type = 'button';
+        prev.addEventListener('click', function () {
+          state.openAsmaId = all[idx - 1].id;
+          render();
+        });
+        nav.appendChild(prev);
+      }
+      if (idx < all.length - 1) {
+        var next = el('button', 'cm-btn', 'الاسم اللي بعده');
+        next.type = 'button';
+        next.addEventListener('click', function () {
+          state.openAsmaId = all[idx + 1].id;
+          render();
+        });
+        nav.appendChild(next);
+      }
+      wrap.appendChild(nav);
+      return wrap;
+    }
+
+    /* ---- ٤) حكايات: السيرة + الأنبياء ---- */
+    function renderStories(host) {
+      var tabs = el('div', 'cm-subtabs');
+      [{ key: 'seerah', label: 'حكايات السيرة' }, { key: 'prophets', label: 'حكايات الأنبياء' }].forEach(function (s) {
+        var b = el('button', 'cm-subtab', s.label);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', state.sub === s.key ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          state.sub = s.key;
+          state.openStoryId = null;
+          render();
+        });
+        tabs.appendChild(b);
+      });
+      host.appendChild(tabs);
+
+      if (state.openStoryId) {
+        var story = findStory(state.openStoryId);
+        if (!story) {
+          state.openStoryId = null;
+          render();
+          return;
+        }
+        host.appendChild(buildStoryPage(story));
+        return;
+      }
+
+      var isProphets = state.sub === 'prophets';
+      var list = levelFiltered(isProphets ? prep.data.prophets : prep.data.seerah);
+      if (!list.length) {
+        host.appendChild(el('p', 'cm-empty', 'مفيش حكايات في المستوى ده.'));
+        return;
+      }
+      host.appendChild(el('p', 'cm-section-note', isProphets
+        ? 'حكايات الأنبياء عليهم السلام، وفي آخر كل حكاية الدرس والآية.'
+        : 'أحداث السيرة بالترتيب من الأول للآخر.'));
+
+      list.forEach(function (item, i) {
+        var btn = el('button', 'cm-story');
+        btn.type = 'button';
+        btn.setAttribute('data-id', item.id);
+        var num = el('span', 'cm-story-num', arNum(isProphets ? i + 1 : item.order));
+        btn.appendChild(num);
+        var main = el('div', 'cm-story-main');
+        main.appendChild(el('h3', 'cm-story-title', isProphets ? item.name : item.title));
+        var sub = isProphets ? (item.lesson ? 'الدرس: ' + item.lesson : '') : item.when;
+        if (sub) main.appendChild(el('p', 'cm-story-when', sub));
+        btn.appendChild(main);
+        btn.addEventListener('click', function () {
+          state.openStoryId = item.id;
+          render();
+          root.scrollIntoView ? root.scrollIntoView({ block: 'start' }) : null;
+        });
+        host.appendChild(btn);
+      });
+    }
+
+    function buildStoryPage(story) {
+      var isProphets = state.sub === 'prophets';
+      var page = el('div', 'cm-story-page');
+      page.setAttribute('data-id', story.id);
+
+      var back = el('button', 'cm-btn cm-btn-ghost', 'كل الحكايات');
+      back.type = 'button';
+      back.addEventListener('click', function () {
+        state.openStoryId = null;
+        render();
+      });
+      var top = el('div', 'cm-actions');
+      top.style.marginTop = '0';
+      top.style.marginBottom = '12px';
+      top.appendChild(back);
+      page.appendChild(top);
+
+      page.appendChild(el('h3', 'cm-story-page-title', isProphets ? story.name : story.title));
+      if (!isProphets && story.when) page.appendChild(el('p', 'cm-story-page-when', story.when));
+
+      /* سلوت الصورة: فاضي دلوقتي، وجاهز إن التطبيق يحط فيه صورة المشهد */
+      var scene = el('div', 'cm-slot cm-slot-scene');
+      scene.setAttribute('data-slot', 'scene');
+      scene.setAttribute('data-story-id', story.id);
+      page.appendChild(scene);
+
+      /* سلوت الصوت: فاضي دلوقتي، وجاهز إن التطبيق يحط فيه ملف الصوت */
+      var audio = el('div', 'cm-slot cm-slot-audio');
+      audio.setAttribute('data-slot', 'audio');
+      audio.setAttribute('data-story-id', story.id);
+      page.appendChild(audio);
+
+      var bodyText = el('p', 'cm-story-body ' + lvClass(story.level), isProphets ? story.story : story.text);
+      page.appendChild(bodyText);
+
+      if (story.lesson) {
+        var lesson = el('div', 'cm-lesson');
+        lesson.appendChild(el('span', 'cm-lesson-label', 'الدرس'));
+        lesson.appendChild(el('p', 'cm-lesson-text', story.lesson));
+        page.appendChild(lesson);
+      }
+
+      if (story.quran) {
+        var q = el('span', 'cm-quran');
+        q.appendChild(el('span', 'cm-quran-label', 'في القرآن: '));
+        q.appendChild(document.createTextNode(story.quran));
+        page.appendChild(q);
+      }
+
+      if (story.source) {
+        var src = el('p', 'cm-source');
+        src.appendChild(el('span', 'cm-source-label', 'المصدر: '));
+        src.appendChild(document.createTextNode(story.source));
+        page.appendChild(src);
+      }
+
+      fillMedia(scene, audio, story.id);
+      return page;
+    }
+
+    function fillMedia(sceneSlot, audioSlot, id) {
+      var media = (opts.media && opts.media[id]) || configured.media[id] || null;
+      if (!media) return;
+      if (media.scene) {
+        var img = document.createElement('img');
+        img.src = media.scene;
+        img.alt = media.alt || '';
+        img.loading = 'lazy';
+        sceneSlot.appendChild(img);
+      }
+      if (media.audio) {
+        var au = document.createElement('audio');
+        au.controls = true;
+        au.preload = 'none';
+        au.src = media.audio;
+        audioSlot.appendChild(au);
+      }
+    }
+
+    /* ---- ٥) أخلاق: دليل + موقف + سؤال بإجابات ---- */
+    function renderManners(host) {
+      var items = levelFiltered(prep.data.manners);
+      if (!items.length) {
+        host.appendChild(el('p', 'cm-empty', 'مفيش أخلاق في المستوى ده.'));
+        return;
+      }
+
+      items.forEach(function (item) {
+        var card = el('article', 'cm-card ' + lvClass(item.level));
+        card.setAttribute('data-id', item.id);
+
+        var head = el('div', 'cm-card-head');
+        head.appendChild(el('h3', 'cm-card-title', item.title));
+        if (item.daleel_type) head.appendChild(el('span', 'cm-badge cm-badge-type', item.daleel_type));
+        card.appendChild(head);
+
+        /* الدليل ومصدره ظاهرين على طول، مش ورا تاب */
+        var daleel = el('div', 'cm-daleel');
+        daleel.appendChild(el('span', 'cm-block-label', 'الدليل'));
+        daleel.appendChild(el('p', 'cm-daleel-text', item.daleel));
+        var src = el('p', 'cm-source');
+        src.appendChild(el('span', 'cm-source-label', 'المصدر: '));
+        src.appendChild(document.createTextNode(item.source));
+        daleel.appendChild(src);
+        card.appendChild(daleel);
+
+        var scen = el('p', 'cm-scenario');
+        scen.appendChild(el('span', 'cm-scenario-label', 'موقف من يومك'));
+        scen.appendChild(document.createTextNode(item.scenario));
+        card.appendChild(scen);
+
+        var q = el('p', 'cm-question');
+        q.appendChild(el('span', 'cm-question-label', 'السؤال'));
+        q.appendChild(document.createTextNode(item.question));
+        card.appendChild(q);
+
+        var answersWrap = el('div', 'cm-answers');
+        answersWrap.setAttribute('role', 'group');
+        answersWrap.setAttribute('aria-label', 'إجابات السؤال');
+        card.appendChild(answersWrap);
+
+        var verdictHost = el('div');
+        card.appendChild(verdictHost);
+
+        function paintAnswers() {
+          var chosen = state.answers[item.id];
+          var answered = typeof chosen === 'number';
+          clear(answersWrap);
+          clear(verdictHost);
+
+          item.answers.forEach(function (ans, i) {
+            var b = el('button', 'cm-answer');
+            b.type = 'button';
+            var mark = el('span', 'cm-answer-mark', arNum(i + 1));
+            b.appendChild(mark);
+            b.appendChild(document.createTextNode(ans.text));
+            if (answered) {
+              b.disabled = true;
+              if (ans.correct === true) {
+                b.className += ' cm-right';
+                mark.textContent = '✓';
+              } else if (i === chosen) {
+                b.className += ' cm-wrong';
+                mark.textContent = '✕';
+              } else {
+                b.className += ' cm-muted';
+              }
+            }
+            b.addEventListener('click', function () {
+              if (typeof state.answers[item.id] === 'number') return;
+              state.answers[item.id] = i;
+              paintAnswers();
+            });
+            answersWrap.appendChild(b);
+          });
+
+          if (!answered) return;
+          var isRight = item.answers[chosen] && item.answers[chosen].correct === true;
+          var rightAnswer = null;
+          item.answers.forEach(function (a) { if (a.correct === true) rightAnswer = a; });
+
+          var v = el('div', 'cm-verdict ' + (isRight ? 'cm-verdict-right' : 'cm-verdict-wrong'));
+          v.appendChild(el('span', 'cm-verdict-head', isRight ? 'إجابة صح' : 'مش ده الإجابة الصح'));
+          if (isRight) {
+            v.appendChild(document.createTextNode('الخلق اللي بنتعلمه هنا: ' + item.title + '.'));
+          } else if (rightAnswer) {
+            v.appendChild(document.createTextNode('الإجابة الصح: ' + rightAnswer.text + '.'));
+          }
+          var why = el('p', 'cm-verdict-why');
+          why.appendChild(document.createTextNode('ليه؟ عشان الدليل بيقول: «' + item.daleel + '» — ' + item.source));
+          v.appendChild(why);
+          verdictHost.appendChild(v);
+
+          var again = el('button', 'cm-btn cm-btn-ghost', 'جرّب تاني');
+          again.type = 'button';
+          again.style.marginTop = '10px';
+          again.addEventListener('click', function () {
+            delete state.answers[item.id];
+            paintAnswers();
+          });
+          verdictHost.appendChild(again);
+        }
+
+        paintAnswers();
+        host.appendChild(card);
+      });
+    }
+
+    /* ---- ٦) كلمات: فلتر بالسورة ---- */
+    function renderWords(host) {
+      var all = prep.data.words;
+      if (!all.length) {
+        host.appendChild(el('p', 'cm-empty', 'مفيش كلمات متاحة.'));
+        return;
+      }
+
+      var surahs = [];
+      var seen = {};
+      all.forEach(function (w) {
+        var key = String(w.surah);
+        if (seen[key]) return;
+        seen[key] = true;
+        surahs.push({ name: w.surah, number: Number(w.surah_number) });
+      });
+      surahs.sort(function (a, b) { return a.number - b.number; });
+
+      var filterRow = el('div', 'cm-filter-row');
+      var label = el('label', 'cm-filter-label', 'السورة');
+      label.setAttribute('for', 'cm-surah-' + String(Math.random()).slice(2, 8));
+      var select = document.createElement('select');
+      select.className = 'cm-select';
+      select.id = label.getAttribute('for');
+      select.setAttribute('aria-label', 'اختار السورة');
+
+      var optAll = document.createElement('option');
+      optAll.value = '';
+      optAll.textContent = 'كل السور (' + arNum(all.length) + ' كلمة)';
+      select.appendChild(optAll);
+
+      surahs.forEach(function (s2) {
+        var o2 = document.createElement('option');
+        o2.value = s2.name;
+        var n = all.filter(function (w) { return String(w.surah) === String(s2.name); }).length;
+        o2.textContent = 'سورة ' + s2.name + ' (' + arNum(n) + ')';
+        select.appendChild(o2);
+      });
+
+      select.value = state.surah === null ? '' : state.surah;
+      select.addEventListener('change', function () {
+        state.surah = select.value === '' ? null : select.value;
+        render();
+      });
+
+      filterRow.appendChild(label);
+      filterRow.appendChild(select);
+      host.appendChild(filterRow);
+
+      var items = levelFiltered(all).filter(function (w) {
+        return state.surah === null || String(w.surah) === state.surah;
+      });
+
+      if (!items.length) {
+        host.appendChild(el('p', 'cm-empty', 'مفيش كلمات في الفلتر ده.'));
+        return;
+      }
+
+      items.forEach(function (w) {
+        var card = el('div', 'cm-word');
+        card.setAttribute('data-id', w.id);
+        var main = el('div', 'cm-word-main');
+        main.appendChild(el('p', 'cm-word-text', w.word));
+        main.appendChild(el('p', 'cm-word-ref', 'سورة ' + w.surah + ' — آية ' + arNum(w.ayah)));
+        main.appendChild(el('p', 'cm-word-meaning', w.meaning));
+        card.appendChild(main);
+        host.appendChild(card);
+      });
+    }
+
+    /* ---- الواجهة اللي المونتاج بيرجعها ---- */
+    var instance = {
+      setTab: function (t) {
+        var r = resolveTab(t);
+        state.tab = r.tab;
+        if (r.sub) state.sub = r.sub;
+        state.openStoryId = null;
+        state.openAsmaId = null;
+        render();
+        return instance;
+      },
+      getTab: function () { return state.tab; },
+      setSub: function (s) {
+        if (s === 'seerah' || s === 'prophets') {
+          state.sub = s;
+          state.openStoryId = null;
+          render();
+        }
+        return instance;
+      },
+      setLevel: function (l) {
+        state.level = l === null || l === undefined || l === '' ? null : Number(l);
+        render();
+        return instance;
+      },
+      openStory: function (id) {
+        state.openStoryId = id;
+        state.tab = 'stories';
+        render();
+        return instance;
+      },
+      getRandomWords: function (n) { return randomWordPairs(n, opts.data); },
+      refresh: function () {
+        prep = getPrepared(opts.data);
+        render();
+        return instance;
+      },
+      getState: function () {
+        return {
+          tab: state.tab,
+          sub: state.sub,
+          level: state.level,
+          openStoryId: state.openStoryId,
+          openAsmaId: state.openAsmaId,
+          surah: state.surah,
+          answers: Object.assign({}, state.answers)
+        };
+      },
+      getReport: function () { return prep.report; },
+      element: root,
+      destroy: function () {
+        clear(container);
+      }
+    };
+
+    render();
+    return instance;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* كلمات عشوائية للعبة                                                  */
+  /* ------------------------------------------------------------------ */
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  /* بترجع لحد ١٠ أزواج {word, meaning} بمرجع الآية، عشوائية من غير تكرار */
+  function randomWordPairs(count, data) {
+    var n = Number(count);
+    if (!isFinite(n) || n <= 0) n = 10;
+    var prep = getPrepared(data);
+    var pool = shuffle(prep.data.words);
+    return pool.slice(0, n).map(function (w) {
+      return {
+        id: w.id,
+        word: w.word,
+        meaning: w.meaning,
+        surah: w.surah,
+        surah_number: w.surah_number,
+        ayah: w.ayah,
+        level: w.level
+      };
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* الواجهة العامة                                                       */
+  /* ------------------------------------------------------------------ */
+
+  var ContentModule = {
+    version: VERSION,
+    mount: mount,
+
+    configure: function (cfg) {
+      var c = cfg || {};
+      if (c.data) {
+        configured.raw = c.data;
+        configured.prepared = prepare(c.data);
+      }
+      if (c.media) configured.media = c.media;
+      return ContentModule;
+    },
+
+    setMedia: function (map) {
+      configured.media = map || {};
+      return ContentModule;
+    },
+
+    validate: function (data) {
+      return prepare(resolveRaw(data)).report;
+    },
+
+    /* عشر أزواج كلمة/معنى عشوائية، للعبة */
+    randomWordPairs: function (count) {
+      return randomWordPairs(count === undefined ? 10 : count);
+    },
+
+    randomWordsFrom: function (data, count) {
+      return randomWordPairs(count === undefined ? 10 : count, data);
+    },
+
+    tabs: TABS.map(function (t) { return { key: t.key, label: t.label }; })
+  };
+
+  global.ContentModule = ContentModule;
+  if (typeof module !== 'undefined' && module.exports) module.exports = ContentModule;
+})(typeof window !== 'undefined' ? window : this);
 
 /* ---------- شاشة السورة: اسمع وردد ---------- */
 var L={n:null,a:1,mode:'listen',data:null,repLeft:1,recorder:null,chunks:[],recUrl:null,countTimer:null,tickSecs:0,auto:false};
@@ -1042,6 +2953,7 @@ function dispatch(){
   if(!DB.level&&p[0]!=='start'){location.replace('#/start');return;}
   stopAudio();
   if(typeof wuduUnmount==='function')wuduUnmount();
+  if(typeof cmUnmount==='function')cmUnmount();
   if(p[0]==='surahs')return screenHome();
   if(p[0]==='games')return screenGames();
   if(p[0]==='g'&&p[1])return screenGame(p[1]);
@@ -1054,10 +2966,7 @@ function dispatch(){
   if(p[0]==='din')return screenDin();
   if(p[0]==='prayer')return screenPrayerTab();
   if(p[0]==='wudu')return screenWudu();
-  if(['adhkar','duas','asma','stories','akhlaq','words'].indexOf(p[0])>=0){
-    var nm={adhkar:'الأذكار',duas:'الأدعية',asma:'أسماء الله',stories:'حكايات',akhlaq:'أخلاق',words:'كلمات'}[p[0]];
-    return screenSoon(nm,'قسم '+nm);
-  }
+  if(['adhkar','duas','asma','stories','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
   if(p[0]==='play')return screenPlay();
   if(p[0]==='start')return screenStart();
   return screenDay();
@@ -2245,6 +4154,38 @@ var PM={inst:null};
 function wuduUnmount(){
   if(PM.inst&&typeof PM.inst.destroy==='function'){try{PM.inst.destroy();}catch(e){}}
   PM.inst=null;
+}
+
+/* ---------- محتوى: الأذكار والأدعية والأسماء والحكايات وأخلاق وكلمات ---------- */
+var CM={inst:null};
+var CMTAB={adhkar:'adhkar',duas:'duas',asma:'asma',stories:'stories',akhlaq:'manners',words:'words'};
+function cmUnmount(){
+  if(CM.inst&&typeof CM.inst.destroy==='function'){try{CM.inst.destroy();}catch(e){}}
+  CM.inst=null;
+}
+function screenContent(key){
+  stopClock(); setTab('din');
+  var title={adhkar:'الأذكار',duas:'الأدعية',asma:'أسماء الله',stories:'حكايات',akhlaq:'أخلاق',words:'كلمات'}[key]||'';
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>'+esc(title)+'</b><span>من قسم ديني</span></div><span style="width:44px"></span></div>';
+  h+='<div id="cmount" class="cmmount"></div>';
+  app.innerHTML=h;
+  document.getElementById('back').onclick=function(){cmUnmount();go('#/din');};
+  var m=document.getElementById('cmount');
+  if(window.ContentModule&&typeof window.ContentModule.mount==='function'){
+    try{
+      CM.inst=window.ContentModule.mount(m,{
+        tab:CMTAB[key]||key,
+        data:window.CM_DATA||null,
+        level:level(),
+        onBack:function(){cmUnmount();go('#/din');},
+        stickyTop:0
+      });
+    }catch(e){
+      m.innerHTML='<div class="card" style="text-align:center;padding:24px"><p class="sub">مش قادر أعرض القسم دلوقتي.</p></div>';
+    }
+  }else{
+    m.innerHTML='<div class="card" style="text-align:center;padding:30px 18px"><p style="font-size:16px;color:#5d84a3;font-weight:700">لسه بيتجهز</p></div>';
+  }
 }
 
 creditInit();
