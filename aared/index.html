@@ -148,6 +148,7 @@ nav.tabs button.on{color:var(--gold)}
 .g114 button{padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#0f1c2d;color:#eaf2ff;font-family:inherit;font-size:12.5px}
 .snote{color:#7f93ad;font-size:11.5px;line-height:1.8;padding:0 2px 10px}
 
+.attrnote{background:rgba(255,196,0,.08);border:1px solid rgba(255,196,0,.28);color:#f0d79a;font-size:12px;line-height:1.85;padding:11px 13px;border-radius:13px;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -206,6 +207,10 @@ nav.tabs button.on{color:var(--gold)}
       <p>بنبنيها واحدة واحدة. اللي مكتوب «قيد التجهيز» معناه لسه مش جاهز، ومش هنحط فيه حاجة مخترعة.</p>
     </div>
     <div class="list" id="moreList"></div>
+    <div id="dreamPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
+      <b style="display:block;font-size:16px;margin-bottom:6px">تفسير الأحلام</b>
+      <div id="dreamBody"></div>
+    </div>
     <div id="litPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
       <b style="display:block;font-size:16px;margin-bottom:6px">المكتبة الأدبية</b>
       <div id="litBody"></div>
@@ -644,6 +649,70 @@ function loadPods(){
   }).catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل البودكاست دلوقتي.</div>'});
 }
 
+/* ---------- تفسير الأحلام ---------- */
+var dreamOn=false, DD=null;
+function loadDreams(){
+  var box=el("dreamBody"); if(!box)return;
+  if(DD){ paintDreams(); return; }
+  box.innerHTML='<div class="empty">بيحمّل قاموس الأحلام… (١.٣ ميجا، أول مرة بس)</div>';
+  fetch("dreams/manifest.json").then(function(r){return r.json()}).then(function(man){
+    var m=man.dreams, out=[];
+    return m.parts.reduce(function(chain,f){
+      return chain.then(function(){return fetch("dreams/"+f).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.charAt(t.length-1)==="\n")t=t.slice(0,-1);out.push(t)})});
+    },Promise.resolve()).then(function(){
+      var full=out.join("");
+      var bytes=new TextEncoder().encode(full);
+      return crypto.subtle.digest("SHA-256",bytes).then(function(d){
+        var hex=Array.prototype.map.call(new Uint8Array(d),function(b){return ("0"+b.toString(16)).slice(-2)}).join("");
+        if(hex!==m.sha256) throw new Error("hash");
+        return JSON.parse(full);
+      });
+    });
+  }).then(function(j){ DD=j; paintDreams(); })
+   .catch(function(){ box.innerHTML='<div class="empty">مش قادر أحمّل القاموس دلوقتي. اتأكد من النت وجرّب تاني.</div>'; });
+}
+function paintDreams(){
+  var box=el("dreamBody");
+  var attr=(DD.meta&&DD.meta.attribution)||"";
+  box.innerHTML='<div class="attrnote">'+esc(attr)+'</div>'
+   +'<div class="sbar"><input id="dq" placeholder="دوّر على رمز… زي: الماء، الطيران، الثعبان"></div>'
+   +'<div id="dres"></div>'
+   +'<div class="shead">أبواب الكتاب ('+(DD.sections||[]).length+')</div><div class="list" id="dsec"></div>';
+  el("dsec").innerHTML=(DD.sections||[]).map(function(s){
+    return '<div class="row" data-ds="'+s.id+'"><span class="ico">'+(s.id)+'</span><span class="tx"><b>'+esc(s.title.replace(/^\(الباب [^)]*\)\s*/,""))+'</b><span>الباب '+s.id+'</span></span><span class="go">اقرا ›</span></div>';
+  }).join("");
+  el("dsec").querySelectorAll("[data-ds]").forEach(function(row){
+    row.onclick=function(){openDreamSection(+row.dataset.ds)};
+  });
+  el("dq").addEventListener("input",function(e){
+    var q=norm(e.target.value); var res=el("dres");
+    if(!q){res.innerHTML="";return}
+    var L=(DD.symbols||[]).filter(function(s){return norm(s.symbol).indexOf(q)>=0}).slice(0,25);
+    if(!L.length){res.innerHTML='<div class="empty">مفيش رمز بالاسم ده في الكتاب.</div>';return}
+    res.innerHTML='<div class="list" style="margin-top:8px">'+L.map(function(s,i){
+      return '<div class="row" data-sym="'+i+'"><span class="ico">🌙</span><span class="tx"><b>'+esc(s.symbol)+'</b><span>'+(s.sections||[]).length+' باب فيه تفسيره</span></span><span class="go">افتح ›</span></div>';
+    }).join("")+'</div>';
+    res.querySelectorAll("[data-sym]").forEach(function(row){
+      row.onclick=function(){
+        var s=L[+row.dataset.sym];
+        var first=(s.sections||[])[0];
+        if(first) openDreamSection(first.section);
+      };
+    });
+  });
+}
+function openDreamSection(id){
+  var s=(DD.sections||[]).filter(function(x){return x.id===id})[0]; if(!s)return;
+  var rd=el("read"); rd.hidden=false; document.body.style.overflow="hidden";
+  var paras=s.text.split(/\n+/).filter(function(t){return t.trim()}).map(function(t){
+    return '<p style="font-size:16px;line-height:2.05;margin:0 0 12px">'+esc(t)+'</p>';
+  }).join("");
+  rd.innerHTML='<div class="rhead"><button id="rclose">✕</button><div><b>'+esc(s.title.replace(/^\(الباب [^)]*\)\s*/,""))+'</b><span>الباب '+s.id+'</span></div></div>'
+   +'<div class="rbody">'+paras+'</div>'
+   +'<div class="rattr">'+esc(((DD.meta&&DD.meta.attribution)||""))+'<br>المصدر: '+esc((DD.meta&&DD.meta.source)||"")+'</div>';
+  el("rclose").onclick=closeRead;
+}
+
 /* ---------- أكتر ---------- */
 var SOON=[
   ["📺","دليل القنوات (اللي بيتبث دلوقتي وبعده)","لكل قناة: البرنامج الحالي واللي بعده، مرتبين بالوقت"],
@@ -657,7 +726,7 @@ var SOON=[
   ["🎚️","استوديو التسجيل","تسجيل صوتك من مايك الموبايل، تسمعه وتحفظه وتصدّره ملف. موسيقى رسمية مسموح بها بس، ومن غير أي فصل لصوت المطرب"],
   ["❤️","المفضلة واغنيتي","تحفظ اللي بتحبه في مكان واحد"]
 ];
-var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod"};
+var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream"};
 el("moreList").innerHTML=SOON.map(function(s){
   if(LIVE[s[1]]){
     return '<div class="row" data-live="'+LIVE[s[1]]+'"><span class="ico">'+s[0]+'</span><span class="tx"><b>'+s[1]+'</b><span>'+s[2]+'</span></span><span class="go">افتح ›</span></div>';
@@ -670,6 +739,7 @@ document.querySelectorAll("[data-live]").forEach(function(row){
     if(k==="age"&&window.__openAge) window.__openAge();
     if(k==="lit"){el("litPanel").hidden=false; el("litPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadLit();}
     if(k==="pod"){el("podPanel").hidden=false; el("podPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadPods();}
+    if(k==="dream"){el("dreamPanel").hidden=false; el("dreamPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadDreams();}
   });
 });
 
