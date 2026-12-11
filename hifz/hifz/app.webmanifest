@@ -1,0 +1,20 @@
+{
+  "id": "/hifz/",
+  "name": "حِفظي — تحفيظ القرآن للأطفال",
+  "short_name": "حِفظي",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "تطبيق تحفيظ القرآن للأطفال: اسمع الآية، رددها، سجّل صوتك، واختبر نفسك. جزء عمّ والسور القصيرة، ونجوم وتقدّم لكل سورة.",
+  "start_url": "/hifz/",
+  "scope": "/hifz/",
+  "display": "standalone",
+  "display_override": ["standalone","minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#eaf7ff",
+  "theme_color": "#eaf7ff",
+  "categories": ["education","kids"],
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"maskable"}
+  ]
+}
