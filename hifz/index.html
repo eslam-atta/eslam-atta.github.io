@@ -2689,6 +2689,20 @@ function ik(a, target, l1, l2, side) {
   return { mid: [a[0] + ux * x - uy * h * side, a[1] + uy * x + ux * h * side], end: end };
 }
 
+/* Joint side: an explicit 1/-1 wins; otherwise pick the natural one - the
+   elbow that hangs lower, or the knee that points forward. */
+function jointIK(a, target, l1, l2, side, isArm, refX) {
+  if (side === 1 || side === -1) return ik(a, target, l1, l2, side);
+  var s1 = ik(a, target, l1, l2, 1), s2 = ik(a, target, l1, l2, -1);
+  if (isArm) {
+    /* elbow out to the side, away from the middle of the body */
+    var d1 = Math.abs(s1.mid[0] - refX), d2 = Math.abs(s2.mid[0] - refX);
+    if (Math.abs(d1 - d2) > 2) return d1 > d2 ? s1 : s2;
+    return s1.mid[1] >= s2.mid[1] ? s1 : s2;
+  }
+  return s1.mid[0] <= s2.mid[0] ? s1 : s2;
+}
+
 /* ---------- rig constants ---------- */
 var RIG = { torso: 54, shoulderW: 19, hipW: 10, headR: 17, neck: 8, upper: 31, fore: 29, thigh: 39, shin: 35 };
 var PAL = { ink: '#12314a', blue: '#2f9fe6', gold: '#ffc94d', mint: '#2ec79b', skin: '#d6eeff', paper: '#eaf7ff' };
@@ -2711,12 +2725,12 @@ function skeleton(p) {
   };
   var hs = (p.headShift || 0);
   j.head = [j.head[0] + px * hs, j.head[1] + py * hs];
-  var aL = ik(j.shL, p.handL, RIG.upper, RIG.fore, p.elbL === undefined ? 1 : p.elbL);
-  var aR = ik(j.shR, p.handR, RIG.upper, RIG.fore, p.elbR === undefined ? -1 : p.elbR);
+  var aL = jointIK(j.shL, p.handL, RIG.upper, RIG.fore, p.elbL, 1, j.hip[0]);
+  var aR = jointIK(j.shR, p.handR, RIG.upper, RIG.fore, p.elbR, 1, j.hip[0]);
   j.armL = { s: j.shL, e: aL.mid, w: aL.end };
   j.armR = { s: j.shR, e: aR.mid, w: aR.end };
-  var lL = ik(j.hipL, p.footL, RIG.thigh, RIG.shin, p.kneeL === undefined ? 1 : p.kneeL);
-  var lR = ik(j.hipR, p.footR, RIG.thigh, RIG.shin, p.kneeR === undefined ? 1 : p.kneeR);
+  var lL = jointIK(j.hipL, p.footL, RIG.thigh, RIG.shin, p.kneeL, 0);
+  var lR = jointIK(j.hipR, p.footR, RIG.thigh, RIG.shin, p.kneeR, 0);
   j.legL = { s: j.hipL, e: lL.mid, w: lL.end };
   j.legR = { s: j.hipR, e: lR.mid, w: lR.end };
   j.toeL = p.toeL || [lL.end[0] - 9, lL.end[1] + 3];
@@ -2790,7 +2804,7 @@ function buildFigure(svg, opt) {
   gFarArm.appendChild(fingerF); gNearArm.appendChild(fingerN);
 
   return {
-    gFarArm: gFarArm,
+    gFarArm: gFarArm, gFarLeg: gFarLeg,
     draw: function (p) {
       var j = skeleton(p);
       legFar.update(j.legR, j.toeR); armFar.update(j.armR, j.armR.w);
@@ -2857,7 +2871,7 @@ function P(o) {
     hip: [130, 156], lean: 0, turn: 0, headShift: 0,
     handL: [106, 154], handR: [154, 154],
     footL: [116, 229], footR: [144, 229], toeL: [104, 234], toeR: [156, 234],
-    elbL: 1, elbR: -1, kneeL: 1, kneeR: -1
+    elbL: 0, elbR: 0, kneeL: 0, kneeR: 0
   };
   return merge(b, o);
 }
@@ -2865,225 +2879,334 @@ function breathe(t, amp) {
   amp = amp === undefined ? 1.1 : amp;
   return { hip: [130, 156 + sine(t, 4.2) * amp] };
 }
+/* ---------- blend: interpolate a list of pose patches [[u, patch], ...] ---------- */
+function blend(u, frames) {
+  var i, k, key, out = {}, va, vb, keys = {};
+  for (i = 0; i < frames.length - 1; i++) {
+    var a = frames[i], b = frames[i + 1];
+    if (u >= a[0] && u <= b[0]) {
+      k = ease((u - a[0]) / (b[0] - a[0] || 1));
+      for (key in a[1]) keys[key] = 1;
+      for (key in b[1]) keys[key] = 1;
+      for (key in keys) {
+        va = a[1][key]; vb = b[1][key];
+        if (va === undefined) va = vb;
+        if (vb === undefined) vb = va;
+        out[key] = (typeof va === 'number') ? lerp(va, vb, k) : lp(va, vb, k);
+      }
+      return out;
+    }
+  }
+  return frames[frames.length - 1][1];
+}
 
 /* =========================================================================
-   SCENES — one per step. pose = resting pose, motion(t) returns a patch,
-   over = static SVG overlay, ears/finger flags, dur = practice pace (s).
+   SCENES - one per step. pose is the held posture; motion(t) returns only
+   the one small repeating movement that step is about, so every other limb
+   holds still. over/front are static overlays, dur is the practice pace.
+   Geometry: viewBox 24 30 216 214, floor y = 232. Standing hip [130,156],
+   shoulders y 102, head centre [130,77]. handL is the near arm (drawn in
+   front), handR the far arm; L is screen-left.
    ========================================================================= */
 var SCENES = { wudu: [], salah: [] };
 
-/* ---- wudu 1: niyyah + bismillah ---- */
+/* ================================ WUDU ================================ */
+
+/* ---- wudu 1 - niyyah: upright, arms at the sides, nothing moves ---- */
 SCENES.wudu.push({
-  pose: P({ handL: [110, 158], handR: [150, 158] }),
-  motion: function (t) { return breathe(t, 1.2); },
+  pose: P({ handL: [108, 162], handR: [152, 162] }),
+  motion: null,
   over: ground(232),
-  front: '<circle class="pm-pulse" cx="130" cy="118" r="15"/>' +
-         '<circle class="pm-pulse pm-pulse-2" cx="130" cy="118" r="15"/>',
+  front: '<circle class="pm-pulse" cx="130" cy="120" r="17"/>' +
+         '<circle class="pm-pulse pm-pulse-2" cx="130" cy="120" r="17"/>',
   dur: 3.2
 });
-/* ---- wudu 2: washing the hands three times ---- */
+
+/* ---- wudu 2 - the hands: palms together in front of the chest, rubbing ---- */
 SCENES.wudu.push({
-  pose: P({ handL: [122, 126], handR: [138, 126] }),
+  pose: P({ handL: [124, 122], handR: [136, 122] }),
   motion: function (t) {
-    var a = t * 2.6;
+    var a = (t / 2.4) * Math.PI * 2;
     return {
-      handL: [122 + Math.sin(a) * 5, 126 + Math.cos(a) * 4],
-      handR: [138 - Math.sin(a) * 5, 126 - Math.cos(a) * 4]
+      handL: [124 + Math.cos(a) * 4.5, 122 + Math.sin(a) * 4],
+      handR: [136 - Math.cos(a) * 4.5, 122 - Math.sin(a) * 4]
     };
   },
-  over: ground(232) + drops([[124, 146, 3.6, 0], [136, 150, 3.2, 0.5], [130, 143, 3, 1.1], [142, 152, 3, 1.6]])
-});
-/* ---- wudu 3: rinsing the mouth ---- */
-SCENES.wudu.push({
-  pose: P({ handR: [137, 90], handL: [106, 152] }),
-  motion: function (t) {
-    var k = ease(tri(t, 2.8));
-    return { handR: lp([151, 140], [137, 90], k) };
-  },
-  over: ground(232) + drops([[133, 96, 3, 0], [141, 98, 2.6, 0.7]])
-});
-/* ---- wudu 4: sniffing water into the nose ---- */
-SCENES.wudu.push({
-  pose: P({ handR: [138, 82], handL: [106, 152] }),
-  motion: function (t) {
-    var k = ease(tri(t, 2.8));
-    return { handR: lp([152, 138], [138, 82], k) };
-  },
-  over: ground(232) + drops([[135, 90, 3, 0], [143, 92, 2.6, 0.6]])
-});
-/* ---- wudu 5: washing the face ---- */
-SCENES.wudu.push({
-  pose: P({ handL: [106, 158], handR: [140, 76], elbR: -1 }),
-  motion: function (t) {
-    var k = ease(tri(t, 3));
-    return { handR: lp([150, 72], [112, 80], k) };
-  },
-  over: ground(232) + drops([[122, 100, 3.4, 0], [132, 104, 3, 0.45], [140, 100, 2.8, 0.95], [126, 108, 2.6, 1.35]])
-});
-/* ---- wudu 6: arms up to the elbows ---- */
-SCENES.wudu.push({
-  pose: P({ handR: [160, 146], handL: [152, 136], elbR: -1, elbL: -1 }),
-  motion: function (t) {
-    var k = ease(tri(t, 2.6));
-    return { handL: lp([155, 141], [146, 126], k) };
-  },
-  over: ground(232) + drops([[164, 152, 3.2, 0], [170, 156, 2.8, 0.55], [158, 158, 2.6, 1.05]])
-});
-/* ---- wudu 7: wiping the head and the ears ---- */
-SCENES.wudu.push({
-  pose: P({ handR: [130, 52], handL: [106, 152], elbR: -1 }),
-  ears: true,
-  motion: function (t) {
-    var u = saw(t, 4.2);
-    var keys = [[0, [140, 62]], [0.22, [126, 50]], [0.42, [124, 52]], [0.62, [147, 80]], [0.8, [150, 70]], [1, [140, 62]]];
-    return { handR: kf(u, keys) };
-  },
-  over: ground(232) + '<path class="pm-wipe" d="M124 46 Q132 38 140 46" />'
-});
-/* ---- wudu 8: washing the feet up to the ankles ---- */
-SCENES.wudu.push({
-  pose: P({ hip: [164, 214], lean: 28, turn: 0.62, handL: [88, 210], handR: [98, 216],
-            footL: [78, 226], footR: [92, 230], toeL: [66, 229], toeR: [80, 233],
-            kneeL: 1, kneeR: 1, elbL: 1, elbR: -1 }),
-  motion: function (t) {
-    var k = ease(tri(t, 2.8));
-    return { handL: lp([86, 206], [92, 214], k), handR: lp([96, 212], [102, 220], k) };
-  },
-  over: ground(232) + drops([[80, 220, 3.2, 0], [90, 224, 2.8, 0.6], [70, 222, 2.6, 1.1]])
-});
-/* ---- wudu 9: dua after wudu ---- */
-SCENES.wudu.push({
-  pose: P({ handL: [114, 114], handR: [146, 114], elbL: 1, elbR: -1 }),
-  motion: function (t) { var d = sine(t, 4.2) * 1.6; return { handL: [114, 114 - d], handR: [146, 114 - d] }; },
-  over: ground(232),
-  front: '<circle class="pm-pulse pm-gold" cx="130" cy="104" r="24"/>'
+  over: ground(232) + drops([[128, 136, 3.2, 0], [134, 138, 2.8, 0.8], [131, 133, 2.6, 1.5]]),
+  dur: 2.6
 });
 
-/* ---- salah 1: standing facing the qibla ---- */
-SCENES.salah.push({
-  pose: P({ turn: 0.62, handL: [110, 152], handR: [150, 152] }),
-  motion: function (t) { return breathe(t, 1.1); },
-  over: ground(232) + '<path class="pm-arch" d="M84 230 L84 122 Q130 -14 176 122 L176 230" />',
-  dur: 3.4
+/* ---- wudu 3 - the mouth: right hand cupped at the mouth, head a little forward ---- */
+SCENES.wudu.push({
+  pose: P({ lean: 9, handL: [126, 98], handR: [152, 158], elbL: 1 }),
+  motion: function (t) {
+    var u = saw(t, 2.8);
+    var k = ease(kfn(u, [[0, 0], [0.2, 1], [0.74, 1], [0.94, 0], [1, 0]]));
+    return {
+      handL: [lerp(130, 126, k), lerp(152, 98, k)],
+      lean: lerp(4, 11, k)
+    };
+  },
+  over: ground(232) + drops([[118, 104, 2.8, 0], [126, 106, 2.4, 0.9]]),
+  dur: 2.8
 });
-/* ---- salah 2: takbir, hands to the ears ---- */
-SCENES.salah.push({
-  pose: P({ turn: 0.62, handL: [112, 66], handR: [148, 66], elbL: 1, elbR: -1 }),
+
+/* ---- wudu 4 - the nose: right hand cupped at the nose, head tipped back ---- */
+SCENES.wudu.push({
+  pose: P({ lean: -14, handL: [128, 80], handR: [152, 158], elbL: 1 }),
+  motion: function (t) {
+    var u = saw(t, 2.8);
+    var k = ease(kfn(u, [[0, 0], [0.2, 1], [0.74, 1], [0.94, 0], [1, 0]]));
+    var sn = sine(t, 1.4) * 1.8;
+    return {
+      handL: [lerp(130, 128, k), lerp(150, 80, k)],
+      lean: lerp(-6, -16, k) + (k > 0.55 ? sn : 0)
+    };
+  },
+  over: ground(232) + drops([[132, 90, 2.6, 0], [124, 88, 2.4, 1.1]]),
+  dur: 2.8
+});
+
+/* ---- wudu 5 - the face: both hands flat at the forehead, down to the chin, out to the ears ---- */
+SCENES.wudu.push({
+  pose: P({ handL: [118, 66], handR: [142, 66], elbL: -1, elbR: 1 }),
+  motion: function (t) {
+    var u = saw(t, 2.9);
+    return blend(u, [
+      [0.00, { handL: [120, 64], handR: [140, 64] }],
+      [0.34, { handL: [122, 94], handR: [138, 94] }],
+      [0.58, { handL: [108, 90], handR: [152, 90] }],
+      [0.80, { handL: [112, 68], handR: [148, 68] }],
+      [1.00, { handL: [120, 64], handR: [140, 64] }]
+    ]);
+  },
+  over: ground(232) + drops([[116, 96, 2.6, 0], [144, 98, 2.4, 0.7]]),
+  dur: 2.9
+});
+
+/* ---- wudu 6 - the arms: right arm out, left hand up the forearm, then they swap ---- */
+SCENES.wudu.push({
+  pose: P({ handL: [88, 112], handR: [92, 116] }),
+  motion: function (t) {
+    var u = saw(t, 4.4);
+    return blend(u, [
+      [0.00, { handL: [88, 112], handR: [92, 116] }],
+      [0.16, { handL: [88, 112], handR: [108, 122] }],
+      [0.30, { handL: [88, 112], handR: [92, 116] }],
+      [0.42, { handL: [116, 150], handR: [126, 148] }],
+      [0.56, { handL: [168, 116], handR: [172, 112] }],
+      [0.70, { handL: [152, 122], handR: [172, 112] }],
+      [0.84, { handL: [168, 116], handR: [172, 112] }],
+      [0.94, { handL: [116, 150], handR: [126, 148] }],
+      [1.00, { handL: [88, 112], handR: [92, 116] }]
+    ]);
+  },
+  over: ground(232) + drops([[92, 128, 2.6, 0], [160, 132, 2.6, 0.9]]),
+  dur: 3.0
+});
+
+/* ---- wudu 7 - the head: wet palms over the crown, then the fingers in the ears ---- */
+SCENES.wudu.push({
+  pose: P({ handL: [118, 68], handR: [142, 68] }),
   ears: true,
   motion: function (t) {
-    var k = ease(tri(t, 3.4));
-    return { handL: lp([110, 152], [112, 66], k), handR: lp([150, 152], [148, 66], k) };
+    var u = saw(t, 4.6);
+    return blend(u, [
+      [0.00, { handL: [116, 70], handR: [144, 70] }],
+      [0.22, { handL: [122, 58], handR: [138, 58] }],
+      [0.38, { handL: [126, 62], handR: [134, 62] }],
+      [0.52, { handL: [118, 70], handR: [142, 70] }],
+      [0.70, { handL: [108, 80], handR: [152, 80] }],
+      [0.86, { handL: [108, 80], handR: [152, 80] }],
+      [1.00, { handL: [116, 70], handR: [144, 70] }]
+    ]);
   },
-  over: ground(232) + '<path class="pm-arc" d="M118 58 Q130 50 142 58" />'
+  over: ground(232),
+  dur: 3.4
 });
-/* ---- salah 3: hands on the chest (ikhtilaf shown in text) ---- */
-SCENES.salah.push({
-  pose: P({ turn: 0.62, handL: [125, 120], handR: [135, 112], elbL: 1, elbR: -1 }),
-  armFront: 'R',
-  motion: function (t) { return breathe(t, 1.1); },
-  over: ground(232)
+
+/* ---- wudu 8 - the feet: sitting with the right foot lifted and forward, the left
+        hand passing from the toes up to the ankle, then the foot and hand swap ---- */
+SCENES.wudu.push({
+  pose: P({ hip: [150, 208], lean: 18, turn: 0.85, handL: [96, 210], handR: [162, 208],
+            footL: [88, 214], footR: [166, 222], toeL: [76, 216], toeR: [176, 224] }),
+  motion: function (t) {
+    var u = saw(t, 5.2);
+    return blend(u, [
+      [0.00, { hip: [150, 208], lean: 18, handL: [96, 210], handR: [162, 208],
+               footL: [88, 214], footR: [166, 222], toeL: [76, 216], toeR: [176, 224] }],
+      [0.14, { hip: [150, 208], lean: 18, handL: [84, 212], handR: [162, 208],
+               footL: [88, 214], footR: [166, 222], toeL: [76, 216], toeR: [176, 224] }],
+      [0.28, { hip: [150, 208], lean: 18, handL: [96, 210], handR: [162, 208],
+               footL: [88, 214], footR: [166, 222], toeL: [76, 216], toeR: [176, 224] }],
+      [0.40, { hip: [150, 212], lean: 8, handL: [112, 204], handR: [150, 206],
+               footL: [96, 218], footR: [160, 220], toeL: [84, 220], toeR: [170, 222] }],
+      [0.50, { hip: [150, 208], lean: 18, handL: [156, 208], handR: [164, 210],
+               footL: [90, 218], footR: [166, 214], toeL: [78, 220], toeR: [178, 216] }],
+      [0.64, { hip: [150, 208], lean: 18, handL: [156, 208], handR: [152, 212],
+               footL: [90, 218], footR: [166, 214], toeL: [78, 220], toeR: [178, 216] }],
+      [0.78, { hip: [150, 208], lean: 18, handL: [156, 208], handR: [164, 210],
+               footL: [90, 218], footR: [166, 214], toeL: [78, 220], toeR: [178, 216] }],
+      [0.90, { hip: [150, 212], lean: 8, handL: [112, 204], handR: [150, 206],
+               footL: [96, 218], footR: [160, 220], toeL: [84, 220], toeR: [170, 222] }],
+      [1.00, { hip: [150, 208], lean: 18, handL: [96, 210], handR: [162, 208],
+               footL: [88, 214], footR: [166, 222], toeL: [76, 216], toeR: [176, 224] }]
+    ]);
+  },
+  over: ground(232) + drops([[86, 220, 2.8, 0], [98, 224, 2.4, 0.8], [150, 220, 2.6, 1.4]]),
+  dur: 3.2
 });
-/* ---- salah 4: al-Fatiha ---- */
-SCENES.salah.push({
-  pose: P({ turn: 0.62, handL: [125, 120], handR: [135, 112], elbL: 1, elbR: -1 }),
-  armFront: 'R',
-  motion: function (t) { return breathe(t, 1.1); },
-  over: ground(232) + '<g class="pm-voice"><path d="M150 78 q8 6 0 14"/><path d="M157 72 q12 11 0 26"/></g>'
+
+/* ---- wudu 9 - the dua: both hands raised in front of the chest, palms open ---- */
+SCENES.wudu.push({
+  pose: P({ lean: -4, handL: [114, 114], handR: [146, 114], elbL: -1, elbR: 1 }),
+  motion: null,
+  over: ground(232),
+  front: '<circle class="pm-pulse pm-gold" cx="130" cy="106" r="24"/>',
+  dur: 3.0
 });
-/* ---- salah 5: a short surah after al-Fatiha ---- */
+
+/* ================================ SALAH ================================ */
+
+/* ---- salah 1 - the qibla: upright, arms at the sides, mihrab arch behind ---- */
 SCENES.salah.push({
-  pose: P({ turn: 0.62, handL: [125, 120], handR: [135, 112], elbL: 1, elbR: -1 }),
-  armFront: 'R',
-  motion: function (t) { return breathe(t, 1.1); },
-  over: ground(232) + '<g class="pm-voice"><path d="M150 78 q8 6 0 14"/><path d="M157 72 q12 11 0 26"/></g>' +
-    '<g class="pm-book"><rect x="186" y="120" width="26" height="32" rx="4"/><path d="M199 120 v32"/></g>'
+  pose: P({ handL: [108, 162], handR: [152, 162] }),
+  motion: null,
+  over: ground(232) + '<path class="pm-arch" d="M84 230 L84 128 Q130 34 176 128 L176 230" />',
+  dur: 3.4
 });
-/* ---- salah 6: ruku, hands on the knees ---- */
+
+/* ---- salah 2 - the takbir: both hands up to ear level, palms forward, held ---- */
 SCENES.salah.push({
-  pose: P({ hip: [150, 160], lean: 78, turn: 0.95, handL: [120, 197], handR: [140, 190],
-            footL: [136, 228], footR: [148, 228], toeL: [124, 233], toeR: [160, 233], elbL: 1, elbR: -1 }),
+  pose: P({ handL: [100, 76], handR: [160, 76], elbL: -1, elbR: 1 }),
+  ears: true,
+  motion: function (t) { return breathe(t, 0.7); },
+  over: ground(232),
+  dur: 3.0
+});
+
+/* ---- salah 3 - the hands on the chest: right hand over left, head a little lowered ---- */
+SCENES.salah.push({
+  pose: P({ lean: 5, handL: [126, 114], handR: [134, 122] }),
+  motion: null,
+  over: ground(232),
+  dur: 3.0
+});
+
+/* ---- salah 4 - al-Fatiha: the same standing pose, head moving with the words ---- */
+SCENES.salah.push({
+  pose: P({ lean: 5, handL: [126, 114], handR: [134, 122] }),
+  motion: function (t) {
+    var s = sine(t, 3.0);
+    return { headShift: s * 2.2, lean: 5 + s * 1.4 };
+  },
+  over: ground(232) + '<g class="pm-voice"><path d="M152 74 q8 7 0 15"/><path d="M159 68 q12 12 0 27"/></g>',
+  dur: 3.0
+});
+
+/* ---- salah 5 - a surah: standing, hands on the chest, the surah open beside him ---- */
+SCENES.salah.push({
+  pose: P({ lean: 6, handL: [127, 110], handR: [133, 118] }),
+  motion: function (t) { return breathe(t, 0.8); },
+  over: ground(232) + '<g class="pm-voice"><path d="M152 74 q8 7 0 15"/><path d="M159 68 q12 12 0 27"/></g>' +
+    '<g class="pm-book"><rect x="188" y="122" width="26" height="32" rx="4"/><path d="M201 122 v32"/></g>',
+  dur: 3.0
+});
+
+/* ---- salah 6 - the ruku: bent to ninety degrees, back flat, hands on the knees ---- */
+SCENES.salah.push({
+  pose: P({ hip: [148, 152], lean: 88, turn: 0.95, handL: [132, 195], handR: [146, 178],
+            footL: [146, 229], footR: [154, 229], toeL: [134, 233], toeR: [166, 233] }),
+  motion: null,
   hideFarArm: true,
-  motion: function (t) {
-    var u = saw(t, 4.6);
-    var k = ease(kfn(u, [[0, 0], [0.24, 1], [0.78, 1], [1, 0]]));
-    return { lean: lerp(6, 78, k), handL: [lerp(110, 120, k), lerp(154, 197, k)], handR: [lerp(150, 140, k), lerp(154, 190, k)] };
-  },
-  over: ground(232)
+  over: ground(232),
+  dur: 3.2
 });
-/* ---- salah 7: rising from the ruku ---- */
+
+/* ---- salah 7 - the rising: upright again, arms at the sides ---- */
 SCENES.salah.push({
-  pose: P({ turn: 0.62, handL: [110, 152], handR: [150, 152] }),
-  motion: function (t) {
-    var u = saw(t, 4.6);
-    var k = ease(kfn(u, [[0, 0], [0.24, 1], [0.78, 1], [1, 0]]));
-    return { lean: lerp(84, 0, k), handL: [lerp(130, 110, k), lerp(198, 154, k)], handR: [lerp(136, 150, k), lerp(202, 154, k)] };
-  },
-  over: ground(232) + '<path class="pm-arc" d="M176 190 q10 -18 0 -34" />'
+  pose: P({ handL: [112, 158], handR: [148, 158], footL: [122, 229], footR: [138, 229],
+            toeL: [112, 233], toeR: [148, 233] }),
+  motion: null,
+  over: ground(232) + '<path class="pm-arc" d="M180 190 q10 -18 0 -34" />',
+  dur: 3.0
 });
-/* ---- salah 8: sujud ---- */
-var SUJUD = P({ hip: [156, 186], lean: 102, turn: 0.62, handL: [62, 228], handR: [74, 232],
-  footL: [162, 228], footR: [170, 230], toeL: [174, 232], toeR: [182, 233],
-  elbL: 1, elbR: -1, kneeL: 1, kneeR: 1 });
+
+/* ---- salah 8 - the sujud: forehead and nose on the floor, hands flat beside the head ---- */
+var SUJUD = P({ hip: [160, 181], lean: 114, turn: 1, handL: [64, 228], handR: [100, 230],
+  footL: [184, 228], footR: [190, 226], toeL: [196, 231], toeR: [202, 229] });
 SCENES.salah.push({
   pose: SUJUD,
-  motion: function (t) {
-    var u = saw(t, 5);
-    var d = ease(kfn(u, [[0, 0], [0.26, 1], [0.8, 1], [1, 0]]));
-    return { lean: lerp(64, 102, d), hip: [156, lerp(200, 186, d)], handL: [lerp(108, 62, d), lerp(202, 228, d)], handR: [lerp(118, 74, d), lerp(208, 232, d)] };
-  },
-  over: ground(232)
+  motion: null,
+  hideFarLeg: true,
+  over: ground(232),
+  dur: 3.6
 });
-/* ---- salah 9: sitting between the two sujuds ---- */
-var JALSA = P({ hip: [168, 196], lean: 8, turn: 0.85, handL: [146, 200], handR: [162, 192],
-  footL: [146, 228], footR: [156, 230], toeL: [158, 231], toeR: [168, 233],
-  elbL: 1, elbR: -1, kneeL: 1, kneeR: 1 });
+
+/* ---- salah 9 - the sitting between the two sujuds: on the left foot, right foot upright ---- */
+var JALSA = P({ hip: [166, 212], lean: 4, turn: 0.6, handL: [140, 200], handR: [160, 204],
+  footL: [126, 224], footR: [160, 226], toeL: [116, 230], toeR: [170, 228] });
 SCENES.salah.push({
   pose: JALSA,
-  armFront: 'R',
-  motion: function (t) { return { lean: 8 + sine(t, 4.4) * 1.2 }; },
-  over: ground(232)
+  motion: null,
+  over: ground(232),
+  dur: 3.4
 });
-/* ---- salah 10: the second sujud ---- */
+
+/* ---- salah 10 - the second sujud ---- */
 SCENES.salah.push({
-  pose: SUJUD,
+  pose: P({ hip: [163, 184], lean: 112, turn: 1, handL: [68, 227], handR: [102, 229],
+            footL: [184, 228], footR: [190, 226], toeL: [196, 231], toeR: [202, 229] }),
+  motion: null,
+  hideFarLeg: true,
+  over: ground(232),
+  dur: 3.6
+});
+
+/* ---- salah 11 - the tashahhud: sitting, right hand on the right thigh, finger raised ---- */
+SCENES.salah.push({
+  pose: P({ hip: [166, 212], lean: 4, turn: 0.6, handL: [140, 198], handR: [160, 204],
+            footL: [126, 224], footR: [160, 226], toeL: [116, 230], toeR: [170, 228],
+            finger: 'L' }),
   motion: function (t) {
-    var u = saw(t, 5);
-    var d = ease(kfn(u, [[0, 0], [0.24, 1], [0.8, 1], [1, 0]]));
-    return { lean: lerp(72, 102, d), hip: [156, lerp(202, 186, d)], handL: [lerp(108, 62, d), lerp(204, 228, d)], handR: [lerp(118, 74, d), lerp(210, 232, d)] };
+    var s = sine(t, 2.4);
+    return { handL: [140, 198 - (s > 0 ? s * 1.8 : 0)] };
   },
-  over: ground(232)
+  over: ground(232),
+  dur: 3.4
 });
-/* ---- salah 11: first tashahhud ---- */
+
+/* ---- salah 12 - the final tashahhud: both hands on the thighs, the finger moving slowly ---- */
 SCENES.salah.push({
-  pose: P({ hip: [168, 196], lean: 8, turn: 0.85, handL: [146, 200], handR: [158, 180],
-            footL: [146, 228], footR: [156, 230], toeL: [158, 231], toeR: [168, 233],
-            elbL: 1, elbR: -1, kneeL: 1, kneeR: 1, finger: 'R' }),
-  armFront: 'R',
-  motion: function (t) { return { lean: 8 + sine(t, 4.4) * 1.2 }; },
-  over: ground(232)
+  pose: P({ hip: [166, 212], lean: 4, turn: 0.6, handL: [140, 200], handR: [162, 202],
+            footL: [126, 224], footR: [160, 226], toeL: [116, 230], toeR: [170, 228],
+            finger: 'L' }),
+  motion: function (t) {
+    var s = sine(t, 3.6);
+    return { handL: [140, 200 - s * 1.5] };
+  },
+  over: ground(232),
+  dur: 3.8
 });
-/* ---- salah 12: final tashahhud + salawat ---- */
+
+/* ---- salah 13 - the taslim: sitting, the head turns to the right and then to the left ---- */
 SCENES.salah.push({
-  pose: P({ hip: [168, 196], lean: 8, turn: 0.85, handL: [146, 200], handR: [158, 180],
-            footL: [146, 228], footR: [156, 230], toeL: [158, 231], toeR: [168, 233],
-            elbL: 1, elbR: -1, kneeL: 1, kneeR: 1, finger: 'R' }),
-  armFront: 'R',
-  motion: function (t) { return { lean: 8 + sine(t, 4.4) * 1.2 }; },
-  over: ground(232) + '<g class="pm-spark"><circle cx="128" cy="92" r="3"/><circle cx="180" cy="104" r="2.6"/><circle cx="156" cy="80" r="2.4"/></g>'
-});
-/* ---- salah 13: the taslim ---- */
-SCENES.salah.push({
-  pose: P({ hip: [168, 196], lean: 8, turn: 0.85, handL: [146, 200], handR: [162, 192],
-            footL: [146, 228], footR: [156, 230], toeL: [158, 231], toeR: [168, 233],
-            elbL: 1, elbR: -1, kneeL: 1, kneeR: 1 }),
-  armFront: 'R',
+  pose: P({ hip: [166, 212], lean: 4, turn: 0.6, handL: [140, 200], handR: [160, 204],
+            footL: [126, 224], footR: [160, 226], toeL: [116, 230], toeR: [170, 228] }),
   motion: function (t) {
     var u = saw(t, 4.8);
-    var keys = [[0, [0, 0]], [0.2, [1, 6]], [0.35, [1, 6]], [0.55, [1, -6]], [0.72, [1, -6]], [0.88, [0, 0]], [1, [0, 0]]];
-    var p = kf(u, keys);
-    return { lean: 8, headShift: p[1], handL: [146 + p[1] * 0.3, 200], handR: [162 + p[1] * 0.3, 192] };
+    return blend(u, [
+      [0.00, { headShift: 0 }],
+      [0.18, { headShift: -5 }],
+      [0.34, { headShift: -5 }],
+      [0.52, { headShift: 0 }],
+      [0.70, { headShift: 5 }],
+      [0.86, { headShift: 5 }],
+      [1.00, { headShift: 0 }]
+    ]);
   },
-  over: ground(232) + '<g class="pm-salam"><path class="s1" d="M182 96 q10 8 0 18"/><path class="s2" d="M134 96 q-10 8 0 18"/></g>'
+  over: ground(232) + '<g class="pm-salam"><path class="s1" d="M186 108 q10 9 0 19"/><path class="s2" d="M136 108 q-10 9 0 19"/></g>',
+  dur: 3.6
 });
 
 /* =========================================================================
@@ -3251,6 +3374,7 @@ function mount(container, options) {
     figWrap.appendChild(svg);
     fig = buildFigure(gFig, { ears: scene.ears, armFront: scene.armFront });
     if (scene.hideFarArm) fig.gFarArm.setAttribute('opacity', 0);
+    if (scene.hideFarLeg) fig.gFarLeg.setAttribute('opacity', 0);
     stopLoop();
     if (reduce) { fig.draw(merge(scene.pose, scene.motion ? scene.motion(0.9) : null)); return; }
     t0 = 0;
