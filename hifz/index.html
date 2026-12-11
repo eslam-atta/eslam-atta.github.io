@@ -244,6 +244,19 @@ a{color:inherit;text-decoration:none}
 .wchip.marked{background:#ffe6e1;color:#c0503c}
 .wbad{border:0;background:#fff;border:1px solid #e7eff6;border-radius:8px;font-size:9.5px;color:#9db4c8;padding:2px 5px;font-family:Tajawal,sans-serif}
 .wbad.on{background:#ff7d6b;border-color:#ff7d6b;color:#fff}
+.cmpbox{margin-top:12px;text-align:center}
+.cmp{position:relative;width:168px;height:168px;margin:6px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffffff,#eef7fc);border:2px solid #e2eff8;box-shadow:0 8px 22px rgba(46,120,180,.10)}
+.crose{position:absolute;inset:0;transition:transform .12s linear}
+.cmark{position:absolute;left:50%;top:6px;transform-origin:50% 78px;margin-left:-8px;width:16px;text-align:center}
+.cmark b{font-family:Tajawal,sans-serif;font-size:11px;color:#9db4c8;font-weight:700}
+.ckaaba{position:absolute;left:50%;top:10px;transform-origin:50% 74px;margin-left:-9px;width:18px;height:18px;display:flex;align-items:center;justify-content:center}
+.ckaaba i{display:block;width:14px;height:14px;border-radius:3px;background:#33556e;box-shadow:0 0 0 2px #fff}
+.ckaaba.ok i{background:#2ec79b}
+.cneedle{position:absolute;left:50%;top:-4px;margin-left:-6px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:12px solid #2f9fe6;z-index:2}
+.cmpdeg{margin:8px 0 2px;font-size:12.5px;color:#4b7ea6}
+.cmpstate{margin:2px 0 8px;font-size:11.5px;color:#9db4c8;line-height:1.6}
+.cmpstate.ok{color:#2ec79b;font-weight:700}
+@media (prefers-reduced-motion:reduce){.crose{transition:none}}
 .pnudge{position:fixed;left:14px;right:14px;bottom:96px;background:#fff;border:1px solid #e2eff8;border-radius:16px;box-shadow:0 10px 30px rgba(40,90,130,.14);padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:#4b7ea6;z-index:40;animation:pfade .5s ease}
 .pnudge .pnx{margin-inline-start:auto;border:0;background:transparent;font-size:18px;color:#9db4c8;cursor:pointer;padding:0 4px}
 @keyframes pfade{from{opacity:0}to{opacity:1}}
@@ -1899,8 +1912,7 @@ function prayerCardHTML(){
     h+='<div class="ptimes">'+['fajr','dhuhr','asr','maghrib','isha'].map(function(k){
       return '<span class="pt"><b>'+PRAYER_AR[k]+'</b>'+hm(t[k])+'</span>';
     }).join('')+'</div>';
-    var q=qiblaBearing(c.lat,c.lon);
-    h+='<div class="qibla"><span class="qneedle" id="qneedle">↑</span><span>القبلة: '+ar(Math.round(q))+'° من الشمال</span></div>';
+    h+=compassHTML();
     h+='<p class="mini" style="margin-top:8px;line-height:1.7">الحساب على الجهاز: الفجر ١٨°، العشاء ١٧°، المغرب بعد الغروب بدقيقتين، العصر '+(asrMode()==='hanafi'?'بظل مثليه (حنفي)':'بظل مثله (شافعي/المعتمد)')+'.</p>';
     h+='<button class="btn ghost sm" id="asrBtn" type="button" style="margin-top:8px">العصر: '+(asrMode()==='hanafi'?'حنفي':'شافعي')+' — بدّل</button>';
   }
@@ -1918,6 +1930,7 @@ function renderPrayerCard(){
 }
 function bindPrayer(){
   var cb=document.getElementById('cityBtn'); if(cb)cb.onclick=setCity;
+  if(typeof bindCompass==='function')bindCompass();
   var ab=document.getElementById('asrBtn'); if(ab)ab.onclick=function(){DB.asr=asrMode()==='hanafi'?'std':'hanafi';save();renderPrayerCard();};
 }
 var pTick=null;
@@ -2043,6 +2056,85 @@ function wcmpHTML(){
     '</div>'+
     '<p class="mini" style="margin-top:10px;line-height:1.7;color:#7d9cb5">التسجيل على جهازك بس — مفيش رفع ولا إنترنت ولا أي خدمة خارجية، والتطبيق مش بيصحّح ولا بيحكم على تسميعك. اللي بيحكم ولي الأمر.</p>'+
   '</div>';
+}
+/* ---------- بوصلة القبلة ---------- */
+var cHead=null,cTimer=null,cAligned=false,cOn=false;
+function compassHTML(){
+  var c=cityInfo(); if(!c)return '';
+  var q=qiblaBearing(c.lat,c.lon);
+  var marks='';
+  var cards=[['ش',0],['ق',90],['ج',180],['غ',270]];
+  cards.forEach(function(m){
+    marks+='<span class="cmark" style="transform:rotate('+m[1]+'deg)"><b>'+m[0]+'</b></span>';
+  });
+  return '<div class="cmpbox"><div class="cmp">'+
+      '<div class="cneedle" aria-hidden="true"></div>'+
+      '<div class="crose" id="rose">'+marks+
+        '<span class="ckaaba" id="kaaba" style="transform:rotate('+q+'deg)"><i></i></span>'+
+      '</div>'+
+    '</div>'+
+    '<p class="cmpdeg">القبلة '+ar(Math.round(q))+'° من الشمال</p>'+
+    '<p class="cmpstate" id="cmpState">دوس «شغّل البوصلة» عشان السهم يلف مع الموبايل</p>'+
+    '<button class="btn ghost sm" id="cmpBtn" type="button">شغّل البوصلة</button></div>';
+}
+function compassPaint(){
+  var c=cityInfo(); if(!c)return;
+  var rose=document.getElementById('rose');
+  if(!rose){compassStop();return;}
+  if(cHead===null)return;
+  var q=qiblaBearing(c.lat,c.lon);
+  rose.style.transform='rotate('+(-cHead)+'deg)';
+  var d=Math.abs(((cHead-q+540)%360)-180);
+  var aligned=d<6;
+  var el=document.getElementById('cmpState');
+  if(el){el.textContent=aligned?'انت في اتجاه القبلة':'لف الموبايل لحد ما علامة الكعبة تبقى في النص';el.classList.toggle('ok',aligned);}
+  var k=document.getElementById('kaaba');
+  if(k)k.classList.toggle('ok',aligned);
+  if(aligned&&!cAligned&&navigator.vibrate){try{navigator.vibrate(40);}catch(e){}}
+  cAligned=aligned;
+}
+function compassOri(e){
+  var h=null;
+  if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
+  else if(typeof e.alpha==='number'&&!isNaN(e.alpha))h=360-e.alpha;
+  if(h===null)return;
+  cHead=(h+360)%360;
+  if(cTimer){clearTimeout(cTimer);cTimer=null;}
+  compassPaint();
+}
+function compassStop(){
+  if(cOn){
+    window.removeEventListener('deviceorientationabsolute',compassOri,true);
+    window.removeEventListener('deviceorientation',compassOri,true);
+    cOn=false;
+  }
+  if(cTimer){clearTimeout(cTimer);cTimer=null;}
+}
+function compassFail(msg){
+  var el=document.getElementById('cmpState');
+  if(el){el.textContent=msg||'البوصلة مش متاحة على الجهاز ده — الرقم اللي فوق هو اتجاه القبلة';el.classList.remove('ok');}
+}
+function compassStart(){
+  if(cOn){compassStop();}
+  var ask=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
+  function attach(){
+    window.addEventListener('deviceorientationabsolute',compassOri,true);
+    window.addEventListener('deviceorientation',compassOri,true);
+    cOn=true;cHead=null;cAligned=false;
+    cTimer=setTimeout(function(){if(cHead===null)compassFail();},2000);
+  }
+  if(ask){
+    try{
+      DeviceOrientationEvent.requestPermission().then(function(r){
+        if(r==='granted')attach();
+        else compassFail('من غير إذن البوصلة مفيش سهم — الرقم اللي فوق هو اتجاه القبلة');
+      }).catch(function(){compassFail();});
+    }catch(e){compassFail();}
+  }else attach();
+}
+function bindCompass(){
+  var b=document.getElementById('cmpBtn');
+  if(b)b.onclick=function(){compassStart();};
 }
 
 creditInit();
