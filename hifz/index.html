@@ -6731,65 +6731,132 @@ function prProbe(url){
 }
 /* ---------- ناس المشهد: من ورا، بملابس العصر، من غير وشوش ---------- */
 var PR_CLOTH={
-  man:   {robe:'#7a6a4f',head:'#6a5c46',mantle:'#5d4f3b',sash:'#4e4130'},
-  man2:  {robe:'#5f6b64',head:'#525c56',mantle:'#47514b',sash:'#3b443f'},
-  woman: {robe:'#8a6f5c',head:'#7a6250',mantle:'#6b5646',sash:'#5c4a3c'},
-  elder: {robe:'#8f836d',head:'#efe8da',mantle:'#7b7059',sash:'#6a6049'},
-  child: {robe:'#a08c68',head:'#8d7a5a',mantle:'#8a7758',sash:'#7a684a'}
+  man:   {robe:'#6f6149',dark:'#544937',mantle:'#5a4d3a',head:'#7b6c52',skin:'#c9ab86'},
+  man2:  {robe:'#58635c',dark:'#414a45',mantle:'#48534d',head:'#5f6a63',skin:'#c9ab86'},
+  woman: {robe:'#7c6152',dark:'#5f4a3e',mantle:'#6a5347',head:'#6d5648',skin:'#c9ab86'},
+  elder: {robe:'#847a64',dark:'#645c4b',mantle:'#6f6653',head:'#e8e0cf',skin:'#c9ab86'},
+  child: {robe:'#93805f',dark:'#736346',mantle:'#7f6e50',head:'#8a7758',skin:'#c9ab86'}
 };
-function prShade(x1,x2,yTop,yBot,col){
-  return '<path d="M'+x1+','+yBot+' L'+x2+','+yTop+' L'+(x2+5)+','+yTop+' L'+(x1+5)+','+yBot+' Z" fill="'+col+'" opacity=".35"/>';
-}
-function prPerson(kind,x,baseY,s){
-  var c=PR_CLOTH[kind]||PR_CLOTH.man;
-  var g='';
-  if(kind==='child'){
-    g+='<path d="M-22,0 L-17,-104 Q0,-114 17,-104 L22,0 Z" fill="'+c.robe+'"/>';
-    g+='<path d="M-22,0 L-18,-96 L-13,-96 L-17,0 Z" fill="'+c.mantle+'" opacity=".4"/>';
-    g+='<path d="M-19,-104 Q0,-112 19,-104 L18,-92 Q0,-100 -18,-92 Z" fill="'+c.mantle+'"/>';
-    g+='<circle cx="0" cy="-122" r="14" fill="'+c.head+'"/>';
-    g+='<path d="M-15,-132 Q0,-144 15,-132 L16,-118 Q0,-126 -16,-118 Z" fill="'+c.head+'"/>';
-  }else if(kind==='woman'){
-    g+='<path d="M-44,0 L-30,-214 Q0,-226 30,-214 L44,0 Z" fill="'+c.robe+'"/>';
-    g+='<path d="M-44,0 L-33,-206 L-26,-206 L-36,0 Z" fill="'+c.mantle+'" opacity=".38"/>';
-    g+='<path d="M-31,-216 Q-34,-160 -33,-118 L-24,-118 Q-26,-162 -23,-214 Z" fill="'+c.head+'" opacity=".95"/>';
-    g+='<path d="M31,-216 Q34,-160 33,-118 L24,-118 Q26,-162 23,-214 Z" fill="'+c.head+'" opacity=".95"/>';
-    g+='<circle cx="0" cy="-238" r="18" fill="'+c.head+'"/>';
-    g+='<path d="M-26,-250 Q-24,-292 0,-294 Q24,-292 26,-250 Q14,-260 0,-260 Q-14,-260 -26,-250 Z" fill="'+c.head+'"/>';
-    g+='<path d="M-27,-128 L27,-128 L25,-116 L-25,-116 Z" fill="'+c.sash+'"/>';
+/* person: local units, feet at y=0, head top near y=-100. pose: stand|walk|carry|sit|bend|reach */
+function prFigure(c,pose){
+  var out='';
+  var headY=-93, shY=-81, hipY=-50, hemY=-7;
+  var lean=0;
+  if(pose==='bend'){lean=1;}
+  if(pose==='sit'){hemY=-26;}
+  var dx=lean?6:0;
+  // legs / feet
+  if(pose==='walk'){
+    out+='<path d="M-4,-46 L-9,-2" stroke="'+c.dark+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    out+='<path d="M4,-46 L10,-4" stroke="'+c.dark+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    out+='<ellipse cx="-11" cy="-1" rx="6" ry="2.4" fill="#4a3b2c"/>';
+    out+='<ellipse cx="12" cy="-2" rx="6" ry="2.4" fill="#4a3b2c"/>';
+  }else if(pose==='sit'){
+    out+='<path d="M-10,-26 L-16,-6" stroke="'+c.dark+'" stroke-width="8" stroke-linecap="round" fill="none"/>';
+    out+='<path d="M10,-26 L16,-6" stroke="'+c.dark+'" stroke-width="8" stroke-linecap="round" fill="none"/>';
+    out+='<ellipse cx="-18" cy="-4" rx="6" ry="2.4" fill="#4a3b2c"/>';
+    out+='<ellipse cx="18" cy="-4" rx="6" ry="2.4" fill="#4a3b2c"/>';
   }else{
-    var st=(kind==='elder')?5:0;
-    g+='<path d="M-32,0 L-26,'+(-224+st)+' Q0,'+(-236+st)+' 26,'+(-224+st)+' L32,0 Z" fill="'+c.robe+'"/>';
-    g+='<path d="M-32,0 L-27,'+(-216+st)+' L-21,'+(-216+st)+' L-25,0 Z" fill="'+c.mantle+'" opacity=".38"/>';
-    g+='<path d="M-29,'+(-240+st)+' Q0,'+(-252+st)+' 29,'+(-240+st)+' L25,'+(-150+st)+' Q0,'+(-158+st)+' -25,'+(-150+st)+' Z" fill="'+c.mantle+'"/>';
-    g+='<circle cx="0" cy="'+(-252+st)+'" r="18" fill="'+c.head+'"/>';
-    g+='<path d="M-23,'+(-266+st)+' Q0,'+(-284+st)+' 23,'+(-266+st)+' L25,'+(-240+st)+' Q0,'+(-250+st)+' -25,'+(-240+st)+' Z" fill="'+c.head+'"/>';
-    g+='<path d="M-25,'+(-242+st)+' Q-29,'+(-210+st)+' -28,'+(-186+st)+' L-19,'+(-186+st)+' Q-21,'+(-212+st)+' -18,'+(-240+st)+' Z" fill="'+c.head+'" opacity=".9"/>';
-    g+='<path d="M25,'+(-242+st)+' Q29,'+(-210+st)+' 28,'+(-186+st)+' L19,'+(-186+st)+' Q21,'+(-212+st)+' 18,'+(-240+st)+' Z" fill="'+c.head+'" opacity=".9"/>';
-    g+='<path d="M-28,'+(-138+st)+' L28,'+(-138+st)+' L26,'+(-126+st)+' L-26,'+(-126+st)+' Z" fill="'+c.sash+'"/>';
-    if(kind==='elder'){
-      g+='<path d="M40,'+(-150+st)+' L44,0" stroke="'+c.sash+'" stroke-width="6" stroke-linecap="round" fill="none"/>';
-    }
+    out+='<ellipse cx="-5" cy="-1.5" rx="5.5" ry="2.2" fill="#4a3b2c"/>';
+    out+='<ellipse cx="6" cy="-1.5" rx="5.5" ry="2.2" fill="#4a3b2c"/>';
   }
-  return '<g transform="translate('+x+','+baseY+') scale('+s+')">'+
-    '<ellipse cx="0" cy="3" rx="44" ry="8" fill="rgba(40,30,20,.18)"/>'+g+'</g>';
+  // robe body
+  var hemW=(pose==='sit')?16:14;
+  out+='<path d="M-11,'+shY+' C-12,'+(shY+18)+' -9,-34 -'+hemW+','+hemY+
+        ' L'+hemW+','+hemY+' C9,-34 12,'+(shY+18)+' 11,'+shY+' Z" fill="'+c.robe+'"/>';
+  // folds
+  out+='<path d="M-6,'+(shY+8)+' C-7,-40 -8,-20 -9,'+(hemY+2)+'" stroke="'+c.dark+'" stroke-width="1.3" fill="none" opacity=".55"/>';
+  out+='<path d="M1,'+(shY+10)+' C1,-38 2,-20 3,'+(hemY+2)+'" stroke="'+c.dark+'" stroke-width="1.1" fill="none" opacity=".4"/>';
+  out+='<path d="M7,'+(shY+8)+' C7,-42 6,-22 8,'+(hemY+2)+'" stroke="'+c.dark+'" stroke-width="1.3" fill="none" opacity=".5"/>';
+  // mantle over shoulders
+  out+='<path d="M-13,'+(shY-2)+' C-8,'+(shY-6)+' 8,'+(shY-6)+' 13,'+(shY-2)+
+        ' L15,-38 C8,-34 -8,-34 -15,-38 Z" fill="'+c.mantle+'" opacity=".95"/>';
+  out+='<path d="M-13,'+(shY-2)+' C-9,-58 -4,-40 -2,-36" stroke="'+c.dark+'" stroke-width="1" fill="none" opacity=".35"/>';
+  // arms
+  if(pose==='carry'){
+    out+='<path d="M-12,'+(shY+2)+' C-15,-64 -14,-52 -13,-40" stroke="'+c.robe+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    out+='<circle cx="-13" cy="-38" r="3.2" fill="'+c.skin+'"/>';
+    out+='<path d="M12,'+(shY+2)+' C19,-64 21,-78 21,-86" stroke="'+c.robe+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    out+='<circle cx="21" cy="-88" r="3.2" fill="'+c.skin+'"/>';
+    out+='<path d="M18,-92 L24,-92 L23,-98 C23,-104 19,-104 19,-98 Z" fill="'+c.dark+'" opacity=".95"/>';
+  }else if(pose==='reach'){
+    out+='<path d="M-12,'+(shY+2)+' C-16,-62 -18,-50 -17,-38" stroke="'+c.robe+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    out+='<circle cx="-17" cy="-36" r="3.2" fill="'+c.skin+'"/>';
+    out+='<path d="M12,'+(shY+2)+' C18,-66 22,-70 24,-62" stroke="'+c.robe+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    out+='<circle cx="25" cy="-60" r="3.2" fill="'+c.skin+'"/>';
+  }else if(pose==='bend'){
+    out+='<path d="M-12,'+(shY+4)+' C-14,-64 -16,-52 -15,-42" stroke="'+c.robe+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    out+='<circle cx="-15" cy="-40" r="3.2" fill="'+c.skin+'"/>';
+    out+='<path d="M12,'+(shY+4)+' C16,-66 20,-58 22,-48" stroke="'+c.robe+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    out+='<circle cx="23" cy="-46" r="3.2" fill="'+c.skin+'"/>';
+  }else{
+    out+='<path d="M-12,'+(shY+2)+' C-15,-64 -14,-52 -13,-42" stroke="'+c.robe+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    out+='<circle cx="-13" cy="-40" r="3.2" fill="'+c.skin+'"/>';
+    out+='<path d="M12,'+(shY+2)+' C15,-64 14,-52 13,-42" stroke="'+c.robe+'" stroke-width="7" stroke-linecap="round" fill="none"/>';
+    out+='<circle cx="13" cy="-40" r="3.2" fill="'+c.skin+'"/>';
+  }
+  // neck + head + head cloth
+  out+='<path d="M0,'+(shY-4)+' L0,'+(shY-12)+'" stroke="'+c.skin+'" stroke-width="6" stroke-linecap="round"/>';
+  out+='<circle cx="'+(dx)+'" cy="'+headY+'" r="7.4" fill="'+c.head+'"/>';
+  out+='<path d="M'+(dx-9)+','+(headY-1)+' C'+(dx-10)+','+(headY-13)+' '+dx+','+(headY-17)+' '+(dx+10)+','+(headY-13)+
+        ' L'+(dx+9)+','+(headY-1)+' L'+(dx+7)+','+(shY-4)+' C'+(dx+3)+','+(shY-1)+' '+(dx-3)+','+(shY-1)+' '+(dx-7)+','+(shY-4)+' Z" fill="'+c.head+'"/>';
+  out+='<path d="M'+(dx-9)+','+(headY-2)+' C'+(dx-9)+','+(headY-11)+' '+dx+','+(headY-15)+' '+(dx+9)+','+(headY-11)+'" stroke="'+c.dark+'" stroke-width="1" fill="none" opacity=".5"/>';
+  if(c.band){ out+='<path d="M'+(dx-9)+','+(headY-4)+' L'+(dx+9)+','+(headY-4)+'" stroke="'+c.band+'" stroke-width="2.6" stroke-linecap="round"/>'; }
+  return out;
 }
 var PR_PEOPLE={
-  '09-city-gate-at-dawn':[{k:'man',x:300,s:1.05},{k:'woman',x:430,s:1.0},{k:'child',x:520,s:.9},{k:'elder',x:1280,s:1.0}],
-  '15-dunes-drifting-sand':[{k:'man2',x:1240,s:.95},{k:'elder',x:1360,s:.9}],
-  '16-garden-with-fruit':[{k:'woman',x:400,s:1.0},{k:'child',x:490,s:.85}],
-  '17-scales-and-grain':[{k:'man',x:360,s:1.0},{k:'man2',x:1270,s:.95}],
-  '06-palm-shade-and-spring':[{k:'woman',x:1140,s:1.0},{k:'child',x:1230,s:.85}],
-  '05-well-in-desert-sand':[{k:'man',x:390,s:1.0},{k:'elder',x:1290,s:.95}],
-  '10-river-with-reeds':[{k:'woman',x:1260,s:1.0}],
-  '14-throne-hall':[{k:'man',x:400,s:1.1},{k:'man2',x:1200,s:1.1}],
-  '01-ark-on-rising-water':[],
-  '03-sea-splitting':[]
+  '09-city-gate-at-dawn':[
+    {k:'man',x:250,s:1.0,pose:'walk'},
+    {k:'woman',x:330,s:.95,pose:'stand'},
+    {k:'child',x:392,s:.62,pose:'stand'},
+    {k:'elder',x:470,s:.9,pose:'stand'},
+    {k:'man2',x:1320,s:.72,pose:'walk',far:1}
+  ],
+  '15-dunes-drifting-sand':[
+    {k:'man2',x:1180,s:.78,pose:'carry',far:1},
+    {k:'elder',x:1290,s:.88,pose:'stand'},
+    {k:'man',x:1370,s:.95,pose:'walk'}
+  ],
+  '16-garden-with-fruit':[
+    {k:'woman',x:330,s:.95,pose:'bend'},
+    {k:'child',x:400,s:.6,pose:'stand'},
+    {k:'man',x:1250,s:.7,pose:'stand',far:1}
+  ],
+  '17-scales-and-grain':[
+    {k:'man',x:300,s:.95,pose:'reach'},
+    {k:'man2',x:380,s:.9,pose:'stand'},
+    {k:'man',x:1260,s:.72,pose:'walk',far:1}
+  ],
+  '06-palm-shade-and-spring':[
+    {k:'woman',x:1080,s:.95,pose:'sit'},
+    {k:'child',x:1140,s:.58,pose:'stand'},
+    {k:'man',x:400,s:.7,pose:'walk',far:1}
+  ],
+  '05-well-in-desert-sand':[
+    {k:'man',x:470,s:.95,pose:'reach'},
+    {k:'elder',x:1210,s:.88,pose:'stand'},
+    {k:'man2',x:1290,s:.7,pose:'walk',far:1}
+  ],
+  '10-river-with-reeds':[
+    {k:'woman',x:1230,s:.9,pose:'stand'},
+    {k:'child',x:1290,s:.55,pose:'stand'}
+  ],
+  '14-throne-hall':[
+    {k:'man',x:360,s:1.05,pose:'stand'},
+    {k:'man2',x:1230,s:.95,pose:'stand'},
+    {k:'man',x:1310,s:.8,pose:'walk',far:1}
+  ]
 };
 function prPeopleSVG(art){
   var list=PR_PEOPLE[art];
   if(!list||!list.length)return '';
-  return list.map(function(p){ return prPerson(p.k,p.x,862,(p.s||1)*1.25); }).join('');
+  return list.map(function(p){
+    var c=PR_CLOTH[p.k]||PR_CLOTH.man;
+    var body=prFigure(c,p.pose||'stand');
+    var op=p.far?' opacity=".82"':'';
+    return '<g transform="translate('+p.x+',862) scale('+(p.s*3.4)+')"'+op+'>'+
+      '<ellipse cx="0" cy="2" rx="16" ry="3" fill="rgba(35,26,16,.20)"/>'+body+'</g>';
+  }).join('');
 }
 function prMountArt(host,art){
   if(!host)return;
