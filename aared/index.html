@@ -1063,56 +1063,52 @@ function openStory(s){
   el("rclose").onclick=closeRead;
 }
 
-/* ---------- دليل القنوات ---------- */
-var guideOn=false;
+/* ---------- دليل القنوات (beIN) ---------- */
+var guideOn=false, GD=null, gDay=null, gOpen={};
 function loadGuide(){
-  var box=el("guideBody"); if(!box||guideOn)return; guideOn=true;
-  box.innerHTML='<div class="empty">بيحمّل الدليل…</div>';
-  var p1=fetch("guide.json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
-  var p2=fetch("channels.json").then(function(r){return r.json()}).catch(function(){return null});
-  var p3=fetch("tv_guide.json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
-  Promise.all([p1,p2,p3]).then(function(res){
-    var gd=res[0], ch=res[1], src=res[2];
-    var L=(ch&&ch.channels)||[];
-    var byName={};
-    if(gd&&gd.channels){ gd.channels.forEach(function(c){byName[c.channel]=c}) }
-    var html="";
-    if(gd&&gd.channels&&gd.channels.length){
-      var now=new Date();
-      html+='<div class="snote">دليل مبني على جداول القنوات اللي بتنشر جدولها بنفسها. اللي مكتوب «القناة مش ناشرة جدول» معناها مفيش جدول رسمي متاح — مفيش جدول مخترع هنا.</div><div class="list">';
-      L.forEach(function(c){
-        var e=byName[c.name];
-        var line="";
-        if(e&&e.programmes&&e.programmes.length){
-          var nx=e.programmes.filter(function(p){return new Date(p.end)>now}).sort(function(a,b){return new Date(a.start)-new Date(b.start)});
-          if(nx.length){
-            var p0=nx[0], p1=nx[1];
-            line='<span style="color:#8fe3b0">دلوقتي: '+esc(p0.title)+'</span>'+(p1?'<span>بعده: '+esc(p1.title)+'</span>':'');
-          }
-        }
-        html+='<div class="row"><span class="ico">🗓️</span><span class="tx"><b>'+esc(c.name)+'</b>'+(line||'<span style="color:#7f93ad">القناة مش ناشرة جدول</span>')+'</span></div>';
-      });
-      html+='</div>';
-    } else {
-      html+='<div class="snote">مفيش جدول برامج متاح دلوقتي لأي قناة. القنوات اللي بتنشر جدولها بنفسها بس هي اللي هتظهر هنا، والباقي هيفضل مكتوب جنبه «القناة مش ناشرة جدول».</div><div class="sbar"><input id="gq" placeholder="دوّر على قناة…"></div><div class="list" id="glist">'
-        +L.map(function(c){return '<div class="row"><span class="ico">🗓️</span><span class="tx"><b>'+esc(c.name)+'</b><span>'+esc(c.catAr||"")+'</span></span><span class="go" style="color:#7f93ad">القناة مش ناشرة جدول</span></div>'}).join("")
-        +'</div>';
-    }
-    if(src&&src.sources&&src.sources.length){
-      html+='<div class="shead">مصادر الجدول اللي بنعتمد عليها</div><div class="list">'+src.sources.filter(function(s){return s.verified}).map(function(s){
-        return '<a class="row" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">↗</span><span class="tx"><b>'+esc(s.name)+'</b><span>'+esc(s.format||"")+'</span></span><span class="go">افتح ›</span></a>';
+  var box=el("guideBody"); if(!box)return;
+  if(GD){ paintGuide(); return; }
+  box.innerHTML='<div class="empty">بيحمّل الجدول… (أول مرة بس)</div>';
+  joinPack("guide","guide").then(function(j){ GD=j; paintGuide(); })
+   .catch(function(){ box.innerHTML='<div class="empty">مش قادر أحمّل الجدول دلوقتي. اتأكد من النت وجرّب تاني.</div>'; });
+}
+function paintGuide(){
+  var box=el("guideBody");
+  var bs=GD.bein_schedule||{}, days=bs.days||{};
+  var dates=Object.keys(days).sort();
+  if(!dates.length){ box.innerHTML='<div class="empty">مفيش جدول متاح.</div>'; return; }
+  if(!gDay||dates.indexOf(gDay)<0) gDay=dates[0];
+  var chans=bs.channels||[];
+  var html='<div class="snote">جدول beIN الرسمي: '+chans.length+' قناة، '+dates.length+' أيام. الأوقات زي ما هي في جدول beIN نفسه، وبتوقيت القاهرة.</div>';
+  html+='<div class="chips" id="gdays">'+dates.map(function(d){
+    var wd=(days[d]&&days[d].weekday)||"";
+    return '<button class="chip'+(gDay===d?" on":"")+'" data-gd="'+d+'">'+esc(wd)+' '+d.slice(8)+'/'+d.slice(5,7)+'</button>';
+  }).join("")+'</div>';
+  var day=days[gDay]||{}, byCh=day.channels||{};
+  html+='<div class="list" id="gchan">';
+  chans.forEach(function(c){
+    var L=(byCh[c]||[]).slice().sort(function(a,b){return a.start<b.start?-1:1});
+    var live=L.filter(function(p){return p.live})[0];
+    html+='<div class="row" data-gc="'+esc(c)+'"><span class="ico">🗓️</span><span class="tx"><b>'+esc(c)+'</b><span>'+L.length+' برنامج'+(live?' · دلوقتي: '+esc(live.title.slice(0,40)):'')+'</span></span><span class="go">'+(gOpen[c]?"اقفل":"افتح")+' ›</span></div>';
+    if(gOpen[c]){
+      html+='<div style="padding:2px 6px 10px">'+L.map(function(p){
+        return '<div style="display:flex;gap:8px;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12.5px">'
+          +'<span style="color:'+(p.live?"#8fe3b0":"#9fb2c8")+';flex:0 0 74px">'+esc(p.start)+' – '+esc(p.end)+'</span>'
+          +'<span style="flex:1"><b style="font-weight:600">'+esc(p.title)+'</b>'+(p.comp?'<span style="display:block;color:#7f93ad;font-size:11px">'+esc(p.comp)+'</span>':'')+'</span>'
+          +'</div>';
       }).join("")+'</div>';
     }
-    box.innerHTML=html;
-    var gi=el("gq");
-    if(gi)gi.addEventListener("input",function(e){
-      var q=norm(e.target.value);
-      el("glist").innerHTML=L.filter(function(c){return !q||norm(c.name).indexOf(q)>=0}).map(function(c){
-        return '<div class="row"><span class="ico">🗓️</span><span class="tx"><b>'+esc(c.name)+'</b><span>'+esc(c.catAr||"")+'</span></span><span class="go" style="color:#7f93ad">القناة مش ناشرة جدول</span></div>';
-      }).join("")||'<div class="empty">مفيش قناة بالاسم ده.</div>';
-    });
-  }).catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل الدليل دلوقتي.</div>'});
+  });
+  html+='</div>';
+  var others=(GD.other_channels||[]);
+  html+='<div class="snote" style="margin-top:12px">باقي القنوات في التطبيق مالهاش جدول منشور من القناة نفسها، فمكتوب جنبها «القناة مش ناشرة جدول».</div>';
+  box.innerHTML=html;
+  box.querySelectorAll("[data-gd]").forEach(function(b){b.onclick=function(){gDay=b.dataset.gd;paintGuide()}});
+  box.querySelectorAll("[data-gc]").forEach(function(r){r.onclick=function(){
+    var c=r.dataset.gc; gOpen[c]=!gOpen[c]; paintGuide();
+  }});
 }
+
 
 /* ---------- السينما ---------- */
 var cinOn=false;
@@ -1130,18 +1126,74 @@ function loadCinema(){
 }
 
 /* ---------- ماتشات الدوريات ---------- */
-var fxOn=false;
+var fxOn=false, FX=null, fxDay=null, fxComp="all", fxOpen={}, fxShow=40;
 function loadMatches(){
-  var box=el("matchesBody"); if(!box||fxOn)return; fxOn=true;
-  fetch("fixtures.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    var html='<div class="snote">'+(d.meta&&d.meta.answer?esc(d.meta.answer):"")+'</div>';
-    var s=(d.sources||[]).filter(function(x){return x.verified});
-    html+='<div class="list">'+s.map(function(x){
-      return '<a class="row" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">⚽</span><span class="tx"><b>'+esc(x.name)+'</b><span>'+esc(x.gives||x.format||"")+'</span></span><span class="go">افتح ›</span></a>';
-    }).join("")+'</div>';
-    html+='<div class="snote" style="margin-top:10px">الماتشات والتوقيت بيتجمعوا في ملف من ESPN، والقناة الناقلة العربية مش موجودة في المصدر المجاني — فلما تظهر، الماتش هيقول اسم القناة، ولو مش معروفة هيقول كده بصراحة مع لينك جدول beIN الرسمي. مش هنكتب قناة مش متأكدين منها.</div>';
-    box.innerHTML=html;
-  }).catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل الماتشات دلوقتي.</div>'});
+  var box=el("matchesBody"); if(!box)return;
+  if(FX){ paintMatches(); return; }
+  box.innerHTML='<div class="empty">بيحمّل الماتشات… (أول مرة بس)</div>';
+  joinPack("fixtures","fixtures").then(function(j){ FX=j; paintMatches(); })
+   .catch(function(){ box.innerHTML='<div class="empty">مش قادر أحمّل الماتشات دلوقتي. اتأكد من النت وجرّب تاني.</div>'; });
+}
+function fxTime(m){
+  if(m.kickoff_cairo){
+    var t=new Date(m.kickoff_cairo);
+    if(!isNaN(t.getTime())) return {label:"ضربة البداية "+t.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Cairo"}), kick:true};
+  }
+  var b=m.kickoff_broadcast||(m.broadcasts&&m.broadcasts[0]);
+  if(b) return {label:"بث "+b.start+" (وقت البث مش ضربة البداية)", kick:false};
+  return {label:"الوقت مش متاح", kick:false};
+}
+function paintMatches(){
+  var box=el("matchesBody");
+  var M=(FX.matches||[]).slice();
+  if(!M.length){ box.innerHTML='<div class="empty">مفيش ماتشات متاحة.</div>'; return; }
+  var days={};
+  M.forEach(function(m){
+    var d=(m.kickoff_cairo||"").slice(0,10) || ((m.broadcasts&&m.broadcasts[0]&&m.broadcasts[0].date)||"");
+    if(d) days[d]=1;
+  });
+  var dates=Object.keys(days).sort();
+  if(!fxDay||dates.indexOf(fxDay)<0) fxDay=dates[0];
+  var comps={}; M.forEach(function(m){var c=m.competition||"غير معروف"; comps[c]=1});
+  var html='<div class="snote">'+M.length+' ماتش. '+M.filter(function(m){return m.kickoff_cairo}).length+' منهم وقت ضربة بدايتها معروف وبيتكتب بتوقيت القاهرة، والباقي بنكتب وقت البث بتاعه بصراحة لأنه مش ضربة بداية.</div>';
+  html+='<div class="chips" id="fxdays">'+dates.map(function(d){
+    return '<button class="chip'+(fxDay===d?" on":"")+'" data-fd="'+d+'">'+d.slice(8)+'/'+d.slice(5,7)+'</button>';
+  }).join("")+'</div>';
+  html+='<div class="chips" id="fxcomps"><button class="chip'+(fxComp==="all"?" on":"")+'" data-fc="all">كل المسابقات</button>'
+    +Object.keys(comps).map(function(c){return '<button class="chip'+(fxComp===c?" on":"")+'" data-fc="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+'</div>';
+  var L=M.filter(function(m){
+    var d=(m.kickoff_cairo||"").slice(0,10) || ((m.broadcasts&&m.broadcasts[0]&&m.broadcasts[0].date)||"");
+    if(d!==fxDay) return false;
+    if(fxComp!=="all"&&(m.competition||"غير معروف")!==fxComp) return false;
+    return true;
+  });
+  L.sort(function(a,b){return (a.kickoff_cairo||"")<(b.kickoff_cairo||"")?-1:1});
+  html+='<div class="list" id="fxlist">';
+  if(!L.length) html+='<div class="empty">مفيش ماتشات في اليوم ده بالفلتر ده.</div>';
+  L.slice(0,fxShow).forEach(function(m,i){
+    var t=fxTime(m);
+    var key=m.match+"|"+fxDay;
+    var chans=(m.channels&&m.channels.length?m.channels:[m.channel]).filter(Boolean).join(" · ");
+    html+='<div class="row" data-fx="'+esc(key)+'"><span class="ico">⚽</span><span class="tx"><b>'+esc(m.match)+'</b><span>'+esc([m.competition,chans,t.label].filter(Boolean).join(" · "))+'</span>'
+      +(m.channel_near_kickoff===false?'<span style="color:#f0b37a;font-size:11px">عندنا إعادة للبث بس، مش البث المباشر</span>':'')
+      +(m.broadcast_count>1?'<span style="color:#7f93ad;font-size:11px">'+m.broadcast_count+' بث في الجدول — افتح تشوفهم</span>':'')
+      +'</span><span class="go">'+(fxOpen[key]?"اقفل":"›")+'</span></div>';
+    if(fxOpen[key]){
+      html+='<div style="padding:2px 6px 10px">'+(m.broadcasts||[]).map(function(b){
+        return '<div style="display:flex;gap:8px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px">'
+          +'<span style="color:'+(b.live?"#8fe3b0":"#9fb2c8")+';flex:0 0 62px">'+esc(b.start)+'</span>'
+          +'<span style="flex:1">'+esc(b.channel)+(b.live?' · مباشر':'')+'</span><span style="color:#7f93ad">'+esc(b.date)+'</span></div>';
+      }).join("")+'</div>';
+    }
+  });
+  html+='</div>';
+  if(L.length>fxShow) html+='<button class="btn ghost" id="fxmore" style="width:100%;margin-top:10px">بيّن '+Math.min(40,L.length-fxShow)+' كمان</button>';
+  html+='<div class="snote" style="margin-top:10px">الأوقات اللي مكتوب عليها «ضربة البداية» جاية من ESPN محوّلة لتوقيت القاهرة. اللي مكتوب «بث» معناه إن الماتش مش متطابق في ESPN، فاللي عندنا هو وقت إذاعته على beIN بس.</div>';
+  box.innerHTML=html;
+  box.querySelectorAll("[data-fd]").forEach(function(b){b.onclick=function(){fxDay=b.dataset.fd;fxShow=40;paintMatches()}});
+  box.querySelectorAll("[data-fc]").forEach(function(b){b.onclick=function(){fxComp=b.dataset.fc;fxShow=40;paintMatches()}});
+  box.querySelectorAll("[data-fx]").forEach(function(r){r.onclick=function(){var k=r.dataset.fx;fxOpen[k]=!fxOpen[k];paintMatches()}});
+  var mb=el("fxmore"); if(mb) mb.onclick=function(){fxShow+=40;paintMatches()};
 }
 
 /* ---------- أكتر ---------- */
