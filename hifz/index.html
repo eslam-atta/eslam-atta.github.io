@@ -4165,11 +4165,8 @@ function cmUnmount(){
 }
 function screenContent(key){
   stopClock(); setTab('din');
-  var title={adhkar:'الأذكار',duas:'الأدعية',asma:'أسماء الله',stories:'حكايات',akhlaq:'أخلاق',words:'كلمات'}[key]||'';
-  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>'+esc(title)+'</b><span>من قسم ديني</span></div><span style="width:44px"></span></div>';
-  h+='<div id="cmount" class="cmmount"></div>';
+  var h='<div id="cmount" class="cmmount"></div>';
   app.innerHTML=h;
-  document.getElementById('back').onclick=function(){cmUnmount();go('#/din');};
   var m=document.getElementById('cmount');
   if(window.ContentModule&&typeof window.ContentModule.mount==='function'){
     try{
