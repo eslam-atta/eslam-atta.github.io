@@ -49,6 +49,15 @@ EXTRA_BROWSER = [
 ]
 
 
+def ntitle(t):
+    """مفتاح مقارنة للعناوين: من غير تشكيل ولا علامات، عشان نمسك التكرار بين
+    خلاصة جوجل وصفحة الموقع لنفس الخبر."""
+    t = (t or "").lower()
+    t = re.sub(r"[\u064B-\u0652]", "", t)
+    t = re.sub(r"[^\w\u0600-\u06FF]+", " ", t)
+    return re.sub(r"\s+", " ", t).strip()[:80]
+
+
 def main():
     from playwright.sync_api import sync_playwright
 
@@ -65,6 +74,7 @@ def main():
         data = {"meta": {}, "stories": []}
     stories = data.get("stories", [])
     have = {s.get("link") for s in stories}
+    have_t = {ntitle(s.get("title")) for s in stories}
 
     ok, failed, diag = [], [], []
     with sync_playwright() as p:
@@ -110,6 +120,8 @@ def main():
                 link = it.get("url") or ""
                 if not link or link in have:
                     continue
+                if ntitle(it.get("title")) in have_t:
+                    continue
                 raw_time = it.get("time") or ""
                 iso = ""
                 if re.match(r"^\d{4}-\d{2}-\d{2}", raw_time):
@@ -118,6 +130,7 @@ def main():
                     except Exception:
                         iso = ""
                 have.add(link)
+                have_t.add(ntitle(it.get("title")))
                 stories.append({
                     "title": it.get("title", ""),
                     "summary": "",
