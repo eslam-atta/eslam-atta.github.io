@@ -14,8 +14,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Decode the bundle into hifz/
         run: |
-          if [ ! -f hifz_src.b64 ]; then echo "no bundle yet"; exit 0; fi
-          tr -d ' \n' < hifz_src.b64 | base64 -d > /tmp/hifz.tgz
+          SRC=hifz_src.b64/hifz_src.b64
+          [ -f "$SRC" ] || SRC=hifz_src.b64
+          if [ ! -f "$SRC" ]; then echo "no bundle"; exit 0; fi
+          tr -d ' \n' < "$SRC" | base64 -d > /tmp/hifz.tgz
           rm -rf hifz
           mkdir -p hifz
           tar -xzf /tmp/hifz.tgz -C hifz
