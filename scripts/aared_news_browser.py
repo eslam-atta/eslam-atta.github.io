@@ -66,7 +66,7 @@ def main():
     stories = data.get("stories", [])
     have = {s.get("link") for s in stories}
 
-    ok, failed = [], []
+    ok, failed, diag = [], [], []
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--no-sandbox"])
         ctx = browser.new_context(
@@ -82,8 +82,29 @@ def main():
                 items = page.evaluate(EXTRACT_JS)
             except Exception as e:
                 failed.append({"name": t.get("name"), "url": t.get("url"), "error": str(e)[:140]})
+                diag.append({"name": t.get("name"), "url": t.get("url"), "error": str(e)[:140]})
                 page.close()
                 continue
+            try:
+                d = page.evaluate(
+                    "() => { var b=document.body?document.body.innerText:'';"
+                    " return {title: document.title||'', len: b.length,"
+                    " anchors: document.querySelectorAll('a[href]').length,"
+                    " txt: b.slice(0,180)}; }"
+                )
+            except Exception as e:
+                d = {"title": "", "len": 0, "anchors": 0, "txt": "", "error": str(e)[:100]}
+            block = ""
+            blob = (d.get("title") or "") + " " + (d.get("txt") or "")
+            for w in ("Access Denied", "Forbidden", "Just a moment", "Cloudflare", "captcha", "403 Forbidden", "not available in your country", "Service Unavailable"):
+                if w.lower() in blob.lower():
+                    block = w
+                    break
+            if not block and (d.get("len") or 0) < 400:
+                block = "empty page"
+            diag.append({"name": t.get("name"), "url": t.get("url"), "title": (d.get("title") or "")[:80],
+                         "len": d.get("len"), "anchors": d.get("anchors"), "blocked": block,
+                         "txt": (d.get("txt") or "")[:120]})
             n = 0
             for it in items:
                 link = it.get("url") or ""
@@ -120,10 +141,12 @@ def main():
     meta = data.setdefault("meta", {})
     meta["browser_ok"] = ok
     meta["browser_failed"] = failed
+    meta["browser_diag"] = diag
     meta["browser_updated"] = datetime.now(timezone.utc).isoformat()
     meta["count"] = len(data["stories"])
     json.dump(data, open("aared/news_stories.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("browser ok:", ok, "failed:", failed)
+    print("browser diag:", diag)
 
 
 if __name__ == "__main__":
