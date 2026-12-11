@@ -221,6 +221,14 @@ nav.tabs button.on{color:var(--gold)}
       <p>بنبنيها واحدة واحدة. اللي مكتوب «قيد التجهيز» معناه لسه مش جاهز، ومش هنحط فيه حاجة مخترعة.</p>
     </div>
     <div class="list" id="moreList"></div>
+    <div id="cinemaPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
+      <b style="display:block;font-size:16px;margin-bottom:6px">السينما</b>
+      <div id="cinemaBody"></div>
+    </div>
+    <div id="matchesPanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
+      <b style="display:block;font-size:16px;margin-bottom:6px">مباريات اليوم</b>
+      <div id="matchesBody"></div>
+    </div>
     <div id="guidePanel" hidden style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)">
       <b style="display:block;font-size:16px;margin-bottom:6px">دليل القنوات</b>
       <div id="guideBody"></div>
@@ -966,36 +974,49 @@ function paintTakes(){
 }
 
 /* ---------- الأخبار ---------- */
-var newsOn=false, NW=[], newsCat="all";
+var newsOn=false, NW=[], FEEDS=[], newsRegion="all", newsSrc="all";
 function loadNews(){
   if(newsOn)return; newsOn=true;
   el("newsBody").innerHTML='<div class="empty">بيحمّل الأخبار…</div>';
-  fetch("news.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    NW=d.stories||d.items||[];
-    if(!NW.length)throw 0;
+  var p1=fetch("news_stories.json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
+  var p2=fetch("news.json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
+  Promise.all([p1,p2]).then(function(r){
+    var st=r[0], fl=r[1];
+    NW=(st&&(st.stories||[]))||[];
+    FEEDS=(fl&&(fl.feeds||[]))||[];
+    if(!NW.length&&!FEEDS.length){
+      el("newsBody").innerHTML='<div class="empty">قائمة المصادر لسه بتتجمع. مش هنحط أخبار من عندنا.</div>';
+      return;
+    }
     paintNews();
-  }).catch(function(){
-    el("newsBody").innerHTML='<div class="empty">قائمة الأخبار لسه بتتجمع. القسم هيتفتح أول ما الملف يوصل — مش هنحط أخبار من عندنا.</div>';
   });
 }
 function paintNews(){
   var box=el("newsBody");
-  var cats=[]; NW.forEach(function(s){var c=s.source||"مصادر"; if(cats.indexOf(c)<0)cats.push(c)});
-  box.innerHTML='<div class="sbar"><input id="nq" placeholder="دوّر في العناوين…"></div><div class="chips" id="ncat"></div><div class="list" id="nlist"></div>';
-  var ch=el("ncat");
-  [["all","كل المصادر"]].concat(cats.map(function(c){return [c,c]})).forEach(function(p){
-    var b=document.createElement("button"); b.className="chip"+(newsCat===p[0]?" on":""); b.textContent=p[1];
-    b.onclick=function(){newsCat=p[0];paintNews()}; ch.appendChild(b);
+  if(!NW.length){ paintFeeds(box); return; }
+  var outlets=[]; NW.forEach(function(s){var o=s.source||"مصادر"; if(outlets.indexOf(o)<0)outlets.push(o)});
+  box.innerHTML='<div class="sbar"><input id="nq" placeholder="دوّر في العناوين…"></div><div class="chips" id="nreg"></div><div class="chips" id="nsrc"></div><div class="list" id="nlist"></div>';
+  var reg=el("nreg");
+  [["all","الكل"],["مصر","مصر"],["عربي","عربي"]].forEach(function(p){
+    var b=document.createElement("button"); b.className="chip"+(newsRegion===p[0]?" on":""); b.textContent=p[1];
+    b.onclick=function(){newsRegion=p[0];paintNews()}; reg.appendChild(b);
+  });
+  var sr=el("nsrc");
+  [["all","كل المصادر"]].concat(outlets.map(function(o){return [o,o]})).forEach(function(p){
+    var b=document.createElement("button"); b.className="chip"+(newsSrc===p[0]?" on":""); b.textContent=p[1];
+    b.onclick=function(){newsSrc=p[0];paintNews()}; sr.appendChild(b);
   });
   var q="";
   function paint(){
     var L=NW.filter(function(s){
-      if(newsCat!=="all"&&(s.source||"مصادر")!==newsCat)return false;
+      if(newsRegion!=="all"&&(s.region||"")!==newsRegion)return false;
+      if(newsSrc!=="all"&&(s.source||"مصادر")!==newsSrc)return false;
       return !q||norm((s.title||"")+" "+(s.summary||"")).indexOf(q)>=0;
     });
     if(!L.length){el("nlist").innerHTML='<div class="empty">مفيش خبر مطابق.</div>';return}
     el("nlist").innerHTML=L.map(function(s,i){
-      return '<div class="row" data-nw="'+i+'" style="align-items:flex-start"><span class="ico">📰</span><span class="tx"><b>'+esc(s.title||"")+'</b><span>'+esc([s.source||"",s.time||""].filter(Boolean).join(" · "))+'</span>'+(s.summary?'<span style="margin-top:4px">'+esc(s.summary.slice(0,120))+(s.summary.length>120?"…":"")+'</span>':"")+'</span></div>';
+      var img=s.image?'<img loading="lazy" src="'+esc(s.image)+'" alt="" style="width:74px;height:56px;object-fit:cover;border-radius:10px;flex:0 0 74px">':'<span class="ico">📰</span>';
+      return '<div class="row" data-nw="'+i+'">'+img+'<span class="tx"><b>'+esc(s.title||"")+'</b><span>'+esc([s.source||"",s.time||""].filter(Boolean).join(" · "))+'</span></span>'+(s.video?'<span class="go">فيديو</span>':'')+'</div>';
     }).join("");
     el("nlist").querySelectorAll("[data-nw]").forEach(function(row){
       row.onclick=function(){openStory(L[+row.dataset.nw])};
@@ -1004,15 +1025,29 @@ function paintNews(){
   el("nq").addEventListener("input",function(e){q=norm(e.target.value);paint()});
   paint();
 }
+function paintFeeds(box){
+  var byReg={};
+  FEEDS.forEach(function(f){var r=f.region||"عربي"; (byReg[r]=byReg[r]||[]).push(f)});
+  var html='<div class="snote">'+FEEDS.length+' مصدر عربي ومصري متأكد منه النهاردة. الأخبار نفسها بتتجمع من الخلاصات دي في ملف بيحدّث نفسه، وأول ما يبدأ يوصل هتلاقي العناوين هنا بدل القايمة دي.</div>';
+  Object.keys(byReg).forEach(function(r){
+    html+='<div class="shead">'+esc(r)+'</div><div class="list">';
+    byReg[r].forEach(function(f){
+      html+='<a class="row" href="'+esc(f.feed)+'" target="_blank" rel="noopener noreferrer"><span class="ico">📰</span><span class="tx"><b>'+esc(f.name)+'</b><span>'+esc([f.cat,f.text_type,f.items+" خبر"].filter(Boolean).join(" · "))+'</span></span><span class="go">الخلاصة ›</span></a>';
+    });
+    html+='</div>';
+  });
+  box.innerHTML=html;
+}
 function openStory(s){
   var rd=el("read"); rd.hidden=false; document.body.style.overflow="hidden";
-  var body=s.body||s.content||"";
-  var paras=body?body.split(/\n+/).filter(function(t){return t.trim()}).map(function(t){return '<p style="font-size:16px;line-height:1.95;margin:0 0 12px">'+esc(t)+'</p>'}).join(""):'<div class="empty">النص الكامل مش متاح في المصدر، افتح الخبر عند صاحبه.</div>';
+  var body=s.body||s.content||s.summary||"";
+  var paras=body?body.split(/\n+/).filter(function(t){return t.trim()}).map(function(t){return '<p style="font-size:16px;line-height:1.95;margin:0 0 12px">'+esc(t)+'</p>'}).join(""):'';
   var extra="";
   if(s.video) extra='<a class="lnk" href="'+esc(s.video)+'" target="_blank" rel="noopener noreferrer">شوف الفيديو</a>';
   rd.innerHTML='<div class="rhead"><button id="rclose">✕</button><div><b>'+esc(s.title||"")+'</b><span>'+esc([s.source||"",s.time||""].filter(Boolean).join(" · "))+'</span></div></div>'
    +'<div class="rbody">'+(s.image?'<img src="'+esc(s.image)+'" alt="" style="width:100%;border-radius:14px;margin-bottom:12px">':"")+paras+'</div>'
-   +'<div style="padding:0 14px 30px"><a class="lnk" href="'+esc(s.link||"#")+'" target="_blank" rel="noopener noreferrer">افتح عند المصدر</a>'+extra+'</div>';
+   +'<div class="snote" style="padding:0 14px">الخلاصة اللي فوق جاية من الخلاصة الرسمية للموقع. الخبر كامل عند صاحبه.</div>'
+   +'<div style="padding:10px 14px 30px"><a class="lnk" href="'+esc(s.link||"#")+'" target="_blank" rel="noopener noreferrer">اقرأ الخبر كامل عند المصدر</a>'+extra+'</div>';
   el("rclose").onclick=closeRead;
 }
 
@@ -1021,22 +1056,80 @@ var guideOn=false;
 function loadGuide(){
   var box=el("guideBody"); if(!box||guideOn)return; guideOn=true;
   box.innerHTML='<div class="empty">بيحمّل الدليل…</div>';
-  Promise.all([fetch("channels.json").then(function(r){return r.json()}),Promise.resolve(null)]).then(function(res){
-    var L=(res[0].channels||[]);
-    var withG=L.filter(function(c){return c.guide&&c.guide.url});
-    var html='<div class="snote">'+L.length+' قناة. القنوات اللي بتنشر جدول برامجها بنفسها ليها زرار يفتح الجدول الرسمي، والباقي مكتوب جنبه بصراحة إن القناة مش ناشرة جدول. مفيش جدول مخترع هنا.</div><div class="sbar"><input id="gq" placeholder="دوّر على قناة…"></div><div class="list" id="glist"></div>';
-    box.innerHTML=html;
-    function paint(){
-      var q=norm((el("gq")||{}).value||"");
-      var F=L.filter(function(c){return !q||norm(c.name).indexOf(q)>=0});
-      el("glist").innerHTML=F.map(function(c){
-        var g=c.guide&&c.guide.url;
-        return '<div class="row"><span class="ico">🗓️</span><span class="tx"><b>'+esc(c.name)+'</b><span>'+esc(c.catAr||"")+'</span></span>'+(g?'<a class="lnk" href="'+esc(g)+'" target="_blank" rel="noopener noreferrer">الجدول</a>':'<span class="go" style="color:#7f93ad">مفيش جدول منشور</span>')+'</div>';
-      }).join("")||'<div class="empty">مفيش قناة بالاسم ده.</div>';
+  var p1=fetch("guide.json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
+  var p2=fetch("channels.json").then(function(r){return r.json()}).catch(function(){return null});
+  var p3=fetch("tv_guide.json").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});
+  Promise.all([p1,p2,p3]).then(function(res){
+    var gd=res[0], ch=res[1], src=res[2];
+    var L=(ch&&ch.channels)||[];
+    var byName={};
+    if(gd&&gd.channels){ gd.channels.forEach(function(c){byName[c.channel]=c}) }
+    var html="";
+    if(gd&&gd.channels&&gd.channels.length){
+      var now=new Date();
+      html+='<div class="snote">دليل مبني على جداول القنوات اللي بتنشر جدولها بنفسها. اللي مكتوب «القناة مش ناشرة جدول» معناها مفيش جدول رسمي متاح — مفيش جدول مخترع هنا.</div><div class="list">';
+      L.forEach(function(c){
+        var e=byName[c.name];
+        var line="";
+        if(e&&e.programmes&&e.programmes.length){
+          var nx=e.programmes.filter(function(p){return new Date(p.end)>now}).sort(function(a,b){return new Date(a.start)-new Date(b.start)});
+          if(nx.length){
+            var p0=nx[0], p1=nx[1];
+            line='<span style="color:#8fe3b0">دلوقتي: '+esc(p0.title)+'</span>'+(p1?'<span>بعده: '+esc(p1.title)+'</span>':'');
+          }
+        }
+        html+='<div class="row"><span class="ico">🗓️</span><span class="tx"><b>'+esc(c.name)+'</b>'+(line||'<span style="color:#7f93ad">القناة مش ناشرة جدول</span>')+'</span></div>';
+      });
+      html+='</div>';
+    } else {
+      html+='<div class="snote">مفيش جدول برامج متاح دلوقتي لأي قناة. القنوات اللي بتنشر جدولها بنفسها بس هي اللي هتظهر هنا، والباقي هيفضل مكتوب جنبه «القناة مش ناشرة جدول».</div><div class="sbar"><input id="gq" placeholder="دوّر على قناة…"></div><div class="list" id="glist">'
+        +L.map(function(c){return '<div class="row"><span class="ico">🗓️</span><span class="tx"><b>'+esc(c.name)+'</b><span>'+esc(c.catAr||"")+'</span></span><span class="go" style="color:#7f93ad">القناة مش ناشرة جدول</span></div>'}).join("")
+        +'</div>';
     }
-    el("gq").addEventListener("input",paint);
-    paint();
+    if(src&&src.sources&&src.sources.length){
+      html+='<div class="shead">مصادر الجدول اللي بنعتمد عليها</div><div class="list">'+src.sources.filter(function(s){return s.verified}).map(function(s){
+        return '<a class="row" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">↗</span><span class="tx"><b>'+esc(s.name)+'</b><span>'+esc(s.format||"")+'</span></span><span class="go">افتح ›</span></a>';
+      }).join("")+'</div>';
+    }
+    box.innerHTML=html;
+    var gi=el("gq");
+    if(gi)gi.addEventListener("input",function(e){
+      var q=norm(e.target.value);
+      el("glist").innerHTML=L.filter(function(c){return !q||norm(c.name).indexOf(q)>=0}).map(function(c){
+        return '<div class="row"><span class="ico">🗓️</span><span class="tx"><b>'+esc(c.name)+'</b><span>'+esc(c.catAr||"")+'</span></span><span class="go" style="color:#7f93ad">القناة مش ناشرة جدول</span></div>';
+      }).join("")||'<div class="empty">مفيش قناة بالاسم ده.</div>';
+    });
   }).catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل الدليل دلوقتي.</div>'});
+}
+
+/* ---------- السينما ---------- */
+var cinOn=false;
+function loadCinema(){
+  var box=el("cinemaBody"); if(!box||cinOn)return; cinOn=true;
+  fetch("cinema.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    var html='<div class="snote">'+(d.meta&&d.meta.answer?esc(d.meta.answer):"")+'</div>';
+    var s=(d.sources||[]).filter(function(x){return x.verified});
+    html+='<div class="list">'+s.map(function(x){
+      return '<a class="row" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">🎬</span><span class="tx"><b>'+esc(x.name)+'</b><span>'+esc(x.gives||x.format||"")+'</span></span><span class="go">افتح ›</span></a>';
+    }).join("")+'</div>';
+    html+='<div class="snote" style="margin-top:10px">الفيلم اللي بيتعرض دلوقتي ومواعيده في السينمات بيتجمعوا في ملف، وأول ما يوصل هيتعرضوا هنا بالفيلم والسينما والمواعيد. مفيش قايمة سينمات مستقلة متاحة من المصدر، ومش هنخترعها.</div>';
+    box.innerHTML=html;
+  }).catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل بيانات السينما دلوقتي.</div>'});
+}
+
+/* ---------- ماتشات الدوريات ---------- */
+var fxOn=false;
+function loadMatches(){
+  var box=el("matchesBody"); if(!box||fxOn)return; fxOn=true;
+  fetch("fixtures.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    var html='<div class="snote">'+(d.meta&&d.meta.answer?esc(d.meta.answer):"")+'</div>';
+    var s=(d.sources||[]).filter(function(x){return x.verified});
+    html+='<div class="list">'+s.map(function(x){
+      return '<a class="row" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"><span class="ico">⚽</span><span class="tx"><b>'+esc(x.name)+'</b><span>'+esc(x.gives||x.format||"")+'</span></span><span class="go">افتح ›</span></a>';
+    }).join("")+'</div>';
+    html+='<div class="snote" style="margin-top:10px">الماتشات والتوقيت بيتجمعوا في ملف من ESPN، والقناة الناقلة العربية مش موجودة في المصدر المجاني — فلما تظهر، الماتش هيقول اسم القناة، ولو مش معروفة هيقول كده بصراحة مع لينك جدول beIN الرسمي. مش هنكتب قناة مش متأكدين منها.</div>';
+    box.innerHTML=html;
+  }).catch(function(){box.innerHTML='<div class="empty">مش قادر أحمّل الماتشات دلوقتي.</div>'});
 }
 
 /* ---------- أكتر ---------- */
@@ -1052,7 +1145,7 @@ var SOON=[
   ["🎚️","استوديو التسجيل","تسجيل صوتك من مايك الموبايل، تسمعه وتحفظه وتصدّره ملف. موسيقى رسمية مسموح بها بس، ومن غير أي فصل لصوت المطرب"],
   ["❤️","المفضلة واغنيتي","تحفظ اللي بتحبه في مكان واحد"]
 ];
-var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav","استوديو التسجيل":"studio","دليل القنوات (اللي بيتبث دلوقتي وبعده)":"guide"};
+var LIVE={"حاسبة العمر":"age","المكتبة الأدبية":"lit","بودكاست عربي":"pod","تفسير الأحلام":"dream","المفضلة واغنيتي":"fav","استوديو التسجيل":"studio","دليل القنوات (اللي بيتبث دلوقتي وبعده)":"guide","السينما":"cinema","مباريات اليوم":"matches"};
 el("moreList").innerHTML=SOON.map(function(s){
   if(LIVE[s[1]]){
     return '<div class="row" data-live="'+LIVE[s[1]]+'"><span class="ico">'+s[0]+'</span><span class="tx"><b>'+s[1]+'</b><span>'+s[2]+'</span></span><span class="go">افتح ›</span></div>';
@@ -1069,6 +1162,8 @@ document.querySelectorAll("[data-live]").forEach(function(row){
     if(k==="fav"){el("favPanel").hidden=false; el("favPanel").scrollIntoView({behavior:"smooth",block:"start"}); paintFav();}
     if(k==="studio"){el("studioPanel").hidden=false; el("studioPanel").scrollIntoView({behavior:"smooth",block:"start"}); paintStudio();}
     if(k==="guide"){el("guidePanel").hidden=false; el("guidePanel").scrollIntoView({behavior:"smooth",block:"start"}); loadGuide();}
+    if(k==="cinema"){el("cinemaPanel").hidden=false; el("cinemaPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadCinema();}
+    if(k==="matches"){el("matchesPanel").hidden=false; el("matchesPanel").scrollIntoView({behavior:"smooth",block:"start"}); loadMatches();}
   });
 });
 
