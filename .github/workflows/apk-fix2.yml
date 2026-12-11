@@ -1,0 +1,38 @@
+name: aared install button placement
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move the fallback install button above the bottom nav
+        run: |
+          for f in erfni/index.html mizan/index.html shamel/index.html aared/index.html; do
+            python3 - "$f" <<'PY'
+          import sys, re, pathlib
+          p = pathlib.Path(sys.argv[1])
+          s = p.read_text(encoding="utf-8")
+          css = ("position:fixed;inset-inline-start:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);"
+                 "z-index:60;background:#111a2b;color:#fff;border:1px solid rgba(255,255,255,.25);"
+                 "border-radius:999px;padding:7px 12px;font:600 12px/1.2 system-ui,Tahoma,sans-serif")
+          new_s, n = re.subn(r'btn\.style\.cssText\+="[^"]*"', 'btn.style.cssText+="' + css + '"', s)
+          if n and new_s != s:
+              p.write_text(new_s, encoding="utf-8")
+              print("placed", sys.argv[1], "n=", n)
+          else:
+              print("no change", sys.argv[1])
+          PY
+          done
+      - name: Commit
+        run: |
+          git config user.name "aared-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add erfni/index.html mizan/index.html shamel/index.html aared/index.html
+          git commit -m "fix: مكان زرار التثبيت فوق الشريط السفلي" || echo "nothing to commit"
+          git push
