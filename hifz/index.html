@@ -5213,8 +5213,7 @@ function dispatch(){
   if(p[0]==='wudu')return screenWudu();
   if(p[0]==='duas'&&p[1])return screenDuaMoment(decodeURIComponent(p[1]));
   if(p[0]==='duas')return screenDuas();
-  if(p[0]==='prophets')return screenProphets();
-  if(p[0]==='prophet')return screenProphet(p[1]||'',+(p[2]||1));
+  if(p[0]==='prophets')return p[1]?screenProphet(p[1],+(p[2]||1)):screenProphets();
   if(p[0]==='stories')return screenHikayat(p[1],p[2]?decodeURIComponent(p[2]):null);
   if(['adhkar','asma','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
   if(p[0]==='play')return screenPlay();
