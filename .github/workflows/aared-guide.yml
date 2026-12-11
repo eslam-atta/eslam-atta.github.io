@@ -1,0 +1,35 @@
+name: aared guide refresh
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aared-guide
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Refresh the beIN guide from the API
+        run: python scripts/aared_guide.py
+      - name: Commit the guide pack
+        run: |
+          git config user.name "aared-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aared/guide
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore(aared): تحديث جدول beIN"
+            git push
+          fi
