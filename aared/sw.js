@@ -1,6 +1,6 @@
 /* اعرض — يشتغل من غير نت */
-var CACHE='aared-v2';
-var ASSETS=['./','index.html','channels.json','app.webmanifest','icon.svg'];
+var CACHE='aared-v3';
+var ASSETS=['./','index.html','channels.json','radio.json','app.webmanifest','icon.svg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS)}).then(function(){return self.skipWaiting()}));
 });
@@ -17,6 +17,16 @@ self.addEventListener('fetch',function(e){
   if(url.origin!==self.location.origin)return;
   var scope=new URL('./',self.location).pathname;
   if(url.pathname.indexOf(scope)!==0)return;
+  if(url.pathname.indexOf('/p2/')!==-1){
+    e.respondWith(caches.match(req).then(function(hit){
+      if(hit)return hit;
+      return fetch(req).then(function(r){
+        if(r&&r.ok){var cp=r.clone();caches.open(CACHE).then(function(c){c.put(req,cp)})}
+        return r;
+      });
+    }));
+    return;
+  }
   if(url.pathname.indexOf('.json')!==-1){
     e.respondWith(fetch(req).then(function(r){
       if(r&&r.ok){var cp=r.clone();caches.open(CACHE).then(function(c){c.put(req,cp)})}
