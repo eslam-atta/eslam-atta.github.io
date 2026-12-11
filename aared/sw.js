@@ -28,10 +28,7 @@ self.addEventListener('fetch',function(e){
     return;
   }
   if(url.pathname.indexOf('.part')!==-1){
-    e.respondWith(fetch(req).then(function(r){
-      if(r&&r.ok){var cp=r.clone();caches.open(CACHE).then(function(c){c.put(req,cp)})}
-      return r;
-    }).catch(function(){return caches.match(req)}));
+    e.respondWith(fetch(req).catch(function(){return caches.match(req)}));
     return;
   }
   if(url.pathname.indexOf('.json')!==-1){
