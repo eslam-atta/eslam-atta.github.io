@@ -1136,6 +1136,7 @@ function cinPass(x){
 }
 function cinMatch(f){
   if(cinQ){ var q=norm(cinQ); if(norm(f.title).indexOf(q)<0&&norm(f.title_ar).indexOf(q)<0) return false; }
+  if(!f.n) return true;
   if(cinCountry==="all"&&cinCity==="all") return true;
   return f.s.some(cinPass);
 }
