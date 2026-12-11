@@ -2278,5 +2278,71 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
   };
 })();
 </script>
+<!-- ===== تثبيت التطبيق: PWA الأول، ولو مش متاح رابط APK ===== -->
+<style id="insCss">
+#insBar{display:none;align-items:center;gap:10px;padding:9px 12px;background:#111a2b;color:#fff;font:600 13px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;border-bottom:1px solid rgba(255,255,255,.14)}
+#insBar.on{display:flex}
+#insBar .t{flex:1;min-width:0}
+#insBar .go{background:#e8c07d;color:#20180a;border:0;border-radius:999px;padding:7px 14px;font:700 13px/1 system-ui,Tahoma,sans-serif}
+#insBar .x{background:transparent;border:0;color:#c9d3e2;font-size:16px;padding:4px 2px}
+#insBtn{display:none;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:inherit;border-radius:999px;padding:5px 11px;font:600 12px/1.3 system-ui,Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
+#insBtn.on{display:inline-flex}
+</style>
+<div id="insBar" dir="rtl"><span class="t" id="insTxt">ثبّت عرفني على الجهاز</span><button class="go" id="insGo" type="button">تثبيت</button><button class="x" id="insX" type="button" aria-label="إغلاق">✕</button></div>
+<script>
+(function(){
+  var عرفني="عرفني", APK="erfni.apk", KEY="insHide_"+APK;
+  var ua=navigator.userAgent||"";
+  var isAndroid=/Android/i.test(ua);
+  var isIOS=/iPhone|iPad|iPod/i.test(ua);
+  var deferred=null, done=false;
+  function installed(){
+    try{ return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true; }catch(e){ return false; }
+  }
+  function hidden(){ try{ return localStorage.getItem(KEY)==="1"; }catch(e){ return false; } }
+  function hideAll(){ var b=document.getElementById("insBar"), f=document.getElementById("insBtn"); if(b)b.classList.remove("on"); if(f)f.classList.remove("on"); }
+  function dismiss(){ try{ localStorage.setItem(KEY,"1"); }catch(e){} hideAll(); }
+  function go(){
+    if(deferred){
+      var d=deferred; deferred=null;
+      d.prompt();
+      d.userChoice&&d.userChoice.then(function(){ done=true; hideAll(); });
+      return;
+    }
+    location.href=APK;
+  }
+  window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferred=e; paint(); });
+  window.addEventListener("appinstalled",function(){ try{ localStorage.setItem(KEY,"1"); }catch(e){} hideAll(); });
+  function paint(){
+    if(installed()||hidden()||done){ hideAll(); return; }
+    var bar=document.getElementById("insBar"), btn=document.getElementById("insBtn");
+    if(bar){ document.getElementById("insTxt").textContent="ثبّت "+عرفني+" على الجهاز"; bar.classList.add("on"); }
+    if(btn) btn.classList.add("on");
+  }
+  function mount(){
+    var bar=document.getElementById("insBar");
+    if(bar&&bar.parentNode!==document.body) document.body.insertBefore(bar,document.body.firstChild);
+    var btn=document.createElement("button");
+    btn.id="insBtn"; btn.type="button";
+    btn.textContent="ثبّت "+عرفني;
+    btn.onclick=go;
+    var host=document.querySelector("header.hero")||document.querySelector("header.top")||document.querySelector("header.brand")||document.querySelector("header");
+    if(host&&getComputedStyle(host).display.indexOf("flex")>=0){
+      btn.style.marginInlineStart="auto"; btn.style.flex="0 0 auto"; host.appendChild(btn);
+    }else if(host){
+      btn.style.cssText+=";display:none;position:fixed;inset-inline-end:12px;top:10px;z-index:60;background:#111a2b;color:#fff";
+      document.body.appendChild(btn);
+    }else{
+      document.body.appendChild(btn);
+    }
+    var x=document.getElementById("insX"); if(x) x.onclick=dismiss;
+    var g=document.getElementById("insGo"); if(g) g.onclick=go;
+    paint();
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mount); else mount();
+  setTimeout(paint,1200);
+})();
+</script>
+<!-- ===== نهاية التثبيت ===== -->
 </body>
 </html>
