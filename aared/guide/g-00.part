@@ -1,0 +1,4460 @@
+{
+ "meta": {
+  "checked": "2026-12-11",
+  "answer": "جدول beIN الرياضي متاح فعليًا بالمتصفح: 31 قناة × 9 أيام (9–17 ديسمبر 2026) = 4699 برنامج، بأسماء مسابقات عربية وأوقات بداية ونهاية. epg.pw لسه صفر للقنوات العربية، لكن مش محتاجينه: جدول beIN نفسه بيغطي أهم قنوات الرياضة في المنطقة.",
+  "note": "ملفات XMLTV مصدر بيانات جدول مش بث، ومفيها أي روابط بث.",
+  "epg_pw_test": {
+   "result": "مفيش أي ملف XMLTV لدولة عربية على epg.pw",
+   "evidence": "صفحة https://epg.pw/xmltv.html فيها 20 دولة بس: AU BR CA CN DE FR GB HK ID IN JP MY NZ PH RU SG TW US VN ZA. مفيش EG ولا SA ولا AE ولا أي دولة عربية. طلبت epg_EG.xml وepg_SA.xml وepg_AE.xml وepg_KW.xml وepg_QA.xml وepg_JO.xml وepg_LB.xml وepg_MA.xml — كلهم 404.",
+   "channels_for_arab_countries": "صفحات الدول (/areas/eg/epg.html) مفيش فيها أسماء قنوات في HTML، محتاجة متصفح. يعني حتى القنوات العربية الفردية على epg.pw مش متاحة بالكود.",
+   "coverage_of_75_channels": 0,
+   "verdict": "epg.pw مش مصدر للقنوات العربية. مفيش جدول عربي مجاني بالكود."
+  },
+  "bein_test": {
+   "result": "نجح — الجدول بيترندر كامل في HTML",
+   "evidence": "صفحة https://www.beinsports.com/ar-mena/جدول-البث بترجع 56689 حرف نص، فيهم 31 قناة و564–590 برنامج لكل يوم. تبديل اليوم client-side من غير أي طلب شبكة. مفيش JSON API خالص (0 نتائج لـ graphql أو /api/ في الصفحة).",
+   "verdict": "الجدول متاح كـ page_read، مش API."
+  }
+ },
+ "sources": [
+  {
+   "name": "الجزيرة — جدول البث",
+   "url": "https://www.aljazeera.net/schedule",
+   "format": "HTML عادي، أكتر من 1000 خانة وقت، مقروء بالكود",
+   "channels": "قنوات الجزيرة فقط",
+   "verified": true
+  },
+  {
+   "name": "beIN SPORTS — الجدول",
+   "url": "https://www.beinsports.com/ar/schedule",
+   "format": "جافاسكريبت، محتاج متصفح",
+   "channels": "قنوات beIN",
+   "verified": true
+  },
+  {
+   "name": "epg.pw — EPG عام",
+   "url": "https://epg.pw/xmltv.html",
+   "format": "XMLTV لكل قناة ولكل دولة (/areas/eg.html و/areas/sa.html شغالين)",
+   "channels": "قنوات عربية كتير، القايمة نفسها محتاجة متصفح",
+   "verified": true
+  },
+  {
+   "name": "iptv-org/epg",
+   "url": "https://github.com/iptv-org/epg",
+   "format": "قايمة مواقع EPG مفتوحة وسكريبتات سحب",
+   "verified": true
+  }
+ ],
+ "bein_schedule": {
+  "source": "https://www.beinsports.com/ar-mena/جدول-البث",
+  "checked": "2026-12-11",
+  "method": "page_read",
+  "channels": [
+   "beIN 4K",
+   "beIN SPORTS",
+   "beIN SPORTS 1",
+   "beIN SPORTS 2",
+   "beIN SPORTS 3",
+   "beIN SPORTS 4",
+   "beIN SPORTS 5",
+   "beIN SPORTS 6",
+   "beIN SPORTS 7",
+   "beIN SPORTS 8",
+   "beIN SPORTS 9",
+   "beIN SPORTS EN 1",
+   "beIN SPORTS EN 2",
+   "beIN SPORTS FR 1",
+   "beIN SPORTS FR 2",
+   "beIN SPORTS MAX 1",
+   "beIN SPORTS MAX 2",
+   "beIN SPORTS MAX 3",
+   "beIN SPORTS MAX 4",
+   "beIN SPORTS MAX 5",
+   "beIN SPORTS MAX 6",
+   "beIN SPORTS NEWS",
+   "beIN SPORTS XTRA 1",
+   "beIN SPORTS XTRA 2",
+   "beIN SPORTS XTRA 3",
+   "beIN SPORTS XTRA 4",
+   "beIN SPORTS XTRA 5",
+   "beIN SPORTS XTRA 6",
+   "beIN SPORTS XTRA 7",
+   "beIN SPORTS XTRA 8",
+   "beIN SPORTS XTRA 9"
+  ],
+  "channel_count": 31,
+  "days": {
+   "2026-12-09": {
+    "weekday": "الأربعاء",
+    "channels": {
+     "beIN SPORTS 1": [
+      {
+       "start": "21:00",
+       "end": "00:30",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "00:30",
+       "end": "01:30",
+       "title": "beIN Champions - UEFA Champions League 2026-2027",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "01:30",
+       "end": "02:00",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "02:30",
+       "title": "Bayern München vs Slavia Praha - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "02:30",
+       "end": "04:30",
+       "title": "Aston Villa vs Paris Saint-Germain - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "04:30",
+       "end": "05:00",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "05:30",
+       "title": "Aston Villa vs Paris Saint-Germain - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "05:30",
+       "end": "06:30",
+       "title": "beIN Champions - UEFA Champions League 2026-2027",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "06:30",
+       "end": "07:00",
+       "title": "Al Gharafa vs Al Nassr - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "07:30",
+       "title": "Al Ahli vs Shabab Al Ahli - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:30",
+       "end": "08:00",
+       "title": "Bayern München vs Slavia Praha - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "beIN Champions - UEFA Champions League 2026-2027",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "13:20",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "13:20",
+       "end": "14:02",
+       "title": "Bayern München vs Slavia Praha - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "14:02",
+       "end": "14:30",
+       "title": "Manchester United vs RB Leipzig - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "14:30",
+       "end": "14:39",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "14:39",
+       "end": "14:50",
+       "title": "Bayern München vs Slavia Praha - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "14:50",
+       "end": "17:00",
+       "title": "Arsenal FC vs Real Madrid CF - UEFA Youth League 2026/2027",
+       "comp": "دوري أبطال أوروبا للشباب",
+       "live": true
+      },
+      {
+       "start": "17:00",
+       "end": "17:30",
+       "title": "Al Ahli vs Shabab Al Ahli - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:30",
+       "end": "19:30",
+       "title": "Aston Villa vs Paris Saint-Germain - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "19:30",
+       "end": "20:30",
+       "title": "beIN Champions - UEFA Champions League 2026-2027",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "20:30",
+       "end": "21:00",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "00:30",
+       "title": "Arsenal vs Real Madrid - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      }
+     ],
+     "beIN SPORTS 2": [
+      {
+       "start": "21:00",
+       "end": "00:30",
+       "title": "Aston Villa vs Paris Saint-Germain - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "00:30",
+       "end": "01:00",
+       "title": "Al Sadd vs Air Force - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:50",
+       "title": "FC Bayern Munich vs SK Slavia Praha - UEFA Youth League 2026/2027",
+       "comp": "دوري أبطال أوروبا للشباب",
+       "live": false
+      },
+      {
+       "start": "02:50",
+       "end": "04:45",
+       "title": "Leeds United vs Ipswich Town - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "04:45",
+       "end": "06:35",
+       "title": "Aston Villa vs Crystal Palace - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "06:35",
+       "end": "07:05",
+       "title": "Al Hilal vs Al Ain - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:05",
+       "end": "09:00",
+       "title": "FC Bayern Munich vs SK Slavia Praha - UEFA Youth League 2026/2027",
+       "comp": "دوري أبطال أوروبا للشباب",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:47",
+       "title": "Al Wasl vs Al Ittihad - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:47",
+       "end": "12:30",
+       "title": "Al Sadd vs Air Force - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:30",
+       "end": "13:15",
+       "title": "Chelsea vs Liverpool - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "13:15",
+       "end": "15:00",
+       "title": "Aston Villa vs Paris Saint-Germain - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:17",
+       "title": "Trendyol Super Lig Highlight 2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:17",
+       "end": "17:17",
+       "title": "beIN Champions - UEFA Champions League 2026-2027",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "17:17",
+       "end": "17:47",
+       "title": "PSG vs Flamengo - FIFA Intercontinental Cup Qatar 2025 - Mini Match",
+       "comp": "كرة قدم",
+       "live": false
+      },
+      {
+       "start": "17:47",
+       "end": "18:15",
+       "title": "Palmeiras (Brazil) vs Estudiantes (Argentina) - Copa Libertadores 2026 - Final",
+       "comp": "كأس ليبرتادوريس",
+       "live": false
+      },
+      {
+       "start": "18:15",
+       "end": "21:45",
+       "title": "Palmeiras vs Deportivo Toluca - FIFA Intercontinental Cup 2026™",
+       "comp": "كرة قدم",
+       "live": true
+      },
+      {
+       "start": "21:45",
+       "end": "23:34",
+       "title": "Arsenal FC vs Real Madrid CF - UEFA Youth League 2026/2027",
+       "comp": "دوري أبطال أوروبا للشباب",
+       "live": false
+      },
+      {
+       "start": "23:34",
+       "end": "01:15",
+       "title": "Nottingham Forest vs Brighton & Hove Albion - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      }
+     ],
+     "beIN SPORTS 3": [
+      {
+       "start": "23:15",
+       "end": "01:45",
+       "title": "Al Gharafa vs Al Nassr - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:45",
+       "end": "04:10",
+       "title": "Al Ahli vs Shabab Al Ahli - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:10",
+       "end": "04:35",
+       "title": "You Decide : Senny Mayulu and Warren Zaire-Emery",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:35",
+       "end": "06:30",
+       "title": "Alaves vs Espanyol - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "06:30",
+       "end": "08:18",
+       "title": "Rayo Vallecano vs Levante - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "08:18",
+       "end": "10:07",
+       "title": "Racing de Santander vs RC Deportivo - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "10:07",
+       "end": "12:00",
+       "title": "Al Gharafa vs Al Nassr - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:45",
+       "title": "Al Ahli vs Shabab Al Ahli - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:45",
+       "end": "15:30",
+       "title": "Barcelona vs Celta de Vigo - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "15:30",
+       "end": "17:30",
+       "title": "Villarreal vs Real Sociedad - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "17:30",
+       "end": "20:55",
+       "title": "Al Rayyan vs Al Taawoun - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "20:55",
+       "end": "21:30",
+       "title": "You Decide : Senny Mayulu and Warren Zaire-Emery",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:30",
+       "end": "00:08",
+       "title": "Liverpool vs Porto - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      }
+     ],
+     "beIN SPORTS 4": [
+      {
+       "start": "22:00",
+       "end": "00:30",
+       "title": "Manchester United vs RB Leipzig - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "00:30",
+       "end": "02:21",
+       "title": "Rennes vs Brest - French Ligue 1 2026/2027 - Week 13",
+       "comp": "الدوري الفرنسي",
+       "live": false
+      },
+      {
+       "start": "02:21",
+       "end": "04:08",
+       "title": "Viking vs Feyenoord -UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "04:08",
+       "end": "05:59",
+       "title": "Manchester United vs RB Leipzig - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "05:59",
+       "end": "08:24",
+       "title": "Villarreal vs Sabah - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "08:24",
+       "end": "10:45",
+       "title": "AEK Athens vs Galatasaray - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "10:45",
+       "end": "11:15",
+       "title": "Liverpool vs Sunderland - English Premier League 2026/2027 - Week 13",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "11:15",
+       "end": "11:45",
+       "title": "Ligue 1 Weekly Review - 2026/2027",
+       "comp": "الدوري الفرنسي",
+       "live": false
+      },
+      {
+       "start": "11:45",
+       "end": "13:35",
+       "title": "Manchester United vs RB Leipzig - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "13:35",
+       "end": "15:35",
+       "title": "AEK Athens vs Galatasaray - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "15:35",
+       "end": "18:00",
+       "title": "Arkadag vs Al Jazira - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "18:00",
+       "end": "18:30",
+       "title": "UEFA UCL Magazine2026/2027 -MD6 Preview",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "18:30",
+       "end": "19:30",
+       "title": "UEL/UECL Magazine 2026/2027-UEL MD 6 +UECL MD5 Preview",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:30",
+       "end": "22:00",
+       "title": "Real Betis vs Como - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "22:00",
+       "end": "00:09",
+       "title": "Borussia Dortmund vs Internazionale - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      }
+     ],
+     "beIN SPORTS 5": [
+      {
+       "start": "21:45",
+       "end": "00:15",
+       "title": "Bayern München vs Slavia Praha - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "00:15",
+       "end": "02:30",
+       "title": "Viking vs Feyenoord -UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "02:30",
+       "end": "04:30",
+       "title": "Bayern München vs Slavia Praha - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "04:30",
+       "end": "06:30",
+       "title": "Houston Texans @ Pittsburgh Steelers - NFL -National Football League - 2026/27",
+       "comp": "دوري كرة القدم الأمريكية",
+       "live": false
+      },
+      {
+       "start": "06:30",
+       "end": "07:00",
+       "title": "MC Alger vs Zamalek SC - CAF Champions League 2026/27 MD2",
+       "comp": "دوري أبطال أفريقيا",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "07:30",
+       "title": "MAS de Fès vs Al Hilal SC - CAF Champions League 2026/27 MD2",
+       "comp": "دوري أبطال أفريقيا",
+       "live": false
+      },
+      {
+       "start": "07:30",
+       "end": "09:30",
+       "title": "Everton vs Fulham - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "09:30",
+       "end": "11:30",
+       "title": "Leeds United vs Ipswich Town - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "11:30",
+       "end": "13:30",
+       "title": "Bayern München vs Slavia Praha - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "13:30",
+       "end": "15:35",
+       "title": "Viking vs Feyenoord -UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "15:35",
+       "end": "17:45",
+       "title": "Gol Gohar vs Muharraq - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "17:45",
+       "end": "18:15",
+       "title": "Ligue 1 Show - 2026/2027",
+       "comp": "الدوري الفرنسي",
+       "live": false
+      },
+      {
+       "start": "18:15",
+       "end": "19:15",
+       "title": "EPL Stories 2026/2027 EP.21",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "19:15",
+       "end": "21:45",
+       "title": "Slovan Bratislava vs Shakhtar Donetsk - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "21:45",
+       "end": "00:15",
+       "title": "PSV vs Atlético de Madrid - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      }
+     ],
+     "beIN SPORTS 6": [
+      {
+       "start": "21:30",
+       "end": "00:15",
+       "title": "Roma vs Sporting CP - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "00:15",
+       "end": "02:15",
+       "title": "Al Shorta vs East Bengal - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:15",
+       "end": "04:15",
+       "title": "Roma vs Sporting CP - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "04:15",
+       "end": "06:15",
+       "title": "Beşiktaş A.Ş. vs Samsunspor A.Ş. - Turkish Super League 2027 - MD14",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:15",
+       "end": "08:15",
+       "title": "Trabzonspor A.Ş. vs Arca Çorum FK - Turkish Super League 2027 - MD14",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:15",
+       "end": "10:15",
+       "title": "Bournemouth vs Hull City - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "10:15",
+       "end": "12:15",
+       "title": "Roma vs Sporting CP - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "12:15",
+       "end": "14:00",
+       "title": "Al Shorta vs East Bengal - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:45",
+       "title": "Everton vs Fulham - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "15:45",
+       "end": "17:50",
+       "title": "Roma vs Sporting CP - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "17:50",
+       "end": "20:00",
+       "title": "Al Khaldiya vs Kuwait SC - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "20:00",
+       "end": "20:30",
+       "title": "UEFA UCL Magazine2026/2027 -MD6 Preview",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "20:30",
+       "end": "21:00",
+       "title": "Ligue 1 Weekly Review - 2026/2027",
+       "comp": "الدوري الفرنسي",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "21:30",
+       "title": "La Liga Highlights 2026/2027 EP.15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "21:30",
+       "end": "00:15",
+       "title": "Stuttgart vs Lille - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      }
+     ],
+     "beIN SPORTS 7": [
+      {
+       "start": "21:30",
+       "end": "00:15",
+       "title": "AEK Athens vs Galatasaray - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "00:15",
+       "end": "01:55",
+       "title": "Miami vs Indiana - NBA Season - 2026",
+       "comp": "الدوري الأميركي لكرة السلة",
+       "live": false
+      },
+      {
+       "start": "01:55",
+       "end": "02:25",
+       "title": "ATP Tour - Magazine 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:25",
+       "end": "04:30",
+       "title": "Premier Padel - Mexico Major 2026 - Final - Martina Calvo Santamaria (ESP) Claudia Fernandez Sanchez",
+       "comp": "باديل",
+       "live": false
+      },
+      {
+       "start": "04:30",
+       "end": "07:30",
+       "title": "San Antonio vs Memphis - SF - NBA Cup - 2026",
+       "comp": "الدوري الأميركي لكرة السلة",
+       "live": true
+      },
+      {
+       "start": "07:30",
+       "end": "09:45",
+       "title": "Premier Padel - Mexico Major 2026 - Final - Agustin Tapia (ARG) Arturo Coello (ESP) vs Inigo Jofre (",
+       "comp": "باديل",
+       "live": false
+      },
+      {
+       "start": "09:45",
+       "end": "11:15",
+       "title": "Phoenix vs Houston - NBA Season - 2026",
+       "comp": "الدوري الأميركي لكرة السلة",
+       "live": false
+      },
+      {
+       "start": "11:15",
+       "end": "13:00",
+       "title": "San Antonio vs Memphis - SF - NBA Cup - 2026",
+       "comp": "الدوري الأميركي لكرة السلة",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "14:15",
+       "title": "Eight Flags and one Passion",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:15",
+       "end": "15:45",
+       "title": "CUPRA FIP Finals - Spain 2026 - Final - Beatriz Caldera Sanchez (ESP) / Carmen Goenaga Garcia (ESP)",
+       "comp": "باديل",
+       "live": false
+      },
+      {
+       "start": "15:45",
+       "end": "17:15",
+       "title": "CUPRA FIP Finals - Spain 2026 - Final - Juanlu Esbri (ESP) / Lucas Bergamini (BRA) vs Federico Mouri",
+       "comp": "باديل",
+       "live": false
+      },
+      {
+       "start": "17:15",
+       "end": "17:50",
+       "title": "NBA Action 2026/2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:50",
+       "end": "20:00",
+       "title": "Al Wahda vs Nasaf - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "20:00",
+       "end": "21:00",
+       "title": "King’s Palace: Nadal’s Reign at Roland Garros",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "21:30",
+       "title": "ATP Tour - Magazine 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:30",
+       "end": "00:00",
+       "title": "LASK vs Fenerbahçe - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      }
+     ],
+     "beIN SPORTS 8": [
+      {
+       "start": "00:00",
+       "end": "02:00",
+       "title": "Bolton Wanderers vs Blackburn Rovers - EFL - English Football League SkyBet - Championship 2026/202",
+       "comp": "دوري البطولة الإنجليزية - الدرجة الأولى",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "04:27",
+       "title": "Boston vs Atlanta - SF - NBA Cup - 2026",
+       "comp": "الدوري الأميركي لكرة السلة",
+       "live": true
+      },
+      {
+       "start": "04:27",
+       "end": "06:17",
+       "title": "Napoli vs Club Brugge - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "06:17",
+       "end": "08:00",
+       "title": "West Ham United vs Middlesbrough - EFL - English Football League SkyBet - Championship 2026/2027",
+       "comp": "دوري البطولة الإنجليزية - الدرجة الأولى",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "10:10",
+       "title": "Buffalo Bills @ New England Patriots - NFL -National Football League - 2026/27",
+       "comp": "دوري كرة القدم الأمريكية",
+       "live": false
+      },
+      {
+       "start": "10:10",
+       "end": "12:10",
+       "title": "Houston Texans @ Pittsburgh Steelers - NFL -National Football League - 2026/27",
+       "comp": "دوري كرة القدم الأمريكية",
+       "live": false
+      },
+      {
+       "start": "12:10",
+       "end": "14:15",
+       "title": "Boston vs Atlanta - SF - NBA Cup - 2026",
+       "comp": "الدوري الأميركي لكرة السلة",
+       "live": false
+      },
+      {
+       "start": "14:15",
+       "end": "16:00",
+       "title": "Napoli vs Club Brugge - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "17:50",
+       "title": "West Ham United vs Middlesbrough - EFL - English Football League SkyBet - Championship 2026/2027",
+       "comp": "دوري البطولة الإنجليزية - الدرجة الأولى",
+       "live": false
+      },
+      {
+       "start": "17:50",
+       "end": "20:00",
+       "title": "Al Nahda vs Al Faisaly - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "20:00",
+       "end": "20:40",
+       "title": "F1 Abu Dhabi Grand Prix - 2026 - Highlight",
+       "comp": "بطولة العالم للفورمولا وان",
+       "live": false
+      },
+      {
+       "start": "20:40",
+       "end": "21:30",
+       "title": "UEL/UECL Magazine 2026/2027-UEL MD 6 +UECL MD5 Preview",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:30",
+       "end": "00:00",
+       "title": "Lens vs Bodø / Glimt - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      }
+     ],
+     "beIN SPORTS 9": [
+      {
+       "start": "00:00",
+       "end": "03:00",
+       "title": "Longines Global Champions Tour - Vienna Jumping - Grand Prix",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:30",
+       "title": "Longines Global Champions Tour - Cairo Round Jumping - Round 1 Competition Team",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "04:30",
+       "end": "05:45",
+       "title": "Longines Global Champions Tour - Cairo Round Jumping - Round 2 Competition Team",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "05:45",
+       "end": "07:35",
+       "title": "Longines Global Champions Tour - Cairo Round Jumping - Against The Clock With Jump Off",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "07:35",
+       "end": "10:00",
+       "title": "Longines Global Champions Tour - Cairo Round Jumping - Grand Prix",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "10:30",
+       "title": "HL Grand Prix Final of the Qatar Equestrian Federation Cup 2026",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "10:30",
+       "end": "12:05",
+       "title": "GCL R1 Competition Team - Longines Global Champions Tour - Rabat Jumping - Round 1 Competition Team",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "12:05",
+       "end": "13:05",
+       "title": "GCL R2 – Competition Team - Longines Global Champions Tour - Rabat Jumping - Round 2 Competition Te",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "13:05",
+       "end": "15:15",
+       "title": "Class 11 - CSI 5* 1.50 Against The Clock With Jump Off - Longines Global Champions Tour - Rabat Jum",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "15:15",
+       "end": "17:26",
+       "title": "LGCT Grand Prix - Longines Global Champions Tour - Rabat Jumping - Grand Prix",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "17:26",
+       "end": "19:03",
+       "title": "Longines Global Champions Tour – Verona Playoffs - GCL Super Cup Quarter Final",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "19:03",
+       "end": "20:50",
+       "title": "Longines Global Champions Tour – Verona Playoffs - GCL Super Cup Semi Final",
+       "comp": "الفروسية",
+       "live": false
+      },
+      {
+       "start": "20:50",
+       "end": "23:00",
+       "title": "Rayo Vallecano vs Athletic Bilbao - Spanish LaLiga 2026/2027 - Week 8",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "23:00",
+       "end": "00:00",
+       "title": "Longines Global Champions Tour – Verona Playoffs - Round 1 GCL Super Cup Final",
+       "comp": "الفروسية",
+       "live": false
+      }
+     ],
+     "beIN SPORTS NEWS": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "Al Hassad",
+       "comp": "الأخبار الرياضية",
+       "live": true
+      },
+      {
+       "start": "01:00",
+       "end": "01:30",
+       "title": "News Bulletin",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "01:30",
+       "end": "02:00",
+       "title": "Al Hassila - 9/12/26",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "02:30",
+       "title": "News Bulletin",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:30",
+       "end": "03:00",
+       "title": "beIN Action | E370",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "09:00",
+       "title": "Between The Pitches",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:00",
+       "title": "Al Hassad",
+       "comp": "الأخبار الرياضية",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "10:30",
+       "title": "News Bulletin",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:30",
+       "end": "10:45",
+       "title": "Football Legends - News",
+       "comp": "الأخبار الرياضية",
+       "live": false
+      },
+      {
+       "start": "10:45",
+       "end": "11:00",
+       "title": "Special Interview - 7/12/26",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "12:00",
+       "title": "Al Hassad",
+       "comp": "الأخبار الرياضية",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "12:30",
+       "title": "News Bulletin",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:30",
+       "end": "13:00",
+       "title": "beIN Action | E370",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "13:30",
+       "title": "News Bulletin",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:30",
+       "end": "14:00",
+       "title": "Al Hassila - 9/12/26",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:00",
+       "title": "Al Hassad",
+       "comp": "الأخبار الرياضية",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "15:28",
+       "title": "News Bulletin",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:28",
+       "end": "15:45",
+       "title": "Albatal S1 | E13",
+       "comp": "ترفيه",
+       "live": false
+      },
+      {
+       "start": "15:45",
+       "end": "16:00",
+       "title": "Without Restrictions",
+       "comp": "الأخبار الرياضية",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "16:30",
+       "title": "News Bulletin",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "16:30",
+       "end": "16:45",
+       "title": "The summary 1 - 9/12/26",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:45",
+       "end": "17:00",
+       "title": "Football Legends - News",
+       "comp": "الأخبار الرياضية",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:00",
+       "title": "Six O'Clock bulletin",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "18:00",
+       "end": "00:00",
+       "title": "Between The Pitches",
+       "comp": "الرياضة العام",
+       "live": true
+      }
+     ],
+     "beIN SPORTS": [
+      {
+       "start": "23:15",
+       "end": "01:00",
+       "title": "Poitiers vs Royan - Alterna Volstar Volleyball French league 2026",
+       "comp": "الكرة الطائرة",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:45",
+       "title": "Limoges vs Tremblay - Daikin StarLigue - French Handball - 2026",
+       "comp": "كرة اليد",
+       "live": false
+      },
+      {
+       "start": "02:45",
+       "end": "04:30",
+       "title": "Saint-Raphaël vs Nîmes - Daikin StarLigue - French Handball - 2026",
+       "comp": "كرة اليد",
+       "live": false
+      },
+      {
+       "start": "04:30",
+       "end": "08:35",
+       "title": "Morning Session - World Athletics Indoor Champions 2026",
+       "comp": "ألعاب القوى",
+       "live": false
+      },
+      {
+       "start": "08:35",
+       "end": "10:00",
+       "title": "Aix vs Montpellier - Daikin StarLigue - French Handball - 2026",
+       "comp": "كرة اليد",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "10:30",
+       "title": "ATP Tour - Magazine 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:30",
+       "end": "16:15",
+       "title": "T100 Triathlon - PTO - World Tour 2025 Final - Doha",
+       "comp": "ترفيه",
+       "live": false
+      },
+      {
+       "start": "16:15",
+       "end": "17:45",
+       "title": "Poitiers vs Royan - Alterna Volstar Volleyball French league 2026",
+       "comp": "الكرة الطائرة",
+       "live": false
+      },
+      {
+       "start": "17:45",
+       "end": "19:30",
+       "title": "Limoges vs Tremblay - Daikin StarLigue - French Handball - 2026",
+       "comp": "كرة اليد",
+       "live": false
+      },
+      {
+       "start": "19:30",
+       "end": "23:10",
+       "title": "Evening Session - World Athletics Indoor Champions 2026",
+       "comp": "ألعاب القوى",
+       "live": false
+      },
+      {
+       "start": "23:10",
+       "end": "05:00",
+       "title": "T100 Triathlon - PTO - World Tour 2025 Final - Doha",
+       "comp": "ترفيه",
+       "live": false
+      }
+     ],
+     "beIN 4K": [
+      {
+       "start": "23:00",
+       "end": "00:45",
+       "title": "Chelsea vs Liverpool - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "00:45",
+       "end": "02:35",
+       "title": "Tottenham Hotspur vs Arsenal - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "02:35",
+       "end": "04:30",
+       "title": "Newcastle United vs Sunderland - English Premier League 2026/2027",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "04:30",
+       "end": "06:30",
+       "title": "F1 Abu Dhabi Grand Prix - 2026 - Main Race",
+       "comp": "بطولة العالم للفورمولا وان",
+       "live": false
+      },
+      {
+       "start": "06:30",
+       "end": "08:20",
+       "title": "Arsenal v Manchester City - English Premier League 2026/2027",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "08:20",
+       "end": "10:10",
+       "title": "Tottenham Hotspur vs Arsenal - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "10:10",
+       "end": "12:00",
+       "title": "Newcastle United vs Sunderland - English Premier League 2026/2027",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "14:00",
+       "title": "F1 Abu Dhabi Grand Prix - 2026 - Main Race",
+       "comp": "بطولة العالم للفورمولا وان",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:50",
+       "title": "Arsenal v Manchester City - English Premier League 2026/2027",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "15:50",
+       "end": "17:40",
+       "title": "Tottenham Hotspur vs Arsenal - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "17:40",
+       "end": "19:30",
+       "title": "Newcastle United vs Sunderland - English Premier League 2026/2027",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "19:30",
+       "end": "21:30",
+       "title": "F1 Abu Dhabi Grand Prix - 2026 - Main Race",
+       "comp": "بطولة العالم للفورمولا وان",
+       "live": false
+      },
+      {
+       "start": "21:30",
+       "end": "23:15",
+       "title": "Chelsea vs Liverpool - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "23:15",
+       "end": "01:05",
+       "title": "Tottenham Hotspur vs Arsenal - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      }
+     ],
+     "beIN SPORTS XTRA 1": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "03:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "05:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "06:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:00",
+       "end": "07:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "08:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "11:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "12:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "14:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "17:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:00",
+       "end": "19:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "20:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "20:00",
+       "end": "21:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "21:10",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:10",
+       "end": "21:20",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:20",
+       "end": "21:30",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:30",
+       "end": "21:50",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:50",
+       "end": "23:00",
+       "title": "Southampton vs Burnley - EFL - English Football League SkyBet - Championship 2026/2027",
+       "comp": "دوري البطولة الإنجليزية - الدرجة الأولى",
+       "live": true
+      },
+      {
+       "start": "23:00",
+       "end": "00:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS XTRA 2": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "03:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "05:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "06:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:00",
+       "end": "07:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "08:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "11:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "12:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "14:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "17:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:00",
+       "end": "19:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "20:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "20:00",
+       "end": "21:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "22:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "22:00",
+       "end": "23:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "00:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS XTRA 3": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "03:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "05:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "06:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:00",
+       "end": "07:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "08:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "11:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "12:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "14:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "17:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:00",
+       "end": "19:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "20:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "20:00",
+       "end": "21:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "22:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "22:00",
+       "end": "23:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "00:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS XTRA 4": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "03:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "05:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "06:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:00",
+       "end": "07:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "08:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "11:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "12:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "14:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "17:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:00",
+       "end": "19:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "20:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "20:00",
+       "end": "21:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "22:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "22:00",
+       "end": "23:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "00:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS XTRA 5": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "03:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "05:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "06:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:00",
+       "end": "07:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "08:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "11:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "12:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "14:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "17:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:00",
+       "end": "19:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "20:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "20:00",
+       "end": "21:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "22:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "22:00",
+       "end": "23:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "00:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS XTRA 6": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "03:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "05:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "06:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:00",
+       "end": "07:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "08:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "11:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "12:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "14:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "17:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:00",
+       "end": "19:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "20:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "20:00",
+       "end": "21:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "22:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "22:00",
+       "end": "23:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "00:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS XTRA 7": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "03:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "05:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "06:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:00",
+       "end": "07:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "08:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "11:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "12:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "14:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "17:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:00",
+       "end": "19:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "20:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "20:00",
+       "end": "21:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "22:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "22:00",
+       "end": "23:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "00:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS XTRA 8": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "03:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "05:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "06:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:00",
+       "end": "07:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "08:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "11:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "12:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "14:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "17:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:00",
+       "end": "19:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "20:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "20:00",
+       "end": "21:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "22:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "22:00",
+       "end": "23:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "00:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS XTRA 9": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "02:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "03:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "05:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "06:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:00",
+       "end": "07:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "08:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:00",
+       "end": "11:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "12:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "14:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "17:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:00",
+       "end": "19:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "20:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "20:00",
+       "end": "21:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "22:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "22:00",
+       "end": "23:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "00:00",
+       "title": "beIN SPORTS XTRA For Live And Exclusive Coverage of Premium Sporting Events - December - 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS EN 1": [
+      {
+       "start": "22:00",
+       "end": "01:00",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "01:00",
+       "end": "01:30",
+       "title": "Manchester United vs Coventry City - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "01:30",
+       "end": "02:00",
+       "title": "Athletic Club vs Real Madrid - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "02:00",
+       "end": "04:30",
+       "title": "Boston vs Atlanta - SF - NBA Cup - 2026",
+       "comp": "الدوري الأميركي لكرة السلة",
+       "live": true
+      },
+      {
+       "start": "04:30",
+       "end": "05:00",
+       "title": "Bayern München vs Slavia Praha - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "05:30",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "05:30",
+       "end": "06:00",
+       "title": "Tottenham Hotspur vs Arsenal - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "06:00",
+       "end": "07:00",
+       "title": "EN EPL Review 2026/27 | E14",
+       "comp": "مسلسلات",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "07:30",
+       "title": "Chelsea vs Liverpool - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "07:30",
+       "end": "08:00",
+       "title": "Manchester United vs Coventry City - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "08:00",
+       "end": "09:00",
+       "title": "UEFA Nations League 2026/27 - Group Stage Review",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "11:44",
+       "title": "Viking vs Feyenoord -UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "11:44",
+       "end": "14:30",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "14:30",
+       "end": "14:40",
+       "title": "Barcelona vs Celta de Vigo - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "14:40",
+       "end": "14:50",
+       "title": "Athletic Club vs Real Madrid - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "14:50",
+       "end": "17:00",
+       "title": "Arsenal FC vs Real Madrid CF - UEFA Youth League 2026/2027",
+       "comp": "دوري أبطال أوروبا للشباب",
+       "live": true
+      },
+      {
+       "start": "17:00",
+       "end": "17:30",
+       "title": "EN Ligue 1 Show 2026/27 | E14",
+       "comp": "مسلسلات",
+       "live": false
+      },
+      {
+       "start": "17:30",
+       "end": "18:30",
+       "title": "EN EPL Moments 2026/27 | E3",
+       "comp": "مسلسلات",
+       "live": false
+      },
+      {
+       "start": "18:30",
+       "end": "19:00",
+       "title": "Manchester United vs RB Leipzig - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "22:00",
+       "title": "Real Betis vs Como - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "22:00",
+       "end": "01:00",
+       "title": "Arsenal vs Real Madrid - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      }
+     ],
+     "beIN SPORTS EN 2": [
+      {
+       "start": "00:00",
+       "end": "02:15",
+       "title": "Buffalo Bills @ New England Patriots - NFL -National Football League - 2026/27",
+       "comp": "دوري كرة القدم الأمريكية",
+       "live": false
+      },
+      {
+       "start": "02:15",
+       "end": "03:00",
+       "title": "Spirit Of Sport Season 12 Ep.1",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "04:00",
+       "title": "ATP Highlights Show 2026 - ATP Finals",
+       "comp": "ترفيه",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "04:30",
+       "title": "EN NBA Action 26/27 Ep.5",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "04:30",
+       "end": "07:00",
+       "title": "San Antonio vs Memphis - SF - NBA Cup - 2026",
+       "comp": "الدوري الأميركي لكرة السلة",
+       "live": true
+      },
+      {
+       "start": "07:00",
+       "end": "07:30",
+       "title": "Billie Jean King Cup 2026 - Review",
+       "comp": "تنس",
+       "live": false
+      },
+      {
+       "start": "07:30",
+       "end": "08:30",
+       "title": "Wimbledon 2026 Official Film",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:30",
+       "end": "09:51",
+       "title": "LA Clippers vs Golden State - NBA Season - 2026",
+       "comp": "الدوري الأميركي لكرة السلة",
+       "live": false
+      },
+      {
+       "start": "09:51",
+       "end": "11:30",
+       "title": "LA Lakers vs Houston - NBA Season - 2026",
+       "comp": "الدوري الأميركي لكرة السلة",
+       "live": false
+      },
+      {
+       "start": "11:30",
+       "end": "12:00",
+       "title": "EN NBA Action 26/27 Ep.5",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "13:00",
+       "title": "US OPEN TENNIS CHAMPIONSHIPS 2026 REVIEW",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "15:00",
+       "title": "F1 Abu Dhabi Grand Prix - 2026 - Main Race",
+       "comp": "بطولة العالم للفورمولا وان",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "Wimbledon 2026 Official Film",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "16:30",
+       "title": "EN NBA Action 26/27 Ep.5",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:30",
+       "end": "16:41",
+       "title": "PSG vs Lorient - French Ligue 1 2026/2027 - Week 12",
+       "comp": "الدوري الفرنسي",
+       "live": false
+      },
+      {
+       "start": "16:41",
+       "end": "16:50",
+       "title": "Everton vs Liverpool - English Premier League 2026/2027 - Week 12",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "16:50",
+       "end": "19:00",
+       "title": "PSV Eindhoven vs Atlético de Madrid - UEFA Youth League 2026/2027",
+       "comp": "دوري أبطال أوروبا للشباب",
+       "live": true
+      },
+      {
+       "start": "19:00",
+       "end": "19:30",
+       "title": "EN Fast Zone 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:30",
+       "end": "21:50",
+       "title": "Slovan Bratislava vs Shakhtar Donetsk - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "21:50",
+       "end": "00:00",
+       "title": "Southampton vs Burnley - EFL - English Football League SkyBet - Championship 2026/2027",
+       "comp": "دوري البطولة الإنجليزية - الدرجة الأولى",
+       "live": true
+      }
+     ],
+     "beIN SPORTS FR 1": [
+      {
+       "start": "00:00",
+       "end": "01:00",
+       "title": "NFL Extra -",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "07:00",
+       "title": "Basaksehir vs Fenerbahce - Championnat de Turquie - J14 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "09:00",
+       "title": "Aston Villa vs PSG - Champions League - J06 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "11:00",
+       "title": "Galatasaray vs Rizerspor - Championnat de Turquie - J14 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "13:00",
+       "title": "Saint-Etienne vs Nancy - Ligue 2 - J14 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "13:45",
+       "title": "Made in England -",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:45",
+       "end": "14:30",
+       "title": "NBA Extra - Magazine 2026-2027",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "14:30",
+       "end": "16:30",
+       "title": "Ath. Bilbao vs Real Madrid - Liga - J15 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:30",
+       "end": "17:00",
+       "title": "Ep 14 Inside Fra - This is Paris - Football 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:05",
+       "title": "Achat - Magazine 2026",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:05",
+       "end": "20:00",
+       "title": "Aston Villa vs PSG - Champions League - J06 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "20:00",
+       "end": "21:55",
+       "title": "Man City vs Barcelonne - Champions League - J06 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:55",
+       "end": "00:00",
+       "title": "Arsenal vs Real Madrid - Champions League - J06 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": true
+      }
+     ],
+     "beIN SPORTS FR 2": [
+      {
+       "start": "00:00",
+       "end": "07:00",
+       "title": "Buffalo Bills vs New England Patriots - NFL - J13 - Football Américain 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "09:00",
+       "title": "Montpellier vs Nantes - Ligue 2 - J14 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "11:00",
+       "title": "Marseille vs Nice - Ligue 1 - J13 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "13:00",
+       "title": "Rodez vs Reims - Ligue 2 - J14 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "15:00",
+       "title": "Galatasaray vs Rizerspor - Championnat de Turquie - J14 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "16:00",
+       "title": "Golfs Municipaux P01 - Bein Story - Magazine 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "16:30",
+       "title": "Made in England -",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:30",
+       "end": "17:00",
+       "title": "Ep 14 Inside Fra - This is Paris - Football 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "18:55",
+       "title": "Saint-Etienne vs Nancy - Ligue 2 - J14 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "18:55",
+       "end": "21:30",
+       "title": "Palmeiras vs Toluca - Intercontinental Cup - FOOTBALL 2026",
+       "comp": "الرياضة العام",
+       "live": true
+      },
+      {
+       "start": "21:30",
+       "end": "21:55",
+       "title": "Made in England -",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:55",
+       "end": "00:05",
+       "title": "Liverpool vs FC Porto - Champions League - J06 - FOOTBALL 2026-2027",
+       "comp": "الرياضة العام",
+       "live": true
+      }
+     ],
+     "beIN SPORTS MAX 1": [
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "03:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "05:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "07:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "09:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "11:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "13:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "15:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "17:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "19:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "21:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "23:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS MAX 2": [
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "03:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "05:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "07:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "09:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "11:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "13:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "15:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "17:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "19:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "21:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "23:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS MAX 3": [
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "03:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "05:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "07:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "09:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "11:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "13:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "15:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "17:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "19:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "21:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "23:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS MAX 4": [
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "03:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "05:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "07:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "09:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "11:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "13:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "15:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "17:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "19:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "21:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "23:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS MAX 5": [
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "03:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "05:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "07:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "09:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "11:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "13:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "15:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "17:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "19:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "21:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "23:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ],
+     "beIN SPORTS MAX 6": [
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:00",
+       "end": "03:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "03:00",
+       "end": "05:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "07:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "07:00",
+       "end": "09:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "11:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "11:00",
+       "end": "13:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "13:00",
+       "end": "15:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "17:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "19:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "21:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "21:00",
+       "end": "23:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "23:00",
+       "end": "01:00",
+       "title": "beIN SPORTS MAX",
+       "comp": "الرياضة العام",
+       "live": false
+      }
+     ]
+    }
+   },
+   "2026-12-10": {
+    "weekday": "الخميس",
+    "channels": {
+     "beIN SPORTS 1": [
+      {
+       "start": "21:00",
+       "end": "00:30",
+       "title": "Arsenal vs Real Madrid - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "00:30",
+       "end": "01:30",
+       "title": "beIN Champions - UEFA Champions League 2026-2027",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "01:30",
+       "end": "03:30",
+       "title": "Arsenal vs Real Madrid - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "03:30",
+       "end": "04:00",
+       "title": "Borussia Dortmund vs Internazionale - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "04:00",
+       "end": "04:30",
+       "title": "Aston Villa vs Paris Saint-Germain - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "04:30",
+       "end": "05:00",
+       "title": "Arsenal vs Real Madrid - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "05:00",
+       "end": "05:30",
+       "title": "Liverpool vs Porto - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "05:30",
+       "end": "06:30",
+       "title": "beIN Champions - UEFA Champions League 2026-2027",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "06:30",
+       "end": "08:20",
+       "title": "Palmeiras vs Deportivo Toluca - FIFA Intercontinental Cup 2026™",
+       "comp": "كرة قدم",
+       "live": false
+      },
+      {
+       "start": "08:20",
+       "end": "08:47",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "08:47",
+       "end": "09:15",
+       "title": "Bayern München vs Slavia Praha - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "09:15",
+       "end": "13:30",
+       "title": "Arsenal vs Real Madrid - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "13:30",
+       "end": "13:40",
+       "title": "Borussia Dortmund vs Internazionale - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "13:40",
+       "end": "13:50",
+       "title": "Manchester United vs RB Leipzig - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "13:50",
+       "end": "14:00",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "14:30",
+       "title": "Palmeiras vs Deportivo Toluca - FIFA Intercontinental Cup 2026™",
+       "comp": "كرة قدم",
+       "live": false
+      },
+      {
+       "start": "14:30",
+       "end": "15:00",
+       "title": "Arsenal vs Real Madrid - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "15:00",
+       "end": "15:10",
+       "title": "Barcelona vs Manchester City - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "15:10",
+       "end": "15:20",
+       "title": "Aston Villa vs Paris Saint-Germain - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "15:20",
+       "end": "15:32",
+       "title": "Al Sadd vs Air Force - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "15:32",
+       "end": "16:00",
+       "title": "Al Hilal vs Al Ain - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:00",
+       "end": "16:20",
+       "title": "Liverpool vs Porto - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "16:20",
+       "end": "16:32",
+       "title": "Al Ahli vs Shabab Al Ahli - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "16:32",
+       "end": "17:00",
+       "title": "Al Gharafa vs Al Nassr - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "17:30",
+       "title": "The Extremes of the 6-Meter LINE",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:30",
+       "end": "17:40",
+       "title": "Bayern München vs Slavia Praha - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "17:40",
+       "end": "18:39",
+       "title": "beIN Champions - UEFA Champions League 2026-2027",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "18:39",
+       "end": "19:30",
+       "title": "UEL/UECL Magazine 2026/2027-UEL MD 6 +UECL MD5 Preview",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:30",
+       "end": "21:58",
+       "title": "Trabzonspor vs Jablonec - UEFA Conference League 2026/2027 - MD 5",
+       "comp": "الدوري الأوروبي",
+       "live": true
+      },
+      {
+       "start": "21:58",
+       "end": "01:00",
+       "title": "Milan vs Sunderland - UEFA Europa League 2026/2027 - MD 6",
+       "comp": "الدوري الأوروبي",
+       "live": true
+      }
+     ],
+     "beIN SPORTS 2": [
+      {
+       "start": "23:34",
+       "end": "01:15",
+       "title": "Nottingham Forest vs Brighton & Hove Albion - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "01:15",
+       "end": "04:44",
+       "title": "Palmeiras vs Deportivo Toluca - FIFA Intercontinental Cup 2026™",
+       "comp": "كرة قدم",
+       "live": false
+      },
+      {
+       "start": "04:44",
+       "end": "06:30",
+       "title": "Brentford vs Manchester City - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "06:30",
+       "end": "08:30",
+       "title": "Nottingham Forest vs Brighton & Hove Albion - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "08:30",
+       "end": "09:00",
+       "title": "MAS de Fès vs Al Hilal SC - CAF Champions League 2026/27 MD2",
+       "comp": "دوري أبطال أفريقيا",
+       "live": false
+      },
+      {
+       "start": "09:00",
+       "end": "10:50",
+       "title": "Orlando Pirates vs RS Berkane - CAF Champions League 2026/27 MD2",
+       "comp": "دوري أبطال أفريقيا",
+       "live": false
+      },
+      {
+       "start": "10:50",
+       "end": "12:41",
+       "title": "Club Africain vs Young Africans - CAF Champions League 2026/27 MD2",
+       "comp": "دوري أبطال أفريقيا",
+       "live": false
+      },
+      {
+       "start": "12:41",
+       "end": "14:30",
+       "title": "Palmeiras vs Deportivo Toluca - FIFA Intercontinental Cup 2026™",
+       "comp": "كرة قدم",
+       "live": false
+      },
+      {
+       "start": "14:30",
+       "end": "15:15",
+       "title": "Manchester United vs Coventry City - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "15:15",
+       "end": "17:00",
+       "title": "Al Qadsiah vs Al Shamal - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "17:00",
+       "end": "19:00",
+       "title": "Al Sadd vs Air Force - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "19:00",
+       "end": "19:35",
+       "title": "Tottenham Hotspur vs Arsenal - English Premier League 2026/2027 - Week 14",
+       "comp": "الدوري الإنجليزي الممتاز",
+       "live": false
+      },
+      {
+       "start": "19:35",
+       "end": "21:50",
+       "title": "Olympique Marseille vs Celta de Vigo - UEFA Europa League 2026/2027 - MD 6",
+       "comp": "الدوري الأوروبي",
+       "live": true
+      },
+      {
+       "start": "21:50",
+       "end": "00:13",
+       "title": "Bayer 04 Leverkusen vs Beşiktaş - UEFA Europa League 2026/2027 - MD 6",
+       "comp": "الدوري الأوروبي",
+       "live": true
+      }
+     ],
+     "beIN SPORTS 3": [
+      {
+       "start": "21:30",
+       "end": "00:08",
+       "title": "Liverpool vs Porto - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "00:08",
+       "end": "02:53",
+       "title": "Al Rayyan vs Al Taawoun - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "02:53",
+       "end": "04:45",
+       "title": "Liverpool vs Porto - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "04:45",
+       "end": "06:38",
+       "title": "Al Gharafa vs Al Nassr - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "06:38",
+       "end": "08:30",
+       "title": "Al Ahli vs Shabab Al Ahli - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "08:30",
+       "end": "10:13",
+       "title": "Al Hilal vs Al Ain - AFC Champions League Elite 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "10:13",
+       "end": "12:00",
+       "title": "Al Rayyan vs Al Taawoun - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "12:00",
+       "end": "14:00",
+       "title": "Liverpool vs Porto - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "14:00",
+       "end": "15:55",
+       "title": "Athletic Club vs Real Madrid - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "15:55",
+       "end": "17:43",
+       "title": "Barcelona vs Celta de Vigo - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "17:43",
+       "end": "19:35",
+       "title": "Atletico de Madrid vs Real Betis - Spanish LaLiga 2026/2027 - Week 15",
+       "comp": "الدوري الإسباني لكرة القدم",
+       "live": false
+      },
+      {
+       "start": "19:35",
+       "end": "21:50",
+       "title": "Jagiellonia Białystok vs Crystal Palace - UEFA Europa League 2026/2027 - MD 6",
+       "comp": "الدوري الأوروبي",
+       "live": true
+      },
+      {
+       "start": "21:50",
+       "end": "00:00",
+       "title": "Brighton & Hove Albion vs Monaco - UEFA Conference League 2026/2027 - MD 5",
+       "comp": "الدوري الأوروبي",
+       "live": true
+      }
+     ],
+     "beIN SPORTS 4": [
+      {
+       "start": "22:00",
+       "end": "00:09",
+       "title": "Borussia Dortmund vs Internazionale - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": true
+      },
+      {
+       "start": "00:09",
+       "end": "01:55",
+       "title": "Arkadag vs Al Jazira - AFC Champions League Two 2026/2027 - MD 6",
+       "comp": "الرياضة العام",
+       "live": false
+      },
+      {
+       "start": "01:55",
+       "end": "04:25",
+       "title": "Real Betis vs Como - UEFA Champions League MD6",
+       "comp": "دوري أبطال أوروبا لكرة القدم",
+       "live": f
