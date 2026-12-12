@@ -239,6 +239,17 @@ a{color:inherit;text-decoration:none}
 .mfk-pickrow em { color: var(--blue, #2f9fe6); font-size: 12px; font-style: normal; font-weight: 800; }
 .mfk-pickrow.on { border-color: var(--blue, #2f9fe6); }
 
+/* رمضان والعيد */
+.ram-count { margin: 6px 0 0; font-weight: 800; color: var(--ink); }
+.ram-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
+.ram-day { aspect-ratio: 1 / 1; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card);
+  font-family: inherit; font-weight: 800; color: var(--ink); cursor: pointer; }
+.ram-day.on { background: #2ec79b; border-color: #2ec79b; color: #fff; }
+.ram-day.today { outline: 2px solid #ffb400; outline-offset: 1px; }
+.ram-text { margin: 8px 0 0; font-weight: 700; line-height: 2.1; color: var(--ink); }
+.ram-src { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.ram-home { border-color: #ffb400; }
+
 </style>
 <style id="theme-dark">
 /* night mode: generated + hand-written overrides */
@@ -2364,6 +2375,14 @@ function screenHome(){
       '<button class="btn primary sm" id="resume">ابدأ</button></div></section>';
   }
 
+  var _hj = hijriNow();
+  if (_hj && _hj.month === 9) {
+    var _rd = ramDays(_hj.year).length;
+    html+='<section class="card ram-home"><b class="disp" style="font-size:17px">رمضان كريم · يوم '+ar(_hj.day)+'</b>'+
+      '<p class="sub" style="margin:4px 0 0">صمت '+ar(_rd)+' يوم من رمضان</p>'+
+      '<button class="btn primary sm" id="goRamadan" style="margin-top:10px">علامة الصيام</button></section>';
+  }
+
   html+='<section class="card"><h2>حفظت '+ar(mem)+' آية من '+ar(TOTAL_AYAT)+'</h2>'+
     '<p class="sub">'+ar(SURAHS.filter(function(x){return starCount(x.n)===3;}).length)+' سورة كاملة · '+ar(totalStars())+' نجمة من '+ar(SURAHS.length*3)+'</p>'+
     '<div style="height:12px;background:#e8f4fd;border-radius:999px;margin-top:12px;overflow:hidden">'+
@@ -2397,6 +2416,7 @@ function screenHome(){
   app.innerHTML=html;
   $('#resume').onclick=function(){if(s)go('#/s/'+s.n+'/'+(DB.last.a||1));else go('#/s/1/1');};
   var pb=$('#playBtn'); if(pb)pb.onclick=function(){go('#/play');};
+  var gr=$('#goRamadan'); if(gr)gr.onclick=function(){go('#/ramadan');};
   var gh=$('#goHadith'); if(gh)gh.onclick=function(){go('#/hadith');};
   var gq=$('#goQuiz'); if(gq)gq.onclick=function(){go('#/q');};
   $$('.srow').forEach(function(b){b.onclick=function(){go('#/s/'+b.getAttribute('data-s')+'/1');};});
@@ -5855,6 +5875,7 @@ function dispatch(){
   if(['adhkar','asma','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
   if(p[0]==='huruf')return screenHuruf(p[1]!==undefined?+p[1]:null);
   if(p[0]==='mufakkira')return screenMufakkira(p[1]||null);
+  if(p[0]==='ramadan')return screenRamadan();
   if(p[0]==='play')return screenPlay();
   if(p[0]==='start')return screenAge();
   var st=(typeof stage==='function')?stage():null;
@@ -7781,6 +7802,7 @@ function bindCompass(){
 var DINTILES=[
   {k:'huruf',name:'الحروف',ic:'letter',go:'#/huruf'},
   {k:'mufakkira',name:'مفكرة الأدعية',ic:'hands',go:'#/mufakkira'},
+  {k:'ramadan',name:'رمضان والعيد',ic:'sun',go:'#/ramadan'},
   {k:'prophets',name:'قصص الأنبياء',ic:'star',go:'#/prophets'},
   {k:'seerah',name:'السيرة',ic:'flag',go:'#/seerah'},
   {k:'khotab',name:'خطب الأطفال',ic:'book',go:'#/khotab'},
@@ -8012,6 +8034,99 @@ function screenMufakkira(mode) {
   if (pb) pb.onclick = function () { go('#/mufakkira/pick'); };
   $$('.mfk-del').forEach(function (b) {
     b.onclick = function () { mfkDel(b.getAttribute('data-id')); go('#/mufakkira'); };
+  });
+}
+
+
+/* ---------- رمضان والعيد: علامة الصيام، دعاء الإفطار، العشر الأواخر، تكبير العيد ---------- */
+var RAM_KEY = 'hifzi.ramadan.v1';
+
+function hijriNow() {
+  try {
+    var f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });
+    var o = {};
+    f.formatToParts(new Date()).forEach(function (pt) { if (pt.type !== 'literal') o[pt.type] = pt.value; });
+    var m = 9, d = 14, y = 1448; /* TEST BUILD */
+    if (!m || !d || !y) return null;
+    return { month: m, day: d, year: y };
+  } catch (e) { return null; }
+}
+
+function ramLoad() {
+  try {
+    var o = JSON.parse(localStorage.getItem(RAM_KEY) || '{}');
+    return (o && typeof o === 'object') ? o : {};
+  } catch (e) { return {}; }
+}
+
+function ramDays(year) {
+  var o = ramLoad();
+  var arr = o[String(year)];
+  return Array.isArray(arr) ? arr : [];
+}
+
+function ramToggle(year, day) {
+  var o = ramLoad();
+  var k = String(year);
+  var arr = Array.isArray(o[k]) ? o[k] : [];
+  var i = arr.indexOf(day);
+  if (i >= 0) arr.splice(i, 1); else arr.push(day);
+  arr.sort(function (a, b) { return a - b; });
+  o[k] = arr;
+  try { localStorage.setItem(RAM_KEY, JSON.stringify(o)); } catch (e) {}
+}
+
+function screenRamadan() {
+  stopClock(); setTab('din');
+  var hj = hijriNow();
+  var inRamadan = !!(hj && hj.month === 9);
+  var year = hj ? hj.year : null;
+  var days = year ? ramDays(year) : [];
+
+  var h = '<div class="bar"><button class="iconbtn" id="back">' + ICONS.arrow + '</button>' +
+          '<div class="ttl"><b>رمضان والعيد</b><span>' + (inRamadan ? ('رمضان ' + ar(hj.day)) : 'بيشتغل طول السنة') + '</span></div><span style="width:44px"></span></div>';
+
+  /* علامة الصيام */
+  h += '<section class="card"><h2>علامة الصيام</h2>';
+  if (inRamadan) {
+    h += '<p class="sub">دوس على اليوم اللي صمته، وهيفضل محفوظ على الجهاز.</p>' +
+         '<p class="ram-count">صمت ' + ar(days.length) + ' من ' + ar(30) + '</p>' +
+         '<div class="ram-grid">';
+    for (var d = 1; d <= 30; d++) {
+      var on = days.indexOf(d) >= 0;
+      var today = d === hj.day;
+      h += '<button class="ram-day' + (on ? ' on' : '') + (today ? ' today' : '') + '" type="button" data-d="' + d + '">' + ar(d) + '</button>';
+    }
+    h += '</div>';
+  } else {
+    h += '<p class="sub">علامة الصيام بتفتح في رمضان، وكل سنة أيامك بتتسجل لوحدها. باقي الكروت تحت شغالة طول السنة.</p>';
+  }
+  h += '</section>';
+
+  /* دعاء الإفطار */
+  h += '<section class="card"><h2>دعاء الإفطار</h2>' +
+       '<p class="ram-text">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</p>' +
+       '<p class="ram-src">رواه أبو داود</p></section>';
+
+  /* العشر الأواخر */
+  h += '<section class="card"><h2>العشر الأواخر</h2>' +
+       '<p class="sub">في العشر الأواخر من رمضان بندوّر على ليلة القدر، وندعي بالدعاء اللي علّمه النبي صلى الله عليه وسلم لعائشة.</p>' +
+       '<p class="ram-text">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p>' +
+       '<p class="ram-src">رواه الترمذي</p></section>';
+
+  /* العيد */
+  h += '<section class="card"><h2>تكبير العيد</h2>' +
+       '<p class="ram-text">اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ</p>' +
+       '<h2 style="margin-top:16px">تهنئة العيد</h2>' +
+       '<p class="ram-text">كل عام وأنتم بخير، تقبل الله منا ومنكم</p></section>';
+
+  app.innerHTML = h;
+  $('#back').onclick = function () { go('#/din'); };
+  $$('.ram-day').forEach(function (b) {
+    b.onclick = function () {
+      ramToggle(year, +b.getAttribute('data-d'));
+      go('#/ramadan');
+    };
   });
 }
 
