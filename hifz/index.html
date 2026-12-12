@@ -5242,6 +5242,7 @@ function dispatch(){
   if(p[0]==='duas'&&p[1])return screenDuaMoment(decodeURIComponent(p[1]));
   if(p[0]==='duas')return screenDuas();
   if(p[0]==='prophets')return p[1]?(p[2]==='done'?screenReflect(p[1]):screenProphet(p[1],+(p[2]||1))):screenProphets();
+  if(p[0]==='khotab')return p[1]?screenKhutba(decodeURIComponent(p[1])):screenKhotab();
   if(p[0]==='stories')return screenHikayat(p[1],p[2]?decodeURIComponent(p[2]):null);
   if(['adhkar','asma','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
   if(p[0]==='play')return screenPlay();
@@ -6481,6 +6482,7 @@ function bindCompass(){
 /* ---------- قسم ديني: شبكة مربعات ---------- */
 var DINTILES=[
   {k:'prophets',name:'قصص الأنبياء',ic:'star',go:'#/prophets'},
+  {k:'khotab',name:'خطب الأطفال',ic:'book',go:'#/khotab'},
   {k:'prayer',name:'الصلاة',ic:'sun',go:'#/prayer'},
   {k:'wudu',name:'الوضوء والصلاة',ic:'seed',go:'#/wudu'},
   {k:'adhkar',name:'الأذكار',ic:'beads',go:'#/adhkar'},
@@ -7264,6 +7266,128 @@ function screenTasbih(idx){
     }
   };
 }
+/* ---------- خطب الأطفال: حكاية فيها النصيحة، وآخرها سؤال لبابا وماما ---------- */
+var KH={data:null,au:null,id:null};
+function khStop(){ if(KH.au){try{KH.au.pause();}catch(e){} KH.au=null;} }
+function khLoad(){
+  if(KH.data)return Promise.resolve(KH.data);
+  return fetch('data/khotab.json?v=1',{cache:'no-cache'}).then(function(r){
+    if(!r.ok)throw new Error('x'); return r.json();
+  }).then(function(d){KH.data=d;return d;});
+}
+function khList(){
+  var lv=level();
+  return (KH.data||[]).filter(function(k){
+    var L=k.level||[1,2,3,4];
+    return L.indexOf(lv)>=0;
+  });
+}
+function khById(id){
+  var l=(KH.data||[]).filter(function(k){return k.id===id;});
+  return l[0]||null;
+}
+function khDur(s){
+  s=Math.max(0,Math.round(s||0));
+  var m=Math.floor(s/60), r=s%60;
+  return m+':'+(r<10?'0':'')+r;
+}
+function khBar(title,sub){
+  return '<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div><span style="width:44px"></span></div>';
+}
+function screenKhotab(){
+  stopClock(); setTab('din'); khStop();
+  if(!KH.data){
+    app.innerHTML=khBar('خطب الأطفال','حكاية، وفيها نصيحة')+
+      '<div class="card" style="text-align:center;padding:26px"><p class="sub">بجيب الخطب…</p></div>';
+    $('#back').onclick=function(){go('#/din');};
+    khLoad().then(function(){screenKhotab();}).catch(function(){
+      app.innerHTML=khBar('خطب الأطفال','حكاية، وفيها نصيحة')+
+        '<div class="card" style="text-align:center;padding:26px"><p class="sub">مش قادر أجيب الخطب دلوقتي. جرّب تاني بعدين.</p></div>';
+      $('#back').onclick=function(){go('#/din');};
+    });
+    return;
+  }
+  var list=khList();
+  var h=khBar('خطب الأطفال',ar(list.length)+' خطبة');
+  h+='<p class="sub" style="margin:0 0 10px">كل خطبة حكاية، وفي آخرها سؤال تسأله لبابا أو ماما.</p>';
+  if(!list.length){
+    h+='<div class="card" style="text-align:center;padding:26px"><p class="sub">مفيش خطب لسنّك دلوقتي. جرّب بعدين.</p></div>';
+  }
+  h+=list.map(function(k){
+    return '<button class="card khrow" type="button" data-id="'+esc(k.id)+'" style="display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin-bottom:10px;min-height:76px">'+
+      '<span class="i xl" style="color:#2f9fe6;flex:0 0 auto">'+ICONS.book+'</span>'+
+      '<span style="flex:1"><b style="display:block;font-size:17px;line-height:1.5">'+esc(k.title)+'</b>'+
+      '<span class="mini" style="display:block;margin-top:3px">'+esc(k.hook)+'</span>'+
+      '<span class="mini" style="display:block;margin-top:4px;color:#8aa6bf">'+khDur(k.dur)+' · بصوت</span></span>'+
+      '<span class="i lg" style="color:#b9d3e8;flex:0 0 auto">'+ICONS.play+'</span></button>';
+  }).join('');
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/din');};
+  $$('.khrow').forEach(function(b){b.onclick=function(){go('#/khotab/'+b.getAttribute('data-id'));};});
+}
+function screenKhutba(id){
+  stopClock(); setTab('din'); khStop();
+  if(!KH.data){
+    app.innerHTML='<div class="card" style="text-align:center;padding:26px"><p class="sub">لحظة…</p></div>';
+    khLoad().then(function(){screenKhutba(id);}).catch(function(){go('#/khotab');});
+    return;
+  }
+  var k=khById(id);
+  if(!k){go('#/khotab');return;}
+  if(!DB.khotab)DB.khotab={done:{}};
+  var u=k.audio||('assets/audio/khotab/'+k.id+'.mp3');
+  var h=khBar(k.title,khDur(k.dur)+' · خطبة');
+  h+='<button id="khPlay" type="button" aria-label="شغّل الخطبة" style="width:100%;min-height:96px;display:flex;align-items:center;gap:14px;background:linear-gradient(160deg,#eef7ff,#dceeff);border:2px solid #cfe4f8;border-radius:20px;padding:14px;text-align:start">'+
+      '<span class="i xl" style="color:#2f9fe6" id="khIc">'+ICONS.play+'</span>'+
+      '<span style="flex:1"><b id="khLbl" style="display:block;font-size:18px;line-height:1.4">شغّل الخُطبة بصوت</b>'+
+      '<span class="mini" id="khSub" style="display:block;margin-top:4px">'+khDur(k.dur)+' · بصوت</span></span></button>';
+  h+='<div style="height:8px;background:#e6eef7;border-radius:99px;margin:10px 2px 16px;overflow:hidden">'+
+      '<div id="khBar" style="height:8px;width:0;background:#2f9fe6;border-radius:99px;transition:width .2s linear"></div></div>';
+  h+='<section class="card" style="margin-bottom:12px">';
+  h+=k.story.map(function(t){
+    return '<p style="margin:0 0 10px;line-height:1.95;font-size:17px;color:var(--ink)">'+esc(t)+'</p>';
+  }).join('');
+  h+='</section>';
+  h+='<section class="card" id="khQ" style="margin-bottom:12px;background:#fdf7ea;border:1px solid #ecdfc2">'+
+      '<b style="display:block;font-size:12px;color:#1f7a5a;margin-bottom:5px">اسأل بابا أو ماما</b>'+
+      '<p style="margin:0;line-height:1.9;font-size:16px;color:#14352a">'+esc(k.question)+'</p></section>';
+  h+='<p class="mini" style="margin:0 0 8px;color:#9db4c8">'+esc(k.source||'')+'</p>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){khStop();go('#/khotab');};
+  var btn=$('#khPlay'), ic=$('#khIc'), lbl=$('#khLbl'), sub=$('#khSub'), bar=$('#khBar');
+  function paint(state){
+    if(state==='playing'){ ic.innerHTML=ICONS.pause; lbl.textContent='وقّف الخُطبة'; }
+    else if(state==='done'){ ic.innerHTML=ICONS.play; lbl.textContent='اسمعها تاني'; }
+    else { ic.innerHTML=ICONS.play; lbl.textContent='كمّل الخُطبة'; }
+  }
+  function tick(){
+    var a=KH.au; if(!a||!a.duration)return;
+    var f=Math.min(1,a.currentTime/a.duration);
+    bar.style.width=(f*100).toFixed(1)+'%';
+    sub.textContent=khDur(Math.max(0,a.duration-a.currentTime))+' فاضل';
+  }
+  btn.onclick=function(){
+    var a=KH.au;
+    if(a&&!a.paused){ a.pause(); paint('paused'); return; }
+    if(!a){
+      a=new Audio(u); KH.au=a; a.preload='auto';
+      a.addEventListener('timeupdate',tick);
+      a.addEventListener('loadedmetadata',tick);
+      a.addEventListener('ended',function(){
+        bar.style.width='100%'; paint('done'); sub.textContent='خلصت ✓';
+        if(!DB.khotab.done[k.id]){ DB.khotab.done[k.id]=1; try{addPts(2);}catch(e){} save(); }
+      });
+      a.addEventListener('error',function(){
+        ic.innerHTML=ICONS.play; lbl.textContent='الصوت مش جاهز دلوقتي'; sub.textContent='اقراها هنا';
+        btn.disabled=true;
+      });
+    }
+    a.play().then(function(){ paint('playing'); }).catch(function(){
+      ic.innerHTML=ICONS.play; lbl.textContent='دوس تاني عشان يشتغل الصوت';
+    });
+  };
+}
+window.addEventListener('hashchange',function(){ if(!/^#\/khotab/.test(location.hash||'')) khStop(); });
 
 creditInit();
 dispatch();
