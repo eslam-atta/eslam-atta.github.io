@@ -7225,6 +7225,7 @@ function screenTasbih(idx){
     h+='</div>';
     h+='<p class="mini" style="text-align:center;margin-top:12px">كل ضغطة بتقرا الذكر، والعدد بيتحسب لوحده. آخر مرة خلصت فيها: '+ar(DB.tasbih.rounds||0)+' مرة.</p>';
     app.innerHTML=h;
+    var cr0=document.getElementById('credit'); if(cr0)cr0.style.display='';
     $('#back').onclick=function(){go('#/din');};
     $$('.tbi').forEach(function(b){b.onclick=function(){go('#/tasbih/'+b.getAttribute('data-i'));};});
     return;
@@ -7243,6 +7244,7 @@ function screenTasbih(idx){
      '<button class="btn ghost" id="tbReset" style="flex:1;min-height:48px">من الأول</button>'+
      '<button class="btn mint" id="tbNext" style="flex:1;min-height:48px">الذكر اللي بعده</button></div>';
   app.innerHTML=h;
+  var cr1=document.getElementById('credit'); if(cr1)cr1.style.display='none';
   $('#back').onclick=function(){tbStop();go('#/tasbih');};
   $('#tbReset').onclick=function(){TB.c=0;$('#tbCount').textContent=ar(0);};
   $('#tbNext').onclick=function(){tbStop();go('#/tasbih/'+((i+1)%TASBIH.length));};
