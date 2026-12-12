@@ -7788,15 +7788,21 @@ function hurufForms(l){
   };
 }
 
-function hurufAudioFor(l){
-  for (var i = 0; i < HURUF_AUDIO.length; i++) if (HURUF_AUDIO[i] === l) return 'assets/audio/huruf/' + l + '.mp3';
+function hurufFile(idx){
+  var n = String(idx + 1);
+  if (n.length < 2) n = '0' + n;
+  return 'assets/audio/huruf/huruf-' + n + '.mp3';
+}
+
+function hurufAudioFor(idx){
+  for (var i = 0; i < HURUF_AUDIO.length; i++) if (HURUF_AUDIO[i] === idx) return hurufFile(idx);
   return null;
 }
 
 var hurufPlayer = null;
 
-function hurufPlay(l, btn){
-  var url = hurufAudioFor(l);
+function hurufPlay(idx, btn){
+  var url = hurufAudioFor(idx);
   if (!url) return;
   if (hurufPlayer) { try { hurufPlayer.pause(); } catch (e) {} hurufPlayer = null; }
   var on = document.querySelector('.hlisten.on');
@@ -7841,7 +7847,7 @@ function screenHuruf(idx){
          '<div class="hform"><span class="hform-t">في الوسط</span><b>' + esc(f.middle) + '</b></div>' +
          '<div class="hform"><span class="hform-t">في الآخر</span><b>' + esc(f.end) + '</b></div>' +
        '</div>';
-  if (hurufAudioFor(it.l)) h += '<button class="btn primary hlisten" id="hplay" type="button">اسمع الحرف</button>';
+  if (hurufAudioFor(idx)) h += '<button class="btn primary hlisten" id="hplay" type="button">اسمع الحرف</button>';
   h += '</section>';
   h += '<section class="card"><h2>كلمات فيها ' + esc(it.l) + '</h2><div class="hwords">' +
        it.words.map(function (w) { return '<span class="hword">' + esc(w) + '</span>'; }).join('') +
@@ -7853,7 +7859,7 @@ function screenHuruf(idx){
   $('#hprev').onclick = function () { go('#/huruf/' + ((idx + HURUF.length - 1) % HURUF.length)); };
   $('#hnext').onclick = function () { go('#/huruf/' + ((idx + 1) % HURUF.length)); };
   var hb = $('#hplay');
-  if (hb) hb.onclick = function () { hurufPlay(it.l, hb); };
+  if (hb) hb.onclick = function () { hurufPlay(idx, hb); };
 }
 
 function screenDin(){
