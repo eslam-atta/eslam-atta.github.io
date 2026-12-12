@@ -8206,7 +8206,9 @@ function tvPaint() {
   if (m) m.textContent = (it.title || '') + ' · ' + ar(TVS.i + 1) + ' من ' + ar(TVS.items.length);
   tvFit();
   requestAnimationFrame(tvFit);
-  setTimeout(tvFit, 150);
+  setTimeout(tvFit, 200);
+  setTimeout(tvFit, 900);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tvFit);
 }
 
 function tvFit() {
@@ -8214,10 +8216,16 @@ function tvFit() {
   if (!body || !t) return;
   var avail = body.clientHeight - 150;
   if (avail < 100) return;
-  var size = Math.min(window.innerWidth * 0.058, 64);
+  var max = Math.min(window.innerWidth * 0.058, 64);
+  t.style.fontSize = max + 'px';
+  var h = t.getBoundingClientRect().height;
+  var size = max;
+  if (h > avail && h > 0) {
+    size = Math.max(14, Math.floor(max * avail / h * 0.96));
+    t.style.fontSize = size + 'px';
+  }
   var guard = 0;
-  t.style.fontSize = size + 'px';
-  while ((t.scrollHeight > avail || t.getBoundingClientRect().height > avail) && size > 14 && guard++ < 120) {
+  while (t.getBoundingClientRect().height > avail && size > 14 && guard++ < 40) {
     size -= 1;
     t.style.fontSize = size + 'px';
   }
