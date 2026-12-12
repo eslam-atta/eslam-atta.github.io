@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Tajawal:wght@400;500;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
 :root{
   --sky:#eaf7ff; --sky2:#d6eeff; --card:#ffffff; --line:#cfe6f7;
@@ -476,6 +476,29 @@ html[data-theme="dark"] .ayah .q{background:#1b2f3c!important}
 html[data-theme="dark"] .ayahcard .badge{color:#8ec9ea!important}
 html[data-theme="dark"] .dtile b{color:#eaf4fb}
 html[data-theme="dark"] .btn.ghost.block{color:#ff9d8a!important}
+/* ---------- المصحف ---------- */
+.mq-seg{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;margin-top:12px}
+.mq-seg button{flex:1;padding:10px 6px;border-radius:12px;border:0;background:transparent;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;color:var(--ink2)}
+.mq-seg button.on{background:linear-gradient(160deg,#e8f6ff,#d6eeff);color:var(--blue-d);box-shadow:inset 0 0 0 1px #bfe3fb}
+html[data-theme="dark"] .mq-seg button.on{background:linear-gradient(160deg,#1d3a4b,#152b38);color:#eaf4fb;box-shadow:inset 0 0 0 1px #2f5d75}
+.mq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mq-tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:start;font-family:'Tajawal',sans-serif}
+.mq-tile b{font-size:15px;color:var(--ink);font-weight:700}
+.mq-tile span{font-size:11.5px;color:var(--ink3)}
+.mq-page{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 15px 12px;margin-top:12px;box-shadow:var(--shadow)}
+.mq-txt{font-family:'Amiri Quran','Amiri','Traditional Arabic',serif;font-size:29px;line-height:2.15;text-align:justify;text-align-last:center;direction:rtl;color:var(--ink);margin:0 0 4px}
+.mq-aya{cursor:pointer;border-radius:9px;padding:1px 2px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.mq-aya.on{background:rgba(46,199,155,.22)}
+.mq-num{display:inline-block;font-size:.66em;color:#0f9d76;margin:0 3px;vertical-align:middle;font-family:'Amiri Quran','Traditional Arabic',serif}
+html[data-theme="dark"] .mq-num{color:#7fe3c4}
+.mq-sura{display:flex;align-items:center;justify-content:center;margin:4px 0 10px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(46,199,155,.09);font-family:'Amiri Quran','Traditional Arabic',serif;font-size:19px;color:var(--ink)}
+.mq-basmala{text-align:center;font-family:'Amiri Quran','Traditional Arabic',serif;font-size:22px;color:var(--ink);margin:2px 0 10px}
+.mq-pnum{text-align:center;font-family:'Tajawal',sans-serif;font-size:12px;color:var(--ink3);padding:8px 0 2px;border-top:1px solid var(--line);margin-top:10px}
+.mq-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px}
+.mq-foot button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 18px;font-family:'Tajawal',sans-serif;font-weight:700;font-size:14px;color:var(--ink)}
+.mq-foot button:disabled{opacity:.45}
+.mq-load{text-align:center;padding:44px 12px;color:var(--ink3);font-family:'Tajawal',sans-serif;font-size:14px}
+.mq-credit{font-size:11px;color:var(--ink3);text-align:center;margin:10px 0 0;font-family:'Tajawal',sans-serif}
 </style>
 </head>
 <style>/* ==========================================================================
@@ -5504,6 +5527,7 @@ function dispatch(){
   if(typeof hikStop==='function')hikStop();
   if(typeof prStop==='function')prStop();
   if(p[0]==='surahs')return screenHome();
+  if(p[0]==='mushaf')return p[1]?screenMushafPage(p[1].replace('p','')):screenMushafIndex();
   if(p[0]==='games')return screenGames();
   if(p[0]==='g'&&p[1])return screenGame(p[1]);
   if(p[0]==='s'&&p[1])return screenListen(+p[1],+(p[2]||1));
@@ -5530,6 +5554,105 @@ function dispatch(){
   if(st&&st.mode==='toddler')return screenToddler();
   return screenDay();
 }
+
+/* ---------- المصحف: القرآن كامل ٣٠ جزءًا ---------- */
+var MQ={d:null,req:null,tab:'juz',page:1};
+function mqLoad(){
+  if(MQ.d)return Promise.resolve(MQ.d);
+  if(MQ.req)return MQ.req;
+  MQ.req=fetch('data/quran.json',{cache:'force-cache'}).then(function(r){
+    if(!r.ok)throw new Error('http '+r.status);return r.json();
+  }).then(function(d){MQ.d=d;return d;});
+  return MQ.req;
+}
+function mqPageOf(s,a){
+  var p=MQ.d.p,lo=1,hi=p.length;
+  while(lo<hi){var m=(lo+hi+1)>>1,st=p[m-1];if(st[0]<s||(st[0]===s&&st[1]<=a))lo=m;else hi=m-1;}
+  return lo;
+}
+function mqJuzOfPage(pg){
+  var best=1;
+  for(var k=0;k<MQ.d.j.length;k++){if(mqPageOf(MQ.d.j[k][0],MQ.d.j[k][1])<=pg)best=k+1;else break;}
+  return best;
+}
+function mqName(n){var s=MQ.d.s[n-1];return s?s.nm:'';}
+function mqAya(n,a){var s=MQ.d.s[n-1];return (s&&s.ay[a-1])||'';}
+function mqBasmala(){return MQ.d.s[0].ay[0];}
+function mqPlay(n,a,el){
+  try{stopAudio();}catch(e){}
+  $$('.mq-aya.on').forEach(function(x){x.classList.remove('on');});
+  if(el)el.classList.add('on');
+  try{audio.src=url(n,a);var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+}
+function screenMushafIndex(){
+  stopClock(); setTab('din');
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>المصحف</b><span>القرآن كامل — ٣٠ جزءًا</span></div><span style="width:44px"></span></div>';
+  h+='<div class="mq-seg" id="mqSeg"><button data-t="juz">الأجزاء</button><button data-t="sura">السور</button></div>';
+  h+='<div id="mqBody"><div class="mq-load">لحظة… بنجهّز المصحف</div></div>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/din');};
+  $$('#mqSeg button').forEach(function(b){b.onclick=function(){MQ.tab=b.getAttribute('data-t');mqPaintIndex();};});
+  mqLoad().then(mqPaintIndex).catch(function(){var b=$('#mqBody');if(b)b.innerHTML='<div class="mq-load">مش عارف أحمّل المصحف. جرّب تاني.</div>';});
+}
+function mqPaintIndex(){
+  var body=$('#mqBody'); if(!body||!MQ.d)return;
+  $$('#mqSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===MQ.tab);});
+  var h='<div class="mq-grid">';
+  if(MQ.tab==='juz'){
+    MQ.d.j.forEach(function(st,k){
+      var pg=mqPageOf(st[0],st[1]);
+      h+='<button class="mq-tile" data-p="'+pg+'" type="button"><b>الجزء '+ar(k+1)+'</b><span>'+esc(mqName(st[0]))+' · صفحة '+ar(pg)+'</span></button>';
+    });
+  }else{
+    MQ.d.s.forEach(function(s){
+      h+='<button class="mq-tile" data-p="'+mqPageOf(s.n,1)+'" type="button"><b>'+esc(s.nm)+'</b><span>'+ar(s.ay.length)+' آية · صفحة '+ar(mqPageOf(s.n,1))+'</span></button>';
+    });
+  }
+  h+='</div><p class="mq-credit">نص القرآن من مشروع تنزيل (tanzil.net) — رخصة CC BY 3.0، بدون تعديل</p>';
+  body.innerHTML=h;
+  $$('#mqBody .mq-tile').forEach(function(b){b.onclick=function(){go('#/mushaf/p'+b.getAttribute('data-p'));};});
+}
+function screenMushafPage(pg){
+  stopClock(); setTab('din');
+  pg=Math.max(1,Math.min(604,+pg||1)); MQ.page=pg;
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>المصحف</b><span>الجزء '+ar(mqJuzOfPage(pg))+'</span></div><span style="width:44px"></span></div>';
+  h+='<div id="mqPage"><div class="mq-load">لحظة…</div></div>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/mushaf');};
+  mqLoad().then(function(){mqPaintPage(pg);}).catch(function(){var b=$('#mqPage');if(b)b.innerHTML='<div class="mq-load">مش عارف أحمّل المصحف. جرّب تاني.</div>';});
+}
+function mqPaintPage(pg){
+  var d=MQ.d; if(!d)return;
+  var start=d.p[pg-1], end=(pg<d.p.length)?d.p[pg]:[115,1];
+  var blocks=[],cur=null,n=start[0],a=start[1];
+  while(n<end[0]||(n===end[0]&&a<end[1])){
+    if(!cur||cur.n!==n){cur={n:n,list:[]};blocks.push(cur);}
+    cur.list.push(a);
+    a++; if(a>d.s[n-1].ay.length){a=1;n++;}
+  }
+  var h='';
+  blocks.forEach(function(b){
+    h+='<div class="mq-sura">سورة '+esc(mqName(b.n))+'</div>';
+    if(b.n!==1&&b.n!==9)h+='<div class="mq-basmala">'+mqBasmala()+'</div>';
+    h+='<p class="mq-txt">'+b.list.map(function(ay){
+      return '<span class="mq-aya" data-n="'+b.n+'" data-a="'+ay+'">'+mqAya(b.n,ay)+'<span class="mq-num">۝'+ar(ay)+'</span></span> ';
+    }).join('')+'</p>';
+  });
+  h+='<div class="mq-pnum">صفحة '+ar(pg)+' من '+ar(d.p.length)+'</div>';
+  var box=$('#mqPage');
+  box.innerHTML='<div class="mq-page">'+h+'</div>'+
+    '<div class="mq-foot"><button id="mqPrev" type="button"'+(pg<=1?' disabled':'')+'>السابقة</button>'+
+    '<button id="mqNext" type="button"'+(pg>=d.p.length?' disabled':'')+'>التالية</button></div>'+
+    '<p class="mq-credit">نص القرآن من مشروع تنزيل (tanzil.net) — رخصة CC BY 3.0، بدون تعديل</p>';
+  $$('#mqPage .mq-aya').forEach(function(el){
+    el.onclick=function(){mqPlay(+el.getAttribute('data-n'),+el.getAttribute('data-a'),el);};
+  });
+  var pv=$('#mqPrev'),nx=$('#mqNext');
+  if(pv)pv.onclick=function(){if(pg>1)go('#/mushaf/p'+(pg-1));};
+  if(nx)nx.onclick=function(){if(pg<d.p.length)go('#/mushaf/p'+(pg+1));};
+  try{window.scrollTo(0,0);}catch(e){}
+}
+
 window.addEventListener('hashchange',function(){dispatch();try{setBarForStage();}catch(e){}});
 window.addEventListener('popstate',function(){ try{ dispatch(); setBarForStage(); }catch(e){} });
 
@@ -6779,7 +6902,7 @@ function screenDin(){
   var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>ديني</b><span>اختار اللي تحبه</span></div><span style="width:44px"></span></div>';
   h+='<div class="dgrid">'+DINTILES.map(function(t){
     return '<button class="dtile" data-go="'+t.go+'" data-k="'+t.k+'" type="button"><span class="i xl" style="color:#2f9fe6">'+(ICONS[t.ic]||ICONS.star)+'</span><b>'+t.name+'</b></button>';
-  }).join('')+'</div>';
+  }).join('')+'<button class="dtile" data-go="#/mushaf" type="button"><span class="i xl" style="color:#2f9fe6">'+ICONS.book+'</span><b>المصحف</b></button>'+'</div>';
   app.innerHTML=h;
   $('#back').onclick=function(){go('#/');};
   $$('.dtile').forEach(function(b){
