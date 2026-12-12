@@ -7004,8 +7004,8 @@ function screenProphet(id,n,keep){
   h+='<section class="card" style="padding:0;overflow:hidden;margin-bottom:12px">'+
       '<div class="prart" id="prart" role="img" aria-label="مشهد من قصة '+esc(p.name)+'" style="width:100%;aspect-ratio:4/3;background:#f8f0dd;overflow:hidden"></div>'+
      '</section>';
-  h+='<div class="segs" style="margin-top:0">'+p.scenes.map(function(s){
-      return '<button type="button" data-n="'+s.n+'" class="'+(s.n===n?'on':'')+'" aria-label="مشهد '+s.n+'">'+ar(s.n)+'</button>';
+  h+='<div class="segs prsegs" style="margin-top:0;flex-wrap:wrap;justify-content:center;gap:4px">'+p.scenes.map(function(s){
+      return '<button type="button" data-n="'+s.n+'" class="'+(s.n===n?'on':'')+'" aria-label="مشهد '+s.n+'" style="'+(total>16?'min-width:26px;padding:4px 2px;font-size:13px;':'')+'">'+ar(s.n)+'</button>';
     }).join('')+'</div>';
   h+='<section class="card" style="margin-bottom:12px">';
   h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+
