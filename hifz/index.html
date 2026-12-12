@@ -1898,7 +1898,7 @@ var TOTAL_AYAT=SURAHS.reduce(function(a,s){return a+s.ayat;},0);
 var TEXT={};
 function loadText(n){
   if(TEXT[n])return Promise.resolve(TEXT[n]);
-  return fetch('data/'+pad3(n)+'.json',{cache:'force-cache'}).then(function(r){
+  return fetch('data/'+pad3(n)+'.json',{cache:'no-cache'}).then(function(r){
     if(!r.ok)throw new Error('http '+r.status);
     return r.json();
   }).then(function(j){TEXT[n]=j;return j;});
@@ -5263,7 +5263,7 @@ var HADITH=null, QUIZ=null;
 var H={list:[],cur:null,mode:'listen',repLeft:1,timer:null,secs:0};
 function loadHadiths(){
   if(HADITH)return Promise.resolve(HADITH);
-  return fetch('data/hadiths.json',{cache:'force-cache'}).then(function(r){
+  return fetch('data/hadiths.json',{cache:'no-cache'}).then(function(r){
     if(!r.ok)throw new Error('http '+r.status);
     return r.json();
   }).then(function(j){
@@ -5287,7 +5287,7 @@ function qShuffle(x){
 }
 function loadQuestions(){
   if(QUIZ)return Promise.resolve(QUIZ);
-  return fetch('data/questions.json',{cache:'force-cache'}).then(function(r){
+  return fetch('data/questions.json',{cache:'no-cache'}).then(function(r){
     if(!r.ok)throw new Error('http '+r.status);
     return r.json();
   }).then(function(j){
@@ -6617,7 +6617,7 @@ function hikStop(){
 }
 function hikLoad(){
   if(HIK.data)return Promise.resolve(HIK.data);
-  return fetch('data/hikayat.json',{cache:'force-cache'}).then(function(r){
+  return fetch('data/hikayat.json',{cache:'no-cache'}).then(function(r){
     if(!r.ok)throw new Error('x'); return r.json();
   }).then(function(d){HIK.data=d;return d;});
 }
@@ -6755,7 +6755,7 @@ function prPlay(p,sc,n){
 }
 function prLoad(){
   if(PR.data)return Promise.resolve(PR.data);
-  return fetch('data/prophets.json',{cache:'force-cache'}).then(function(r){
+  return fetch('data/prophets.json?v=3',{cache:'no-cache'}).then(function(r){
     if(!r.ok)throw new Error('x'); return r.json();
   }).then(function(d){PR.data=d;return d;});
 }
@@ -6902,7 +6902,7 @@ function prPeopleSVG(art){
 }
 function prMountArt(host,art){
   if(!host)return;
-  fetch('assets/scenes/'+art+'.svg',{cache:'force-cache'}).then(function(r){return r.text();}).then(function(txt){
+  fetch('assets/scenes/'+art+'.svg',{cache:'no-cache'}).then(function(r){return r.text();}).then(function(txt){
     var doc=new DOMParser().parseFromString(txt,'image/svg+xml');
     var svg=doc.documentElement;
     if(!svg||svg.nodeName==='parsererror')return;
