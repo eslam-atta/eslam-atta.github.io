@@ -8046,7 +8046,7 @@ function hijriNow() {
     var f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });
     var o = {};
     f.formatToParts(new Date()).forEach(function (pt) { if (pt.type !== 'literal') o[pt.type] = pt.value; });
-    var m = 9, d = 14, y = 1448; /* TEST BUILD */
+    var m = parseInt(o.month, 10), d = parseInt(o.day, 10), y = parseInt(o.year, 10);
     if (!m || !d || !y) return null;
     return { month: m, day: d, year: y };
   } catch (e) { return null; }
