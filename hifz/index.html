@@ -5206,6 +5206,7 @@ function screenStart(){
 
 /* ---------- التشغيل ---------- */
 function dispatch(){
+  try{ var cp=document.getElementById('cityPick'); if(cp&&cp.parentNode)cp.parentNode.removeChild(cp); }catch(e){}
   var h=(location.hash||'#/').replace(/^#/,'');
   var p=h.split('/').filter(Boolean);
   if(p[0]==='play'&&p[1]==='run'){renderMatch();return;}
