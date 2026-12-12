@@ -5476,6 +5476,7 @@ function screenParent(){
     '<p class="sub" id="kidNote" style="margin-top:8px">'+(kidName()?'اتحفظ: '+esc(kidName()):'مفيش اسم — الشهادة هتتكتب «باسم صاحبه»')+'</p></section>';
   h+='<section class="card" style="margin-top:12px"><h2>وقت الورد</h2><p class="sub">التنبيه بيظهر في «يومي» بعد الوقت ده لو الورد ما خلصش.</p>'+
     '<div class="kidrow"><input id="wirdTime" type="time" value="'+esc(wirdCfg().t)+'" /><button class="btn mint sm" id="wirdTimeSave" type="button">حفظ</button></div>'+
+    '<p class="mini" id="wirdTimeAr" style="margin-top:8px">الوقت: '+arClock(wirdCfg().t)+'</p>'+
     '<div class="modes" id="wirdOn" style="margin-top:10px"><button type="button" data-on="1" class="'+(wirdCfg().on?'on':'')+'">شغّال</button><button type="button" data-on="0" class="'+(wirdCfg().on?'':'on')+'">مقفول</button></div>'+
     '<p class="mini" style="margin-top:10px">التنبيه بيظهر لما التطبيق يتفتح بعد الوقت ده. تطبيق ويب مش بيقدر يصحّي تليفون مقفول.</p></section>';
   h+='<section class="card" style="margin-top:12px"><h2>مستوى الطفل</h2><p class="sub">بيغيّر شكل التطبيق: سماع بس، قراءة مع القارئ، أو حفظ واختبار.</p>'+
@@ -5525,6 +5526,11 @@ function screenParent(){
     DB.level=+b.getAttribute('data-l');LVQ=null;setLevelStage(DB.level);save();toast('تم تغيير المستوى');screenParent();
   };});
   $('#recSel2').onchange=function(){DB.reciter=this.value;save();toast('تم تغيير القارئ');};
+  var wti=document.getElementById('wirdTime');
+  if(wti)wti.oninput=wti.onchange=function(){
+    var lb=document.getElementById('wirdTimeAr');
+    if(lb&&/^[0-9]{2}:[0-9]{2}$/.test(this.value))lb.textContent='الوقت: '+arClock(this.value);
+  };
   var wts=document.getElementById('wirdTimeSave');
   if(wts)wts.onclick=function(){
     var wi=document.getElementById('wirdTime');
@@ -6202,6 +6208,11 @@ function wirdCfg(){
 }
 function wirdDoneToday(){var w=wirdCfg();return w.d===dkey()&&!!w.done;}
 function wirdMins(t){var p=String(t||'17:00').split(':');return (+p[0]||0)*60+(+p[1]||0);}
+function arClock(t){
+  var p=String(t||'17:00').split(':'),h=+p[0]||0,m=+p[1]||0;
+  var pm=h>=12, h12=h%12; if(h12===0)h12=12;
+  return ar(h12)+':'+ar(('0'+m).slice(-2))+(pm?' م':' ص');
+}
 function wirdDue(){
   var w=wirdCfg();
   if(!w.on||wirdDoneToday())return false;
@@ -6527,6 +6538,176 @@ function loadGamePool(){
     G.pool=pool;return pool;
   });
 }
+/* ---------- ألعاب الحفظ: كمّل الآية + اسمع واربط ---------- */
+function gRecord(n,ok){
+  if(!DB.s)DB.s={};
+  var r=DB.s[n];
+  if(!r)return;
+  if(ok)r.right=(r.right||0)+1; else r.wrong=(r.wrong||0)+1;
+  r.seen=dkey();
+  save();
+}
+function memPool(){
+  var out=[];
+  if(!DB.s)return out;
+  Object.keys(DB.s).forEach(function(k){
+    var n=+k,r=DB.s[k];
+    if(!surah(n)||!r||!(r.m||[]).length)return;
+    var m=(r.m||[]).map(function(a){return +a;}).filter(function(a){return a>0;}).sort(function(x,y){return x-y;});
+    if(m.length)out.push({n:n,m:m});
+  });
+  return out;
+}
+function gLoadMem(){
+  var ms=memPool();
+  if(!ms.length)return Promise.resolve({pool:[],byS:{}});
+  return Promise.all(ms.map(function(x){return loadText(x.n).catch(function(){return null;});})).then(function(js){
+    var pool=[],byS={};
+    js.forEach(function(j,i){
+      if(!j||!j.ayat)return;
+      var msur=ms[i];
+      byS[msur.n]=msur.m.slice();
+      msur.m.forEach(function(a){
+        var ay=j.ayat[a-1];
+        if(!ay||!ay.t)return;
+        pool.push({s:msur.n,a:a,t:ay.t,name:j.name||(surah(msur.n)?surah(msur.n).name:'')});
+      });
+    });
+    return {pool:pool,byS:byS};
+  });
+}
+function gEmpty(){
+  app.innerHTML='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>لعبة</b><span>محتاجة آيات محفوظة</span></div><span style="width:44px"></span></div>'+
+    '<section class="card" style="text-align:center;padding:24px 16px"><span class="i lg" style="color:#2ec79b">'+ICONS.seed+'</span>'+
+    '<h2 style="margin-top:10px">اللعبة دي من اللي حفظته</h2>'+
+    '<p class="sub" style="margin-top:6px">لسه مفيش آيات محفوظة. اسمع سورة الأول، وارجع تلعب بيها.</p>'+
+    '<button class="btn primary" id="gGo" type="button" style="margin-top:14px;width:100%">السور</button></section>';
+  $('#back').onclick=function(){go('#/games');};
+  $('#gGo').onclick=function(){go('#/surahs');};
+}
+function gFinish(title){
+  var h=gameHeader(title,'خلص','<span style="width:44px"></span>');
+  h+='<section class="card" style="text-align:center;padding:26px 16px"><span class="i lg" style="color:#ffb400">'+ICONS.star+'</span>'+
+    '<h2 style="margin-top:10px">خلصت الجولة</h2>'+
+    '<p class="sub" style="margin-top:6px">٥ آيات من اللي حفظته</p>'+
+    '<button class="btn primary" id="gAgain" type="button" style="margin-top:16px;width:100%">جولة تانية</button>'+
+    '<button class="btn ghost" id="gBack" type="button" style="margin-top:8px;width:100%">ألعاب تانية</button></section>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/games');};
+  $('#gAgain').onclick=function(){screenGame(G.kind);};
+  $('#gBack').onclick=function(){go('#/games');};
+}
+function gPlay(n,a,onFail){
+  try{
+    var el=new Audio(url(n,a)); el.preload='auto';
+    if(A_ONE){try{A_ONE.pause();A_ONE.currentTime=0;}catch(e){}}
+    A_ONE=el; window.__hifzAudio=el;
+    el.onerror=function(){if(onFail)onFail();};
+    var p=el.play(); if(p&&p.catch)p.catch(function(){if(onFail)onFail();});
+  }catch(e){ if(onFail)onFail(); }
+}
+function gMark(chosen,correct,ok){
+  $$('.opt').forEach(function(y){
+    if(y.getAttribute('data-t')===correct)y.classList.add('right');
+    else if(y===chosen)y.classList.add('wrong');
+  });
+}
+function gNext(){
+  G.kind='next';
+  app.innerHTML='<div class="card" style="text-align:center;margin-top:20px"><p class="sub">بنجهّز اللعبة…</p></div>';
+  gLoadMem().then(function(data){
+    if(!data.pool.length){gEmpty();return;}
+    var pairs=data.pool.filter(function(p){return (data.byS[p.s]||[]).indexOf(p.a+1)>=0;});
+    G.pool=data.pool; G.byS=data.byS; G.pairs=pairs;
+    G.mode=pairs.length?'next':'full';
+    G.left=5; G.score=0;
+    gNextQ();
+  }).catch(function(){gEmpty();});
+}
+function gNextQ(){
+  var pool=G.pool, it, correct, opts;
+  if(G.mode==='next'){
+    it=Quiz.shuffle(G.pairs)[0];
+    correct=pool.filter(function(p){return p.s===it.s&&p.a===it.a+1;})[0];
+    var o1=Quiz.shuffle(pool.filter(function(p){return p.t!==correct.t;}));
+    opts=Quiz.shuffle([correct].concat(o1.slice(0,2)));
+  } else {
+    it=Quiz.shuffle(pool)[0];
+    correct=it;
+    var o2=Quiz.shuffle(pool.filter(function(p){return p.t!==it.t;}));
+    opts=Quiz.shuffle([correct].concat(o2.slice(0,2)));
+  }
+  G.q={it:it,correct:correct,opts:opts};
+  var prompt=(G.mode==='next')?it.t:(it.t.split(' ').slice(0,3).join(' ')+' …');
+  var h=gameHeader('كمّل الآية','آية '+ar(6-G.left)+' من ٥','<span style="width:44px"></span>');
+  h+='<section class="ayahcard"><span class="badge">'+esc(surah(it.s)?surah(it.s).name:'')+' · '+ar(it.a)+'</span>'+
+     '<p class="ayah" id="gPrompt" style="font-size:22px">'+esc(prompt)+'</p></section>'+
+     '<p class="sub" style="text-align:center;margin:10px 0 0">'+(G.mode==='next'?'الآية اللي بعدها؟':'كمّل الآية — اختار الباقي')+'</p>';
+  h+='<div class="opts">'+opts.map(function(o){
+    return '<button class="opt" data-t="'+esc(o.t)+'" type="button" style="font-family:Amiri Quran,Tajawal,serif;font-size:19px;line-height:1.9">'+esc(o.t)+'</button>';
+  }).join('')+'</div><div id="gfb"></div>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/games');};
+  $$('.opt').forEach(function(b){b.onclick=function(){
+    var fb=document.getElementById('gfb');
+    if(fb.getAttribute('data-done'))return;
+    fb.setAttribute('data-done','1');
+    var ok=b.getAttribute('data-t')===G.q.correct.t;
+    gRecord(G.q.correct.s,ok);
+    gMark(b,G.q.correct.t,ok);
+    if(ok){G.score+=2;addPts(2);toast('+٢');}
+    fb.innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'صح!':'دي اللي بعدها')+'</div>';
+    G.left--;
+    if(G.left<=0)setTimeout(function(){gFinish('كمّل الآية');},1000);
+    else setTimeout(gNextQ,ok?700:1200);
+  };});
+}
+function gEar(){
+  G.kind='ear';
+  app.innerHTML='<div class="card" style="text-align:center;margin-top:20px"><p class="sub">بنجهّز اللعبة…</p></div>';
+  gLoadMem().then(function(data){
+    if(!data.pool.length){gEmpty();return;}
+    G.pool=data.pool; G.left=5; G.score=0;
+    gEarQ();
+  }).catch(function(){gEmpty();});
+}
+function gEarFallback(){
+  var p=document.getElementById('gPrompt'), h=document.getElementById('gHint');
+  if(!p||!G.q)return;
+  p.textContent=G.q.correct.t; p.style.display='block';
+  if(h)h.textContent='الصوت مش راضي يشتغل — اقرا الآية واختار';
+}
+function gEarQ(){
+  var it=Quiz.shuffle(G.pool)[0];
+  var others=Quiz.shuffle(G.pool.filter(function(p){return p.t!==it.t;})).slice(0,2);
+  var opts=Quiz.shuffle([it].concat(others));
+  G.q={it:it,correct:it,opts:opts};
+  var h=gameHeader('اسمع واربط','آية '+ar(6-G.left)+' من ٥','<span style="width:44px"></span>');
+  h+='<section class="card" style="text-align:center"><button class="btn primary" id="gPlay" type="button" style="width:100%">'+ICONS.speaker+' اسمع الآية</button>'+
+     '<p class="ayah" id="gPrompt" style="font-size:20px;display:none;margin-top:12px"></p>'+
+     '<p class="sub" id="gHint" style="margin:10px 0 0">اسمع واختار الآية اللي سمعتها</p></section>';
+  h+='<div class="opts">'+opts.map(function(o){
+    return '<button class="opt" data-t="'+esc(o.t)+'" type="button" style="font-family:Amiri Quran,Tajawal,serif;font-size:19px;line-height:1.9">'+esc(o.t)+'</button>';
+  }).join('')+'</div><div id="gfb"></div>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/games');};
+  $('#gPlay').onclick=function(){gPlay(it.s,it.a,gEarFallback);};
+  $$('.opt').forEach(function(b){b.onclick=function(){
+    var fb=document.getElementById('gfb');
+    if(fb.getAttribute('data-done'))return;
+    fb.setAttribute('data-done','1');
+    var ok=b.getAttribute('data-t')===G.q.correct.t;
+    gRecord(G.q.correct.s,ok);
+    gMark(b,G.q.correct.t,ok);
+    if(ok){G.score+=2;addPts(2);toast('+٢');}
+    fb.innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'سمعها صح!':'دي اللي كانت')+'</div>';
+    G.left--;
+    if(G.left<=0)setTimeout(function(){gFinish('اسمع واربط');},1000);
+    else setTimeout(gEarQ,ok?700:1200);
+  };});
+  gPlay(it.s,it.a,gEarFallback);
+}
+
 function screenGames(){
   setTab('games');
   var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>ألعاب</b><span>العاب بالآيات اللي حفظتها</span></div>'+
@@ -6534,7 +6715,9 @@ function screenGames(){
   var gs=[['mem','لعبة الذاكرة','اقلب الكروت ولاقي الآية المتكررة','#2f9fe6','puzzle'],
           ['ord','رتّب الكلمات','كوّن الآية من كلماتها','#2ec79b','book'],
           ['speed','الكلمة الناقصة','٣٠ ثانية، كم كلمة تعرفها','#ff7d6b','help'],
-          ['focus','لاقي الكلمة اللي اتغيرت','قارن الآيتين','#8b6fe8','eye']];
+          ['focus','لاقي الكلمة اللي اتغيرت','قارن الآيتين','#8b6fe8','eye'],
+          ['next','كمّل الآية','اختار الآية اللي بعدها','#2f9fe6','list'],
+          ['ear','اسمع واربط','اسمع الآية واختار اللي سمعتها','#8b6fe8','headphones']];
   h+='<div style="display:grid;gap:10px;margin-top:8px">'+gs.map(function(g){
     return '<button class="srow" data-g="'+g[0]+'"><span class="num" style="background:linear-gradient(160deg,'+g[3]+'aa,'+g[3]+')">'+(ICONS[g[4]]||ICONS.star)+'</span>'+
       '<span class="meta"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></span><span class="st">›</span></button>';
@@ -6550,6 +6733,8 @@ function gameHeader(title,sub,extra){
 }
 function screenGame(kind){
   setTab('games');
+  if(kind==='next'){gNext();return;}
+  if(kind==='ear'){gEar();return;}
   app.innerHTML='<div class="card" style="text-align:center;margin-top:20px"><p class="sub">بنجهّز اللعبة…</p></div>';
   loadGamePool().then(function(pool){
     if(!pool.length){app.innerHTML='<div class="card"><p class="sub">مش لاقي آيات. اسمع سورة الأول.</p></div>';return;}
