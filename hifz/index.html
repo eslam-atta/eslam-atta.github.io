@@ -7271,7 +7271,7 @@ var KH={data:null,au:null,id:null};
 function khStop(){ if(KH.au){try{KH.au.pause();}catch(e){} KH.au=null;} }
 function khLoad(){
   if(KH.data)return Promise.resolve(KH.data);
-  return fetch('data/khotab.json?v=1',{cache:'no-cache'}).then(function(r){
+  return fetch('data/khotab.json?v=2',{cache:'no-cache'}).then(function(r){
     if(!r.ok)throw new Error('x'); return r.json();
   }).then(function(d){KH.data=d;return d;});
 }
