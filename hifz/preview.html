@@ -2086,6 +2086,7 @@ html[data-theme="dark"] .btag{color:#7fe3c4}
 
 <style>
 .credit{margin:24px 0 0;padding:0 16px 104px;text-align:center}
+body.flow .credit{display:none}
 .cr-in{display:flex;align-items:center;justify-content:center;gap:10px}
 .cr-av{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid #fff;box-shadow:0 4px 14px rgba(46,120,180,.18);padding:0;background:#eef6fb;flex:0 0 auto}
 .cr-av img{width:100%;height:100%;object-fit:cover;display:block}
@@ -5565,6 +5566,10 @@ function dispatch(){
   try{ var cp=document.getElementById('cityPick'); if(cp&&cp.parentNode)cp.parentNode.removeChild(cp); }catch(e){}
   var h=(location.hash||'#/').replace(/^#/,'');
   var p=h.split('/').filter(Boolean);
+  try{
+    var stay=['surahs','badges','cert','parent','din','games'];
+    document.body.classList.toggle('flow',!(p.length===0||stay.indexOf(p[0])>=0));
+  }catch(e){}
   if(p[0]==='play'&&p[1]==='run'){renderMatch();return;}
   try{
     var lvq=new URLSearchParams(location.search).get('level');
