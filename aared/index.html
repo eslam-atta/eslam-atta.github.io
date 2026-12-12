@@ -1509,69 +1509,58 @@ if("serviceWorker" in navigator){
 }
 </script>
 
-<!-- ===== تثبيت التطبيق: PWA الأول، ولو مش متاح رابط APK ===== -->
+<!-- ===== تثبيت التطبيق: تثبيت PWA أولًا، وAPK على أندرويد عند عدم الدعم ===== -->
 <style id="insCss">
-#insBar{display:none;position:fixed;top:0;left:0;right:0;z-index:80;align-items:center;gap:10px;padding:9px 12px;background:#111a2b;color:#fff;font:600 13px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;border-bottom:1px solid rgba(255,255,255,.14)}
+.install-wrap{position:fixed;inset-inline-start:12px;top:10px;z-index:81;display:flex;align-items:center;gap:7px;direction:rtl}
+.install-wrap[hidden]{display:none}
+.install-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(232,184,75,.55);background:rgba(16,29,49,.94);color:#f4d58f;border-radius:999px;padding:7px 11px;font:700 12px/1.3 'Tajawal',system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.32);backdrop-filter:blur(8px)}
+.install-pill .ip-ico{font-size:13px;line-height:1}
+.install-x{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(16,29,49,.94);border:1px solid var(--line);color:var(--mut);font-size:13px;cursor:pointer}
+#insBar{display:none;position:fixed;top:0;left:0;right:0;z-index:80;align-items:center;gap:10px;padding:9px 12px;background:#111a2b;color:#fff;font:600 13px/1.45 'Tajawal',system-ui,sans-serif;border-bottom:1px solid rgba(232,184,75,.24)}
 #insBar.on{display:flex}
 #insBar .t{flex:1;min-width:0}
-#insBar .go{background:#e8c07d;color:#20180a;border:0;border-radius:999px;padding:7px 14px;font:700 13px/1 system-ui,Tahoma,sans-serif}
-#insBar .x{background:transparent;border:0;color:#c9d3e2;font-size:16px;padding:4px 2px}
-#insBtn{display:none;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:inherit;border-radius:999px;padding:5px 11px;font:600 12px/1.3 system-ui,Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
-#insBtn.on{display:inline-flex}
+#insBar .go{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1206;border:0;border-radius:999px;padding:7px 14px;font:800 13px/1 'Tajawal',system-ui,sans-serif;cursor:pointer}
+#insBar .x{background:transparent;border:0;color:#c9d3e2;font-size:16px;padding:4px 2px;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.install-wrap{animation:installIn .35s ease-out both}@keyframes installIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 <div id="insBar" dir="rtl"><span class="t" id="insTxt">ثبّت اعرض على الجهاز</span><button class="go" id="insGo" type="button">تثبيت</button><button class="x" id="insX" type="button" aria-label="إغلاق">✕</button></div>
+<div class="install-wrap" id="installWrap" hidden>
+  <button class="install-pill" id="installBtn" type="button"><span class="ip-ico" aria-hidden="true">⬇</span><span>ثبّت اعرض</span></button>
+  <button class="install-x" id="installX" type="button" aria-label="إغلاق">✕</button>
+</div>
 <script>
 (function(){
-  var اعرض="اعرض", APK="aared.apk", KEY="insHide_"+APK;
+  var APK="aared.apk", KEY="insHide_"+APK;
   var ua=navigator.userAgent||"";
   var isAndroid=/Android/i.test(ua);
-  var isIOS=/iPhone|iPad|iPod/i.test(ua);
-  var deferred=null, done=false;
-  function installed(){
-    try{ return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true; }catch(e){ return false; }
-  }
-  function hidden(){ try{ return localStorage.getItem(KEY)==="1"; }catch(e){ return false; } }
-  function hideAll(){ var b=document.getElementById("insBar"), f=document.getElementById("insBtn"); if(b){b.classList.remove("on");document.body.style.paddingTop="";} if(f)f.classList.remove("on"); }
-  function dismiss(){ try{ localStorage.setItem(KEY,"1"); }catch(e){} hideAll(); }
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var deferred=null, done=false, dismissed=false;
+  try{dismissed=localStorage.getItem(KEY)==="1";}catch(e){}
+  function installed(){try{return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;}catch(e){return false;}}
+  function hideAll(){var bar=document.getElementById("insBar"),wrap=document.getElementById("installWrap");if(bar)bar.classList.remove("on");if(wrap){wrap.hidden=true;wrap.style.top="10px";}document.body.style.paddingTop="";}
+  function dismiss(){dismissed=true;try{localStorage.setItem(KEY,"1");}catch(e){}hideAll();}
   function go(){
-    if(deferred){
-      var d=deferred; deferred=null;
-      d.prompt();
-      d.userChoice&&d.userChoice.then(function(){ done=true; hideAll(); });
-      return;
-    }
-    location.href=APK;
+    if(deferred){var event=deferred;deferred=null;event.prompt();if(event.userChoice&&event.userChoice.then)event.userChoice.then(function(result){done=true;hideAll();if(result&&result.outcome==="accepted"){try{localStorage.setItem(KEY,"1");}catch(e){}}});return;}
+    if(isAndroid&&!isIOS){window.location.href=APK;return;}
+    if(isIOS){window.alert("من سفاري: اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية");return;}
+    window.alert("من قائمة المتصفح اختار تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية");
   }
-  window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferred=e; paint(); });
-  window.addEventListener("appinstalled",function(){ try{ localStorage.setItem(KEY,"1"); }catch(e){} hideAll(); });
   function paint(){
-    if(installed()||hidden()||done){ hideAll(); return; }
-    var bar=document.getElementById("insBar"), btn=document.getElementById("insBtn");
-    if(bar){ document.getElementById("insTxt").textContent="ثبّت "+اعرض+" على الجهاز"; bar.classList.add("on"); document.body.style.paddingTop=bar.offsetHeight+"px"; }
-    if(btn) btn.classList.add("on");
+    if(installed()||dismissed||done){hideAll();return;}
+    var bar=document.getElementById("insBar"),wrap=document.getElementById("installWrap");
+    if(isAndroid&&!isIOS){if(bar){document.getElementById("insTxt").textContent="ثبّت اعرض على جهازك";bar.classList.add("on");document.body.style.paddingTop=bar.offsetHeight+"px";if(wrap)wrap.style.top=(bar.offsetHeight+8)+"px";}}
+    else{if(bar)bar.classList.remove("on");document.body.style.paddingTop="";if(wrap)wrap.style.top="10px";}
+    if(wrap)wrap.hidden=false;
   }
-  function mount(){
-    var bar=document.getElementById("insBar");
-    if(bar&&bar.parentNode!==document.body) document.body.insertBefore(bar,document.body.firstChild);
-    var btn=document.createElement("button");
-    btn.id="insBtn"; btn.type="button";
-    btn.textContent="ثبّت "+اعرض;
-    btn.onclick=go;
-    var host=document.querySelector("header.hero")||document.querySelector("header.top")||document.querySelector("header.brand")||document.querySelector("header");
-    if(host&&getComputedStyle(host).display.indexOf("flex")>=0){
-      btn.style.marginInlineStart="auto"; btn.style.flex="0 0 auto"; host.appendChild(btn);
-    }else if(host){
-      btn.style.cssText+="position:fixed;inset-inline-start:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);z-index:60;background:#111a2b;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;font:600 12px/1.2 system-ui,Tahoma,sans-serif";
-      document.body.appendChild(btn);
-    }else{
-      document.body.appendChild(btn);
-    }
-    var x=document.getElementById("insX"); if(x) x.onclick=dismiss;
-    var g=document.getElementById("insGo"); if(g) g.onclick=go;
-    paint();
-  }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mount); else mount();
-  setTimeout(paint,1200);
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;paint();});
+  window.addEventListener("appinstalled",function(){deferred=null;try{localStorage.setItem(KEY,"1");}catch(e){}dismissed=true;hideAll();});
+  if(window.matchMedia){var mq=matchMedia("(display-mode: standalone)");var onMode=function(){if(mq.matches||navigator.standalone===true)hideAll();};if(mq.addEventListener)mq.addEventListener("change",onMode);}
+  var pill=document.getElementById("installBtn"),closeX=document.getElementById("installX"),barX=document.getElementById("insX"),barGo=document.getElementById("insGo");
+  if(pill)pill.addEventListener("click",go);
+  if(barGo)barGo.addEventListener("click",go);
+  if(closeX)closeX.addEventListener("click",dismiss);
+  if(barX)barX.addEventListener("click",dismiss);
+  paint();
 })();
 </script>
 <!-- ===== نهاية التثبيت ===== -->
