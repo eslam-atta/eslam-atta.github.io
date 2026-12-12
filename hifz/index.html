@@ -841,6 +841,8 @@ html[data-theme="dark"] .btag{color:#7fe3c4}
 .content-module .cm-count-btn { border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700;
   background: var(--cm-blue); color: #fff; cursor: pointer; }
 .content-module .cm-count-btn:disabled { background: var(--cm-bg-soft); color: var(--cm-ink-soft); cursor: default; }
+.content-module .cm-listen-btn { background: transparent; border: 1.5px solid var(--cm-blue); color: var(--cm-blue); }
+.content-module .cm-listen-btn.on { background: var(--cm-blue); color: #fff; }
 .content-module .cm-count-label { min-width: 92px; font-weight: 800; color: var(--cm-ink); }
 .content-module .cm-count-num { font-weight: 800; font-size: 15px; color: var(--cm-ink); }
 .content-module .cm-count-done { color: #1f9d55; font-weight: 800; font-size: 14px; }
@@ -4298,6 +4300,12 @@ var DUAS_ALT={"before_eating":"سفرة فطار على الأرض، طبق رز
     /* ---- عدّاد الأذكار: محفوظ على الجهاز، ويفتكر الطفل وقف فين ---- */
     var ADH_COUNT_KEY = 'hifzi.adhkar.counts.v1';
 
+    /* الأذكار اللي صوتها اتسجل ونزل على الموقع */
+    var ADH_AUDIO_IDS = ['adhkar-01','adhkar-02','adhkar-03','adhkar-04','adhkar-05','adhkar-06','adhkar-07','adhkar-08','adhkar-09','adhkar-10','adhkar-11','adhkar-12','adhkar-13','adhkar-14','adhkar-15','adhkar-16','adhkar-17','adhkar-18','adhkar-19','adhkar-20','adhkar-21','adhkar-22','adhkar-23','adhkar-24','adhkar-25','adhkar-26'];
+
+    var adhAudioEl = null;
+    var adhAudioId = null;
+
     function adhDayKey() {
       var d = new Date();
       return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
@@ -4346,6 +4354,50 @@ var DUAS_ALT={"before_eating":"سفرة فطار على الأرض، طبق رز
         return true;
       }
       return adhGet(item.id) >= adhTarget(item);
+    }
+
+
+    function adhResetListenBtn(btn) {
+      if (btn) { btn.textContent = 'اسمع'; btn.classList.remove('on'); }
+    }
+
+    function adhStopAudio() {
+      if (adhAudioEl) {
+        try { adhAudioEl.pause(); } catch (e) {}
+      }
+      adhAudioEl = null;
+      adhAudioId = null;
+      var prev = document.querySelector('.cm-listen-btn.on');
+      if (prev) adhResetListenBtn(prev);
+    }
+
+    function adhPlay(item, btn) {
+      if (adhAudioId === item.id) { adhStopAudio(); return; }
+      adhStopAudio();
+      var url = 'assets/audio/adhkar/' + item.id + '.mp3';
+      var a = new Audio(url);
+      adhAudioEl = a;
+      adhAudioId = item.id;
+      btn.textContent = 'إيقاف';
+      btn.classList.add('on');
+      a.addEventListener('ended', function () {
+        if (adhAudioId === item.id) { adhAudioEl = null; adhAudioId = null; }
+        adhResetListenBtn(btn);
+      });
+      a.addEventListener('error', function () {
+        if (adhAudioId === item.id) { adhAudioEl = null; adhAudioId = null; }
+        adhResetListenBtn(btn);
+      });
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () { adhResetListenBtn(btn); adhAudioEl = null; adhAudioId = null; });
+    }
+
+    function buildAdhListen(item) {
+      var row = el('div', 'cm-count-row');
+      var btn = el('button', 'cm-count-btn cm-listen-btn', 'اسمع');
+      btn.addEventListener('click', function () { adhPlay(item, btn); });
+      row.appendChild(btn);
+      return row;
     }
 
     function buildAdhCounter(item, onDone, part, partIdx) {
@@ -4403,6 +4455,8 @@ var DUAS_ALT={"before_eating":"سفرة فطار على الأرض، طبق رز
       if (badges.children.length) card.appendChild(badges);
 
       card.appendChild(el('p', 'cm-text', item.text));
+
+      if (o.counter && ADH_AUDIO_IDS.indexOf(item.id) !== -1) card.appendChild(buildAdhListen(item));
 
       if (o.counter) {
         if (item.parts && item.parts.length) {
