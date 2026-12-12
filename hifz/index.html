@@ -201,6 +201,23 @@ a{color:inherit;text-decoration:none}
 .wchip.used{opacity:.35;pointer-events:none}
 .dedic{text-align:center;font-size:12px;color:#7d9cb5;line-height:1.9;margin:18px 0 4px}
 .dedic b{display:block;font-weight:700;color:#5d84a3;font-size:12.5px}
+/* الحروف */
+.hgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+.hcell { aspect-ratio: 1 / 1; border-radius: 18px; border: 1.5px solid var(--line); background: var(--card);
+  font-family: inherit; font-size: 34px; font-weight: 800; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.hcell:active { transform: scale(.97); }
+.hdetail { text-align: center; }
+.hbig { font-size: 96px; line-height: 1.1; font-weight: 800; color: var(--ink); }
+.hforms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.hform { background: var(--soft); border-radius: 14px; padding: 10px 6px; }
+.hform-t { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.hform b { font-size: 30px; color: var(--ink); }
+.hwords { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.hword { background: var(--soft); border-radius: 14px; padding: 10px 14px; font-size: 22px; font-weight: 800; color: var(--ink); }
+.hlisten { margin-top: 14px; }
+.hnav { display: flex; gap: 10px; margin-top: 14px; }
+.hnav .btn { flex: 1; }
+
 </style>
 <style id="theme-dark">
 /* night mode: generated + hand-written overrides */
@@ -5815,6 +5832,7 @@ function dispatch(){
   if(p[0]==='khotab')return p[1]?screenKhutba(decodeURIComponent(p[1])):screenKhotab();
   if(p[0]==='stories')return screenHikayat(p[1],p[2]?decodeURIComponent(p[2]):null);
   if(['adhkar','asma','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
+  if(p[0]==='huruf')return screenHuruf(p[1]!==undefined?+p[1]:null);
   if(p[0]==='play')return screenPlay();
   if(p[0]==='start')return screenAge();
   var st=(typeof stage==='function')?stage():null;
@@ -7739,6 +7757,7 @@ function bindCompass(){
 }
 /* ---------- قسم ديني: شبكة مربعات ---------- */
 var DINTILES=[
+  {k:'huruf',name:'الحروف',ic:'letter',go:'#/huruf'},
   {k:'prophets',name:'قصص الأنبياء',ic:'star',go:'#/prophets'},
   {k:'seerah',name:'السيرة',ic:'flag',go:'#/seerah'},
   {k:'khotab',name:'خطب الأطفال',ic:'book',go:'#/khotab'},
@@ -7754,6 +7773,89 @@ var DINTILES=[
   {k:'hadith',name:'الأحاديث',ic:'quote',go:'#/hadith'},
   {k:'quiz',name:'الأسئلة',ic:'help',go:'#/q'}
 ];
+
+/* ---------- الحروف: للأصغر، حرف واحد في كل مرة ---------- */
+var HURUF = [{"l":"ا","name":"ألف","words":["أَسَد","أَرْنَب"]},{"l":"ب","name":"باء","words":["بَطَّة","بَقَرَة"]},{"l":"ت","name":"تاء","words":["تُفَّاح","تَمْر"]},{"l":"ث","name":"ثاء","words":["ثَعْلَب","ثَوْب"]},{"l":"ج","name":"جيم","words":["جَمَل","جَبَل"]},{"l":"ح","name":"حاء","words":["حِصَان","حُوت"]},{"l":"خ","name":"خاء","words":["خَرُوف","خُبْز"]},{"l":"د","name":"دال","words":["دِيك","دُبّ"]},{"l":"ذ","name":"ذال","words":["ذِئْب","ذُرَة"]},{"l":"ر","name":"راء","words":["رُمَّان","رِيشَة"]},{"l":"ز","name":"زاي","words":["زَرَافَة","زَيْتُون"]},{"l":"س","name":"سين","words":["سَمَكَة","سَحَاب"]},{"l":"ش","name":"شين","words":["شَمْس","شَجَرَة"]},{"l":"ص","name":"صاد","words":["صَقْر","صَابُون"]},{"l":"ض","name":"ضاد","words":["ضِفْدَع","ضِرْس"]},{"l":"ط","name":"طاء","words":["طَائِر","طَمَاطِم"]},{"l":"ظ","name":"ظاء","words":["ظَرْف","ظَبْي"]},{"l":"ع","name":"عين","words":["عَيْن","عُصْفُور"]},{"l":"غ","name":"غين","words":["غَزَال","غَيْمَة"]},{"l":"ف","name":"فاء","words":["فِيل","فَرَاوْلَة"]},{"l":"ق","name":"قاف","words":["قَمَر","قَلَم"]},{"l":"ك","name":"كاف","words":["كِتَاب","كُوب"]},{"l":"ل","name":"لام","words":["لَيْمُون","لُؤْلُؤ"]},{"l":"م","name":"ميم","words":["مَوْز","مِفْتَاح"]},{"l":"ن","name":"نون","words":["نَحْلَة","نَجْم"]},{"l":"ه","name":"هاء","words":["هِلَال","هُدْهُد"]},{"l":"و","name":"واو","words":["وَرْدَة","وَلَد"]},{"l":"ي","name":"ياء","words":["يَد","يَمَامَة"]}];
+var HURUF_NONJOIN = 'اأإآدذرزوؤةىء';
+var HURUF_AUDIO = [];   /* الحروف اللي صوتها نزل على الموقع */
+
+function hurufForms(l){
+  var nj = HURUF_NONJOIN.indexOf(l) !== -1;
+  return {
+    start: nj ? l : l + '\u0640',
+    middle: '\u0640' + l + (nj ? '' : '\u0640'),
+    end: '\u0640' + l
+  };
+}
+
+function hurufAudioFor(l){
+  for (var i = 0; i < HURUF_AUDIO.length; i++) if (HURUF_AUDIO[i] === l) return 'assets/audio/huruf/' + l + '.mp3';
+  return null;
+}
+
+var hurufPlayer = null;
+
+function hurufPlay(l, btn){
+  var url = hurufAudioFor(l);
+  if (!url) return;
+  if (hurufPlayer) { try { hurufPlayer.pause(); } catch (e) {} hurufPlayer = null; }
+  var on = document.querySelector('.hlisten.on');
+  if (on) { on.classList.remove('on'); on.textContent = 'اسمع الحرف'; }
+  if (btn.classList.contains('on')) return;
+  var a = new Audio(url);
+  hurufPlayer = a;
+  btn.textContent = 'إيقاف';
+  btn.classList.add('on');
+  a.addEventListener('ended', function () { hurufPlayer = null; btn.textContent = 'اسمع الحرف'; btn.classList.remove('on'); });
+  a.addEventListener('error', function () { hurufPlayer = null; btn.textContent = 'اسمع الحرف'; btn.classList.remove('on'); });
+  var pr = a.play();
+  if (pr && pr.catch) pr.catch(function () { hurufPlayer = null; btn.textContent = 'اسمع الحرف'; btn.classList.remove('on'); });
+}
+
+function screenHuruf(idx){
+  stopClock(); setTab('din');
+  var h = '';
+  if (idx === null || idx === undefined || isNaN(idx) || !HURUF[idx]) {
+    h += '<div class="bar"><button class="iconbtn" id="back">' + ICONS.arrow + '</button>' +
+         '<div class="ttl"><b>الحروف</b><span>دوس على الحرف عشان تشوف شكله</span></div><span style="width:44px"></span></div>';
+    h += '<div class="hgrid">';
+    for (var i = 0; i < HURUF.length; i++) {
+      h += '<button class="hcell" type="button" data-i="' + i + '" aria-label="' + esc(HURUF[i].name) + '">' + esc(HURUF[i].l) + '</button>';
+    }
+    h += '</div>';
+    app.innerHTML = h;
+    $('#back').onclick = function () { go('#/din'); };
+    $$('.hcell').forEach(function (b) {
+      b.onclick = function () { go('#/huruf/' + b.getAttribute('data-i')); };
+    });
+    return;
+  }
+
+  var it = HURUF[idx];
+  var f = hurufForms(it.l);
+  h += '<div class="bar"><button class="iconbtn" id="back">' + ICONS.arrow + '</button>' +
+       '<div class="ttl"><b>' + esc(it.name) + '</b><span>حرف ' + esc(it.l) + '</span></div><span style="width:44px"></span></div>';
+  h += '<section class="card hdetail"><div class="hbig">' + esc(it.l) + '</div>';
+  h += '<div class="hforms">' +
+         '<div class="hform"><span class="hform-t">في الأول</span><b>' + esc(f.start) + '</b></div>' +
+         '<div class="hform"><span class="hform-t">في الوسط</span><b>' + esc(f.middle) + '</b></div>' +
+         '<div class="hform"><span class="hform-t">في الآخر</span><b>' + esc(f.end) + '</b></div>' +
+       '</div>';
+  if (hurufAudioFor(it.l)) h += '<button class="btn primary hlisten" id="hplay" type="button">اسمع الحرف</button>';
+  h += '</section>';
+  h += '<section class="card"><h2>كلمات فيها ' + esc(it.l) + '</h2><div class="hwords">' +
+       it.words.map(function (w) { return '<span class="hword">' + esc(w) + '</span>'; }).join('') +
+       '</div></section>';
+  h += '<div class="hnav"><button class="btn ghost" id="hprev" type="button">اللي قبله</button>' +
+       '<button class="btn primary" id="hnext" type="button">اللي بعده</button></div>';
+  app.innerHTML = h;
+  $('#back').onclick = function () { go('#/huruf'); };
+  $('#hprev').onclick = function () { go('#/huruf/' + ((idx + HURUF.length - 1) % HURUF.length)); };
+  $('#hnext').onclick = function () { go('#/huruf/' + ((idx + 1) % HURUF.length)); };
+  var hb = $('#hplay');
+  if (hb) hb.onclick = function () { hurufPlay(it.l, hb); };
+}
+
 function screenDin(){
   stopClock(); setTab('din');
   var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>ديني</b><span>اختار اللي تحبه</span></div><span style="width:44px"></span></div>';
