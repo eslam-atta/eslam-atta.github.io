@@ -5606,6 +5606,7 @@ function dispatch(){
   if(p[0]==='t')return screenTest(p[1]?+p[1]:null);
   if(p[0]==='parent')return screenParent();
   if(p[0]==='wird')return screenWird();
+  if(p[0]==='seerah')return p[1]?(p[2]?screenSeerahScene(p[1],p[2]):screenSeerahScene(p[1],1)):screenSeerah();
   if(p[0]==='hadith')return screenHadiths();
   if(p[0]==='h'&&p[1])return screenHadith(decodeURIComponent(p[1]));
   if(p[0]==='q')return screenQuiz();
@@ -7546,6 +7547,7 @@ function bindCompass(){
 /* ---------- قسم ديني: شبكة مربعات ---------- */
 var DINTILES=[
   {k:'prophets',name:'قصص الأنبياء',ic:'star',go:'#/prophets'},
+  {k:'seerah',name:'السيرة',ic:'flag',go:'#/seerah'},
   {k:'khotab',name:'خطب الأطفال',ic:'book',go:'#/khotab'},
   {k:'prayer',name:'الصلاة',ic:'sun',go:'#/prayer'},
   {k:'wudu',name:'الوضوء والصلاة',ic:'seed',go:'#/wudu'},
@@ -8155,6 +8157,87 @@ function screenReflect(id){
   };
   $('#prAgain').onclick=function(){ PR.auto=true; go('#/prophets/'+id+'/1'); };
   $('#prDone').onclick=function(){ go('#/prophets'); };
+}
+
+/* ---------- السيرة ---------- */
+var SR={chapters:null,busy:false};
+function srLoad(){
+  if(SR.chapters)return Promise.resolve(SR.chapters);
+  if(SR.busy)return SR.p;
+  SR.busy=true;
+  SR.p=fetch('data/seerah.json',{cache:'no-cache'}).then(function(r){
+    if(!r.ok)throw new Error('http '+r.status);
+    return r.json();
+  }).then(function(j){
+    var ch=(j&&j.chapters)?j.chapters:[];
+    ch.sort(function(a,b){return (a.order||0)-(b.order||0);});
+    SR.chapters=ch; SR.busy=false; return ch;
+  }).catch(function(e){SR.busy=false;throw e;});
+  return SR.p;
+}
+function srChapter(id){return (SR.chapters||[]).filter(function(c){return c.id===id;})[0]||null;}
+function screenSeerah(){
+  stopClock(); setTab('din');
+  function fail(){
+    app.innerHTML='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>السيرة</b></div><span style="width:44px"></span></div>'+
+      '<div class="card" style="text-align:center;padding:26px"><p class="sub">مش قادر أجيب السيرة دلوقتي. اتأكد من النت وجرّب تاني.</p><button class="btn primary" id="srretry" type="button" style="margin-top:12px">جرّب تاني</button></div>';
+    $('#back').onclick=function(){go('#/din');};
+    var rb=document.getElementById('srretry'); if(rb)rb.onclick=function(){SR.chapters=null;screenSeerah();};
+  }
+  if(!SR.chapters){
+    app.innerHTML='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>السيرة</b></div><span style="width:44px"></span></div>'+
+      '<div class="card" style="text-align:center;padding:26px"><p class="sub">بجيب السيرة…</p></div>';
+    $('#back').onclick=function(){go('#/din');};
+    srLoad().then(function(){screenSeerah();}).catch(fail);
+    return;
+  }
+  var chs=SR.chapters;
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>السيرة</b><span>'+ar(chs.length)+' فصل</span></div><span style="width:44px"></span></div>';
+  h+='<p class="sub" style="margin:0 0 10px">حياة النبي ﷺ من أولها لآخرها، فصل ورا فصل</p>';
+  h+=chs.map(function(c){
+    return '<button class="card srrow" type="button" data-c="'+esc(c.id)+'" style="display:flex;align-items:center;gap:10px;width:100%;text-align:right;margin-bottom:10px">'+
+      '<span style="background:linear-gradient(160deg,#a48cf0,#8b6fe8);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;flex:0 0 auto">'+ar(c.order||0)+'</span>'+
+      '<span style="flex:1"><b style="display:block;font-size:16.5px">'+esc(c.title)+'</b>'+
+      '<span class="mini" style="display:block;margin-top:2px">'+esc(c.summary||'')+'</span>'+
+      '<span class="mini" style="display:block;margin-top:2px;color:#8ba6bb">'+ar((c.scenes||[]).length)+' مشاهد</span></span></button>';
+  }).join('');
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/din');};
+  $$('[data-c]').forEach(function(b){b.onclick=function(){go('#/seerah/'+b.getAttribute('data-c'));};});
+}
+function screenSeerahScene(id,n){
+  stopClock(); setTab('din');
+  if(!SR.chapters){
+    app.innerHTML='<div class="card" style="text-align:center;padding:26px"><p class="sub">لحظة…</p></div>';
+    srLoad().then(function(){screenSeerahScene(id,n);}).catch(function(){go('#/din');});
+    return;
+  }
+  var c=srChapter(id);
+  if(!c||!(c.scenes||[]).length){go('#/seerah');return;}
+  var scenes=c.scenes;
+  n=Math.max(1,Math.min(scenes.length,+n||1));
+  var sc=scenes[n-1];
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>'+esc(c.title)+'</b><span>مشهد '+ar(n)+' من '+ar(scenes.length)+'</span></div><span style="width:44px"></span></div>';
+  if(sc.title)h+='<p class="disp" style="font-size:18px;font-weight:800;margin:0 0 8px">'+esc(sc.title)+'</p>';
+  h+='<section class="card"><p class="story" style="font-size:17px;line-height:2.05;margin:0">'+esc(sc.text||'')+'</p>';
+  if(sc.tradition&&sc.tradition.length){
+    h+='<div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(139,111,232,.10);border:1px solid rgba(139,111,232,.35)">'+
+       '<b class="mini" style="display:block;margin-bottom:4px">بيقولوا</b>'+
+       sc.tradition.map(function(x){return '<p class="sub" style="margin:0 0 6px">'+esc(x)+'</p>';}).join('')+'</div>';
+  }
+  var withAudio=scenes.filter(function(s){return s.audio;});
+  if(sc.audio)h+='<button class="btn ghost" id="sraudio" type="button" style="width:100%;margin-top:12px">'+ICONS.speaker+' اسمع المشهد</button>';
+  else if(withAudio.length)h+='<button class="btn ghost" id="srall" type="button" style="width:100%;margin-top:12px">'+ICONS.speaker+' اسمع الفصل</button>';
+  h+='</section>';
+  h+='<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" id="srprev" type="button" style="flex:1"'+(n<=1?' disabled':'')+'>اللي قبله</button>'+
+     '<button class="btn primary" id="srnext" type="button" style="flex:1">'+(n<scenes.length?'اللي بعده':'خلص الفصل')+'</button></div>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/seerah');};
+  if(sc.audio){var ab=document.getElementById('sraudio');if(ab)ab.onclick=function(){aPlay(sc.audio);};}
+  var aa=document.getElementById('srall');
+  if(aa)aa.onclick=function(){aChain(withAudio.map(function(s){return s.audio;}));};
+  $('#srprev').onclick=function(){if(n>1)go('#/seerah/'+id+'/'+(n-1));};
+  $('#srnext').onclick=function(){if(n<scenes.length)go('#/seerah/'+id+'/'+(n+1));else go('#/seerah');};
 }
 
 function screenProphets(){
