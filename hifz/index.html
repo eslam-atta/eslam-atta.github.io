@@ -5152,7 +5152,7 @@ function screenParent(){
   app.innerHTML=h;
   $('#back').onclick=function(){go('#/');};
   $$('#lvlBox button').forEach(function(b){b.onclick=function(){
-    DB.level=+b.getAttribute('data-l');LVQ=null;save();toast('تم تغيير المستوى');screenParent();
+    DB.level=+b.getAttribute('data-l');LVQ=null;setLevelStage(DB.level);save();toast('تم تغيير المستوى');screenParent();
   };});
   $('#recSel2').onchange=function(){DB.reciter=this.value;save();toast('تم تغيير القارئ');};
   $('#reset').onclick=function(){
@@ -5176,7 +5176,7 @@ function screenStart(){
     '</div>';
   h+='<p class="mini" style="text-align:center;margin-top:14px">تقدر تغيّر المستوى في أي وقت من صفحة ولي الأمر.</p>';
   app.innerHTML=h;
-  $$('[data-l]').forEach(function(b){b.onclick=function(){DB.level=+b.getAttribute('data-l');LVQ=null;save();go('#/');};});
+  $$('[data-l]').forEach(function(b){b.onclick=function(){DB.level=+b.getAttribute('data-l');LVQ=null;setLevelStage(DB.level);save();go('#/');};});
 }
 
 /* ---------- التشغيل ---------- */
@@ -6517,6 +6517,11 @@ function screenDuaMoment(when){
 /* ---------- المراحل العمرية ووضع الصغيرين ---------- */
 function stageList(){return (typeof STAGES!=='undefined'&&STAGES&&STAGES.stages)?STAGES.stages:[];}
 function stage(){var l=stageList();for(var i=0;i<l.length;i++)if(l[i].id===DB.stage)return l[i];for(var j=0;j<l.length;j++)if(l[j].id==='6-7')return l[j];return l[0]||null;}
+function setLevelStage(lv){
+  var map={1:'3-5',2:'6-7',3:'8-9'};
+  try{ if(typeof stageLevel==='function'&&stageLevel()===lv)return; }catch(e){}
+  if(map[lv])DB.stage=map[lv];
+}
 function stageLevel(){var s=stage();if(!s)return 3;return s.id==='3-5'?1:(s.id==='6-7'?2:3);}
 function applyStage(){
   var s=stage(); if(!s)return;
