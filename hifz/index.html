@@ -2218,13 +2218,20 @@ var app=document.getElementById('app');
 /* عرض «صلى الله عليه وسلم» بدل علامة ﷺ لأن الخط مش موجود على كل الأجهزة */
 function sawPass(root){
   if(!root)return;
+  var PH='صلى الله عليه وسلم';
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,list=[];
-  while(n=w.nextNode()){if(n.nodeValue&&n.nodeValue.indexOf('\uFDFA')>=0)list.push(n);}
+  while(n=w.nextNode()){
+    if(!n.nodeValue)continue;
+    if(n.parentNode&&n.parentNode.classList&&n.parentNode.classList.contains('saw'))continue;
+    if(n.nodeValue.indexOf('\uFDFA')>=0||n.nodeValue.indexOf(PH)>=0)list.push(n);
+  }
   list.forEach(function(node){
-    var parts=node.nodeValue.split('\uFDFA'),f=document.createDocumentFragment();
-    parts.forEach(function(p,i){
-      if(i){var s=document.createElement('span');s.className='saw';s.textContent='صلى الله عليه وسلم';f.appendChild(s);}
-      if(p)f.appendChild(document.createTextNode(p));
+    var f=document.createDocumentFragment();
+    function span(){var s=document.createElement('span');s.className='saw';s.textContent=PH;f.appendChild(s);}
+    node.nodeValue.split('\uFDFA').forEach(function(p,i){
+      if(i)span();
+      if(!p)return;
+      p.split(PH).forEach(function(q,j){if(j)span();if(q)f.appendChild(document.createTextNode(q));});
     });
     node.parentNode.replaceChild(f,node);
   });
