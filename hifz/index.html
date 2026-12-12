@@ -5236,6 +5236,7 @@ function dispatch(){
   if(p[0]==='age')return screenAge();
   if(p[0]==='toddler')return screenToddler();
   if(p[0]==='din')return screenDin();
+  if(p[0]==='tasbih')return screenTasbih(p[1]);
   if(p[0]==='prayer')return screenPrayerTab();
   if(p[0]==='wudu')return screenWudu();
   if(p[0]==='duas'&&p[1])return screenDuaMoment(decodeURIComponent(p[1]));
@@ -6483,6 +6484,7 @@ var DINTILES=[
   {k:'prayer',name:'الصلاة',ic:'sun',go:'#/prayer'},
   {k:'wudu',name:'الوضوء والصلاة',ic:'seed',go:'#/wudu'},
   {k:'adhkar',name:'الأذكار',ic:'beads',go:'#/adhkar'},
+  {k:'tasbih',name:'مسبحة',ic:'beads',go:'#/tasbih'},
   {k:'duas',name:'الأدعية',ic:'hands',go:'#/duas'},
   {k:'asma',name:'أسماء الله',ic:'list',go:'#/asma'},
   {k:'stories',name:'حكايات',ic:'masjid',go:'#/stories'},
@@ -7183,6 +7185,82 @@ function screenProphet(id,n,keep){
     },{passive:true});
   }
   if(PR.auto) prPlay(p,sc,n);
+}
+/* ---------- المسبحة: ذكر بالنقر مع صوت وعدّ ---------- */
+var TASBIH=[
+ {k:'dhikr-01',t:'سبحان الله',n:33},
+ {k:'dhikr-02',t:'الحمد لله',n:33},
+ {k:'dhikr-03',t:'الله أكبر',n:33},
+ {k:'dhikr-04',t:'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',n:1},
+ {k:'dhikr-05',t:'سبحان الله وبحمده',n:100},
+ {k:'dhikr-06',t:'سبحان الله العظيم',n:100},
+ {k:'dhikr-07',t:'أستغفر الله وأتوب إليه',n:100},
+ {k:'dhikr-08',t:'لا حول ولا قوة إلا بالله',n:100},
+ {k:'dhikr-09',t:'اللهم صلِّ على محمد وعلى آل محمد',n:100},
+ {k:'dhikr-10',t:'لا إله إلا الله',n:100},
+ {k:'dhikr-11',t:'سبحان الله والحمد لله ولا إله إلا الله والله أكبر',n:100},
+ {k:'dhikr-12',t:'الحمد لله على كل حال',n:10},
+ {k:'dhikr-13',t:'اللهم اغفر لي ولوالديّ وارحمهما كما ربياني صغيرًا',n:10},
+ {k:'dhikr-14',t:'ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار',n:10},
+ {k:'dhikr-15',t:'حسبي الله ونعم الوكيل',n:10},
+ {k:'dhikr-16',t:'لا إله إلا أنت سبحانك إني كنت من الظالمين',n:10}
+];
+var TB={i:null,c:0,au:null};
+function tbStop(){ if(TB.au){try{TB.au.pause();}catch(e){} TB.au=null;} }
+function tbAudio(k){
+  try{ tbStop(); var a=new Audio('assets/audio/dhikr/'+k+'.mp3'); TB.au=a; var p=a.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){}
+}
+function screenTasbih(idx){
+  stopClock(); setTab('din'); tbStop();
+  if(!DB.tasbih)DB.tasbih={rounds:0,taps:0};
+  if(idx==null||idx===''){
+    var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>مسبحة</b><span>اضغط على الذكر وابدأ</span></div><span style="width:44px"></span></div>';
+    h+='<div style="display:grid;gap:10px">';
+    TASBIH.forEach(function(d,i){
+      h+='<button class="card tbi" data-i="'+i+'" type="button" style="text-align:start;display:flex;align-items:center;gap:12px;min-height:64px;width:100%">'+
+         '<span style="flex:1"><b class="disp" style="font-size:16px;line-height:1.6">'+esc(d.t)+'</b>'+
+         '<span class="sub" style="display:block;margin-top:4px">'+ar(d.n)+' مرة</span></span>'+
+         '<span class="i lg" style="color:#2ec79b">'+ICONS.beads+'</span></button>';
+    });
+    h+='</div>';
+    h+='<p class="mini" style="text-align:center;margin-top:12px">كل ضغطة بتقرا الذكر، والعدد بيتحسب لوحده. آخر مرة خلصت فيها: '+ar(DB.tasbih.rounds||0)+' مرة.</p>';
+    app.innerHTML=h;
+    $('#back').onclick=function(){go('#/din');};
+    $$('.tbi').forEach(function(b){b.onclick=function(){go('#/tasbih/'+b.getAttribute('data-i'));};});
+    return;
+  }
+  var i=+idx; if(!(i>=0&&i<TASBIH.length))i=0;
+  var d=TASBIH[i];
+  TB.i=i; TB.c=0;
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>مسبحة</b><span>'+ar(d.n)+' مرة</span></div><span style="width:44px"></span></div>';
+  h+='<section class="card" style="text-align:center;padding:18px 14px">'+
+     '<p class="ayah" id="tbText" style="font-size:20px;line-height:2;margin:0">'+esc(d.t)+'</p></section>';
+  h+='<div style="display:grid;place-items:center;margin-top:16px">'+
+     '<button id="tbTap" type="button" aria-label="اذكر" style="width:230px;height:230px;border-radius:999px;background:linear-gradient(160deg,#eafaf4,#d8f6ea);border:2px solid #b6ebd7;display:grid;place-items:center;gap:2px">'+
+     '<b id="tbCount" class="disp" style="font-size:56px;color:#0f8f68;line-height:1">٠</b>'+
+     '<span id="tbOf" class="mini" style="font-size:14px">من '+ar(d.n)+'</span></button></div>';
+  h+='<div style="display:flex;gap:8px;margin-top:16px">'+
+     '<button class="btn ghost" id="tbReset" style="flex:1;min-height:48px">من الأول</button>'+
+     '<button class="btn mint" id="tbNext" style="flex:1;min-height:48px">الذكر اللي بعده</button></div>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){tbStop();go('#/tasbih');};
+  $('#tbReset').onclick=function(){TB.c=0;$('#tbCount').textContent=ar(0);};
+  $('#tbNext').onclick=function(){tbStop();go('#/tasbih/'+((i+1)%TASBIH.length));};
+  $('#tbTap').onclick=function(){
+    if(TB.c>=d.n)return;
+    TB.c++; DB.tasbih.taps=(DB.tasbih.taps||0)+1; save();
+    $('#tbCount').textContent=ar(TB.c);
+    tbAudio(d.k);
+    if(navigator.vibrate){try{navigator.vibrate(12);}catch(e){}}
+    if(TB.c>=d.n){
+      DB.tasbih.rounds=(DB.tasbih.rounds||0)+1; save();
+      $('#tbOf').textContent='خلصت ✓';
+      $('#tbTap').style.borderColor='#0f8f68';
+      try{ aPlay('assets/audio/say-pass.mp3'); }catch(e){}
+      toast('تمام — '+ar(d.n)+' مرة');
+      setTimeout(function(){ tbStop(); go('#/tasbih'); },1400);
+    }
+  };
 }
 
 creditInit();
