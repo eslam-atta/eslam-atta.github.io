@@ -5845,7 +5845,7 @@ document.addEventListener('click',function(e){
   }
 });
 
-window.addEventListener('hashchange',function(){dispatch();try{setBarForStage();}catch(e){}});
+window.addEventListener('hashchange',function(){try{aStop();}catch(e){} dispatch();try{setBarForStage();}catch(e){}});
 window.addEventListener('popstate',function(){ try{ dispatch(); setBarForStage(); }catch(e){} });
 
 /* ---------- صوت الجهاز (مش تسجيل قارئ) ---------- */
@@ -8229,6 +8229,7 @@ function screenSeerahScene(id,n){
   var withAudio=scenes.filter(function(s){return s.audio;});
   if(sc.audio)h+='<button class="btn ghost" id="sraudio" type="button" style="width:100%;margin-top:12px">'+ICONS.speaker+' اسمع المشهد</button>';
   else if(withAudio.length)h+='<button class="btn ghost" id="srall" type="button" style="width:100%;margin-top:12px">'+ICONS.speaker+' اسمع الفصل</button>';
+  if(sc.audio||withAudio.length)h+='<button class="btn ghost" id="srstop" type="button" style="width:100%;margin-top:8px">إيقاف الصوت</button>';
   h+='</section>';
   h+='<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" id="srprev" type="button" style="flex:1"'+(n<=1?' disabled':'')+'>اللي قبله</button>'+
      '<button class="btn primary" id="srnext" type="button" style="flex:1">'+(n<scenes.length?'اللي بعده':'خلص الفصل')+'</button></div>';
@@ -8237,6 +8238,8 @@ function screenSeerahScene(id,n){
   if(sc.audio){var ab=document.getElementById('sraudio');if(ab)ab.onclick=function(){aPlay(sc.audio);};}
   var aa=document.getElementById('srall');
   if(aa)aa.onclick=function(){aChain(withAudio.map(function(s){return s.audio;}));};
+  var sb=document.getElementById('srstop');
+  if(sb)sb.onclick=function(){aStop();};
   $('#srprev').onclick=function(){if(n>1)go('#/seerah/'+id+'/'+(n-1));};
   $('#srnext').onclick=function(){if(n<scenes.length)go('#/seerah/'+id+'/'+(n+1));else go('#/seerah');};
 }
