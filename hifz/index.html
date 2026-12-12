@@ -8218,19 +8218,15 @@ function tvFit() {
   var used = (k ? k.getBoundingClientRect().height : 0) + (m ? m.getBoundingClientRect().height : 0) + 40;
   var avail = body.clientHeight - used;
   if (avail < 100) return;
-  var max = Math.min(window.innerWidth * 0.075, 72);
+  var max = Math.min(window.innerWidth * 0.09, 84), lo = 14, hi = max, best = 14;
   t.style.fontSize = max + 'px';
-  var h = t.getBoundingClientRect().height;
-  var size = max;
-  if (h > avail && h > 0) {
-    size = Math.max(14, Math.floor(max * avail / h * 0.98));
-    t.style.fontSize = size + 'px';
+  if (t.getBoundingClientRect().height <= avail) { return; }
+  while (hi - lo > 1) {
+    var mid = (lo + hi) / 2;
+    t.style.fontSize = mid + 'px';
+    if (t.getBoundingClientRect().height <= avail) { best = mid; lo = mid; } else { hi = mid; }
   }
-  var guard = 0;
-  while (t.getBoundingClientRect().height > avail && size > 14 && guard++ < 40) {
-    size -= 1;
-    t.style.fontSize = size + 'px';
-  }
+  t.style.fontSize = Math.floor(best) + 'px';
 }
 
 window.addEventListener('resize', function () { if (document.getElementById('tvt')) tvFit(); });
