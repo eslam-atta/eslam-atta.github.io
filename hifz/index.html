@@ -7132,8 +7132,8 @@ function screenProphet(id,n,keep){
   h+='<section class="card" style="padding:0;overflow:hidden;margin-bottom:12px">'+
       '<div class="prart" id="prart" role="img" aria-label="مشهد من قصة '+esc(p.name)+'" style="width:100%;aspect-ratio:4/3;background:#f8f0dd;overflow:hidden"></div>'+
      '</section>';
-  h+='<div class="segs prsegs" style="margin-top:0;flex-wrap:wrap;justify-content:center;gap:4px">'+p.scenes.map(function(s){
-      return '<button type="button" data-n="'+s.n+'" class="'+(s.n===n?'on':'')+'" aria-label="مشهد '+s.n+'" style="'+(total>16?'min-width:26px;padding:4px 2px;font-size:13px;':'')+'">'+ar(s.n)+'</button>';
+  h+='<div class="segs prsegs" style="margin-top:0;gap:4px;'+(total>16?'flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)':'flex-wrap:wrap;justify-content:center')+'">'+p.scenes.map(function(s){
+      return '<button type="button" data-n="'+s.n+'" class="'+(s.n===n?'on':'')+'" aria-label="مشهد '+s.n+'" style="'+(total>16?'min-width:44px;padding:4px 2px;font-size:13px;flex:0 0 auto;':'')+'">'+ar(s.n)+'</button>';
     }).join('')+'</div>';
   h+='<section class="card" style="margin-bottom:12px">';
   h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+
@@ -7156,6 +7156,8 @@ function screenProphet(id,n,keep){
   $('#back').onclick=function(){go('#/prophets');};
   prMountArt(document.getElementById('prart'),sc.art);
   $$('.segs button').forEach(function(b){b.onclick=function(){prStop();go('#/prophets/'+p.id+'/'+b.getAttribute('data-n'));};});
+  var segOn=document.querySelector('.prsegs button.on');
+  if(segOn){ try{ segOn.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){ try{segOn.scrollIntoView(false);}catch(e2){} } }
   var pv=$('#prPrev'), nx=$('#prNext');
   if(pv)pv.onclick=function(){ if(n>1){prStop();go('#/prophets/'+p.id+'/'+(n-1));} };
   if(nx)nx.onclick=function(){ if(n<total){prStop();go('#/prophets/'+p.id+'/'+(n+1));} };
