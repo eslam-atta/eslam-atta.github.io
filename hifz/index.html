@@ -250,6 +250,26 @@ a{color:inherit;text-decoration:none}
 .ram-src { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 .ram-home { border-color: #ffb400; }
 
+/* تلفزيون */
+body.tv-on nav { display: none !important; }
+body.tv-on { background: #0b1a24; }
+.tv-wrap { position: fixed; inset: 0; background: radial-gradient(120% 90% at 50% 0%, #14283a 0%, #0b1a24 70%);
+  color: #eaf4fb; display: flex; flex-direction: column; padding: 24px clamp(18px, 6vw, 90px); box-sizing: border-box; }
+.tv-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; opacity: 1; transition: opacity .5s; }
+.tv-wrap.calm .tv-top, .tv-wrap.calm .tv-hint { opacity: 0; pointer-events: none; }
+.tv-x { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(234,244,251,.35);
+  background: transparent; color: #eaf4fb; font-size: 18px; cursor: pointer; }
+.tv-chips { display: flex; gap: 8px; }
+.tv-chip { border: 1.5px solid rgba(234,244,251,.35); background: transparent; color: #eaf4fb; border-radius: 999px;
+  padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+.tv-chip.on { background: #2f9fe6; border-color: #2f9fe6; color: #fff; }
+.tv-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; }
+.tv-kicker { font-size: clamp(14px, 1.6vw, 20px); color: #8fc7ee; font-weight: 800; letter-spacing: .5px; }
+.tv-text { font-size: clamp(26px, 3.4vw, 58px); line-height: 1.85; font-weight: 700; max-width: 26ch; }
+.tv-meta { font-size: clamp(12px, 1.3vw, 17px); color: rgba(234,244,251,.6); }
+.tv-hint { text-align: center; font-size: 13px; color: rgba(234,244,251,.5); opacity: 1; transition: opacity .5s; }
+.tv-wrap.paused .tv-text { opacity: .55; }
+
 </style>
 <style id="theme-dark">
 /* night mode: generated + hand-written overrides */
@@ -5876,6 +5896,7 @@ function dispatch(){
   if(p[0]==='huruf')return screenHuruf(p[1]!==undefined?+p[1]:null);
   if(p[0]==='mufakkira')return screenMufakkira(p[1]||null);
   if(p[0]==='ramadan')return screenRamadan();
+  if(p[0]==='tv')return screenTv(p[1]||null);
   if(p[0]==='play')return screenPlay();
   if(p[0]==='start')return screenAge();
   var st=(typeof stage==='function')?stage():null;
@@ -7803,6 +7824,7 @@ var DINTILES=[
   {k:'huruf',name:'الحروف',ic:'letter',go:'#/huruf'},
   {k:'mufakkira',name:'مفكرة الأدعية',ic:'hands',go:'#/mufakkira'},
   {k:'ramadan',name:'رمضان والعيد',ic:'sun',go:'#/ramadan'},
+  {k:'tv',name:'تلفزيون',ic:'book',go:'#/tv'},
   {k:'prophets',name:'قصص الأنبياء',ic:'star',go:'#/prophets'},
   {k:'seerah',name:'السيرة',ic:'flag',go:'#/seerah'},
   {k:'khotab',name:'خطب الأطفال',ic:'book',go:'#/khotab'},
@@ -8127,6 +8149,125 @@ function screenRamadan() {
       ramToggle(year, +b.getAttribute('data-d'));
       go('#/ramadan');
     };
+  });
+}
+
+
+/* ---------- تلفزيون: شاشة كبيرة، نص كبير، وبيتقدّم لوحده ---------- */
+var TVS = { timer: null, chan: 'seerah', i: 0, items: [], paused: false };
+var TV_CACHE = {};
+
+function tvStop() {
+  if (TVS.timer) { clearInterval(TVS.timer); TVS.timer = null; }
+  document.body.classList.remove('tv-on');
+}
+
+function tvLoad(chan) {
+  if (chan === 'adhkar') {
+    var list = (typeof CM_DATA !== 'undefined' && CM_DATA.adhkar) ? CM_DATA.adhkar : [];
+    return Promise.resolve(list.map(function (x) { return { kicker: 'أذكار', title: x.title, text: x.text }; }));
+  }
+  if (chan === 'quran') {
+    if (TV_CACHE.quran) return Promise.resolve(TV_CACHE.quran);
+    return fetch('data/quran.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+      var want = { 'الفاتحة': 1, 'الإخلاص': 1, 'الفلق': 1, 'الناس': 1, 'الكوثر': 1, 'العصر': 1, 'الشرح': 1, 'التين': 1 };
+      var out = [];
+      d.s.forEach(function (su) {
+        if (!want[su.nm]) return;
+        su.ay.forEach(function (a, k) { out.push({ kicker: su.nm, title: 'آية ' + ar(k + 1), text: a }); });
+      });
+      TV_CACHE.quran = out;
+      return out;
+    });
+  }
+  if (TV_CACHE.seerah) return Promise.resolve(TV_CACHE.seerah);
+  return fetch('data/seerah.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+    var out = [];
+    d.chapters.forEach(function (c) {
+      c.scenes.forEach(function (sc) { out.push({ kicker: c.title, title: sc.title, text: sc.text }); });
+    });
+    TV_CACHE.seerah = out;
+    return out;
+  });
+}
+
+function tvDelay(chan) {
+  if (chan === 'adhkar') return 14000;
+  if (chan === 'quran') return 11000;
+  return 20000;
+}
+
+function tvPaint() {
+  var it = TVS.items[TVS.i];
+  if (!it) return;
+  var k = document.getElementById('tvk'), t = document.getElementById('tvt'), m = document.getElementById('tvm');
+  if (k) k.textContent = it.kicker || '';
+  if (t) t.textContent = it.text || '';
+  if (m) m.textContent = (it.title || '') + ' · ' + ar(TVS.i + 1) + ' من ' + ar(TVS.items.length);
+}
+
+function tvRun() {
+  if (TVS.timer) { clearInterval(TVS.timer); TVS.timer = null; }
+  TVS.timer = setInterval(function () {
+    if (TVS.paused) return;
+    TVS.i = (TVS.i + 1) % Math.max(1, TVS.items.length);
+    tvPaint();
+  }, tvDelay(TVS.chan));
+}
+
+function screenTv(chan) {
+  stopClock(); setTab('din');
+  TVS.chan = chan || 'seerah';
+  TVS.i = 0;
+  TVS.paused = false;
+  document.body.classList.add('tv-on');
+
+  app.innerHTML = '<div class="tv-wrap">' +
+    '<div class="tv-top">' +
+      '<button class="tv-x" id="tvx" type="button" aria-label="قفل">✕</button>' +
+      '<div class="tv-chips">' +
+        '<button class="tv-chip" data-c="seerah" type="button">السيرة</button>' +
+        '<button class="tv-chip" data-c="adhkar" type="button">الأذكار</button>' +
+        '<button class="tv-chip" data-c="quran" type="button">آيات</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="tv-body" id="tvbody">' +
+      '<div class="tv-kicker" id="tvk"></div>' +
+      '<div class="tv-text" id="tvt">…</div>' +
+      '<div class="tv-meta" id="tvm"></div>' +
+    '</div>' +
+    '<div class="tv-hint" id="tvhint">دوس على الشاشة توقف · دوس تاني تكمل</div>' +
+  '</div>';
+
+  var chips = $$('.tv-chip');
+  chips.forEach(function (b) {
+    if (b.getAttribute('data-c') === TVS.chan) b.classList.add('on');
+    b.onclick = function (e) { e.stopPropagation(); go('#/tv/' + b.getAttribute('data-c')); };
+  });
+  $('#tvx').onclick = function (e) { e.stopPropagation(); go('#/din'); };
+
+  var body = $('#tvbody');
+  body.onclick = function () {
+    TVS.paused = !TVS.paused;
+    var hint = $('#tvhint');
+    if (hint) hint.textContent = TVS.paused ? 'واقف · دوس تكمل' : 'دوس على الشاشة توقف · دوس تاني تكمل';
+    document.querySelector('.tv-wrap').classList.toggle('paused', TVS.paused);
+  };
+
+  var wrap = document.querySelector('.tv-wrap');
+  var hideCtl = function () { wrap.classList.add('calm'); };
+  var showCtl = function () { wrap.classList.remove('calm'); };
+  wrap.addEventListener('mousemove', function () { showCtl(); clearTimeout(wrap._t); wrap._t = setTimeout(hideCtl, 3500); });
+  setTimeout(hideCtl, 4000);
+
+  tvLoad(TVS.chan).then(function (items) {
+    TVS.items = items || [];
+    TVS.i = 0;
+    tvPaint();
+    tvRun();
+  }).catch(function () {
+    var t = document.getElementById('tvt');
+    if (t) t.textContent = 'مش قادر أحمّل المحتوى دلوقتي.';
   });
 }
 
@@ -9108,6 +9249,7 @@ function screenKhutba(id){
   };
 }
 window.addEventListener('hashchange',function(){ if(!/^#\/khotab/.test(location.hash||'')) khStop(); });
+window.addEventListener('hashchange',function(){ if(!/^#\/tv/.test(location.hash||'')) { try{tvStop();}catch(e){} } });
 
 creditInit();
 dispatch();
