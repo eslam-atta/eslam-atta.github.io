@@ -6264,10 +6264,11 @@ function screenWird(){
   app.innerHTML='<div class="bar"><button class="iconbtn" id="wloadback">→</button><div class="ttl"><b>الورد اليومي</b><span>'+ar(W.items.length)+' آيات · ٣ دقايق</span></div><span style="width:44px"></span></div>'+
     '<section class="card"><p class="sub">بيتحمّل…</p></section>';
   $('#wloadback').onclick=function(){go('#/');};
-  Promise.all(W.items.map(function(it){return withTimeout(loadText(it.s),9000).catch(function(){return null;});})).then(function(res){
+  var items0=W.items.slice();
+  Promise.all(items0.map(function(it){return withTimeout(loadText(it.s),9000).catch(function(){return null;});})).then(function(res){
     W.texts={};
-    res.forEach(function(j){if(j&&j.s)W.texts[j.s]=j;});
-    W.items=W.items.filter(function(it){return W.texts[it.s];});
+    items0.forEach(function(it,i){if(res[i]&&res[i].ayat)W.texts[it.s]=res[i];});
+    W.items=items0.filter(function(it){return W.texts[it.s];});
     if(!W.items.length){off('مش قادر أحمّل الآيات دلوقتي. اتأكد من النت وجرّب تاني.');return;}
     wirdPaint();
   }).catch(function(){off('مش قادر أحمّل الآيات دلوقتي. اتأكد من النت وجرّب تاني.');});
