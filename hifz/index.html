@@ -220,6 +220,25 @@ a{color:inherit;text-decoration:none}
 .hnav { display: flex; gap: 10px; margin-top: 14px; }
 .hnav .btn { flex: 1; }
 
+/* مفكرة الأدعية */
+.mfk-top { display: flex; gap: 10px; margin: 12px 0; }
+.mfk-top .btn { flex: 1; }
+.mfk-list { display: flex; flex-direction: column; gap: 12px; }
+.mfk-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+.mfk-text { margin: 0; font-weight: 600; line-height: 2; color: var(--ink); }
+.mfk-src { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.mfk-actions { display: flex; gap: 8px; margin-top: 12px; }
+.mfk-empty { text-align: center; }
+.mfk-area { width: 100%; box-sizing: border-box; margin-top: 10px; border-radius: 14px; border: 1.5px solid var(--line);
+  background: var(--soft); color: var(--ink); font: inherit; font-weight: 600; line-height: 1.9; padding: 12px; resize: vertical; }
+.mfk-pick { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.mfk-pickrow { text-align: right; border: 1.5px solid var(--line); background: var(--card); border-radius: 16px;
+  padding: 12px; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+.mfk-pickrow b { color: var(--ink); font-size: 15px; }
+.mfk-pickrow span { color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.9; }
+.mfk-pickrow em { color: var(--blue, #2f9fe6); font-size: 12px; font-style: normal; font-weight: 800; }
+.mfk-pickrow.on { border-color: var(--blue, #2f9fe6); }
+
 </style>
 <style id="theme-dark">
 /* night mode: generated + hand-written overrides */
@@ -5835,6 +5854,7 @@ function dispatch(){
   if(p[0]==='stories')return screenHikayat(p[1],p[2]?decodeURIComponent(p[2]):null);
   if(['adhkar','asma','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
   if(p[0]==='huruf')return screenHuruf(p[1]!==undefined?+p[1]:null);
+  if(p[0]==='mufakkira')return screenMufakkira(p[1]||null);
   if(p[0]==='play')return screenPlay();
   if(p[0]==='start')return screenAge();
   var st=(typeof stage==='function')?stage():null;
@@ -7760,6 +7780,7 @@ function bindCompass(){
 /* ---------- قسم ديني: شبكة مربعات ---------- */
 var DINTILES=[
   {k:'huruf',name:'الحروف',ic:'letter',go:'#/huruf'},
+  {k:'mufakkira',name:'مفكرة الأدعية',ic:'hands',go:'#/mufakkira'},
   {k:'prophets',name:'قصص الأنبياء',ic:'star',go:'#/prophets'},
   {k:'seerah',name:'السيرة',ic:'flag',go:'#/seerah'},
   {k:'khotab',name:'خطب الأطفال',ic:'book',go:'#/khotab'},
@@ -7878,6 +7899,120 @@ function screenHuruf(idx){
   $('#hnext').onclick = function () { go('#/huruf/' + ((idx + 1) % HURUF.length)); };
   var hb = $('#hplay');
   if (hb) hb.onclick = function () { hurufPlay(idx, hb); };
+}
+
+
+/* ---------- مفكرة الأدعية: الطفل يكتب دعوته أو يختار من الأدعية، وكل حاجة على الجهاز ---------- */
+var MFK_KEY = 'hifzi.mufakkira.v1';
+
+function mfkLoad() {
+  try {
+    var o = JSON.parse(localStorage.getItem(MFK_KEY) || '{}');
+    return Array.isArray(o.items) ? o.items : [];
+  } catch (e) { return []; }
+}
+
+function mfkSave(items) {
+  try { localStorage.setItem(MFK_KEY, JSON.stringify({ items: items })); } catch (e) {}
+}
+
+function mfkAdd(item) {
+  var items = mfkLoad();
+  item.id = 'm-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+  item.at = new Date().toISOString().slice(0, 10);
+  items.unshift(item);
+  mfkSave(items);
+  return item.id;
+}
+
+function mfkDel(id) {
+  mfkSave(mfkLoad().filter(function (x) { return x.id !== id; }));
+}
+
+function mfkPicked(ref) {
+  return mfkLoad().some(function (x) { return x.ref === ref; });
+}
+
+function screenMufakkira(mode) {
+  stopClock(); setTab('din');
+  var items = mfkLoad();
+  var h = '<div class="bar"><button class="iconbtn" id="back">' + ICONS.arrow + '</button>' +
+          '<div class="ttl"><b>مفكرة الأدعية</b><span>أدعيتك محفوظة على الجهاز</span></div><span style="width:44px"></span></div>';
+
+  if (mode === 'write') {
+    h += '<section class="card"><h2>اكتب دعوتك</h2>' +
+         '<p class="sub">اكتبها بكلامك، وهتفضل محفوظة هنا.</p>' +
+         '<textarea id="mfkText" class="mfk-area" rows="5" maxlength="600" placeholder="يا رب…"></textarea>' +
+         '<div class="mfk-actions"><button class="btn primary" id="mfkSave" type="button">حفظ</button>' +
+         '<button class="btn ghost" id="mfkCancel" type="button">إلغاء</button></div></section>';
+    app.innerHTML = h;
+    $('#back').onclick = function () { go('#/mufakkira'); };
+    $('#mfkCancel').onclick = function () { go('#/mufakkira'); };
+    $('#mfkSave').onclick = function () {
+      var t = ($('#mfkText').value || '').trim();
+      if (!t) { toast('اكتب الدعوة الأول'); return; }
+      mfkAdd({ kind: 'own', text: t, title: 'دعوة من قلبي' });
+      go('#/mufakkira');
+    };
+    return;
+  }
+
+  if (mode === 'pick') {
+    var duas = (typeof CM_DATA !== 'undefined' && CM_DATA.duas) ? CM_DATA.duas : [];
+    h += '<section class="card"><h2>اختار دعوة</h2><p class="sub">دعوات من القرآن والسنة، دوس عليها تتحفظ في مفكرتك.</p>' +
+         '<div class="mfk-pick">';
+    for (var i = 0; i < duas.length; i++) {
+      var d = duas[i];
+      var has = mfkPicked(d.id);
+      h += '<button class="mfk-pickrow' + (has ? ' on' : '') + '" type="button" data-ref="' + d.id + '">' +
+             '<b>' + esc(d.title) + '</b><span>' + esc(d.text) + '</span>' +
+             '<em>' + (has ? 'محفوظة ✓' : 'ضيفها') + '</em></button>';
+    }
+    h += '</div></section>';
+    app.innerHTML = h;
+    $('#back').onclick = function () { go('#/mufakkira'); };
+    $$('.mfk-pickrow').forEach(function (b) {
+      b.onclick = function () {
+        var ref = b.getAttribute('data-ref');
+        if (mfkPicked(ref)) { toast('الدعوة دي محفوظة عندك'); return; }
+        var src = null;
+        for (var k = 0; k < duas.length; k++) if (duas[k].id === ref) src = duas[k];
+        if (!src) return;
+        mfkAdd({ kind: 'picked', ref: src.id, title: src.title, text: src.text, source: src.source });
+        go('#/mufakkira');
+      };
+    });
+    return;
+  }
+
+  h += '<div class="mfk-top">' +
+       '<button class="btn primary" id="mfkWrite" type="button">اكتب دعوة</button>' +
+       '<button class="btn ghost" id="mfkPick" type="button">اختار من الأدعية</button></div>';
+
+  if (!items.length) {
+    h += '<section class="card mfk-empty"><span class="i xl" style="color:#2f9fe6">' + ICONS.hands + '</span>' +
+         '<h2>مفكرتك فاضية</h2><p class="sub">اكتب دعوة بكلامك، أو اختار دعوة من اللي في التطبيق، وهتلاقيها هنا كل مرة.</p></section>';
+  } else {
+    h += '<div class="mfk-list">';
+    for (var j = 0; j < items.length; j++) {
+      var it = items[j];
+      h += '<article class="card mfk-card" data-id="' + it.id + '">' +
+             '<h3>' + esc(it.title || 'دعوة') + '</h3>' +
+             '<p class="mfk-text">' + esc(it.text) + '</p>' +
+             (it.source ? '<p class="mfk-src">' + esc(it.source) + '</p>' : '') +
+             '<div class="mfk-actions"><button class="btn ghost sm mfk-del" type="button" data-id="' + it.id + '">شيلها</button></div>' +
+           '</article>';
+    }
+    h += '</div>';
+  }
+  app.innerHTML = h;
+  $('#back').onclick = function () { go('#/din'); };
+  var wb = $('#mfkWrite'), pb = $('#mfkPick');
+  if (wb) wb.onclick = function () { go('#/mufakkira/write'); };
+  if (pb) pb.onclick = function () { go('#/mufakkira/pick'); };
+  $$('.mfk-del').forEach(function (b) {
+    b.onclick = function () { mfkDel(b.getAttribute('data-id')); go('#/mufakkira'); };
+  });
 }
 
 function screenDin(){
