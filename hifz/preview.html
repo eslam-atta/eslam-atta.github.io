@@ -5571,6 +5571,7 @@ function mqPageOf(s,a){
   return lo;
 }
 function mqJuzOfPage(pg){
+  if(!MQ.d)return 1;
   var best=1;
   for(var k=0;k<MQ.d.j.length;k++){if(mqPageOf(MQ.d.j[k][0],MQ.d.j[k][1])<=pg)best=k+1;else break;}
   return best;
@@ -5615,7 +5616,7 @@ function mqPaintIndex(){
 function screenMushafPage(pg){
   stopClock(); setTab('din');
   pg=Math.max(1,Math.min(604,+pg||1)); MQ.page=pg;
-  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>المصحف</b><span>الجزء '+ar(mqJuzOfPage(pg))+'</span></div><span style="width:44px"></span></div>';
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>المصحف</b><span id="mqJuz">الجزء '+ar(mqJuzOfPage(pg))+'</span></div><span style="width:44px"></span></div>';
   h+='<div id="mqPage"><div class="mq-load">لحظة…</div></div>';
   app.innerHTML=h;
   $('#back').onclick=function(){go('#/mushaf');};
@@ -5639,6 +5640,7 @@ function mqPaintPage(pg){
     }).join('')+'</p>';
   });
   h+='<div class="mq-pnum">صفحة '+ar(pg)+' من '+ar(d.p.length)+'</div>';
+  var jz=$('#mqJuz'); if(jz)jz.textContent='الجزء '+ar(mqJuzOfPage(pg));
   var box=$('#mqPage');
   box.innerHTML='<div class="mq-page">'+h+'</div>'+
     '<div class="mq-foot"><button id="mqPrev" type="button"'+(pg<=1?' disabled':'')+'>السابقة</button>'+
