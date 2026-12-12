@@ -1,14 +1,22 @@
 name: hifz unpack
 on:
   push:
+    paths:
+      - 'hifz_src.b64/**'
+      - 'hifz_src.b64'
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: hifz-unpack
+  cancel-in-progress: false
 jobs:
   unpack:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Decode the bundle into hifz/
         run: |
           SRC=hifz_src.b64/hifz_src.b64
@@ -18,9 +26,20 @@ jobs:
           mkdir -p hifz
           tar -xzf /tmp/hifz.tgz -C hifz --strip-components=1
           find hifz -type f | wc -l
-      - name: Commit
+      - name: Commit and push, retrying if another push lands first
         run: |
           git config user.name "hifz-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A hifz
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "hifz: تطبيق تحفيظ القرآن للأطفال" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "hifz: نشر تلقائي"
+          n=0
+          while [ $n -lt 6 ]; do
+            n=$((n+1))
+            if git push; then echo "pushed on attempt $n"; exit 0; fi
+            echo "push rejected, syncing and retrying ($n)"
+            git pull --rebase --autostash origin main || git rebase --abort || true
+            sleep $((n * 4))
+          done
+          echo "push failed after retries"
+          exit 1
