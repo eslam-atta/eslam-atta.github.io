@@ -6753,7 +6753,7 @@ function prById(id){
   var l=(PR.data||[]).filter(function(p){return p.id===id;});
   return l[0]||null;
 }
-function prAudioURL(p,scene){ return 'assets/audio/prophets/'+p.id+'-'+scene.n+'.mp3'; }
+function prAudioURL(p,scene){ return 'assets/audio/prophets/'+(p.v?('v'+p.v+'/'):'')+p.id+'-'+scene.n+'.mp3'; }
 function prProbe(url){
   return fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok;}).catch(function(){return false;});
 }
