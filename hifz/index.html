@@ -6784,7 +6784,7 @@ function gHuntQ(){
   h+='<div class="wordpool">'+opts.map(function(w){return '<button class="opt whunt" data-w="'+esc(w)+'" type="button">'+esc(w)+'</button>';}).join('')+'</div><div id="gfb"></div>';
   app.innerHTML=h;
   $('#back').onclick=function(){go('#/games');};
-  $$('.wchip').forEach(function(b){b.onclick=function(){
+  $$('.opt.whunt').forEach(function(b){b.onclick=function(){
     var fb=document.getElementById('gfb');
     if(fb.getAttribute('data-done'))return;
     fb.setAttribute('data-done','1');
