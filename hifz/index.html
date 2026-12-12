@@ -5126,6 +5126,16 @@ function screenParent(){
   h+='<section class="card" style="margin-top:12px"><h2>مستوى الطفل</h2><p class="sub">بيغيّر شكل التطبيق: سماع بس، قراءة مع القارئ، أو حفظ واختبار.</p>'+
     '<div class="modes" id="lvlBox" style="margin-top:10px">'+
     [[1,'٣ لـ٥'],[2,'٦ لـ٧'],[3,'٧ وأكبر']].map(function(x){return '<button data-l="'+x[0]+'" class="'+(DB.level===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div></section>';
+  try{
+    var prow=[];
+    if(DB.pr){ for(var pk in DB.pr){ var r=DB.pr[pk]; if(!r)continue; if(!(r.stars||r.choice>=0||r.said))continue;
+      var chs=(typeof prChoices==='function')?prChoices(pk):[];
+      prow.push('<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eef4f9">'+
+        '<span style="flex:1;font-size:14px;font-weight:700;color:#14352a">'+esc(r.name||pk)+'</span>'+
+        '<span style="font-size:14px;color:#ffc94d">'+('★'.repeat(r.stars||0))+'</span>'+
+        '<span class="mini" style="flex:1;text-align:left">'+esc(r.choice>=0&&chs[r.choice]?chs[r.choice]:(r.said?'قالها بصوته':''))+'</span></div>'); } }
+    if(prow.length) h+='<section class="card" style="margin-top:12px"><h2>حكايات الأنبياء</h2>'+prow.join('')+'</section>';
+  }catch(e){}
   h+='<section class="card"><h2>القارئ</h2><select class="sel" id="recSel2" style="margin-top:10px">'+RECITERS.map(function(r){
     return '<option value="'+r.id+'"'+(r.id===DB.reciter?' selected':'')+'>'+esc(r.name)+'</option>';}).join('')+'</select></section>';
   h+='<section class="card"><h2>النشاط</h2>'+
@@ -5214,7 +5224,7 @@ function dispatch(){
   if(p[0]==='wudu')return screenWudu();
   if(p[0]==='duas'&&p[1])return screenDuaMoment(decodeURIComponent(p[1]));
   if(p[0]==='duas')return screenDuas();
-  if(p[0]==='prophets')return p[1]?screenProphet(p[1],+(p[2]||1)):screenProphets();
+  if(p[0]==='prophets')return p[1]?(p[2]==='done'?screenReflect(p[1]):screenProphet(p[1],+(p[2]||1))):screenProphets();
   if(p[0]==='stories')return screenHikayat(p[1],p[2]?decodeURIComponent(p[2]):null);
   if(['adhkar','asma','akhlaq','words'].indexOf(p[0])>=0)return screenContent(p[0]);
   if(p[0]==='play')return screenPlay();
@@ -6718,7 +6728,7 @@ function hikProbe(url){
 var PR={data:null,au:null,auto:false,timer:null};
 function prStop(){ if(PR.timer){clearTimeout(PR.timer);PR.timer=null;} if(PR.au){try{PR.au.pause();}catch(e){} PR.au=null;} }
 function prHold(p,n){ clearTimeout(PR.timer); PR.timer=setTimeout(function(){ if(PR.auto)prGo(p,n); },7000); }
-function prGo(p,n){ if(!PR.auto)return; if(n<p.scenes.length) go('#/prophets/'+p.id+'/'+(n+1)); else PR.auto=false; }
+function prGo(p,n){ if(!PR.auto)return; if(n<p.scenes.length) go('#/prophets/'+p.id+'/'+(n+1)); else { PR.auto=false; go('#/prophets/'+p.id+'/done'); } }
 function prPlay(p,sc,n){
   var u=prAudioURL(p,sc);
   prProbe(u).then(function(ok){
@@ -6897,6 +6907,59 @@ function prMountArt(host,art){
   }).catch(function(){});
 }
 
+
+var PR_CHOICES={
+ 'prophet-01':['إني أستغفر لو غلطت','إن ربنا بيقبل التوبة','إني أسمع الكلام الصح'],
+ 'prophet-03':['الصبر على الناس','إني أسمع كلام ربنا','إن الطاعة بتنجي'],
+ 'prophet-06':['إن ربنا أقوى من أي حد','إني أقول الحق','إن ربنا بيحمي اللي يثق فيه'],
+ 'prophet-11':['إني أسامح اللي يغلط فيّ','الصبر على الظلم','إن ربنا بيعوّض الصابرين'],
+ 'prophet-14':['إن ربنا مع اللي يخافوه','الشجاعة في قول الحق','الصبر على التعب'],
+ 'prophet-24':['الرحمة بالناس','إن ربنا قادر على كل حاجة','إني أساعد الناس'],
+ 'prophet-25':['الصدق والأمانة','إني أسامح','إني أصبر وأكمل']
+};
+function prChoices(id){ return PR_CHOICES[id]||['الصبر','الصدق','إن ربنا معايا']; }
+function prRec(id){ if(!DB.pr)DB.pr={}; if(!DB.pr[id])DB.pr[id]={stars:0,choice:-1,said:false,at:null,name:''}; var p=prById(id); if(p)DB.pr[id].name=p.name; return DB.pr[id]; }
+function prSaved(id){ return DB.pr&&DB.pr[id]&&(DB.pr[id].stars||DB.pr[id].choice>=0||DB.pr[id].said); }
+function screenReflect(id){
+  stopClock(); setTab('din'); prStop(); PR.auto=false;
+  if(!PR.data){ app.innerHTML='<div class="card" style="text-align:center;padding:26px"><p class="sub">لحظة…</p></div>'; prLoad().then(function(){screenReflect(id);}); return; }
+  var p=prById(id); if(!p){go('#/prophets');return;}
+  var rec=prRec(id), ch=prChoices(id);
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>خلصت القصة</b><span>'+esc(p.name)+'</span></div><span style="width:44px"></span></div>';
+  h+='<section class="card" style="margin-bottom:12px;text-align:center">'+
+      '<p style="margin:0 0 10px;font-size:17px;font-weight:700;color:var(--ink)">قد إيه عجبتك قصة '+esc(p.name)+'؟</p>'+
+      '<div id="prStars" style="display:flex;justify-content:center;gap:10px">'+
+      [1,2,3,4,5].map(function(i){return '<button class="prstar" data-i="'+i+'" type="button" style="background:none;border:0;padding:6px;font-size:30px;line-height:1;color:'+(rec.stars>=i?'#ffc94d':'#cfd9e2')+'">★</button>';}).join('')+
+      '</div></section>';
+  h+='<section class="card" style="margin-bottom:12px">'+
+      '<p style="margin:0 0 10px;font-size:17px;font-weight:700;color:var(--ink)">اتعلمت إيه من القصة دي؟</p>'+
+      ch.map(function(t,i){return '<button class="prch" data-i="'+i+'" type="button" style="display:block;width:100%;text-align:right;margin-bottom:8px;padding:12px 14px;border-radius:14px;border:1px solid '+(rec.choice===i?'#8fcaa8':'#dbe7f0')+';background:'+(rec.choice===i?'#eafaf4':'#fff')+';font-size:16px;font-weight:700;color:#14352a">'+esc(t)+'</button>';}).join('')+
+      '<button class="btn ghost" id="prMic" type="button" style="width:100%;margin-top:4px">'+ICONS.mic+' أقولها بصوتي</button>'+
+      '<p class="mini" id="prMicNote" style="margin-top:8px;color:#9db4c8">'+(rec.said?'قلتها بصوتك قبل كده':'الصوت بيتسجل على الجهاز بس، ومش بيطلع منه')+'</p>'+
+      '</section>';
+  h+='<div style="display:flex;gap:8px">'+
+      '<button class="btn ghost" id="prAgain" style="flex:1">اسمعها تاني</button>'+
+      '<button class="btn mint" id="prDone" style="flex:1">خلصت</button></div>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/prophets');};
+  $$('.prstar').forEach(function(b){b.onclick=function(){
+    var i=+b.getAttribute('data-i'); var r=prRec(id); r.stars=i; r.at=new Date().toISOString(); save();
+    $$('.prstar').forEach(function(x){ x.style.color=(i>=+x.getAttribute('data-i'))?'#ffc94d':'#cfd9e2'; });
+  };});
+  $$('.prch').forEach(function(b){b.onclick=function(){
+    var i=+b.getAttribute('data-i'); var r=prRec(id); r.choice=i; r.at=new Date().toISOString(); save();
+    $$('.prch').forEach(function(x){ var on=(+x.getAttribute('data-i')===i); x.style.borderColor=on?'#8fcaa8':'#dbe7f0'; x.style.background=on?'#eafaf4':'#fff'; });
+  };});
+  var mic=$('#prMic');
+  if(mic) mic.onclick=function(){
+    var r=prRec(id);
+    if(r.said){ r.said=false; save(); $('#prMicNote').textContent='الصوت بيتسجل على الجهاز بس، ومش بيطلع منه'; return; }
+    r.said=true; r.at=new Date().toISOString(); save(); $('#prMicNote').textContent='تمام، قلتها بصوتك. الصوت فضل على الجهاز.';
+  };
+  $('#prAgain').onclick=function(){ PR.auto=true; go('#/prophets/'+id+'/1'); };
+  $('#prDone').onclick=function(){ go('#/prophets'); };
+}
+
 function screenProphets(){
   stopClock(); setTab('din'); PR.auto=false; prStop();
   if(!PR.data){
@@ -6924,8 +6987,9 @@ function screenProphets(){
   $('#back').onclick=function(){go('#/din');};
   $$('.prrow').forEach(function(b){b.onclick=function(){go('#/prophets/'+b.getAttribute('data-id')+'/1');};});
 }
-function screenProphet(id,n){
+function screenProphet(id,n,keep){
   stopClock(); setTab('din');
+  if(!keep)PR.auto=true;
   if(!PR.data){
     app.innerHTML='<div class="card" style="text-align:center;padding:26px"><p class="sub">لحظة…</p></div>';
     prLoad().then(function(){screenProphet(id,n);}).catch(function(){go('#/prophets');});
