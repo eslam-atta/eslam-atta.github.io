@@ -265,7 +265,7 @@ body.tv-on { background: #0b1a24; }
 .tv-chip.on { background: #2f9fe6; border-color: #2f9fe6; color: #fff; }
 .tv-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; }
 .tv-kicker { font-size: clamp(14px, 1.6vw, 20px); color: #8fc7ee; font-weight: 800; letter-spacing: .5px; }
-.tv-text { font-size: clamp(26px, 3.4vw, 58px); line-height: 1.85; font-weight: 700; max-width: 26ch; }
+.tv-text { font-size: 40px; line-height: 1.8; font-weight: 700; max-width: 30ch; }
 .tv-meta { font-size: clamp(12px, 1.3vw, 17px); color: rgba(234,244,251,.6); }
 .tv-hint { text-align: center; font-size: 13px; color: rgba(234,244,251,.5); opacity: 1; transition: opacity .5s; }
 .tv-wrap.paused .tv-text { opacity: .55; }
@@ -8204,7 +8204,24 @@ function tvPaint() {
   if (k) k.textContent = it.kicker || '';
   if (t) t.textContent = it.text || '';
   if (m) m.textContent = (it.title || '') + ' · ' + ar(TVS.i + 1) + ' من ' + ar(TVS.items.length);
+  tvFit();
 }
+
+function tvFit() {
+  var body = document.getElementById('tvbody'), t = document.getElementById('tvt');
+  if (!body || !t) return;
+  var avail = body.clientHeight - 110;
+  if (avail < 120) return;
+  var size = Math.min(window.innerWidth * 0.058, 64);
+  var guard = 0;
+  t.style.fontSize = size + 'px';
+  while (t.scrollHeight > avail && size > 15 && guard++ < 80) {
+    size -= 2;
+    t.style.fontSize = size + 'px';
+  }
+}
+
+window.addEventListener('resize', function () { if (document.getElementById('tvt')) tvFit(); });
 
 function tvRun() {
   if (TVS.timer) { clearInterval(TVS.timer); TVS.timer = null; }
