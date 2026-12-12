@@ -415,6 +415,9 @@ body{background:radial-gradient(900px 460px at 88% -8%,#fdf2de 0%,transparent 62
 .cun{font-size:12px;font-weight:800;color:#8a5620;white-space:nowrap}
 .cadd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cadd .cname{grid-column:1 / -1}
+.cfield{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cfield .clbl{font-size:11.5px;font-weight:700;color:#8a7358}
+.cfield .cin{width:100%}
 .cbtn{font:inherit;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,#a9702a,#8a5620);border:none;border-radius:12px;padding:11px 16px;cursor:pointer;box-shadow:0 4px 12px rgba(169,112,42,.2)}
 .cbtn:active{transform:translateY(1px)}
 .cbtn.ghost{background:#fff;color:#8a5620;border:1.5px solid #e7d9c4;box-shadow:none;width:100%;margin:10px 0 4px}
@@ -1642,9 +1645,10 @@ body.inner .ded-hero{display:none}
   var CALC_KEY = 'erfni_calc_v1', GOLD_KEY = 'erfni_gold_v1';
   function money(v){
     var n = Number(v); if (!isFinite(n)) n = 0;
-    var s = (Math.round(n * 100) / 100).toFixed(2);
-    s = s.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
-    return s;
+    var s = (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
   }
   function calcLoad(){
     try { var j = JSON.parse(localStorage.getItem(CALC_KEY) || '{}');
@@ -1767,13 +1771,16 @@ body.inner .ded-hero{display:none}
       '<input class="cin" id="gBase" type="number" inputmode="decimal" dir="ltr" placeholder="0" value="' + esc(g.base) + '">' +
       '<span class="cun">ج.م</span></div></div>';
     html += '<div class="blk"><div class="bh">القطعة</div><div class="cadd">' +
-      '<input class="cin" id="gGrams" type="number" inputmode="decimal" dir="ltr" placeholder="الوزن بالجرام" value="' + esc(g.grams) + '">' +
+      '<div class="cfield"><span class="clbl">الوزن (جرام)</span>' +
+      '<input class="cin" id="gGrams" type="number" inputmode="decimal" dir="ltr" placeholder="0" value="' + esc(g.grams) + '"></div>' +
+      '<div class="cfield"><span class="clbl">العيار</span>'
       '<select class="cin" id="gKarat">' +
         '<option value="24"' + (g.karat === '24' ? ' selected' : '') + '>عيار 24</option>' +
         '<option value="21"' + (g.karat === '21' ? ' selected' : '') + '>عيار 21</option>' +
         '<option value="18"' + (g.karat === '18' ? ' selected' : '') + '>عيار 18</option>' +
-      '</select>' +
-      '<input class="cin" id="gMaking" type="number" inputmode="decimal" dir="ltr" placeholder="المصنعية لكل جرام" value="' + esc(g.making) + '" style="grid-column:1 / -1">' +
+      '</select></div>' +
+      '<div class="cfield" style="grid-column:1 / -1"><span class="clbl">المصنعية لكل جرام (ج.م)</span>' +
+      '<input class="cin" id="gMaking" type="number" inputmode="decimal" dir="ltr" placeholder="0" value="' + esc(g.making) + '"></div>' +
       '</div></div>';
     html += '<div class="csum" id="gSum"></div>';
     html += '<div class="blk" style="margin-top:14px"><div class="bh">سعر الجرام بالعيارات</div>' +
