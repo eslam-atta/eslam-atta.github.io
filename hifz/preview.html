@@ -451,10 +451,10 @@ html[data-theme="dark"] .ctrl .side,html[data-theme="dark"] .dot{background:var(
 html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .btn.mint,html[data-theme="dark"] .btn.coral,
 html[data-theme="dark"] .ctrl .big,html[data-theme="dark"] .dot.on{color:#08131a}
 /* theme toggle */
-#themeBtn{flex:0 0 auto;width:38px;height:38px;border-radius:50%;margin-inline-start:6px;
- border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:17px;
- box-shadow:none;padding:0;line-height:1}
-#themeBtn.float{position:fixed;z-index:60;inset-block-start:10px;inset-inline-end:10px;width:42px;height:42px;box-shadow:var(--shadow)}
+#themeBtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;
+ font-family:'Tajawal',sans-serif;font-size:11px;line-height:1;color:var(--ink3);padding:4px 0;cursor:pointer}
+#themeBtn .i{font-size:19px;line-height:1;display:block}
+html[data-theme="dark"] #themeBtn{color:#8aa3b4}
 html[data-theme="dark"] .tabbar{background:rgba(18,32,42,.97)!important;border-top-color:#22384a!important;box-shadow:0 -6px 22px rgba(0,0,0,.35)!important}
 html[data-theme="dark"] .tabbar a{color:#8aa3b4}
 html[data-theme="dark"] .tabbar a.on{color:#7fe3c4}
@@ -7691,7 +7691,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
     if(!meta){ meta=document.createElement('meta'); meta.name='theme-color'; document.head.appendChild(meta); }
     meta.setAttribute('content', m==='dark'?'#0d1a24':'#eaf7ff');
     var b=document.getElementById('themeBtn');
-    if(b){ b.textContent = m==='dark'?'☀':'🌙'; b.setAttribute('aria-label', m==='dark'?'وضع النهار':'وضع الليل'); }
+    if(b){ b.innerHTML = '<span class="i" aria-hidden="true">'+(m==='dark'?'☀':'🌙')+'</span><span>'+(m==='dark'?'نهاري':'ليلي')+'</span>';
+      b.setAttribute('aria-label', m==='dark'?'حوّل لوضع النهار':'حوّل لوضع الليل'); }
     var row=document.getElementById('themeRow');
     if(row){ [].forEach.call(row.children,function(x){ x.classList.toggle('on', x.getAttribute('data-mode')===stored()); }); }
   }
@@ -7702,12 +7703,9 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
       b=document.createElement('button');
       b.id='themeBtn'; b.type='button';
       b.onclick=function(){ setMode(resolve()==='dark'?'light':'dark'); };
-      document.body.appendChild(b);
     }
-    /* keep it inside the screen header so it never covers a control */
-    var bar=document.querySelector('.bar');
-    if(bar && !bar.contains(b)){ b.classList.remove('float'); bar.appendChild(b); }
-    else if(!bar && !b.classList.contains('float')){ b.classList.add('float'); }
+    var bar=document.querySelector('.tabbar .in')||document.querySelector('.tabbar');
+    if(bar && !bar.contains(b)) bar.appendChild(b);
     paint();
   }
   /* a three-way control on the parent screen */
