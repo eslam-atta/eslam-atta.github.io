@@ -4632,7 +4632,8 @@ function screenListen(n,a){
     audio.src=url(L.n,L.a);
   }).catch(function(){ $('#ayahText').textContent='مش قادر أحمّل نص السورة. اتأكد من النت وجرب تاني.'; });
 }
-function level(){return DB.level||3;}
+var LVQ=null;
+function level(){return LVQ||DB.level||3;}
 function reps(){return DB.reps||3;}
 
 function paintAyah(blankIdx,hidden){
@@ -5151,7 +5152,7 @@ function screenParent(){
   app.innerHTML=h;
   $('#back').onclick=function(){go('#/');};
   $$('#lvlBox button').forEach(function(b){b.onclick=function(){
-    DB.level=+b.getAttribute('data-l');save();toast('تم تغيير المستوى');screenParent();
+    DB.level=+b.getAttribute('data-l');LVQ=null;save();toast('تم تغيير المستوى');screenParent();
   };});
   $('#recSel2').onchange=function(){DB.reciter=this.value;save();toast('تم تغيير القارئ');};
   $('#reset').onclick=function(){
@@ -5175,7 +5176,7 @@ function screenStart(){
     '</div>';
   h+='<p class="mini" style="text-align:center;margin-top:14px">تقدر تغيّر المستوى في أي وقت من صفحة ولي الأمر.</p>';
   app.innerHTML=h;
-  $$('[data-l]').forEach(function(b){b.onclick=function(){DB.level=+b.getAttribute('data-l');save();go('#/');};});
+  $$('[data-l]').forEach(function(b){b.onclick=function(){DB.level=+b.getAttribute('data-l');LVQ=null;save();go('#/');};});
 }
 
 /* ---------- التشغيل ---------- */
@@ -5185,8 +5186,8 @@ function dispatch(){
   if(p[0]==='play'&&p[1]==='run'){renderMatch();return;}
   try{
     var lvq=new URLSearchParams(location.search).get('level');
-    if(lvq&&[1,2,3].indexOf(+lvq)>=0&&DB.level!==+lvq){DB.level=+lvq;save();}
-  }catch(e){}
+    LVQ=(lvq&&[1,2,3].indexOf(+lvq)>=0)?+lvq:null;
+  }catch(e){LVQ=null;}
   if(!DB.stage&&p[0]!=='age'){location.replace('#/age');return;}
   if(!DB.level&&p[0]!=='start'&&p[0]!=='age'){location.replace('#/age');return;}
   applyStage();
@@ -6551,7 +6552,7 @@ function screenAge(){
   $$('.dtile').forEach(function(b){
     b.onclick=function(){
       DB.stage=b.getAttribute('data-stage');
-      DB.level=stageLevel();
+      DB.level=stageLevel(); if(typeof LVQ!=='undefined')LVQ=null;
       save();
       go(stage()&&stage().mode==='toddler'?'#/toddler':'#/');
     };
