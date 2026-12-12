@@ -8216,7 +8216,7 @@ function tvFit() {
   if (!body || !t) return;
   var k = document.getElementById('tvk'), m = document.getElementById('tvm');
   var used = (k ? k.getBoundingClientRect().height : 0) + (m ? m.getBoundingClientRect().height : 0) + 40;
-  var avail = body.clientHeight - used;
+  var avail = body.clientHeight - used - 34;
   if (avail < 100) return;
   var max = Math.min(window.innerWidth * 0.09, 84), lo = 14, hi = max, best = 14;
   t.style.fontSize = max + 'px';
