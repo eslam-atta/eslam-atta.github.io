@@ -1511,7 +1511,7 @@ if("serviceWorker" in navigator){
 
 <!-- ===== تثبيت التطبيق: تثبيت PWA أولًا، وAPK على أندرويد عند عدم الدعم ===== -->
 <style id="insCss">
-.install-wrap{position:fixed;inset-inline-start:12px;top:10px;z-index:81;display:flex;align-items:center;gap:7px;direction:rtl}
+.install-wrap{position:fixed;inset-inline-start:12px;bottom:calc(76px + var(--safe));z-index:65;display:flex;align-items:center;gap:7px;direction:rtl}
 .install-wrap[hidden]{display:none}
 .install-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(232,184,75,.55);background:rgba(16,29,49,.94);color:#f4d58f;border-radius:999px;padding:7px 11px;font:700 12px/1.3 'Tajawal',system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.32);backdrop-filter:blur(8px)}
 .install-pill .ip-ico{font-size:13px;line-height:1}
@@ -1537,7 +1537,7 @@ if("serviceWorker" in navigator){
   var deferred=null, done=false, dismissed=false;
   try{dismissed=localStorage.getItem(KEY)==="1";}catch(e){}
   function installed(){try{return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;}catch(e){return false;}}
-  function hideAll(){var bar=document.getElementById("insBar"),wrap=document.getElementById("installWrap");if(bar)bar.classList.remove("on");if(wrap){wrap.hidden=true;wrap.style.top="10px";}document.body.style.paddingTop="";}
+  function hideAll(){var bar=document.getElementById("insBar"),wrap=document.getElementById("installWrap");if(bar)bar.classList.remove("on");if(wrap){wrap.hidden=true;}document.body.style.paddingTop="";}
   function dismiss(){dismissed=true;try{localStorage.setItem(KEY,"1");}catch(e){}hideAll();}
   function go(){
     if(deferred){var event=deferred;deferred=null;event.prompt();if(event.userChoice&&event.userChoice.then)event.userChoice.then(function(result){done=true;hideAll();if(result&&result.outcome==="accepted"){try{localStorage.setItem(KEY,"1");}catch(e){}}});return;}
@@ -1548,8 +1548,8 @@ if("serviceWorker" in navigator){
   function paint(){
     if(installed()||dismissed||done){hideAll();return;}
     var bar=document.getElementById("insBar"),wrap=document.getElementById("installWrap");
-    if(isAndroid&&!isIOS){if(bar){document.getElementById("insTxt").textContent="ثبّت اعرض على جهازك";bar.classList.add("on");document.body.style.paddingTop=bar.offsetHeight+"px";if(wrap)wrap.style.top=(bar.offsetHeight+8)+"px";}}
-    else{if(bar)bar.classList.remove("on");document.body.style.paddingTop="";if(wrap)wrap.style.top="10px";}
+    if(isAndroid&&!isIOS){if(bar){document.getElementById("insTxt").textContent="ثبّت اعرض على جهازك";bar.classList.add("on");document.body.style.paddingTop=bar.offsetHeight+"px";}}
+    else{if(bar)bar.classList.remove("on");document.body.style.paddingTop="";}
     if(wrap)wrap.hidden=false;
   }
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;paint();});
