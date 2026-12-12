@@ -6715,8 +6715,20 @@ function hikProbe(url){
   return fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok;}).catch(function(){return false;});
 }
 /* ---------- قصص الأنبياء: مشاهد متحركة من غير رسم أي نبي ---------- */
-var PR={data:null,au:null};
-function prStop(){ if(PR.au){try{PR.au.pause();}catch(e){} PR.au=null;} }
+var PR={data:null,au:null,auto:false,timer:null};
+function prStop(){ if(PR.timer){clearTimeout(PR.timer);PR.timer=null;} if(PR.au){try{PR.au.pause();}catch(e){} PR.au=null;} }
+function prHold(p,n){ clearTimeout(PR.timer); PR.timer=setTimeout(function(){ if(PR.auto)prGo(p,n); },7000); }
+function prGo(p,n){ if(!PR.auto)return; if(n<p.scenes.length) go('#/prophets/'+p.id+'/'+(n+1)); else PR.auto=false; }
+function prPlay(p,sc,n){
+  var u=prAudioURL(p,sc);
+  prProbe(u).then(function(ok){
+    if(!PR.auto)return;
+    if(!ok){ prHold(p,n); return; }
+    var a=new Audio(u); PR.au=a;
+    a.onended=function(){ if(PR.auto) prGo(p,n); };
+    var pr=a.play(); if(pr&&pr.catch)pr.catch(function(){ prHold(p,n); });
+  });
+}
 function prLoad(){
   if(PR.data)return Promise.resolve(PR.data);
   return fetch('data/prophets.json',{cache:'force-cache'}).then(function(r){
@@ -6886,7 +6898,7 @@ function prMountArt(host,art){
 }
 
 function screenProphets(){
-  stopClock(); setTab('din');
+  stopClock(); setTab('din'); PR.auto=false; prStop();
   if(!PR.data){
     app.innerHTML='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>قصص الأنبياء</b></div><span style="width:44px"></span></div>'+
       '<div class="card" style="text-align:center;padding:26px"><p class="sub">بجيب القصص…</p></div>';
@@ -6933,13 +6945,16 @@ function screenProphet(id,n){
     }).join('')+'</div>';
   h+='<section class="card" style="margin-bottom:12px">';
   h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'+
-      '<button class="btn ghost sm prplay" type="button" aria-label="اسمع المشهد" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px">'+ICONS.speaker+'<span>اسمع المشهد</span></button></div>';
+      '<button class="btn mint sm prauto" type="button" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px">'+(PR.auto?'<span>وقّف القصة</span>':'<span>شغّل القصة كلها</span>')+'</button>'+
+      '<button class="btn ghost sm prplay" type="button" aria-label="اسمع المشهد" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px">'+ICONS.speaker+'<span>المشهد</span></button></div>';
   h+=sc.lines.map(function(t){
       return '<p style="margin:0 0 8px;line-height:1.95;font-size:17px;color:var(--ink)">'+esc(t)+'</p>';
     }).join('');
-  h+='<div style="margin-top:10px;padding:10px 12px;border-radius:14px;background:#fdf7ea;border:1px solid #ecdfc2">'+
-      '<b style="display:block;font-size:12px;color:#1f7a5a;margin-bottom:3px">الدرس</b>'+
-      '<p style="margin:0;line-height:1.8;font-size:15px;color:#14352a">'+esc(p.lesson)+'</p></div>';
+  if(n===total){
+    h+='<div style="margin-top:10px;padding:10px 12px;border-radius:14px;background:#fdf7ea;border:1px solid #ecdfc2">'+
+        '<b style="display:block;font-size:12px;color:#1f7a5a;margin-bottom:3px">الدرس</b>'+
+        '<p style="margin:0;line-height:1.8;font-size:15px;color:#14352a">'+esc(p.lesson)+'</p></div>';
+  }
   h+='<p class="mini" style="margin:8px 0 0;color:#9db4c8">'+esc(p.quran)+'</p>';
   h+='</section>';
   h+='<div style="display:flex;gap:8px">'+
@@ -6956,8 +6971,23 @@ function screenProphet(id,n){
   if(pb){
     var u=prAudioURL(p,sc);
     prProbe(u).then(function(ok){ if(!ok)pb.style.display='none'; });
-    pb.onclick=function(){ prStop(); PR.au=new Audio(u); PR.au.play().catch(function(){pb.style.display='none';}); };
+    pb.onclick=function(){ var keep=PR.auto; PR.auto=false; prStop(); PR.auto=keep; PR.au=new Audio(u); PR.au.play().catch(function(){pb.style.display='none';}); };
   }
+  var ab=$('.prauto');
+  if(ab){ ab.onclick=function(){ PR.auto=!PR.auto; prStop(); screenProphet(p.id,n); }; }
+  var artEl=document.getElementById('prart');
+  if(artEl){
+    var sx=0;
+    artEl.addEventListener('touchstart',function(e){ sx=(e.touches&&e.touches[0])?e.touches[0].clientX:0; },{passive:true});
+    artEl.addEventListener('touchend',function(e){
+      var ex=(e.changedTouches&&e.changedTouches[0])?e.changedTouches[0].clientX:sx;
+      var dx=ex-sx;
+      if(Math.abs(dx)<40)return;
+      if(dx<0&&n<total){ PR.auto=false; go('#/prophets/'+p.id+'/'+(n+1)); }
+      if(dx>0&&n>1){ PR.auto=false; go('#/prophets/'+p.id+'/'+(n-1)); }
+    },{passive:true});
+  }
+  if(PR.auto) prPlay(p,sc,n);
 }
 
 creditInit();
