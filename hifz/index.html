@@ -103,7 +103,8 @@ a{color:inherit;text-decoration:none}
 .bar .ttl b{display:block;font-family:'Baloo Bhaijaan 2',sans-serif;font-size:19px;font-weight:700;line-height:1.2}
 .bar .ttl span{font-size:12px;color:var(--ink2)}
 .ayahcard{position:relative;background:#fff;border-radius:26px;padding:22px 18px 18px;box-shadow:0 14px 34px rgba(28,86,132,.14);border:1px solid rgba(207,230,247,.9);min-height:180px;display:flex;flex-direction:column;justify-content:center}
-.ayahcard .badge{position:absolute;top:12px;inset-inline-start:12px;background:#eef8ff;color:var(--blue-d);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;border:1px solid #d5ecfb}
+.ayahcard .saw{font-size:.85em;line-height:1}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:#eef8ff;color:var(--blue-d);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;border:1px solid #d5ecfb}
 .ayah{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',serif;font-size:27px;line-height:2.05;text-align:center;color:#12314a;margin:14px 0 0;word-spacing:.06em}
 .ayah .w{display:inline-block;padding:0 .08em;border-radius:8px;transition:background .15s,color .15s}
 .ayah .w.blank{background:#e8f4fd;color:transparent;border-bottom:3px dotted #8ec9ea;min-width:2.2em}
@@ -2214,6 +2215,22 @@ var RECITERS = [
 ];
 var KEY='hifz.v1';
 var app=document.getElementById('app');
+/* عرض «صلى الله عليه وسلم» بدل علامة ﷺ لأن الخط مش موجود على كل الأجهزة */
+function sawPass(root){
+  if(!root)return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,list=[];
+  while(n=w.nextNode()){if(n.nodeValue&&n.nodeValue.indexOf('\uFDFA')>=0)list.push(n);}
+  list.forEach(function(node){
+    var parts=node.nodeValue.split('\uFDFA'),f=document.createDocumentFragment();
+    parts.forEach(function(p,i){
+      if(i){var s=document.createElement('span');s.className='saw';s.textContent='صلى الله عليه وسلم';f.appendChild(s);}
+      if(p)f.appendChild(document.createTextNode(p));
+    });
+    node.parentNode.replaceChild(f,node);
+  });
+}
+try{var sawMO=new MutationObserver(function(){if(sawMO._t)return;sawMO._t=setTimeout(function(){sawMO._t=0;sawPass(app);},0);});sawMO.observe(app,{childList:true,subtree:true});}catch(e){}
+
 var toastEl=document.getElementById('toast');
 var audio=new Audio();
 audio.preload='metadata';
