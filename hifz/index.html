@@ -6725,18 +6725,32 @@ function hikProbe(url){
   return fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok;}).catch(function(){return false;});
 }
 /* ---------- قصص الأنبياء: مشاهد متحركة من غير رسم أي نبي ---------- */
-var PR={data:null,au:null,auto:false,timer:null};
+var PR={data:null,au:null,auto:false,timer:null,unlocked:false,unlockBound:false};
 function prStop(){ if(PR.timer){clearTimeout(PR.timer);PR.timer=null;} if(PR.au){try{PR.au.pause();}catch(e){} PR.au=null;} }
 function prHold(p,n){ clearTimeout(PR.timer); PR.timer=setTimeout(function(){ if(PR.auto)prGo(p,n); },7000); }
 function prGo(p,n){ if(!PR.auto)return; if(n<p.scenes.length) go('#/prophets/'+p.id+'/'+(n+1)); else { PR.auto=false; go('#/prophets/'+p.id+'/done'); } }
+function prNeedTap(){
+  clearTimeout(PR.timer); PR.timer=null;
+  var b=document.querySelector('.prauto'); if(b) b.innerHTML='<span>شغّل القصة بصوت</span>';
+}
+function prBindUnlock(){
+  if(PR.unlockBound)return; PR.unlockBound=true;
+  document.addEventListener('click',function(){
+    if(PR.unlocked)return; PR.unlocked=true;
+    var m=(location.hash||'').match(/#\/prophets\/([^\/]+)\/(\d+)/);
+    if(PR.auto&&m&&window.screenProphet) screenProphet(m[1],+m[2]);
+  },true);
+}
 function prPlay(p,sc,n){
+  prBindUnlock();
+  if(!PR.unlocked){ prNeedTap(); return; }
   var u=prAudioURL(p,sc);
   prProbe(u).then(function(ok){
     if(!PR.auto)return;
     if(!ok){ prHold(p,n); return; }
     var a=new Audio(u); PR.au=a;
     a.onended=function(){ if(PR.auto) prGo(p,n); };
-    var pr=a.play(); if(pr&&pr.catch)pr.catch(function(){ prHold(p,n); });
+    var pr=a.play(); if(pr&&pr.catch)pr.catch(function(e){ if(e&&e.name==='NotAllowedError'){ PR.unlocked=false; prNeedTap(); } else { prHold(p,n); } });
   });
 }
 function prLoad(){
@@ -7038,7 +7052,7 @@ function screenProphet(id,n,keep){
     pb.onclick=function(){ var keep=PR.auto; PR.auto=false; prStop(); PR.auto=keep; PR.au=new Audio(u); PR.au.play().catch(function(){pb.style.display='none';}); };
   }
   var ab=$('.prauto');
-  if(ab){ ab.onclick=function(){ PR.auto=!PR.auto; prStop(); screenProphet(p.id,n); }; }
+  if(ab){ ab.onclick=function(){ PR.unlocked=true; PR.auto=!PR.auto; prStop(); screenProphet(p.id,n); }; }
   var artEl=document.getElementById('prart');
   if(artEl){
     var sx=0;
