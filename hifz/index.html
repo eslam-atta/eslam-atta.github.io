@@ -6796,7 +6796,10 @@ function gHuntQ(){
   var opts=Quiz.shuffle([correct].concat(Quiz.shuffle(bank).slice(0,3)));
   G.q={it:it,idx:idx,correct:correct,opts:opts};
   var parts=words.map(function(w,i){
-    return i===idx?'<span id="gBlank" style="display:inline-block;min-width:3.4em;border-bottom:3px dotted #8ec9ea;color:transparent">'+esc(w)+'</span>':esc(w);
+    if(i!==idx)return esc(w);
+    var n=arBare(w).length; if(n<2)n=2;
+    var dots=''; for(var d=0;d<n;d++)dots+='·';
+    return '<span id="gBlank" data-w="'+esc(w)+'" style="display:inline-block;color:#7ec3e8;letter-spacing:.16em">'+dots+'</span>';
   });
   var h=gameHeader('صائد الكلمة','آية '+ar(6-G.left)+' من ٥','<span style="width:44px"></span>');
   h+='<section class="ayahcard"><span class="badge">'+esc(it.name)+' · '+ar(it.a)+'</span><p class="ayah" style="font-size:22px;line-height:2.1">'+parts.join(' ')+'</p></section>';
@@ -6812,7 +6815,7 @@ function gHuntQ(){
     gRecord(G.q.it.s,ok);
     if(ok){
       var bl=document.getElementById('gBlank');
-      if(bl){bl.style.color='inherit';bl.style.borderBottomColor='#2ec79b';}
+      if(bl){bl.textContent=G.q.correct;bl.style.color='#0f8f68';bl.style.letterSpacing='normal';}
       G.score+=2;addPts(2);toast('+٢');
       fb.innerHTML='<div class="fb ok">لقيتها!</div>';
     } else {
