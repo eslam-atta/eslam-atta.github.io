@@ -5473,6 +5473,10 @@ function screenParent(){
     '<div class="kidrow"><input id="kidName" type="text" maxlength="24" placeholder="اكتب اسم الطفل" value="'+esc(kidName())+'" /><button class="btn mint sm" id="kidSave" type="button">حفظ</button></div>'+
     '<div class="avpick" id="avPick">'+AVS.map(function(k){return '<button type="button" data-av="'+k+'" class="'+(kidAv()===k?'on':'')+'" aria-label="صورة">'+(ICONS[k]||ICONS.star)+'</button>';}).join('')+'</div>'+
     '<p class="sub" id="kidNote" style="margin-top:8px">'+(kidName()?'اتحفظ: '+esc(kidName()):'مفيش اسم — الشهادة هتتكتب «باسم صاحبه»')+'</p></section>';
+  h+='<section class="card" style="margin-top:12px"><h2>وقت الورد</h2><p class="sub">التنبيه بيظهر في «يومي» بعد الوقت ده لو الورد ما خلصش.</p>'+
+    '<div class="kidrow"><input id="wirdTime" type="time" value="'+esc(wirdCfg().t)+'" /><button class="btn mint sm" id="wirdTimeSave" type="button">حفظ</button></div>'+
+    '<div class="modes" id="wirdOn" style="margin-top:10px"><button type="button" data-on="1" class="'+(wirdCfg().on?'on':'')+'">شغّال</button><button type="button" data-on="0" class="'+(wirdCfg().on?'':'on')+'">مقفول</button></div>'+
+    '<p class="mini" style="margin-top:10px">التنبيه بيظهر لما التطبيق يتفتح بعد الوقت ده. تطبيق ويب مش بيقدر يصحّي تليفون مقفول.</p></section>';
   h+='<section class="card" style="margin-top:12px"><h2>مستوى الطفل</h2><p class="sub">بيغيّر شكل التطبيق: سماع بس، قراءة مع القارئ، أو حفظ واختبار.</p>'+
     '<div class="modes" id="lvlBox" style="margin-top:10px">'+
     [[1,'٣ لـ٥'],[2,'٦ لـ٧'],[3,'٨ لـ٩'],[4,'١٠ لـ١٢']].map(function(x){return '<button data-l="'+x[0]+'" class="'+(DB.level===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>'+
@@ -5520,6 +5524,16 @@ function screenParent(){
     DB.level=+b.getAttribute('data-l');LVQ=null;setLevelStage(DB.level);save();toast('تم تغيير المستوى');screenParent();
   };});
   $('#recSel2').onchange=function(){DB.reciter=this.value;save();toast('تم تغيير القارئ');};
+  var wts=document.getElementById('wirdTimeSave');
+  if(wts)wts.onclick=function(){
+    var wi=document.getElementById('wirdTime');
+    var v=wi?wi.value:'';
+    if(!/^[0-9]{2}:[0-9]{2}$/.test(v)){toast('اختار وقت صحيح');return;}
+    wirdCfg().t=v; save(); toast('اتحفظ وقت الورد'); screenParent();
+  };
+  $$('#wirdOn button').forEach(function(b){b.onclick=function(){
+    wirdCfg().on=(b.getAttribute('data-on')==='1'); save(); screenParent();
+  };});
   try{ installBind(); }catch(e){}
   $('#reset').onclick=function(){
     if(confirm('هتمسح كل نجوم الطفل وتقدّمه. متأكد؟')){
@@ -5575,6 +5589,7 @@ function dispatch(){
   if(p[0]==='s'&&p[1])return screenListen(+p[1],+(p[2]||1));
   if(p[0]==='t')return screenTest(p[1]?+p[1]:null);
   if(p[0]==='parent')return screenParent();
+  if(p[0]==='wird')return screenWird();
   if(p[0]==='hadith')return screenHadiths();
   if(p[0]==='h'&&p[1])return screenHadith(decodeURIComponent(p[1]));
   if(p[0]==='q')return screenQuiz();
@@ -6074,7 +6089,9 @@ function paintQuizEnd(){
 /* ---------- يومي: التاريخ والستريك والأهداف ---------- */
 function dkey(d){var x=d||new Date();return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
 function dayState(){
-  if(!DB.day||DB.day.d!==dkey())DB.day={d:dkey(),done:{dhikr:false,ayah:false,q:false,rev:false}};
+  if(!DB.day||DB.day.d!==dkey())DB.day={d:dkey(),done:{dhikr:false,ayah:false,q:false,rev:false,wird:false}};
+  if(!DB.day.done||typeof DB.day.done!=='object')DB.day.done={dhikr:false,ayah:false,q:false,rev:false,wird:false};
+  if(DB.day.done.wird===undefined)DB.day.done.wird=false;
   return DB.day;
 }
 function bumpStreak(){
@@ -6169,6 +6186,166 @@ function checkBadges(){
   if(fresh.length){save();toast('شارة جديدة: '+fresh[0]);}
 }
 
+/* ---------- الورد اليومي ---------- */
+function wirdCfg(){
+  if(!DB.wird||typeof DB.wird!=='object')DB.wird={t:'17:00',on:true,d:null,done:false,skip:null,shaky:{},last:null};
+  var w=DB.wird;
+  if(typeof w.t!=='string'||!/^[0-9]{2}:[0-9]{2}$/.test(w.t))w.t='17:00';
+  if(w.on===undefined)w.on=true;
+  if(!w.shaky||typeof w.shaky!=='object')w.shaky={};
+  return w;
+}
+function wirdDoneToday(){var w=wirdCfg();return w.d===dkey()&&!!w.done;}
+function wirdMins(t){var p=String(t||'17:00').split(':');return (+p[0]||0)*60+(+p[1]||0);}
+function wirdDue(){
+  var w=wirdCfg();
+  if(!w.on||wirdDoneToday())return false;
+  if(w.skip===dkey())return false;
+  var n=new Date();
+  return (n.getHours()*60+n.getMinutes())>=wirdMins(w.t);
+}
+function wirdPlan(){
+  var w=wirdCfg(), picks=[], seen={}, cap=6;
+  function add(n,a,why){
+    if(picks.length>=cap)return;
+    var s=surah(n); if(!s||!a||a<1||a>s.ayat)return;
+    var k=n+':'+a; if(seen[k])return;
+    seen[k]=1; picks.push({s:n,a:a,why:why});
+  }
+  Object.keys(w.shaky).forEach(function(k){if(w.shaky[k]){var p=k.split(':');add(+p[0],+p[1],'shaky');}});
+  var rows=[];
+  if(DB.s)Object.keys(DB.s).forEach(function(k){
+    var n=+k,r=DB.s[k];
+    if(!surah(n)||!r||!(r.m||[]).length)return;
+    var weak=(r.wrong||0)-(r.right||0);
+    r.m.forEach(function(a){rows.push({s:n,a:+a,seen:r.seen||'',weak:weak});});
+  });
+  rows.sort(function(x,y){
+    if(x.weak!==y.weak)return y.weak-x.weak;
+    if(x.seen!==y.seen)return (x.seen<y.seen)?-1:1;
+    return y.s-x.s;
+  });
+  rows.forEach(function(r){add(r.s,r.a,r.weak>0?'weak':'rev');});
+  if(!picks.length){
+    var lv=level();
+    var cand=SURAHS.filter(function(s){return s.level===lv&&!memorised(s.n);});
+    if(!cand.length)cand=SURAHS.filter(function(s){return !memorised(s.n);});
+    cand.sort(function(x,y){return x.ayat-y.ayat;});
+    var s0=cand[0]||SURAHS[0], upto=Math.min(3,s0.ayat);
+    for(var i=1;i<=upto;i++)add(s0.n,i,'new');
+  }
+  return picks;
+}
+function wirdLabel(items){
+  var out=[],i=0;
+  items=items||[];
+  while(i<items.length){
+    var n=items[i].s,j=i;
+    while(j+1<items.length&&items[j+1].s===n)j++;
+    var nm=surah(n)?surah(n).name:'';
+    var a1=items[i].a,a2=items[j].a;
+    out.push('سورة '+nm+' '+(a1===a2?('آية '+ar(a1)):(ar(a1)+'–'+ar(a2))));
+    i=j+1;
+  }
+  return out.join(' · ');
+}
+var W={step:1,idx:0,items:null,texts:null,unsure:null};
+function screenWird(){
+  setTab('day'); stopClock(); stopAudio();
+  if(typeof recStopAll==='function')recStopAll();
+  W.step=1; W.idx=0; W.unsure={}; W.texts=null;
+  if(!W.items||!W.items.length)W.items=wirdPlan();
+  function off(msg){
+    app.innerHTML='<div class="bar"><button class="iconbtn" id="woffback">→</button><div class="ttl"><b>الورد اليومي</b><span>محتاج نت</span></div><span style="width:44px"></span></div>'+
+      '<section class="card"><p class="sub">'+msg+'</p><button class="btn primary" id="wretry" style="margin-top:12px;width:100%">جرّب تاني</button></section>';
+    $('#woffback').onclick=function(){go('#/');};
+    $('#wretry').onclick=function(){screenWird();};
+  }
+  app.innerHTML='<div class="bar"><button class="iconbtn" id="wloadback">→</button><div class="ttl"><b>الورد اليومي</b><span>'+ar(W.items.length)+' آيات · ٣ دقايق</span></div><span style="width:44px"></span></div>'+
+    '<section class="card"><p class="sub">بيتحمّل…</p></section>';
+  $('#wloadback').onclick=function(){go('#/');};
+  Promise.all(W.items.map(function(it){return withTimeout(loadText(it.s),9000).catch(function(){return null;});})).then(function(res){
+    W.texts={};
+    res.forEach(function(j){if(j&&j.s)W.texts[j.s]=j;});
+    W.items=W.items.filter(function(it){return W.texts[it.s];});
+    if(!W.items.length){off('مش قادر أحمّل الآيات دلوقتي. اتأكد من النت وجرّب تاني.');return;}
+    wirdPaint();
+  }).catch(function(){off('مش قادر أحمّل الآيات دلوقتي. اتأكد من النت وجرّب تاني.');});
+}
+function wirdPaint(){
+  var items=W.items, total=items.length, it=items[Math.min(W.idx,total-1)];
+  function txt(x){var j=W.texts[x.s];var ay=(j&&j.ayat)?j.ayat[x.a-1]:null;return ay?ay.t:'';}
+  var h='<div class="bar"><button class="iconbtn" id="wback">→</button><div class="ttl"><b>الورد اليومي</b><span>'+ar(total)+' آيات · ٣ دقايق</span></div><span style="width:44px"></span></div>';
+  if(W.step===1){
+    h+='<section class="card"><h2>١ · اسمع</h2><p class="sub">اسمع الورد مرة واحدة — مش محتاج تحفظ دلوقتي.</p>';
+    items.forEach(function(x,i){
+      h+='<div style="display:flex;align-items:flex-start;gap:10px;margin-top:12px"><button class="btn ghost sm" data-p="'+i+'" type="button" aria-label="اسمع">'+ICONS.speaker+'</button>'+
+        '<div style="flex:1"><p class="mini" style="margin:0">سورة '+surah(x.s).name+' · آية '+ar(x.a)+'</p>'+
+        '<p class="ayah" style="font-size:19px;line-height:1.9;margin:4px 0 0">'+esc(txt(x))+'</p></div></div>';
+    });
+    h+='<button class="btn primary" id="wall" type="button" style="margin-top:14px;width:100%">اسمعهن كلهن</button></section>';
+    h+='<button class="btn mint" id="wnext" type="button" style="margin-top:12px;width:100%">خلصت السماع</button>';
+  } else if(W.step===2){
+    h+='<section class="card"><p class="mini" style="margin:0">٢ · ردّد — آية '+ar(W.idx+1)+' من '+ar(total)+'</p>'+
+      '<p class="mini" style="margin:2px 0 0">سورة '+surah(it.s).name+' · آية '+ar(it.a)+'</p>'+
+      '<p class="ayah" style="font-size:26px;line-height:2.1;margin-top:12px">'+esc(txt(it))+'</p>'+
+      '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost sm" id="wplay" type="button" style="flex:0 0 auto" aria-label="اسمع">'+ICONS.speaker+'</button>'+
+      '<button class="btn primary" id="wnext" type="button" style="flex:1">'+((W.idx+1<total)?'خلصتها — اللي بعدها':'خلصتها')+'</button></div></section>';
+  } else if(W.step===3){
+    var words=txt(it).split(/\s+/);
+    var hint=words.slice(0,2).join(' ');
+    h+='<section class="card"><p class="mini" style="margin:0">٣ · اختبر نفسك — '+ar(W.idx+1)+' من '+ar(total)+'</p>'+
+      '<p class="mini" style="margin:2px 0 0">سورة '+surah(it.s).name+' · آية '+ar(it.a)+'</p>'+
+      '<p class="ayah" style="font-size:24px;line-height:2.1;margin-top:12px" id="wfull">'+esc(hint)+' …</p>'+
+      '<div id="wrev"><button class="btn sun" id="wshow" type="button" style="margin-top:14px;width:100%">ورّيني الباقي</button></div></section>';
+  }
+  app.innerHTML=h;
+  $('#wback').onclick=function(){go('#/');};
+  if(W.step===1){
+    $$('[data-p]').forEach(function(b){b.onclick=function(){var x=items[+b.getAttribute('data-p')];playOne(x.s,x.a);};});
+    $('#wall').onclick=function(){aChain(items.map(function(x){return url(x.s,x.a);}));};
+    $('#wnext').onclick=function(){aStop();W.step=2;W.idx=0;wirdPaint();};
+  } else if(W.step===2){
+    $('#wplay').onclick=function(){playOne(it.s,it.a);};
+    $('#wnext').onclick=function(){
+      aStop();
+      if(W.idx+1<total){W.idx++;wirdPaint();}
+      else {W.step=3;W.idx=0;wirdPaint();}
+    };
+  } else {
+    $('#wshow').onclick=function(){
+      $('#wfull').textContent=txt(it);
+      $('#wrev').innerHTML='<div style="display:flex;gap:8px;margin-top:14px"><button class="btn mint" id="wok" type="button" style="flex:1">عرفت</button><button class="btn ghost" id="wunsure" type="button" style="flex:1">مش متأكد</button></div>';
+      $('#wok').onclick=function(){wirdMark(1);};
+      $('#wunsure').onclick=function(){wirdMark(0);};
+    };
+  }
+}
+function wirdMark(ok){
+  var it=W.items[W.idx];
+  if(!ok)W.unsure[it.s+':'+it.a]=1;
+  if(W.idx+1<W.items.length){W.idx++;wirdPaint();}
+  else wirdFinish();
+}
+function wirdFinish(){
+  var w=wirdCfg();
+  w.d=dkey(); w.done=true; w.skip=null;
+  w.shaky=W.unsure||{};
+  w.last={n:W.items.length,label:wirdLabel(W.items)};
+  var d=dayState(); d.done.wird=true;
+  save(); addPts(5); bumpStreak();
+  try{ checkBadges(); }catch(e){}
+  var shakyN=Object.keys(w.shaky).length;
+  app.innerHTML='<div class="bar"><button class="iconbtn" id="wfinback">→</button><div class="ttl"><b>الورد اليومي</b><span>خلص</span></div><span style="width:44px"></span></div>'+
+    '<section class="card" style="text-align:center;padding:26px 16px"><span class="i lg" style="color:#ffb400">'+ICONS.star+'</span>'+
+    '<h2 style="margin-top:10px">خلصت ورد النهارده</h2>'+
+    '<p class="sub" style="margin-top:6px">'+esc(w.last.label)+'</p>'+
+    '<p class="mini" style="margin-top:10px">'+(shakyN?('اللي مش متأكد منه هيرجع بكرة: '+ar(shakyN)+' آية'):'كله تمام')+'</p>'+
+    '<button class="btn primary" id="wfin" type="button" style="margin-top:16px;width:100%">تمام</button></section>';
+  $('#wfinback').onclick=function(){go('#/');};
+  $('#wfin').onclick=function(){go('#/');};
+}
+
 /* ---------- شاشة يومي ---------- */
 var DAY={ayah:null,rev:[],q:null,dhikrOpen:false};
 function screenDay(){
@@ -6190,12 +6367,19 @@ function screenDay(){
      '<span class="pill"><span class="i" style="color:#ffb400">'+ICONS.star+'</span><span class="n">'+ar(totalStars())+'</span></span></div></header>';
 
   h+='<section class="card"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><h2>هدف النهارده</h2>'+
-     '<p class="sub">'+ar(done)+' من ٤ خلصوا</p></div>'+
-     '<div class="ring">'+ringSVG(done/4*100,52)+'</div></div>'+
+     '<p class="sub">'+ar(done)+' من ٥ خلصوا</p></div>'+
+     '<div class="ring">'+ringSVG(done/5*100,52)+'</div></div>'+
      '<div style="display:flex;gap:6px;margin-top:12px">'+
-     [['dhikr','الذكر'],['ayah','آية اليوم'],['q','سؤال'],['rev','مراجعة']].map(function(x){
+     [['dhikr','الذكر'],['ayah','آية اليوم'],['q','سؤال'],['rev','مراجعة'],['wird','الورد']].map(function(x){
        return '<span class="chip2'+(d.done[x[0]]?' on':'')+'">'+(d.done[x[0]]?'✓ ':'')+x[1]+'</span>';
      }).join('')+'</div></section>';
+
+  var wC=wirdCfg(), wDone=wirdDoneToday(), wDue=wirdDue(), wItems=wirdPlan();
+  h+='<section class="card" id="wirdCard"><div style="display:flex;align-items:center;gap:12px"><span class="i lg" style="color:#2ec79b">'+ICONS.seed+'</span>'+
+     '<div style="flex:1"><b class="disp" style="font-size:16px">'+(wDone?'ورد النهارده خلص':(wDue?'وقت الورد':'الورد اليومي'))+'</b>'+
+     '<p class="sub" style="margin:2px 0 0">'+(wDone?(esc((wC.last&&wC.last.label)||'ورد النهارده')+' ✓'):('من اللي حفظته · '+ar(wItems.length)+' آيات · ٣ دقايق'))+'</p></div>'+
+     '<button class="btn '+((wDue&&!wDone)?'primary':'mint')+' sm" id="wirdGo" type="button">'+(wDone?'تاني':'ابدأ')+'</button></div>'+
+     ((wDue&&!wDone)?'<p class="mini" style="margin-top:10px">وقت الورد اللي حدده ولي أمرك. مش فاضي دلوقتي؟ <button type="button" id="wirdSkip" style="background:none;border:0;padding:0;color:#2f9fe6;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer">مش دلوقتي</button></p>':'')+'</section>';
 
   h+='<section class="card" id="dhikrCard"><div style="display:flex;align-items:center;gap:12px"><span class="i lg" style="color:#2ec79b">'+ICONS.sun+'</span>'+
      '<div style="flex:1"><b class="disp" style="font-size:16px">'+slotName+'</b><p class="sub" style="margin:2px 0 0">المعوذات: الإخلاص والفلق والناس — ٣ مرات</p></div>'+
@@ -6232,6 +6416,9 @@ function screenDay(){
   bind('goSurahs',function(){go('#/surahs');});
   bind('goBadges',function(){go('#/badges');});
   bind('goGames',function(){go('#/games');});
+  bind('wirdGo',function(){go('#/wird');});
+  var wSk=document.getElementById('wirdSkip');
+  if(wSk)wSk.onclick=function(){var ww=wirdCfg();ww.skip=dkey();save();toast('تمام — النهارده بس');screenDay();};
   bind('dhikrGo',function(){startDhikr(slot);});
   bind('revGo',function(){if(revs.length)startReview(revs);else go('#/s/'+ya.s+'/'+ya.a);});
 
