@@ -265,7 +265,7 @@ body.tv-on { background: #0b1a24; }
 .tv-chip.on { background: #2f9fe6; border-color: #2f9fe6; color: #fff; }
 .tv-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; }
 .tv-kicker { font-size: clamp(14px, 1.6vw, 20px); color: #8fc7ee; font-weight: 800; letter-spacing: .5px; }
-.tv-text { font-size: 40px; line-height: 1.8; font-weight: 700; max-width: 30ch; }
+.tv-text { font-size: 40px; line-height: 1.7; font-weight: 700; max-width: 38ch; }
 .tv-meta { font-size: clamp(12px, 1.3vw, 17px); color: rgba(234,244,251,.6); }
 .tv-hint { text-align: center; font-size: 13px; color: rgba(234,244,251,.5); opacity: 1; transition: opacity .5s; }
 .tv-wrap.paused .tv-text { opacity: .55; }
@@ -8214,14 +8214,16 @@ function tvPaint() {
 function tvFit() {
   var body = document.getElementById('tvbody'), t = document.getElementById('tvt');
   if (!body || !t) return;
-  var avail = body.clientHeight - 150;
+  var k = document.getElementById('tvk'), m = document.getElementById('tvm');
+  var used = (k ? k.getBoundingClientRect().height : 0) + (m ? m.getBoundingClientRect().height : 0) + 40;
+  var avail = body.clientHeight - used;
   if (avail < 100) return;
-  var max = Math.min(window.innerWidth * 0.058, 64);
+  var max = Math.min(window.innerWidth * 0.075, 72);
   t.style.fontSize = max + 'px';
   var h = t.getBoundingClientRect().height;
   var size = max;
   if (h > avail && h > 0) {
-    size = Math.max(14, Math.floor(max * avail / h * 0.96));
+    size = Math.max(14, Math.floor(max * avail / h * 0.98));
     t.style.fontSize = size + 'px';
   }
   var guard = 0;
