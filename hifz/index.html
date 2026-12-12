@@ -210,8 +210,10 @@ a{color:inherit;text-decoration:none}
 .hbig { font-size: 96px; line-height: 1.1; font-weight: 800; color: var(--ink); }
 .hforms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
 .hform { background: var(--soft); border-radius: 14px; padding: 10px 6px; }
+.hform-shape { display: inline-flex; align-items: center; direction: ltr; gap: 5px; margin-top: 2px; }
+.hform-shape b { font-size: 30px; line-height: 1; color: var(--ink); }
+.hconn { width: 16px; height: 3px; border-radius: 2px; background: currentColor; color: var(--ink); opacity: .35; }
 .hform-t { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-.hform b { font-size: 30px; color: var(--ink); }
 .hwords { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .hword { background: var(--soft); border-radius: 14px; padding: 10px 14px; font-size: 22px; font-weight: 800; color: var(--ink); }
 .hlisten { margin-top: 14px; }
@@ -7779,13 +7781,22 @@ var HURUF = [{"l":"ا","name":"ألف","words":["أَسَد","أَرْنَب"]},
 var HURUF_NONJOIN = 'اأإآدذرزوؤةىء';
 var HURUF_AUDIO = [];   /* الحروف اللي صوتها نزل على الموقع */
 
-function hurufForms(l){
+/* أشكال الحرف: الحرف نفسه، والوصل بيترسم خط رمادي على الجهة اللي بيتوصل منها،
+   عشان شكل أول الكلمة ما يتلخبطش مع آخرها */
+function hurufShapes(l){
   var nj = HURUF_NONJOIN.indexOf(l) !== -1;
-  return {
-    start: nj ? l : l + '\u0640',
-    middle: '\u0640' + l + (nj ? '' : '\u0640'),
-    end: '\u0640' + l
-  };
+  if (nj) {
+    return [
+      { t: 'في الأول', pre: false, post: false },
+      { t: 'في الوسط', pre: true, post: false },
+      { t: 'في الآخر', pre: true, post: false }
+    ];
+  }
+  return [
+    { t: 'في الأول', pre: false, post: true },
+    { t: 'في الوسط', pre: true, post: true },
+    { t: 'في الآخر', pre: true, post: false }
+  ];
 }
 
 function hurufFile(idx){
@@ -7838,15 +7849,21 @@ function screenHuruf(idx){
   }
 
   var it = HURUF[idx];
-  var f = hurufForms(it.l);
   h += '<div class="bar"><button class="iconbtn" id="back">' + ICONS.arrow + '</button>' +
        '<div class="ttl"><b>' + esc(it.name) + '</b><span>حرف ' + esc(it.l) + '</span></div><span style="width:44px"></span></div>';
   h += '<section class="card hdetail"><div class="hbig">' + esc(it.l) + '</div>';
-  h += '<div class="hforms">' +
-         '<div class="hform"><span class="hform-t">في الأول</span><b>' + esc(f.start) + '</b></div>' +
-         '<div class="hform"><span class="hform-t">في الوسط</span><b>' + esc(f.middle) + '</b></div>' +
-         '<div class="hform"><span class="hform-t">في الآخر</span><b>' + esc(f.end) + '</b></div>' +
-       '</div>';
+  var shapes = hurufShapes(it.l);
+  h += '<div class="hforms">';
+  for (var si = 0; si < shapes.length; si++) {
+    var sh = shapes[si];
+    h += '<div class="hform"><span class="hform-t">' + sh.t + '</span>' +
+         '<span class="hform-shape">' +
+         (sh.pre ? '<span class="hconn"></span>' : '') +
+         '<b>' + esc(it.l) + '</b>' +
+         (sh.post ? '<span class="hconn"></span>' : '') +
+         '</span></div>';
+  }
+  h += '</div>';
   if (hurufAudioFor(idx)) h += '<button class="btn primary hlisten" id="hplay" type="button">اسمع الحرف</button>';
   h += '</section>';
   h += '<section class="card"><h2>كلمات فيها ' + esc(it.l) + '</h2><div class="hwords">' +
