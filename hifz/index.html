@@ -5125,7 +5125,7 @@ function screenParent(){
     '<div class="stat"><b>'+mins(sec)+'</b><span>وقت التسميع</span></div></div>';
   h+='<section class="card" style="margin-top:12px"><h2>مستوى الطفل</h2><p class="sub">بيغيّر شكل التطبيق: سماع بس، قراءة مع القارئ، أو حفظ واختبار.</p>'+
     '<div class="modes" id="lvlBox" style="margin-top:10px">'+
-    [[1,'٣ لـ٥'],[2,'٦ لـ٧'],[3,'٧ وأكبر']].map(function(x){return '<button data-l="'+x[0]+'" class="'+(level()===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div></section>';
+    [[1,'٣ لـ٥'],[2,'٦ لـ٧'],[3,'٧ وأكبر']].map(function(x){return '<button data-l="'+x[0]+'" class="'+(DB.level===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div></section>';
   h+='<section class="card"><h2>القارئ</h2><select class="sel" id="recSel2" style="margin-top:10px">'+RECITERS.map(function(r){
     return '<option value="'+r.id+'"'+(r.id===DB.reciter?' selected':'')+'>'+esc(r.name)+'</option>';}).join('')+'</select></section>';
   h+='<section class="card"><h2>النشاط</h2>'+
