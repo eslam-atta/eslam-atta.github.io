@@ -406,6 +406,35 @@ body{background:radial-gradient(900px 460px at 88% -8%,#fdf2de 0%,transparent 62
 .menublk .menulink{display:inline-block;margin:2px 0 8px;font-weight:800;color:#0f6b52;text-decoration:none}
 .mnote{font-size:11.5px;color:#8a7358;line-height:1.8;margin-bottom:8px}
 .msamp .kv{font-size:13px}
+.cblk{margin:0 0 12px}
+.crow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.clbl{font-size:13px;font-weight:700;color:#5d4a33}
+.cin{flex:1 1 90px;min-width:0;font:inherit;font-size:14px;font-weight:700;color:#3d2a15;background:#fff;border:1.5px solid #e7d9c4;border-radius:12px;padding:10px 11px;outline:none}
+.cin:focus{border-color:rgba(169,112,42,.55);box-shadow:0 0 0 3px rgba(169,112,42,.1)}
+.cin::placeholder{color:#b3a18a;font-weight:600}
+.cun{font-size:12px;font-weight:800;color:#8a5620;white-space:nowrap}
+.cadd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cadd .cname{grid-column:1 / -1}
+.cbtn{font:inherit;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,#a9702a,#8a5620);border:none;border-radius:12px;padding:11px 16px;cursor:pointer;box-shadow:0 4px 12px rgba(169,112,42,.2)}
+.cbtn:active{transform:translateY(1px)}
+.cbtn.ghost{background:#fff;color:#8a5620;border:1.5px solid #e7d9c4;box-shadow:none;width:100%;margin:10px 0 4px}
+.cline{display:grid;grid-template-columns:1fr 62px 74px 30px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid #f1e6d6}
+.cline:last-child{border-bottom:none}
+.cline .cin{padding:8px 9px;font-size:13px}
+.cline .ltot{grid-column:1 / -1;font-size:12.5px;font-weight:800;color:#0e6f66;text-align:left;padding-left:2px}
+.cdel{background:#fdf1ef;color:#b3261e;border:1.5px solid #f0cdc8;border-radius:10px;width:30px;height:30px;font-size:15px;font-weight:800;line-height:1;cursor:pointer}
+.csum{margin:12px 0 0;background:linear-gradient(180deg,rgba(14,111,102,.07),#fffdf8);border:1.5px solid rgba(14,111,102,.22);border-radius:16px;padding:14px}
+.csum .kv{border:none;padding:5px 0}
+.csum .k{font-weight:700;color:#5d4a33;font-size:13px}
+.csum .v{font-weight:800;color:#3d2a15;font-size:14px}
+.csum .big .v{font-size:20px;color:#0e6f66}
+.csum .over{color:#b3261e !important}
+.cnum{font-size:11.5px;font-weight:700;color:#8a7358;background:#f6efe4;border:1px solid #e7d9c4;border-radius:9px;padding:1px 7px;margin-right:6px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px}
+.gtbl th,.gtbl td{padding:7px 4px;text-align:right;border-bottom:1px solid #f1e6d6}
+.gtbl th{font-size:11.5px;color:#8a7358;font-weight:700}
+.gtbl td b{color:#3d2a15}
+.toolitem{margin-bottom:10px}
 .emstrip{background:linear-gradient(135deg,#fdeeee,#fff8f6);border:1.5px solid #e8b4b4;border-radius:18px;padding:14px;margin:16px 0 12px;box-shadow:0 8px 22px rgba(170,40,40,.08)}
 .emstrip-h{display:flex;align-items:center;gap:7px;font-weight:800;color:#8f2020;font-size:15px}
 .emstrip-h .ei{font-size:20px;line-height:1}
@@ -801,6 +830,15 @@ body.inner .ded-hero{display:none}
         '<b>' + esc(s.title) + '</b><small>' + esc(s.blurb) + '</small></button>';
     });
     html += '</div>';
+    html += '<div class="sec-head" style="margin-top:22px"><h2>أدوات</h2><span class="cnt">بتشتغل على تليفونك</span></div>';
+    html += '<a class="item toolitem" href="#/calc"><div class="irow">' +
+      '<div class="im"><div class="inm">حاسبة المشتريات والميزانية</div>' +
+      '<div class="isub">اكتب طلباتك، شوف الإجمالي، واعرف الفاضل من ميزانيتك قبل ما تنزل</div></div>' +
+      '<div class="ip"><span class="pv" style="font-size:13px">افتح ›</span></div></div></a>';
+    html += '<a class="item toolitem" href="#/gold"><div class="irow">' +
+      '<div class="im"><div class="inm">حاسبة الذهب</div>' +
+      '<div class="isub">جرامات × سعر الجرام بعياره + المصنعية = الإجمالي</div></div>' +
+      '<div class="ip"><span class="pv" style="font-size:13px">افتح ›</span></div></div></a>';
     html += '<a class="opall" href="#/opinions">' +
       '<span class="opall-ic" aria-hidden="true">💬</span>' +
       '<span class="opall-t"><b>كل الآراء</b><small>آراء الزوار من كل الأقسام — الأحدث الأول</small></span>' +
@@ -1331,6 +1369,7 @@ body.inner .ded-hero{display:none}
     if (window.ErfniCatalog && (id === 'appliances' || id === 'phones' || id === 'supermarket')){
       window.ErfniCatalog.render(s, sub);
       if (!sub && s.groups && s.groups.length) appendSectionGroups(s);
+      if (!sub) { var ce = calcEntries(id); if (ce) $('view').insertAdjacentHTML('afterbegin', ce); }
       return;
     }
     if (id === 'currency') return renderCurrency(s);
@@ -1354,6 +1393,7 @@ body.inner .ded-hero{display:none}
       '</div>';
     }
     html += '<div class="note' + (s.status === 'pending' ? ' pend' : '') + '">' + esc(s.intro) + '</div>';
+    html += calcEntries(s.id);
 
     if (s.status === 'pending' || !(s.groups || []).length){
       html += '<div class="empty">' + (s.status === 'incoming'
@@ -1598,17 +1638,219 @@ body.inner .ded-hero{display:none}
     });
   }
 
+  /* ---------- حاسبة المشتريات والميزانية ---------- */
+  var CALC_KEY = 'erfni_calc_v1', GOLD_KEY = 'erfni_gold_v1';
+  function money(v){
+    var n = Number(v); if (!isFinite(n)) n = 0;
+    var s = (Math.round(n * 100) / 100).toFixed(2);
+    s = s.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+    return s;
+  }
+  function calcLoad(){
+    try { var j = JSON.parse(localStorage.getItem(CALC_KEY) || '{}');
+      return { budget: j.budget || '', lines: Array.isArray(j.lines) ? j.lines : [] }; }
+    catch(e){ return { budget: '', lines: [] }; }
+  }
+  function calcSave(o){ try { localStorage.setItem(CALC_KEY, JSON.stringify(o)); } catch(e){} }
+
+  function renderCalc(){
+    var st = calcLoad();
+    var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
+      '<div class="pt"><h2>حاسبة المشتريات</h2><div class="ps">اكتب اللي ناوي تشتريه وشوف الإجمالي قبل ما تنزل</div></div></div>';
+    html += '<div class="note">الحاسبة دي محفوظة على تليفونك انت وبس. الأسعار اللي بتكتبها هي اللي بتتحسب — التطبيق مش بيجيب أسعار من النت ولا بيبعت حاجة لأي حد.</div>';
+    html += '<div class="blk"><div class="bh">الميزانية</div><div class="crow">' +
+      '<span class="clbl">عندك كام للصرفة دي؟</span>' +
+      '<input class="cin" id="cBudget" type="number" inputmode="decimal" dir="ltr" placeholder="0" value="' + esc(st.budget) + '">' +
+      '<span class="cun">ج.م</span></div></div>';
+    html += '<div class="blk"><div class="bh">أضف صنف</div><div class="cadd">' +
+      '<input class="cin cname" id="cName" type="text" placeholder="اسم الصنف — مثال: أرز">' +
+      '<input class="cin" id="cQty" type="number" inputmode="decimal" dir="ltr" placeholder="الكمية" value="1">' +
+      '<input class="cin" id="cPrice" type="number" inputmode="decimal" dir="ltr" placeholder="سعر الوحدة">' +
+      '<button class="cbtn" id="cAdd" style="grid-column:1 / -1">أضف للسلة</button></div></div>';
+    html += '<div class="blk"><div class="bh">اللي في السلة <span class="cnum" id="cCount">0</span></div><div id="cLines"></div></div>';
+    html += '<div class="csum" id="cSum"></div>';
+    html += '<button class="cbtn ghost" id="cClear">مسح كل الأصناف</button>';
+    $('view').innerHTML = html;
+    bind($('view'));
+
+    var lines = $('cLines'), sum = $('cSum'), cnt = $('cCount');
+
+    function paint(){
+      if (!st.lines.length){
+        lines.innerHTML = '<div class="empty" style="margin:0">السلة فاضية. اكتب اسم الصنف والكمية والسعر، ودوس «أضف للسلة».</div>';
+      } else {
+        var h = '';
+        st.lines.forEach(function(l, i){
+          var tot = (Number(l.qty) || 0) * (Number(l.price) || 0);
+          h += '<div class="cline" data-i="' + i + '">' +
+            '<input class="cin lname" data-f="name" type="text" value="' + esc(l.name || '') + '" placeholder="اسم الصنف">' +
+            '<input class="cin lqty" data-f="qty" type="number" inputmode="decimal" dir="ltr" value="' + esc(l.qty == null ? '' : l.qty) + '" placeholder="كمية">' +
+            '<input class="cin lprice" data-f="price" type="number" inputmode="decimal" dir="ltr" value="' + esc(l.price == null ? '' : l.price) + '" placeholder="سعر">' +
+            '<button class="cdel" data-del="' + i + '" aria-label="احذف">✕</button>' +
+            '<div class="ltot">' + (l.name ? esc(l.name) + ' · ' : '') + money(l.qty) + ' × ' + money(l.price) + ' = ' + money(tot) + ' ج.م</div>' +
+            '</div>';
+        });
+        lines.innerHTML = h;
+      }
+      paintSum();
+    }
+
+    function paintSum(){
+      var total = st.lines.reduce(function(a, l){ return a + (Number(l.qty) || 0) * (Number(l.price) || 0); }, 0);
+      var budget = Number(st.budget) || 0;
+      var left = budget - total;
+      var hh = '<div class="kv"><span class="k">عدد الأصناف</span><span class="v">' + st.lines.length + '</span></div>' +
+        '<div class="kv big"><span class="k">الإجمالي</span><span class="v">' + money(total) + ' ج.م</span></div>';
+      if (budget > 0){
+        hh += '<div class="kv"><span class="k">الميزانية</span><span class="v">' + money(budget) + ' ج.م</span></div>' +
+          '<div class="kv"><span class="k">' + (left < 0 ? 'زودت عن الميزانية بـ' : 'الفاضل من الميزانية') + '</span>' +
+          '<span class="v' + (left < 0 ? ' over' : '') + '">' + money(Math.abs(left)) + ' ج.م</span></div>';
+      } else {
+        hh += '<div class="kv"><span class="k">الميزانية</span><span class="v">اكتبها فوق عشان تعرف الفاضل كام</span></div>';
+      }
+      sum.innerHTML = hh;
+      cnt.textContent = st.lines.length;
+    }
+
+    function addLine(){
+      var nm = $('cName').value.trim(), q = $('cQty').value, pr = $('cPrice').value;
+      if (!nm && pr === '') return;
+      if (pr === '') return;
+      st.lines.push({ name: nm, qty: q === '' ? 1 : Number(q), price: Number(pr) });
+      calcSave(st);
+      $('cName').value = ''; $('cQty').value = '1'; $('cPrice').value = '';
+      $('cName').focus();
+      paint();
+    }
+
+    $('cAdd').addEventListener('click', addLine);
+    $('cPrice').addEventListener('keydown', function(e){ if (e.key === 'Enter') addLine(); });
+    $('cBudget').addEventListener('input', function(){ st.budget = $('cBudget').value; calcSave(st); paintSum(); });
+    lines.addEventListener('input', function(e){
+      var row = e.target.closest('.cline'); if (!row) return;
+      var i = Number(row.getAttribute('data-i')), f = e.target.getAttribute('data-f');
+      if (!f || !st.lines[i]) return;
+      st.lines[i][f] = e.target.value;
+      var l = st.lines[i];
+      var tot = (Number(l.qty) || 0) * (Number(l.price) || 0);
+      var lt = row.querySelector('.ltot');
+      if (lt) lt.textContent = (l.name ? l.name + ' · ' : '') + money(l.qty) + ' × ' + money(l.price) + ' = ' + money(tot) + ' ج.م';
+      calcSave(st); paintSum();
+    });
+    lines.addEventListener('click', function(e){
+      var b = e.target.closest('[data-del]'); if (!b) return;
+      st.lines.splice(Number(b.getAttribute('data-del')), 1);
+      calcSave(st); paint();
+    });
+    $('cClear').addEventListener('click', function(){
+      if (!st.lines.length) return;
+      st.lines = []; calcSave(st); paint();
+    });
+    paint();
+  }
+
+  /* ---------- حاسبة الذهب ---------- */
+  function goldLoad(){
+    try { var j = JSON.parse(localStorage.getItem(GOLD_KEY) || '{}');
+      return { base: j.base || '', grams: j.grams || '', karat: j.karat || '21', making: j.making || '' }; }
+    catch(e){ return { base: '', grams: '', karat: '21', making: '' }; }
+  }
+  function goldSave(o){ try { localStorage.setItem(GOLD_KEY, JSON.stringify(o)); } catch(e){} }
+
+  function renderGold(){
+    var g = goldLoad();
+    var html = '<div class="pagehead"><button class="back" data-go="__back" aria-label="رجوع">›</button>' +
+      '<div class="pt"><h2>حاسبة الذهب</h2><div class="ps">الجرام بكام بعياره، والمصنعية، والإجمالي</div></div></div>';
+    html += '<div class="note">اكتب سعر جرام عيار 24 اللي في السوق النهاردة. التطبيق مش بيسحب سعر الذهب من النت، فالسعر اللي بتكتبه هو اللي بيتحسب، والعيارات التانية بتتحسب منه بنسبة نقاء المعدن (24 = 999، 21 = 875، 18 = 750).</div>';
+    html += '<div class="blk"><div class="bh">سعر الجرام النهاردة</div><div class="crow">' +
+      '<span class="clbl">جرام عيار 24</span>' +
+      '<input class="cin" id="gBase" type="number" inputmode="decimal" dir="ltr" placeholder="0" value="' + esc(g.base) + '">' +
+      '<span class="cun">ج.م</span></div></div>';
+    html += '<div class="blk"><div class="bh">القطعة</div><div class="cadd">' +
+      '<input class="cin" id="gGrams" type="number" inputmode="decimal" dir="ltr" placeholder="الوزن بالجرام" value="' + esc(g.grams) + '">' +
+      '<select class="cin" id="gKarat">' +
+        '<option value="24"' + (g.karat === '24' ? ' selected' : '') + '>عيار 24</option>' +
+        '<option value="21"' + (g.karat === '21' ? ' selected' : '') + '>عيار 21</option>' +
+        '<option value="18"' + (g.karat === '18' ? ' selected' : '') + '>عيار 18</option>' +
+      '</select>' +
+      '<input class="cin" id="gMaking" type="number" inputmode="decimal" dir="ltr" placeholder="المصنعية لكل جرام" value="' + esc(g.making) + '" style="grid-column:1 / -1">' +
+      '</div></div>';
+    html += '<div class="csum" id="gSum"></div>';
+    html += '<div class="blk" style="margin-top:14px"><div class="bh">سعر الجرام بالعيارات</div>' +
+      '<table class="gtbl"><thead><tr><th>العيار</th><th>سعر الجرام</th><th>الوزن</th><th>بالمصنعية</th></tr></thead><tbody id="gTbl"></tbody></table></div>';
+    $('view').innerHTML = html;
+    bind($('view'));
+
+    function paint(){
+      var base = Number(g.base) || 0;
+      var grams = Number(g.grams) || 0;
+      var karat = Number(g.karat) || 21;
+      var making = Number(g.making) || 0;
+      var pg = base * karat / 24;
+      var goldTotal = pg * grams;
+      var makingTotal = making * grams;
+      var grand = goldTotal + makingTotal;
+
+      var h = '';
+      if (!base){
+        h += '<div class="kv"><span class="k">اكتب سعر جرام عيار 24 فوق</span><span class="v">عشان الحساب يبدأ</span></div>';
+      } else {
+        h += '<div class="kv"><span class="k">سعر الجرام — عيار ' + karat + '</span><span class="v">' + money(pg) + ' ج.م</span></div>' +
+          '<div class="kv"><span class="k">قيمة الذهب (' + money(grams) + ' جرام)</span><span class="v">' + money(goldTotal) + ' ج.م</span></div>' +
+          '<div class="kv"><span class="k">المصنعية (' + money(making) + ' × ' + money(grams) + ')</span><span class="v">' + money(makingTotal) + ' ج.م</span></div>' +
+          '<div class="kv big"><span class="k">الإجمالي</span><span class="v">' + money(grand) + ' ج.م</span></div>';
+      }
+      $('gSum').innerHTML = h;
+
+      var rows = '';
+      [24, 21, 18].forEach(function(k){
+        var p = base * k / 24;
+        var tot = (p + making) * grams;
+        rows += '<tr' + (k === karat ? ' style="background:#fbf5ea"' : '') + '><td><b>عيار ' + k + '</b></td>' +
+          '<td>' + (base ? money(p) + ' ج.م' : '—') + '</td>' +
+          '<td>' + (grams ? money(grams) + ' جم' : '—') + '</td>' +
+          '<td>' + (base && grams ? money(tot) + ' ج.م' : '—') + '</td></tr>';
+      });
+      $('gTbl').innerHTML = rows;
+    }
+
+    ['gBase', 'gGrams', 'gMaking'].forEach(function(id){
+      $(id).addEventListener('input', function(){ g[id === 'gBase' ? 'base' : id === 'gGrams' ? 'grams' : 'making'] = $(id).value; goldSave(g); paint(); });
+    });
+    $('gKarat').addEventListener('change', function(){ g.karat = $('gKarat').value; goldSave(g); paint(); });
+    paint();
+  }
+
+  /* ---------- مدخل الحاسبات جوه أقسام البيع ---------- */
+  var CALC_SECTIONS = { supermarket: 1, cigarettes: 1, metals: 1, appliances: 1 };
+  function calcEntries(sid){
+    if (!CALC_SECTIONS[sid]) return '';
+    var h = '<a class="item toolitem" href="#/calc"><div class="irow">' +
+      '<div class="im"><div class="inm">حاسبة المشتريات</div>' +
+      '<div class="isub">احسب اللي هتشتريه والإجمالي قبل ما تنزل من البيت</div></div>' +
+      '<div class="ip"><span class="pv" style="font-size:13px">افتح ›</span></div></div></a>';
+    if (sid === 'metals'){
+      h += '<a class="item toolitem" href="#/gold"><div class="irow">' +
+        '<div class="im"><div class="inm">حاسبة الذهب</div>' +
+        '<div class="isub">الجرام بكام بعيار 24 و21 و18، ومعاه المصنعية</div></div>' +
+        '<div class="ip"><span class="pv" style="font-size:13px">افتح ›</span></div></div></a>';
+    }
+    return h;
+  }
+
   /* ---------- التوجيه ---------- */
   function route(){
     if (!DATA) return;
     speakStop();
     var h = location.hash.replace(/^#\/?/, '');
-    document.body.classList.toggle('inner', h.indexOf('s/') === 0 || h === 'about' || !!state.q);
+    document.body.classList.toggle('inner', h.indexOf('s/') === 0 || h === 'about' || h === 'calc' || h === 'gold' || !!state.q);
     window.scrollTo(0, 0);
     var OP = window.ErfniOpinions;
     if (h === 'opinions'){ if (OP) OP.page(); else renderHome(); return; }
     if (state.q){ renderSearch(state.q); if (OP) OP.sync(null); return; }
     if (h === 'about'){ renderAbout(); if (OP) OP.sync(null); return; }
+    if (h === 'calc'){ renderCalc(); if (OP) OP.sync(null); return; }
+    if (h === 'gold'){ renderGold(); if (OP) OP.sync(null); return; }
     if (h.indexOf('s/') === 0){
       var sid = h.slice(2).split('/')[0];
       renderSection(h.slice(2));
@@ -2278,71 +2520,5 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
   };
 })();
 </script>
-<!-- ===== تثبيت التطبيق: PWA الأول، ولو مش متاح رابط APK ===== -->
-<style id="insCss">
-#insBar{display:none;position:fixed;top:0;left:0;right:0;z-index:80;align-items:center;gap:10px;padding:9px 12px;background:#111a2b;color:#fff;font:600 13px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;border-bottom:1px solid rgba(255,255,255,.14)}
-#insBar.on{display:flex}
-#insBar .t{flex:1;min-width:0}
-#insBar .go{background:#e8c07d;color:#20180a;border:0;border-radius:999px;padding:7px 14px;font:700 13px/1 system-ui,Tahoma,sans-serif}
-#insBar .x{background:transparent;border:0;color:#c9d3e2;font-size:16px;padding:4px 2px}
-#insBtn{display:none;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:inherit;border-radius:999px;padding:5px 11px;font:600 12px/1.3 system-ui,Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
-#insBtn.on{display:inline-flex}
-</style>
-<div id="insBar" dir="rtl"><span class="t" id="insTxt">ثبّت عرفني على الجهاز</span><button class="go" id="insGo" type="button">تثبيت</button><button class="x" id="insX" type="button" aria-label="إغلاق">✕</button></div>
-<script>
-(function(){
-  var عرفني="عرفني", APK="erfni.apk", KEY="insHide_"+APK;
-  var ua=navigator.userAgent||"";
-  var isAndroid=/Android/i.test(ua);
-  var isIOS=/iPhone|iPad|iPod/i.test(ua);
-  var deferred=null, done=false;
-  function installed(){
-    try{ return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true; }catch(e){ return false; }
-  }
-  function hidden(){ try{ return localStorage.getItem(KEY)==="1"; }catch(e){ return false; } }
-  function hideAll(){ var b=document.getElementById("insBar"), f=document.getElementById("insBtn"); if(b){b.classList.remove("on");document.body.style.paddingTop="";} if(f)f.classList.remove("on"); }
-  function dismiss(){ try{ localStorage.setItem(KEY,"1"); }catch(e){} hideAll(); }
-  function go(){
-    if(deferred){
-      var d=deferred; deferred=null;
-      d.prompt();
-      d.userChoice&&d.userChoice.then(function(){ done=true; hideAll(); });
-      return;
-    }
-    location.href=APK;
-  }
-  window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferred=e; paint(); });
-  window.addEventListener("appinstalled",function(){ try{ localStorage.setItem(KEY,"1"); }catch(e){} hideAll(); });
-  function paint(){
-    if(installed()||hidden()||done){ hideAll(); return; }
-    var bar=document.getElementById("insBar"), btn=document.getElementById("insBtn");
-    if(bar){ document.getElementById("insTxt").textContent="ثبّت "+عرفني+" على الجهاز"; bar.classList.add("on"); document.body.style.paddingTop=bar.offsetHeight+"px"; }
-    if(btn) btn.classList.add("on");
-  }
-  function mount(){
-    var bar=document.getElementById("insBar");
-    if(bar&&bar.parentNode!==document.body) document.body.insertBefore(bar,document.body.firstChild);
-    var btn=document.createElement("button");
-    btn.id="insBtn"; btn.type="button";
-    btn.textContent="ثبّت "+عرفني;
-    btn.onclick=go;
-    var host=document.querySelector("header.hero")||document.querySelector("header.top")||document.querySelector("header.brand")||document.querySelector("header");
-    if(host&&getComputedStyle(host).display.indexOf("flex")>=0){
-      btn.style.marginInlineStart="auto"; btn.style.flex="0 0 auto"; host.appendChild(btn);
-    }else if(host){
-      btn.style.cssText+="position:fixed;inset-inline-start:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);z-index:60;background:#111a2b;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;font:600 12px/1.2 system-ui,Tahoma,sans-serif";
-      document.body.appendChild(btn);
-    }else{
-      document.body.appendChild(btn);
-    }
-    var x=document.getElementById("insX"); if(x) x.onclick=dismiss;
-    var g=document.getElementById("insGo"); if(g) g.onclick=go;
-    paint();
-  }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mount); else mount();
-  setTimeout(paint,1200);
-})();
-</script>
-<!-- ===== نهاية التثبيت ===== -->
 </body>
 </html>
