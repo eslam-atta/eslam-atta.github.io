@@ -124,14 +124,14 @@ a{color:inherit;text-decoration:none}
 .count .num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffc94d;color:#5a3d00;font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;font-size:20px;flex:0 0 auto}
 .count b{display:block;font-size:15px}
 .count span{font-size:12.5px;color:#8a6a1f}
-.dots{display:flex;flex-wrap:nowrap;gap:6px;margin-top:14px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.dots{display:flex;flex-wrap:nowrap;gap:6px;margin-top:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;border-radius:14px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
 .dots::-webkit-scrollbar{display:none}
-.dot{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:#e8f4fd;color:var(--ink3);font-size:11.5px;display:grid;place-items:center;font-weight:700;border:1px solid #d5ecfb}
+.dot{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:#e8f4fd;color:var(--ink3);font-size:13px;display:grid;place-items:center;font-weight:700;border:1px solid #d5ecfb}
 .dot.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .dot.ok{background:#d9f7ea;color:#0f8f68;border-color:#a9e8d0}
 /* ---- شاشة الاختبار ---- */
 .segs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;margin:12px 0}
-.segs button{flex:1;padding:11px 4px;border-radius:12px;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.2}
+.segs button{flex:1;min-height:44px;min-width:44px;padding:11px 4px;border-radius:12px;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.2;display:inline-flex;align-items:center;justify-content:center}
 .segs button.on{background:linear-gradient(160deg,#eafaf4,#d8f6ea);color:#0f8f68;box-shadow:inset 0 0 0 1px #b6ebd7}
 .opts{display:grid;gap:10px;margin-top:14px}
 .opt{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 14px;font-size:20px;font-family:'Amiri Quran','Traditional Arabic',serif;text-align:center;min-height:60px}
@@ -1755,7 +1755,7 @@ a{color:inherit;text-decoration:none}
 .cr-tx b{font-size:12.5px;color:#5d84a3;font-family:Tajawal,sans-serif;font-weight:700}
 .cr-inv{margin:10px 0 8px;font-size:11px;color:#93aec3}
 .cr-links{display:flex;gap:8px;justify-content:center}
-.cr-btn{font-size:11.5px;font-weight:700;padding:6px 15px;border-radius:999px;text-decoration:none;background:#fff;border:1px solid #dbe9f4;color:#4b7ea6;font-family:Tajawal,sans-serif}
+.cr-btn{font-size:13px;font-weight:700;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;background:#fff;border:1px solid #dbe9f4;color:#4b7ea6;font-family:Tajawal,sans-serif}
 .lb{position:fixed;inset:0;background:rgba(18,38,54,.74);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
 .lb img{max-width:100%;max-height:82vh;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:block}
 .lb-x{position:absolute;top:16px;left:16px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:22px;line-height:1;color:#33556e;cursor:pointer}
@@ -4661,6 +4661,8 @@ function renderDots(){
   }
   el.innerHTML=h;
   $$('.dot',el).forEach(function(b){b.onclick=function(){stopAudio();go('#/s/'+L.n+'/'+b.getAttribute('data-a'));};});
+  var onEl=el.querySelector('.dot.on');
+  if(onEl){ try{ onEl.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){ try{onEl.scrollIntoView(false);}catch(e2){} } }
 }
 function setPlayUI(on){
   var b=$('#play'); if(!b)return;
@@ -5131,7 +5133,8 @@ function screenParent(){
     '<div class="stat"><b>'+mins(sec)+'</b><span>وقت التسميع</span></div></div>';
   h+='<section class="card" style="margin-top:12px"><h2>مستوى الطفل</h2><p class="sub">بيغيّر شكل التطبيق: سماع بس، قراءة مع القارئ، أو حفظ واختبار.</p>'+
     '<div class="modes" id="lvlBox" style="margin-top:10px">'+
-    [[1,'٣ لـ٥'],[2,'٦ لـ٧'],[3,'٧ وأكبر']].map(function(x){return '<button data-l="'+x[0]+'" class="'+(DB.level===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div></section>';
+    [[1,'٣ لـ٥'],[2,'٦ لـ٧'],[3,'٨ لـ٩'],[4,'١٠ لـ١٢']].map(function(x){return '<button data-l="'+x[0]+'" class="'+(DB.level===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>'+
+    '<p class="mini" style="margin-top:8px">المستوى الحالي: '+({1:'٣ لـ٥',2:'٦ لـ٧',3:'٨ لـ٩',4:'١٠ لـ١٢'}[DB.level]||'٨ لـ٩')+'</p></section>';
   try{
     var prow=[];
     if(DB.pr){ for(var pk in DB.pr){ var r=DB.pr[pk]; if(!r)continue; if(!(r.stars||r.choice>=0||r.said))continue;
@@ -5164,6 +5167,10 @@ function screenParent(){
   h+='<section class="card" style="margin-top:12px"><h2>عن التطبيق</h2>'+
     '<p class="sub" style="margin-top:6px">حِفظي — تطبيق تحفيظ القرآن للأطفال، جزء من موقع <b>eslam-atta.github.io</b> اللي بيملكه إسلام عطا. التطبيق صفحة ويب بتشتغل من نفس الموقع، ومفيش فيه أي محتوى من المستخدمين ولا تواصل بين الأطفال.</p>'+
     '<p class="sub" style="margin-top:8px"><a href="privacy.html" style="color:#1a7fc0;font-weight:700">سياسة الخصوصية</a></p></section>';
+  h+='<section class="card" id="installCard" style="margin-top:12px;display:none"><h2>ثبّت حِفظي على الشاشة</h2>'+
+    '<p class="sub" style="margin-top:6px">أيقونة على شاشة الموبايل، وتشتغل من غير نت بعد أول فتح.</p>'+
+    '<button class="btn mint block" id="installBtn" style="margin-top:10px">ثبّت التطبيق</button>'+
+    '<button class="btn ghost block" id="installNo" style="margin-top:8px">مش دلوقتي</button></section>';
   h+='<p class="tanzil">نص القرآن من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> — رسم عثماني بلا تعديل، CC BY 3.0.<br>التلاوات من <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>.</p>';
   app.innerHTML=h;
   $('#back').onclick=function(){go('#/');};
@@ -5171,6 +5178,7 @@ function screenParent(){
     DB.level=+b.getAttribute('data-l');LVQ=null;setLevelStage(DB.level);save();toast('تم تغيير المستوى');screenParent();
   };});
   $('#recSel2').onchange=function(){DB.reciter=this.value;save();toast('تم تغيير القارئ');};
+  try{ installBind(); }catch(e){}
   $('#reset').onclick=function(){
     if(confirm('هتمسح كل نجوم الطفل وتقدّمه. متأكد؟')){
       localStorage.removeItem(KEY); DB=blank(); save(); toast('تم المسح'); screenParent();
@@ -5188,7 +5196,8 @@ function screenStart(){
   h+='<div style="margin-top:14px;display:grid;gap:12px">'+
     '<button class="card" data-l="1" style="text-align:start;display:flex;gap:12px;align-items:center"><span class="i lg" style="color:#2ec79b">'+ICONS.seed+'</span><span><b class="disp" style="font-size:18px">من ٣ لـ٥ سنين</b><span class="sub" style="display:block">سماع وتكرار بس. مفيش نص يتقرأ ولا اختبار — زي التلقين في البيت.</span></span></button>'+
     '<button class="card" data-l="2" style="text-align:start;display:flex;gap:12px;align-items:center"><span class="i lg" style="color:#2f9fe6">'+ICONS.book+'</span><span><b class="disp" style="font-size:18px">من ٦ لـ٧ سنين</b><span class="sub" style="display:block">الآية على الشاشة، والكلمة بتنوّر مع القارئ، والطفل يقرأ معاه.</span></span></button>'+
-    '<button class="card" data-l="3" style="text-align:start;display:flex;gap:12px;align-items:center"><span class="i lg" style="color:#ffb400">'+ICONS.star+'</span><span><b class="disp" style="font-size:18px">٧ سنين وأكبر</b><span class="sub" style="display:block">اسمَع، ردد، سجّل صوتك، وبعدها اختبر نفسك واجمع النجوم.</span></span></button>'+
+    '<button class="card" data-l="3" style="text-align:start;display:flex;gap:12px;align-items:center"><span class="i lg" style="color:#ffb400">'+ICONS.star+'</span><span><b class="disp" style="font-size:18px">من ٨ لـ٩ سنين</b><span class="sub" style="display:block">اسمَع، ردد، سجّل صوتك، وبعدها اختبر نفسك واجمع النجوم.</span></span></button>'+
+    '<button class="card" data-l="4" style="text-align:start;display:flex;gap:12px;align-items:center"><span class="i lg" style="color:#7a5cd6">'+ICONS.book+'</span><span><b class="disp" style="font-size:18px">من ١٠ لـ١٢ سنة</b><span class="sub" style="display:block">حفظ كامل: آيات أطول، اختبار، ومراجعة يومية من غير مساعدة.</span></span></button>'+
     '</div>';
   h+='<p class="mini" style="text-align:center;margin-top:14px">تقدر تغيّر المستوى في أي وقت من صفحة ولي الأمر.</p>';
   app.innerHTML=h;
@@ -5240,6 +5249,7 @@ function dispatch(){
   return screenDay();
 }
 window.addEventListener('hashchange',function(){dispatch();try{setBarForStage();}catch(e){}});
+window.addEventListener('popstate',function(){ try{ dispatch(); setBarForStage(); }catch(e){} });
 
 /* ---------- صوت الجهاز (مش تسجيل قارئ) ---------- */
 var TTS={ok:('speechSynthesis' in window),voice:null,ut:null,onend:null};
@@ -5703,6 +5713,7 @@ function screenDay(){
 
 /* ---------- الذكر والمراجعة ---------- */
 function startDhikr(slot){
+  try{ if(!(history.state&&history.state.hifzOv)) history.pushState({hifzOv:1},''); }catch(e){}
   loadText(112).then(function(a){return loadText(113).then(function(b){return loadText(114).then(function(c){
     var items=[a,b,c];
     var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>'+(slot==='morning'?'أذكار الصباح':'أذكار المساء')+'</b><span>المعوذات ٣ مرات</span></div><span style="width:44px"></span></div>';
@@ -5723,6 +5734,7 @@ function startDhikr(slot){
   });});});
 }
 function startReview(list){
+  try{ if(!(history.state&&history.state.hifzOv)) history.pushState({hifzOv:1},''); }catch(e){}
   var i=0;
   function paint(){
     if(i>=list.length){var d=dayState();if(!d.done.rev){d.done.rev=true;addPts(3);save();}checkBadges();toast('المراجعة خلصت');go('#/');return;}
@@ -5988,6 +6000,34 @@ function creditInit(){
   var av=document.getElementById('crAv'); if(av)av.onclick=openPortrait;
 }
 
+/* ---------- تثبيت التطبيق على الشاشة ---------- */
+var INSTALL_EVT=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); INSTALL_EVT=e;
+  var c=document.getElementById('installCard'); if(c)c.style.display='block';
+});
+function hifzStandalone(){
+  try{ if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return true; }catch(e){}
+  return navigator.standalone===true;
+}
+function installBind(){
+  var c=document.getElementById('installCard'); if(!c)return;
+  if(hifzStandalone()||DB.installNo){ c.style.display='none'; return; }
+  if(INSTALL_EVT) c.style.display='block';
+  var b=document.getElementById('installBtn');
+  if(b)b.onclick=function(){
+    if(!INSTALL_EVT){ toast('من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»'); return; }
+    var ev=INSTALL_EVT;
+    try{ ev.prompt(); }catch(e){}
+    if(ev.userChoice&&ev.userChoice.then)ev.userChoice.then(function(r){
+      if(r&&r.outcome==='dismissed'){DB.installNo=true;save();}
+      c.style.display='none'; INSTALL_EVT=null;
+    });
+  };
+  var n=document.getElementById('installNo');
+  if(n)n.onclick=function(){ DB.installNo=true; save(); c.style.display='none'; };
+}
+
 /* ---------- صوت التطبيق: تغيير التاب والنتايج والترحيب ---------- */
 var TAB_AUDIO={day:'tab-01',surahs:'tab-02',games:'tab-03',hadith:'tab-04',quiz:'tab-05',parent:'tab-06',adhkar:'tab-07',prayer:'tab-15',stories:'tab-09',akhlaq:'tab-10',asma:'tab-11',words:'tab-12',din:'tab-13',duas:'tab-14'};
 var A_ONE=null, A_LAST_TAB=null;
@@ -6119,15 +6159,83 @@ function setCity(){
   if(!navigator.geolocation){toast('المتصفح مش بيدعم تحديد الموقع');return;}
   toast('بندوّر على مكانك…');
   navigator.geolocation.getCurrentPosition(function(p){
-    DB.city={lat:Math.round(p.coords.latitude*10000)/10000,lon:Math.round(p.coords.longitude*10000)/10000};
+    DB.city={lat:Math.round(p.coords.latitude*10000)/10000,lon:Math.round(p.coords.longitude*10000)/10000,name:'موقعي'};
     save();toast('تم');renderPrayerCard();
   },function(){toast('مش عارف أحدد مكانك — اسمح بالموقع وجرّب تاني');},{timeout:12000,maximumAge:86400000});
 }
+
+/* ---------- مدن مصر: اختيار يدوي بدل الموقع ---------- */
+var EG_CITIES=[
+ ['القاهرة',[['القاهرة',30.0444,31.2357],['مدينة نصر',30.0511,31.3656],['المعادي',29.9602,31.2569],['حلوان',29.8414,31.3008]]],
+ ['الجيزة',[['الجيزة',30.0131,31.2089],['٦ أكتوبر',29.9285,30.9188],['الشيخ زايد',30.0130,30.9800],['البدرشين',29.8676,31.2600]]],
+ ['الإسكندرية',[['الإسكندرية',31.2001,29.9187],['برج العرب',30.9150,29.5420],['أبو قير',31.3167,30.0667]]],
+ ['الدقهلية',[['المنصورة',31.0409,31.3785],['ميت غمر',30.7167,31.2500],['طلخا',31.0539,31.3772]]],
+ ['الشرقية',[['الزقازيق',30.5877,31.5020],['بلبيس',30.4204,31.5734],['العاشر من رمضان',30.3100,31.7400]]],
+ ['القليوبية',[['بنها',30.4667,31.1833],['شبرا الخيمة',30.1286,31.2422],['القناطر الخيرية',30.1934,31.1361]]],
+ ['الغربية',[['طنطا',30.7885,31.0019],['المحلة الكبرى',30.9706,31.1667],['كفر الزيات',30.8200,30.8200]]],
+ ['المنوفية',[['شبين الكوم',30.5543,31.0090],['منوف',30.4650,30.9300],['أشمون',30.3000,30.9700]]],
+ ['البحيرة',[['دمنهور',31.0341,30.4682],['كفر الدوار',31.1333,30.1333],['إيتاي البارود',30.8833,30.6667]]],
+ ['كفر الشيخ',[['كفر الشيخ',31.1117,30.9397],['دسوق',31.1333,30.6500],['بلطيم',31.5833,31.0833]]],
+ ['دمياط',[['دمياط',31.4165,31.8133],['رأس البر',31.5167,31.8333],['فارسكور',31.3000,31.6500]]],
+ ['بورسعيد',[['بورسعيد',31.2653,32.3019]]],
+ ['الإسماعيلية',[['الإسماعيلية',30.5965,32.2715],['فايد',30.3167,32.3000]]],
+ ['السويس',[['السويس',29.9668,32.5498]]],
+ ['شمال سيناء',[['العريش',31.1316,33.7984],['بئر العبد',31.0167,33.0000]]],
+ ['جنوب سيناء',[['شرم الشيخ',27.9158,34.3300],['الطور',28.2410,33.6222],['دهب',28.5000,34.5167]]],
+ ['الفيوم',[['الفيوم',29.3084,30.8428],['سنورس',29.2667,30.8500]]],
+ ['بني سويف',[['بني سويف',29.0661,31.0994],['الواسطى',29.1333,31.2333]]],
+ ['المنيا',[['المنيا',28.1099,30.7503],['ملوي',28.0833,30.7500],['بني مزار',28.5000,30.8000]]],
+ ['أسيوط',[['أسيوط',27.1809,31.1837],['أبنوب',27.2667,31.1500],['ديروط',27.5500,30.8167]]],
+ ['سوهاج',[['سوهاج',26.5591,31.6957],['طهطا',26.7667,31.5000],['جرجا',26.3333,31.8833]]],
+ ['قنا',[['قنا',26.1551,32.7160],['نجع حمادي',26.0500,32.2500],['قفط',26.0000,32.8167]]],
+ ['الأقصر',[['الأقصر',25.6872,32.6396],['إسنا',25.2934,32.5540],['أرمنت',25.6167,32.5333]]],
+ ['أسوان',[['أسوان',24.0889,32.8998],['كوم أمبو',24.4764,32.9463],['إدفو',24.9780,32.8745]]],
+ ['البحر الأحمر',[['الغردقة',27.2579,33.8116],['سفاجا',26.7290,33.9360],['مرسى علم',25.0700,34.8900]]],
+ ['الوادي الجديد',[['الخارجة',25.4390,30.5586],['الداخلة',25.5000,29.0000]]],
+ ['مطروح',[['مرسى مطروح',31.3543,27.2373],['سيوة',29.2032,25.5195],['الحمام',30.8333,29.4000]]]
+];
+function egCityByLabel(lab){
+  for(var i=0;i<EG_CITIES.length;i++){var g=EG_CITIES[i];for(var j=0;j<g[1].length;j++){if(g[0]+' — '+g[1][j][0]===lab)return {name:g[1][j][0],gov:g[0],lat:g[1][j][1],lon:g[1][j][2]};}}
+  return null;
+}
+function openCityPicker(){
+  var old=document.getElementById('cityPick'); if(old)old.parentNode.removeChild(old);
+  var opts='';
+  for(var i=0;i<EG_CITIES.length;i++){
+    var g=EG_CITIES[i];
+    opts+='<optgroup label="'+g[0]+'">';
+    for(var j=0;j<g[1].length;j++){opts+='<option value="'+g[0]+' — '+g[1][j][0]+'">'+g[1][j][0]+'</option>';}
+    opts+='</optgroup>';
+  }
+  var d=document.createElement('div');
+  d.id='cityPick';
+  d.style.cssText='position:fixed;inset:0;background:rgba(12,40,30,.45);z-index:120;display:flex;align-items:flex-end';
+  d.innerHTML='<div class="card" style="width:100%;max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px;margin:0">'+
+    '<b class="disp" style="font-size:17px">اختار مدينتك</b>'+
+    '<p class="sub" style="margin:6px 0 10px">المواقيت بتتحسب على الجهاز من إحداثيات المدينة، من غير إنترنت.</p>'+
+    '<select id="citySel" class="sel" style="width:100%;min-height:48px;font-size:16px">'+opts+'</select>'+
+    '<button class="btn mint block" id="cityOk" style="margin-top:12px;min-height:48px">تمام</button>'+
+    '<button class="btn ghost block" id="cityGeo" style="margin-top:8px;min-height:48px">استخدم موقعي دلوقتي</button>'+
+    '<button class="btn ghost block" id="cityCancel" style="margin-top:8px;min-height:48px">إلغاء</button></div>';
+  document.body.appendChild(d);
+  var cur=DB.city&&DB.city.name?DB.city:null;
+  if(cur){var sel=document.getElementById('citySel'); if(sel&&cur.gov)sel.value=cur.gov+' — '+cur.name;}
+  document.getElementById('cityOk').onclick=function(){
+    var sel=document.getElementById('citySel');
+    var c=egCityByLabel(sel.value); if(!c)return;
+    DB.city={lat:c.lat,lon:c.lon,name:c.name,gov:c.gov}; save();
+    d.parentNode.removeChild(d); toast('المواقيت اتحسبت على '+c.name); renderPrayerCard();
+  };
+  document.getElementById('cityGeo').onclick=function(){ d.parentNode.removeChild(d); setCity(); };
+  document.getElementById('cityCancel').onclick=function(){ d.parentNode.removeChild(d); };
+  d.onclick=function(e){ if(e.target===d)d.parentNode.removeChild(d); };
+}
+
 function prayerCardHTML(){
   var c=cityInfo();
   var h='<section class="card" id="prayerCard">';
   h+='<div style="display:flex;align-items:center;gap:12px"><span class="i lg" style="color:#2ec79b">'+ICONS.sun+'</span>'+
-     '<div style="flex:1"><b class="disp" style="font-size:16px">الصلاة</b><p class="sub" style="margin:2px 0 0" id="pnext">'+(c?'بحسب مكانك':'حدّد مدينتك عشان أحسب المواقيت')+'</p></div>'+
+     '<div style="flex:1"><b class="disp" style="font-size:16px">الصلاة'+(c&&c.name?' — '+esc(c.name):'')+'</b><p class="sub" style="margin:2px 0 0" id="pnext">'+(c?'بحسب مكانك':'حدّد مدينتك عشان أحسب المواقيت')+'</p></div>'+
      '<button class="btn mint sm" id="cityBtn" type="button">'+(c?'غيّر':'مدينتي')+'</button></div>';
   if(c){
     var t=prayerTimes(new Date(),c.lat,c.lon,asrMode());
@@ -6151,7 +6259,7 @@ function renderPrayerCard(){
   startPrayerTick();
 }
 function bindPrayer(){
-  var cb=document.getElementById('cityBtn'); if(cb)cb.onclick=setCity;
+  var cb=document.getElementById('cityBtn'); if(cb)cb.onclick=openCityPicker;
   if(typeof bindCompass==='function')bindCompass();
   var ab=document.getElementById('asrBtn'); if(ab)ab.onclick=function(){DB.asr=asrMode()==='hanafi'?'std':'hanafi';save();renderPrayerCard();};
 }
