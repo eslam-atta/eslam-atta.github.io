@@ -6659,7 +6659,7 @@ function stageSections(){
 }
 function setBarForStage(){
   var cr=document.getElementById('credit');
-  if(cr){var s0=stage();cr.style.display=(s0&&s0.mode==='toddler')?'none':'';}
+  if(cr){var s0=stage();var hsh=(location.hash||'');var hideCr=(s0&&s0.mode==='toddler')||/^#\/tasbih\/\d/.test(hsh);cr.style.display=hideCr?'none':'';}
   var bar=document.querySelector('.tabbar'); if(!bar)return;
   var s=stage();
   if(s&&s.mode==='toddler'){bar.style.display='none';return;}
