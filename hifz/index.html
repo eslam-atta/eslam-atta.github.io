@@ -499,6 +499,42 @@ html[data-theme="dark"] .mq-num{color:#7fe3c4}
 .mq-foot button:disabled{opacity:.45}
 .mq-load{text-align:center;padding:44px 12px;color:var(--ink3);font-family:'Tajawal',sans-serif;font-size:14px}
 .mq-credit{font-size:11px;color:var(--ink3);text-align:center;margin:10px 0 0;font-family:'Tajawal',sans-serif}
+/* ---------- هوية الطفل والشارات والشهادة ---------- */
+.kidcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.kidav{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(46,199,155,.14);color:#0f9d76;flex:0 0 auto}
+.kidav svg{width:28px;height:28px}
+.kidmeta{flex:1;min-width:0}
+.kidmeta b{display:block;font-size:17px;color:var(--ink);font-family:'Tajawal',sans-serif}
+.kidmeta span{display:block;font-size:12px;color:var(--ink3);margin-top:3px;font-family:'Tajawal',sans-serif}
+.kidbtn{border:1px solid var(--line);background:transparent;border-radius:12px;padding:8px 12px;font-family:'Tajawal',sans-serif;font-size:12.5px;font-weight:700;color:var(--ink2);flex:0 0 auto}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+.bcard.on{border-color:#f0c04a;box-shadow:inset 0 0 0 1px #f6d888}
+.bic{width:46px;height:46px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:rgba(47,159,230,.12);color:#9db4c8}
+.bcard.on .bic{background:rgba(255,201,77,.2);color:#e0a300}
+.bic svg{width:24px;height:24px}
+.bcard b{display:block;font-size:13.5px;color:var(--ink);font-family:'Tajawal',sans-serif}
+.bpr{display:block;font-size:11px;color:var(--ink3);margin-top:5px;font-family:'Tajawal',sans-serif}
+.bbar{height:6px;border-radius:99px;background:rgba(125,156,181,.22);margin-top:6px;overflow:hidden}
+.bbar i{display:block;height:100%;background:#2ec79b;border-radius:99px}
+.btag{display:inline-block;font-size:11px;color:#0f9d76;background:rgba(46,199,155,.14);border-radius:99px;padding:3px 10px;margin-top:6px;font-family:'Tajawal',sans-serif}
+html[data-theme="dark"] .btag{color:#7fe3c4}
+#certWrap{margin:10px 0}
+#certCv{width:100%;height:auto;display:block;border-radius:10px;background:#fff}
+.certbtns{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.kidrow{display:flex;gap:8px;margin-top:10px}
+.kidrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-family:'Tajawal',sans-serif;font-size:14px;background:var(--card);color:var(--ink)}
+.avpick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.avpick button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:grid;place-items:center;padding:0}
+.avpick button.on{border-color:#2ec79b;color:#0f9d76;background:rgba(46,199,155,.12)}
+.avpick svg{width:22px;height:22px}
+@media print{
+  body *{visibility:hidden!important}
+  #certWrap,#certWrap *{visibility:visible!important}
+  #certWrap{position:absolute!important;left:0;top:0;width:100%;margin:0;padding:0}
+  #certCv{width:100%!important;border-radius:0}
+  @page{size:A4 landscape;margin:0}
+}
 </style>
 </head>
 <style>/* ==========================================================================
@@ -5433,6 +5469,10 @@ function screenParent(){
     '<div class="stat"><b>'+ar(mem)+'</b><span>آية محفوظة من '+ar(TOTAL_AYAT)+'</span></div>'+
     '<div class="stat"><b>'+ar(done)+'</b><span>سورة كاملة</span></div>'+
     '<div class="stat"><b>'+mins(sec)+'</b><span>وقت التسميع</span></div></div>';
+  h+='<section class="card" style="margin-top:12px"><h2>اسم الطفل</h2><p class="sub">اختياري — لو سِبته فاضي، الشهادة بتتكتب «باسم صاحبه».</p>'+
+    '<div class="kidrow"><input id="kidName" type="text" maxlength="24" placeholder="اكتب اسم الطفل" value="'+esc(kidName())+'" /><button class="btn mint sm" id="kidSave" type="button">حفظ</button></div>'+
+    '<div class="avpick" id="avPick">'+AVS.map(function(k){return '<button type="button" data-av="'+k+'" class="'+(kidAv()===k?'on':'')+'" aria-label="صورة">'+(ICONS[k]||ICONS.star)+'</button>';}).join('')+'</div>'+
+    '<p class="sub" id="kidNote" style="margin-top:8px">'+(kidName()?'اتحفظ: '+esc(kidName()):'مفيش اسم — الشهادة هتتكتب «باسم صاحبه»')+'</p></section>';
   h+='<section class="card" style="margin-top:12px"><h2>مستوى الطفل</h2><p class="sub">بيغيّر شكل التطبيق: سماع بس، قراءة مع القارئ، أو حفظ واختبار.</p>'+
     '<div class="modes" id="lvlBox" style="margin-top:10px">'+
     [[1,'٣ لـ٥'],[2,'٦ لـ٧'],[3,'٨ لـ٩'],[4,'١٠ لـ١٢']].map(function(x){return '<button data-l="'+x[0]+'" class="'+(DB.level===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>'+
@@ -5527,6 +5567,8 @@ function dispatch(){
   if(typeof hikStop==='function')hikStop();
   if(typeof prStop==='function')prStop();
   if(p[0]==='surahs')return screenHome();
+  if(p[0]==='badges')return screenBadges();
+  if(p[0]==='cert')return screenCert();
   if(p[0]==='mushaf')return p[1]?screenMushafPage(p[1].replace('p','')):screenMushafIndex();
   if(p[0]==='games')return screenGames();
   if(p[0]==='g'&&p[1])return screenGame(p[1]);
@@ -5654,6 +5696,118 @@ function mqPaintPage(pg){
   if(nx)nx.onclick=function(){if(pg<d.p.length)go('#/mushaf/p'+(pg+1));};
   try{window.scrollTo(0,0);}catch(e){}
 }
+
+
+/* ---------- هوية الطفل والشارات والشهادة ---------- */
+var AVS=['star','heart','sun','book','seed','party','beads','masjid'];
+function kidName(){return (DB.kid&&DB.kid.name)||'';}
+function kidAv(){return (DB.kid&&DB.kid.av)||'star';}
+function kidNameOr(){return kidName()||'باسم صاحبه';}
+function fullSurahs(){return SURAHS.filter(function(s){return starCount(s.n)===3;});}
+function streakN(){return (DB.streak&&DB.streak.n)||0;}
+var BADGE_PR={
+  first_ayah:function(){return [Math.min(totalMem(),1),1,'آية'];},
+  first_surah:function(){return [Math.min(fullSurahs().length,1),1,'سورة كاملة'];},
+  streak7:function(){return [Math.min(streakN(),7),7,'أيام'];},
+  streak30:function(){return [Math.min(streakN(),30),30,'يوم'];},
+  ayah100:function(){return [Math.min(totalMem(),100),100,'آية'];},
+  perfect10:function(){return [Math.min(DB.perfect||0,10),10,'اختبار كامل'];},
+  juz:function(){return [Math.min(fullSurahs().length,38),38,'سورة'];},
+};
+function badgePr(id){var f=BADGE_PR[id];if(!f)return null;var a=f();return {have:a[0],need:a[1],pct:a[1]?Math.round(a[0]/a[1]*100):0,txt:ar(a[0])+' من '+ar(a[1])+' '+a[2]};}
+function screenBadges(){
+  stopClock(); setTab('day');
+  var got=BADGES.filter(function(b){return DB.badges&&DB.badges[b.id];}).length;
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>شاراتي</b><span>'+ar(got)+' من '+ar(BADGES.length)+' شارة</span></div><span style="width:44px"></span></div>';
+  h+='<div class="kidcard"><div class="kidav">'+(ICONS[kidAv()]||ICONS.star)+'</div><div class="kidmeta"><b>'+esc(kidNameOr())+'</b><span>'+ar(totalStars())+' نجمة · '+ar(totalMem())+' آية · '+ar(streakN())+' يوم ورا بعض</span></div><button class="kidbtn" id="kidEdit" type="button">الاسم والصورة</button></div>';
+  h+='<div class="bgrid">'+BADGES.map(function(b){
+    var on=DB.badges&&DB.badges[b.id];
+    var pr=badgePr(b.id);
+    return '<div class="bcard'+(on?' on':'')+'"><div class="bic">'+(ICONS[b.ic]||ICONS.star)+'</div>'+
+      '<b>'+esc(b.name)+'</b>'+
+      (on?'<span class="btag">اتفتحت</span>':'<span class="bpr">'+(pr?pr.txt:'')+'</span><div class="bbar"><i style="width:'+(pr?pr.pct:0)+'%"></i></div>')+
+      '</div>';
+  }).join('')+'</div>';
+  h+='<button class="btn mint block" id="goCert" type="button" style="margin-top:14px">اعمل شهادة</button>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/');};
+  $('#kidEdit').onclick=function(){go('#/parent');};
+  $('#goCert').onclick=function(){go('#/cert');};
+}
+function certWhat(){
+  var full=fullSurahs();
+  if(full.length>=38)return 'أتمّ حفظ جزء عمّ كاملًا';
+  if(full.length){var s=full[full.length-1];return 'أتمّ حفظ سورة '+s.name;}
+  if(totalMem()>0)return 'حفظ '+ar(totalMem())+' آية من القرآن الكريم';
+  return 'بدأ رحلة حفظ القرآن الكريم';
+}
+function certDate(){
+  var d=new Date();
+  try{return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){return dkey();}
+}
+function fitFont(c,txt,size,maxW,weight){
+  var s=size;
+  do{ c.font=weight+' '+s+'px "Tajawal",sans-serif'; if(c.measureText(txt).width<=maxW)break; s-=4; }while(s>28);
+  return s;
+}
+function drawCert(cv){
+  var W=1587,H=1123; cv.width=W; cv.height=H;
+  var c=cv.getContext('2d');
+  c.fillStyle='#ffffff'; c.fillRect(0,0,W,H);
+  c.strokeStyle='#0f9d76'; c.lineWidth=10; c.strokeRect(40,40,W-80,H-80);
+  c.strokeStyle='#f0c04a'; c.lineWidth=3; c.strokeRect(62,62,W-124,H-124);
+  c.direction='rtl'; c.textAlign='center'; c.textBaseline='middle';
+  c.fillStyle='#0f9d76'; c.font='700 44px "Tajawal",sans-serif'; c.fillText('حِفظي', W/2, 175);
+  c.fillStyle='#12314a'; c.font='700 92px "Tajawal",sans-serif'; c.fillText('شهادة إتمام', W/2, 305);
+  var nm=kidName();
+  fitFont(c, nm||'باسم صاحبه', nm?80:58, W-320, nm?'700':'600');
+  c.fillStyle=nm?'#0f9d76':'#5b7f97';
+  c.fillText(nm||'باسم صاحبه', W/2, 460);
+  c.strokeStyle='#e6eef4'; c.lineWidth=2; c.beginPath(); c.moveTo(W/2-260,505); c.lineTo(W/2+260,505); c.stroke();
+  var what=certWhat();
+  fitFont(c, what, 46, W-360, '500');
+  c.fillStyle='#2b4a5e'; c.fillText(what, W/2, 590);
+  c.fillStyle='#7d9cb5'; c.font='500 36px "Tajawal",sans-serif'; c.fillText(certDate(), W/2, 700);
+  c.fillStyle='#9db4c8'; c.font='500 28px "Tajawal",sans-serif'; c.fillText('حِفظي — حفظ القرآن خطوة خطوة', W/2, H-100);
+}
+function screenCert(){
+  stopClock(); setTab('day');
+  var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>شهادة</b><span>'+esc(kidNameOr())+'</span></div><span style="width:44px"></span></div>';
+  h+='<div class="card" style="margin-top:12px;text-align:center"><p class="sub" style="margin:0 0 6px">'+esc(certWhat())+'</p>'+
+     '<div id="certWrap"><canvas id="certCv"></canvas></div>'+
+     '<div class="certbtns"><button class="btn mint" id="certSave" type="button">احفظ الصورة</button>'+
+     '<button class="btn ghost" id="certPrint" type="button">اطبع</button></div>'+
+     '<p class="sub" style="margin-top:10px;font-size:11.5px">الصورة بحجم A4 بالعرض وبتطلع بخلفية بيضا حتى في وضع الليل.</p></div>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/badges');};
+  var cv=$('#certCv');
+  var ready=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+  ready.then(function(){drawCert(cv);}).catch(function(){drawCert(cv);});
+  $('#certSave').onclick=function(){
+    try{cv.toBlob(function(b){var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='hifzi-shahada.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);if(a.parentNode)a.parentNode.removeChild(a);},5000);toast('الشهادة اتحفظت');},'image/png');}
+    catch(e){toast('مش قادر أحفظ الصورة');}
+  };
+  $('#certPrint').onclick=function(){window.print();};
+}
+document.addEventListener('click',function(e){
+  var el=e.target;
+  while(el&&el!==document){
+    if(el.id==='kidSave'){
+      var inp=document.getElementById('kidName');
+      if(inp){DB.kid=DB.kid||{};DB.kid.name=(inp.value||'').trim().slice(0,24);save();
+        var n=document.getElementById('kidNote');
+        if(n)n.textContent=DB.kid.name?('اتحفظ: '+DB.kid.name):'مفيش اسم — الشهادة هتتكتب «باسم صاحبه»';
+        toast('تم');}
+      return;
+    }
+    if(el.getAttribute&&el.getAttribute('data-av')){
+      DB.kid=DB.kid||{};DB.kid.av=el.getAttribute('data-av');save();
+      var p=el.parentNode;[].forEach.call(p.children,function(x){x.classList.toggle('on',x===el);});
+      toast('اتغيرت الصورة');return;
+    }
+    el=el.parentNode;
+  }
+});
 
 window.addEventListener('hashchange',function(){dispatch();try{setBarForStage();}catch(e){}});
 window.addEventListener('popstate',function(){ try{ dispatch(); setBarForStage(); }catch(e){} });
@@ -6062,11 +6216,7 @@ function screenDay(){
      '<button class="card" id="goSurahs" style="text-align:center;padding:14px 10px"><span class="i lg" style="color:#2f9fe6">'+ICONS.book+'</span><b class="disp" style="display:block;font-size:15px;margin-top:6px">السور</b><span class="sub" style="font-size:11.5px">'+ar(totalMem())+' آية محفوظة</span></button>'+
      '<button class="card" id="goGames" style="text-align:center;padding:14px 10px"><span class="i lg" style="color:#ff7d6b">'+ICONS.puzzle+'</span><b class="disp" style="display:block;font-size:15px;margin-top:6px">ألعاب</b><span class="sub" style="font-size:11.5px">ذاكرة وترتيب وسرعة</span></button></div>';
 
-  h+='<div class="card" style="margin-top:12px"><h2>شاراتي</h2><div class="badges">'+BADGES.map(function(b){
-     var got=DB.badges&&DB.badges[b.id];
-     return '<div class="badge'+(got?' got':'')+'"><span class="i" style="color:'+(got?'#ffb400':'#9db4c8')+'">'+(ICONS[b.ic]||ICONS.star)+'</span>'+
-       '<b>'+esc(b.name)+'</b><span>'+(got?'اتفتحت':'يتفتح بعد: '+esc(b.need))+'</span></div>';
-  }).join('')+'</div></div>';
+  h+='<button class="card" id="goBadges" type="button" style="margin-top:12px;text-align:start;display:block;width:100%"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><h2>شاراتي</h2><p class="sub" style="margin:2px 0 0">'+ar(BADGES.filter(function(b){return DB.badges&&DB.badges[b.id];}).length)+' من '+ar(BADGES.length)+' شارة اتفتحت</p></div><span class="i lg" style="color:#ffb400">'+ICONS.star+'</span></div></button>';
 
   h+='<p class="tanzil">نص القرآن من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> (CC BY 3.0)، والتلاوات من <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>.</p>';
   h+=dedicHTML();
@@ -6076,6 +6226,7 @@ function screenDay(){
   bindPrayer(); startPrayerTick();
   bind('welcomeBtn',function(){if(typeof welcomeAudio==='function')welcomeAudio();});
   bind('goSurahs',function(){go('#/surahs');});
+  bind('goBadges',function(){go('#/badges');});
   bind('goGames',function(){go('#/games');});
   bind('dhikrGo',function(){startDhikr(slot);});
   bind('revGo',function(){if(revs.length)startReview(revs);else go('#/s/'+ya.s+'/'+ya.a);});
