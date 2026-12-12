@@ -8205,18 +8205,20 @@ function tvPaint() {
   if (t) t.textContent = it.text || '';
   if (m) m.textContent = (it.title || '') + ' · ' + ar(TVS.i + 1) + ' من ' + ar(TVS.items.length);
   tvFit();
+  requestAnimationFrame(tvFit);
+  setTimeout(tvFit, 150);
 }
 
 function tvFit() {
   var body = document.getElementById('tvbody'), t = document.getElementById('tvt');
   if (!body || !t) return;
-  var avail = body.clientHeight - 110;
-  if (avail < 120) return;
+  var avail = body.clientHeight - 150;
+  if (avail < 100) return;
   var size = Math.min(window.innerWidth * 0.058, 64);
   var guard = 0;
   t.style.fontSize = size + 'px';
-  while (t.scrollHeight > avail && size > 15 && guard++ < 80) {
-    size -= 2;
+  while ((t.scrollHeight > avail || t.getBoundingClientRect().height > avail) && size > 14 && guard++ < 120) {
+    size -= 1;
     t.style.fontSize = size + 'px';
   }
 }
