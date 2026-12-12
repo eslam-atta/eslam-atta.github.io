@@ -2220,17 +2220,19 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
 
 <script id="visitCounter">
 (function(){
-  var NS='erfni', KEY='visitors', BASE='https://abacus.jasoncameron.dev';
+  var NS='erfni', UKEY='devices', OKEY='opens', BASE='https://abacus.jasoncameron.dev';
   var el=document.getElementById('visits');
+  var counted=false;
+  try{ counted = localStorage.getItem('erfni_counted') === '1'; }catch(e){}
+  /* عدد الفتحات: بيتزود كل مرة، ومش هو الرقم اللي بيتعرض */
+  try{ fetch(BASE + '/hit/' + NS + '/' + OKEY, {cache:'no-store'}).catch(function(){}); }catch(e){}
   if(!el) return;
   function show(n){
     if(!n && n!==0) return;
     el.innerHTML='<span aria-hidden="true">👁</span> زائر التطبيق: <b dir="ltr">'+Number(n).toLocaleString('en-US')+'</b>';
     el.hidden=false;
   }
-  var seen=false;
-  try{ seen = sessionStorage.getItem('erfni_v') === '1'; }catch(e){}
-  var url = BASE + (seen ? '/get/' : '/hit/') + NS + '/' + KEY;
+  var url = BASE + (counted ? '/get/' : '/hit/') + NS + '/' + UKEY;
   var ctl = ('AbortController' in window) ? new AbortController() : null;
   var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 6000);
   fetch(url, {cache:'no-store', signal: ctl ? ctl.signal : undefined})
@@ -2238,7 +2240,7 @@ h1.shine::after,h2.shine::after{content:"";position:absolute;top:0;bottom:0;widt
     .then(function(j){
       clearTimeout(timer);
       show(j && (j.value != null ? j.value : j.count));
-      if(!seen){ try{ sessionStorage.setItem('erfni_v','1'); }catch(e){} }
+      if(!counted){ try{ localStorage.setItem('erfni_counted','1'); }catch(e){} }
     })
     .catch(function(){ clearTimeout(timer); el.hidden=true; });
 })();
