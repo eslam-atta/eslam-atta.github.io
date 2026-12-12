@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -35,7 +37,16 @@ jobs:
           git add aared/news_stories.json
           if git diff --cached --quiet; then
             echo "no change"
-          else
-            git commit -m "chore(aared): تحديث عناوين الأخبار"
-            git push
+            exit 0
           fi
+          git commit -m "chore(aared): تحديث عناوين الأخبار"
+          n=0
+          while [ $n -lt 6 ]; do
+            n=$((n+1))
+            if git push; then echo "pushed on attempt $n"; exit 0; fi
+            echo "push rejected, syncing and retrying ($n)"
+            git pull --rebase --autostash origin main || git rebase --abort || true
+            sleep $((n * 4))
+          done
+          echo "could not push this cycle; the next scheduled run will pick it up"
+          exit 0
