@@ -5734,11 +5734,13 @@ function screenBadges(){
   $('#kidEdit').onclick=function(){go('#/parent');};
   $('#goCert').onclick=function(){go('#/cert');};
 }
+function certDone(){return fullSurahs().length>0;}
+function certTitle(){return certDone()?'شهادة إتمام':'شهادة بداية';}
 function certWhat(){
   var full=fullSurahs();
   if(full.length>=38)return 'أتمّ حفظ جزء عمّ كاملًا';
   if(full.length){var s=full[full.length-1];return 'أتمّ حفظ سورة '+s.name;}
-  if(totalMem()>0)return 'حفظ '+ar(totalMem())+' آية من القرآن الكريم';
+  if(totalMem()>0)return 'بدأ رحلة حفظ القرآن الكريم، وحفظ حتى الآن '+ar(totalMem())+' آية';
   return 'بدأ رحلة حفظ القرآن الكريم';
 }
 function certDate(){
@@ -5758,7 +5760,9 @@ function drawCert(cv){
   c.strokeStyle='#f0c04a'; c.lineWidth=3; c.strokeRect(62,62,W-124,H-124);
   c.direction='rtl'; c.textAlign='center'; c.textBaseline='middle';
   c.fillStyle='#0f9d76'; c.font='700 44px "Tajawal",sans-serif'; c.fillText('حِفظي', W/2, 175);
-  c.fillStyle='#12314a'; c.font='700 92px "Tajawal",sans-serif'; c.fillText('شهادة إتمام', W/2, 305);
+  var ttl=certTitle();
+  fitFont(c, ttl, 92, W-360, '700');
+  c.fillStyle='#12314a'; c.fillText(ttl, W/2, 305);
   var nm=kidName();
   fitFont(c, nm||'باسم صاحبه', nm?80:58, W-320, nm?'700':'600');
   c.fillStyle=nm?'#0f9d76':'#5b7f97';
@@ -5773,7 +5777,7 @@ function drawCert(cv){
 function screenCert(){
   stopClock(); setTab('day');
   var h='<div class="bar"><button class="iconbtn" id="back">'+ICONS.arrow+'</button><div class="ttl"><b>شهادة</b><span>'+esc(kidNameOr())+'</span></div><span style="width:44px"></span></div>';
-  h+='<div class="card" style="margin-top:12px;text-align:center"><p class="sub" style="margin:0 0 6px">'+esc(certWhat())+'</p>'+
+  h+='<div class="card" style="margin-top:12px;text-align:center"><p class="sub" style="margin:0 0 6px">'+esc(certTitle())+' — '+esc(certWhat())+'</p>'+
      '<div id="certWrap"><canvas id="certCv"></canvas></div>'+
      '<div class="certbtns"><button class="btn mint" id="certSave" type="button">احفظ الصورة</button>'+
      '<button class="btn ghost" id="certPrint" type="button">اطبع</button></div>'+
