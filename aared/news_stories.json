@@ -1,13 +1,13 @@
 {
  "meta": {
-  "generated": "2026-12-12T11:55:05.798451+00:00",
+  "generated": "2026-12-12T12:50:30.046078+00:00",
   "feeds_total": 24,
   "feeds_ok": 21,
   "feeds_failed": [
    {
     "name": "اليوم السابع",
     "feed": "https://www.youm7.com/rss/SectionRss?SectionID=65",
-    "error": "no items"
+    "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag"
    },
    {
     "name": "اليوم السابع",
@@ -66,7 +66,7 @@
    },
    {
     "name": "الشروق",
-    "items": 49
+    "items": 48
    },
    {
     "name": "الوطن",
@@ -74,7 +74,7 @@
    },
    {
     "name": "العربي الجديد",
-    "items": 50
+    "items": 49
    }
   ],
   "browser_failed": [],
@@ -92,7 +92,7 @@
     "name": "العربية",
     "url": "https://www.alarabiya.net/",
     "title": "لحظة…",
-    "len": 337,
+    "len": 334,
     "anchors": 1,
     "blocked": "captcha",
     "txt": "خطوة إضافية واحدة\n\nيرجى إكمال التحقق الأمني للوصول إلى الموقع\n\nيرجى إكمال اختبار CAPTCHA لإثبات أنك لست روبوتًا.\n\nOne mo"
@@ -101,16 +101,16 @@
     "name": "الشروق",
     "url": "https://www.shorouknews.com/",
     "title": "بوابة الشروق",
-    "len": 6951,
+    "len": 7162,
     "anchors": 298,
     "blocked": "",
-    "txt": "خدمات الشروق\nالسبت 12 ديسمبر 2026\n1:54 م القاهرة\n+ أقسام أخرى\nمصر\nشئون خارجية\nرياضة\nرأي\nفن\nمال وأعمال\nحوادث وقضايا\nتليفز"
+    "txt": "خدمات الشروق\nالسبت 12 ديسمبر 2026\n2:49 م القاهرة\n+ أقسام أخرى\nمصر\nشئون خارجية\nرياضة\nرأي\nفن\nمال وأعمال\nحوادث وقضايا\nتليفز"
    },
    {
     "name": "الوطن",
     "url": "https://www.elwatannews.com/",
     "title": "الصفحة الرئيسية - الوطن",
-    "len": 5674,
+    "len": 5811,
     "anchors": 157,
     "blocked": "",
     "txt": "آخر الأخبار\nالسبت، 12 ديسمبر 2026\nتسجيل الدخول\n \nfacebook\nx\nyoutube\ninstagram\n|\nرئيس مجلس الإدارة\nد.أحمد محمود\nرئيس التح"
@@ -119,22 +119,871 @@
     "name": "العربي الجديد",
     "url": "https://www.alaraby.co.uk/",
     "title": "العربي الجديد | موقع إخباري وصحيفة عربية دولية",
-    "len": 14100,
-    "anchors": 462,
+    "len": 14129,
+    "anchors": 468,
     "blocked": "",
     "txt": "Skip to main content\nMain navigation\nأخبار\nسياسة\nاقتصاد\nمقالات\nمجتمع\nمنوعات\nثقافة\nرياضة\nتحقيقات\nالمزيد\n11°\nمباشر\nالحدث\nت"
    }
   ],
-  "browser_updated": "2026-12-12T11:55:53.598392+00:00"
+  "browser_updated": "2026-12-12T12:51:24.882257+00:00"
  },
  "stories": [
+  {
+   "title": "خالد أبو بكر: لا شيء يتغير منذ سنوات بالنسبة للأسرة المصرية سوى المزيد من ارتفاع الأسعار وضيق الحال",
+   "summary": "",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=749f3d68-d7f6-4f7f-8578-be23105b5f3b",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:49:02+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "وزيرة التنمية المحلية والبيئة: الصعيد في قلب اهتمامات القيادة السياسية.. ومشروع سمسطا يعظم القيمة المضافة للنباتات الطبية والعطرية",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=34e2e49b-1704-4c4f-be85-e2ac21a4b19e",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:47:02+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "مجلس الشيوخ الأميركي يقر مشروع قانون تمويل مؤقت لتجنب الإغلاق الحكومي",
+   "summary": "أقر مجلس الشيوخ الأميركي مشروع قانون تمويل مؤقت لضمان استمرار عمل الحكومة وتفادي إغلاق مؤسساتها، وذلك قبل ساعات فقط من انتهاء المهلة المحددة عند منتصف الليل.",
+   "link": "https://aawsat.com/node/5351910",
+   "image": "https://aawsat.com/s3/files/styles/414x217/public/2026-12/1910348.jpeg.webp",
+   "video": "",
+   "time": "2026-12-12T12:45:20+00:00",
+   "source": "الشرق الأوسط",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "اكتشاف مقبرة أثرية نادرة بالأقصر تضم مومياء ومقتنيات جنائزية كاملة",
+   "summary": "أعلنت مصر اكتشاف مقبرة أثرية تعود إلى أحد كبار رجال الدولة في عصر الأسرة السابعة عشرة بمنطقة العساسيف في الأقصر، تضم بقايا مومياء ومجموعة نادرة من المقتنيات والأثاث الجنائزي.",
+   "link": "https://rtarabic.com/culture/1862988-%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81-%D9%85%D9%82%D8%A8%D8%B1%D8%A9-%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9-%D9%86%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A8%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1-%D8%AA%D8%B6%D9%85-%D9%85%D9%88%D9%85%D9%8A%D8%A7%D8%A1-%D9%88%D9%85%D9%82%D8%AA%D9%86%D9%8A%D8%A7%D8%AA-%D8%AC%D9%86%D8%A7%D8%A6%D8%B2%D9%8A%D8%A9-%D9%83%D8%A7%D9%85%D9%84%D8%A9/",
+   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d3fe2423604662215d73c.jpg",
+   "video": "",
+   "time": "2026-12-12T12:45:02+00:00",
+   "source": "آر تي عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "الثلاثاء.. الصناعات النسيجية تشارك في مؤتمر دولي لبحث مستقبل المنسوجات في عصر الذكاء الاصطناعي",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=f3b05b3a-7b61-4c73-8802-92aefbed161a",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/84350021-0085-41ac-905d-4ddb460613fc.jpg",
+   "video": "",
+   "time": "2026-12-12T12:45:00+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "رحيل أحمد كشري لا يكفي لإنقاذ الإسماعيلي.. الأزمة أكبر من تغيير المدربين",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%B1%D8%AD%D9%8A%D9%84-%D8%A3%D8%AD%D9%85%D8%AF-%D9%83%D8%B4%D8%B1%D9%8A-%D9%84%D8%A7-%D9%8A%D9%83%D9%81%D9%8A-%D9%84%D8%A5%D9%86%D9%82%D8%A7%D8%B0-%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A-%D8%A7%D9%84%D8%A3%D8%B2%D9%85%D8%A9-%D8%A3%D9%83%D8%A8%D8%B1-%D9%85%D9%86/7652109",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:45:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "المؤبد لعامل بالسفارى لاتجاره فى المواد المخدرة بطور سيناء",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%84%D9%85%D8%A4%D8%A8%D8%AF-%D9%84%D8%B9%D8%A7%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D8%B3%D9%81%D8%A7%D8%B1%D9%89-%D9%84%D8%A7%D8%AA%D8%AC%D8%A7%D8%B1%D9%87-%D9%81%D9%89-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D8%AE%D8%AF%D8%B1%D8%A9-%D8%A8%D8%B7%D9%88%D8%B1-%D8%B3%D9%8A%D9%86%D8%A7%D8%A1/7652646",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:45:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "متحف أميركي يُعيد تشغيل أغرب المراوح في التاريخ",
+   "summary": "تدور شفرات بعض المراوح بإيقاع ساحر لتولّد نسيماً منعشاً، فيما يئنّ بعضها الآخر ليستعيد الزوّار ذكريات الطفولة في فصول الصيف اللاهبة التي ولّت...",
+   "link": "https://aawsat.com/node/5351909",
+   "image": "https://aawsat.com/s3/files/styles/414x217/public/2026-12/1910326.jpeg.webp",
+   "video": "",
+   "time": "2026-12-12T12:44:08+00:00",
+   "source": "الشرق الأوسط",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "سماع دوي انفجار في صنعاء، واعتراض صاروخين باتجاه الرياض",
+   "summary": "أعلنت السعودية اعتراض صاروخين ومسيّرتين حوثيتين، فيما أفادت جماعة أنصار الله بمقتل العشرات في غارات سعودية على اليمن.",
+   "link": "https://www.bbc.com/arabic/articles/cmlyw5gjq1glo?at_medium=RSS&at_campaign=rss",
+   "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/0b26/live/d2d3c9c0-f5ef-11f1-8981-cf290249d81b.jpg",
+   "video": "",
+   "time": "2026-12-12T12:43:29+00:00",
+   "source": "بي بي سي عربي",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "إعفاء كامل لهذه الفئات.. خطوات استخراج شهادة قياس مستوى المهارة عبر «مصر الرقمية»",
+   "summary": "",
+   "link": "https://www.elwatannews.com/news/details/8415364",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:41:04+00:00",
+   "via": "google_news_site",
+   "source": "الوطن",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "وزير الأوقاف يطلق الموسم الثاني من مبادرة صحح مفاهيمك «مكارم»",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=698c2104-2c3e-49e5-aaa9-6d0099defce6",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/8999999999999999999999-000000000099999999999.JPG",
+   "video": "",
+   "time": "2026-12-12T12:40:44+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "فيديو أغضب ترامب.. القضاء يمنع البنتاغون من معاقبة سيناتور",
+   "summary": "أيدت محكمة استئناف أميركية، الجمعة، قرارا قضائيا يمنع وزارة الدفاع الأميركية (البنتاغون) من معاقبة السيناتور الديمقراطي مارك كيلي، على خلفية مشاركته في مقطع فيديو دعا فيه العسكريين الأميركيين إلى رفض الأوامر غير القانونية.",
+   "link": "https://www.skynewsarabia.com/world/1910742-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%A3%D8%BA%D8%B6%D8%A8-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A1-%D9%8A%D9%85%D9%86%D8%B9-%D8%A7%D9%84%D8%A8%D9%86%D8%AA%D8%A7%D8%BA%D9%88%D9%86-%D9%85%D8%B9%D8%A7%D9%82%D8%A8%D8%A9-%D8%B3%D9%8A%D9%86%D8%A7%D8%AA%D9%88%D8%B1",
+   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910741/95/53/1-1910741.jpg",
+   "video": "",
+   "time": "2026-12-12T12:40:37+00:00",
+   "source": "سكاي نيوز عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "أليس هوانغ واصلت إدارة شركة صينية مرتبطة بميغاسبيد بعد ترك منصبها",
+   "summary": "تركت سيدة الأعمال الصينية أليس هوانغ منصبها التنفيذي في شركة ميغاسبيد للحوسبة السحابية في أغسطس 2025. لكن هوانغ ظلت منخرطة بشكل كبير في أعمال ميغاسبيد.",
+   "link": "https://www.alaraby.co.uk/economy/%D8%A3%D9%84%D9%8A%D8%B3-%D9%87%D9%88%D8%A7%D9%86%D8%BA-%D9%88%D8%A7%D8%B5%D9%84%D8%AA-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D9%85%D8%B1%D8%AA%D8%A8%D8%B7%D8%A9-%D8%A8%D9%85%D9%8A%D8%BA%D8%A7%D8%B3%D8%A8%D9%8A%D8%AF-%D8%A8%D8%B9%D8%AF-%D8%AA%D8%B1%D9%83-%D9%85%D9%86%D8%B5%D8%A8%D9%87%D8%A7",
+   "image": "https://www.alaraby.co.uk/sites/default/files/styles/meduim_16_9/public/2308919313.jpeg?h=19f14c2c&itok=M2M42JCH",
+   "video": "",
+   "time": "2026-12-12T12:39:17+00:00",
+   "source": "العربي الجديد",
+   "region": "عربي",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "الأهلي يعلن عن خضوع الخطيب لجراحة عاجلة في ألمانيا",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=1b676b65-e222-4936-8332-3df038fee43c",
+   "image": "https://www.shorouknews.com/uploadedimages/Sections/Sports/original/299.jpeg",
+   "video": "",
+   "time": "2026-12-12T12:38:49+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "رئيس اقتصادية النواب: حريصون على خروج قانون مناطق المال والأعمال بشكل توافقى",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%A8-%D8%AD%D8%B1%D9%8A%D8%B5%D9%88%D9%86-%D8%B9%D9%84%D9%89-%D8%AE%D8%B1%D9%88%D8%AC-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%A7%D9%84%D9%85%D8%A7%D9%84-%D9%88%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/7652645",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:38:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "رحلة عمرة لسيدة بالأقصر تتلو القرآن على عربة كارو.. فيديو",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%B1%D8%AD%D9%84%D8%A9-%D8%B9%D9%85%D8%B1%D8%A9-%D9%84%D8%B3%D9%8A%D8%AF%D8%A9-%D8%A8%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1-%D8%AA%D8%AA%D9%84%D9%88-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86-%D8%B9%D9%84%D9%89-%D8%B9%D8%B1%D8%A8%D8%A9-%D9%83%D8%A7%D8%B1%D9%88-%D9%81%D9%8A%D8%AF%D9%8A%D9%88/7652570",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:38:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "النائبة نشوة عقل تتقدم بطلب إحاطة لـ3 وزراء لحل أزمة العدادات الكودية",
+   "summary": "",
+   "link": "https://www.elwatannews.com/news/details/8415350",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:35:31+00:00",
+   "via": "google_news_site",
+   "source": "الوطن",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "متحدث الخارجية: الوزير أكد أن مصر لا تقبل المساءلة عن حقوق الإنسان إلا أمام الشعب المصري",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=2b6d92c3-6970-4109-bf65-1b73f03e14bc",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/%d9%81%d8%ba%d8%aa%d9%8176%d9%86%d8%ba8%d8%b9%d9%86%d9%87%d8%b999999999%d9%83099%d8%ae.JPG",
+   "video": "",
+   "time": "2026-12-12T12:35:24+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "الأورمان تقدم خدمات طبية واجتماعية لـ1178 مستفيدا فى 4 محافظات ضمن «إيد واحدة»",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%85%D8%A7%D9%86-%D8%AA%D9%82%D8%AF%D9%85-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%B7%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9-%D9%84%D9%801178-%D9%85%D8%B3%D8%AA%D9%81%D9%8A%D8%AF%D8%A7-%D9%81%D9%89-4-%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA/7652639",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:35:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "معارك تعز تستنزف الحوثيين لليوم الثالث رغم الحصار",
+   "summary": "تواصل القوات الحكومية اليمنية استنزاف الحوثيين حول تعز لليوم الثالث، محبطةً هجماتهم رغم التعزيزات، وإغلاق المنافذ وقطع الاتصالات وحصار المدينة وقصف المدنيين.",
+   "link": "https://aawsat.com/node/5351907",
+   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910250_0.jpeg.webp?VersionId=NU9_.5w_E9JWNQkgEXUoOaJOU6dKnODn",
+   "video": "",
+   "time": "2026-12-12T12:34:47+00:00",
+   "source": "الشرق الأوسط",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "لماذا يسيل لعابك أثناء النوم؟ 6 أسباب محتملة",
+   "summary": "هل سبق أن استيقظت من النوم لتجد آثار اللعاب على وسادتك؟ يحدث سيلان اللعاب عندما يتدفق اللعاب خارج الفم بشكل لا إرادي.",
+   "link": "https://aawsat.com/node/5351906",
+   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910266.jpeg.webp?VersionId=_.KLYaF9fAvZjL0jWFgWB17lz0HySSS1",
+   "video": "",
+   "time": "2026-12-12T12:34:08+00:00",
+   "source": "الشرق الأوسط",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "محافظ سوهاج يوجه بالتحفظ على المعدة المتسببة في كسر ماسورة غاز بقرية أولاد خلف",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%B3%D9%88%D9%87%D8%A7%D8%AC-%D9%8A%D9%88%D8%AC%D9%87-%D8%A8%D8%A7%D9%84%D8%AA%D8%AD%D9%81%D8%B8-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%85%D8%B9%D8%AF%D8%A9-%D8%A7%D9%84%D9%85%D8%AA%D8%B3%D8%A8%D8%A8%D8%A9-%D9%81%D9%8A-%D9%83%D8%B3%D8%B1-%D9%85%D8%A7%D8%B3%D9%88%D8%B1%D8%A9/7652599",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:34:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "الوادي الجديد تطلق أول منصة إلكترونية شاملة للاستثمار الزراعي منتصف ديسمبر",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%84%D9%88%D8%A7%D8%AF%D9%8A-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-%D8%AA%D8%B7%D9%84%D9%82-%D8%A3%D9%88%D9%84-%D9%85%D9%86%D8%B5%D8%A9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%B4%D8%A7%D9%85%D9%84%D8%A9-%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D9%8A-%D9%85%D9%86%D8%AA%D8%B5%D9%81/7652596",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:34:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "رئيس منطقة الغربية الأزهرية يكرم الطالب وسام الشناوي بطل المسابقة العالمية للقرآن الكريم",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%B1%D8%A6%D9%8A%D8%B3-%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1%D9%8A%D8%A9-%D9%8A%D9%83%D8%B1%D9%85-%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8-%D9%88%D8%B3%D8%A7%D9%85-%D8%A7%D9%84%D8%B4%D9%86%D8%A7%D9%88%D9%8A-%D8%A8%D8%B7%D9%84-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A9/7652617",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:33:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "العربية: واشنطن تستعد لإطلاق مبادرة دولية تحت اسم «سيادة لبنان»",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=192087ff-69e0-4203-995e-88f07188b515",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/%d9%8a%d8%b3%d8%aa%d8%a7%d9%8a%d8%b3%d8%a7%d8%a7%d8%b3%d9%8a%d8%ba%d9%81%d8%b3%d8%ab6%d8%b556544444444444444444444444444444444444444.JPG",
+   "video": "",
+   "time": "2026-12-12T12:32:04+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "عبد الرحمن شيكا يعتذر لجماهير الأهلي: لم أقصد الإساءة وأجواء الملعب حماسية",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%B4%D9%8A%D9%83%D8%A7-%D9%8A%D8%B9%D8%AA%D8%B0%D8%B1-%D9%84%D8%AC%D9%85%D8%A7%D9%87%D9%8A%D8%B1-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%84%D9%85-%D8%A3%D9%82%D8%B5%D8%AF-%D8%A7%D9%84%D8%A5%D8%B3%D8%A7%D8%A1%D8%A9-%D9%88%D8%A3%D8%AC%D9%88%D8%A7%D8%A1/7652609",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:31:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "الخارجية: وحدة السودان ومؤسساته الوطنية «خطوط حمراء».. وحشود عسكرية على حدوده الشرقية تثير القلق",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=90878f0f-f14f-4e34-8562-3acaee48eb2a",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/6%d9%81%d9%81%d8%ba%d9%81%d8%ba66%d9%81%d8%b9%d9%81%d8%b9%d9%81%d8%ba.JPG",
+   "video": "",
+   "time": "2026-12-12T12:30:02+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "البنك الأهلي يصطدم ببيراميدز مرتين فى ديسمبر بالدوري وكأس مصر",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%8A%D8%B5%D8%B7%D8%AF%D9%85-%D8%A8%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-%D9%85%D8%B1%D8%AA%D9%8A%D9%86-%D9%81%D9%89-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%A8%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D9%88%D9%83%D8%A3%D8%B3-%D9%85%D8%B5%D8%B1/7652161",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:30:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "حافلات اللجنة المصرية تواصل نقل أهالى غزة مجانا للحد من تداعيات الأمطار",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%AD%D8%A7%D9%81%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%86%D9%82%D9%84-%D8%A3%D9%87%D8%A7%D9%84%D9%89-%D8%BA%D8%B2%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D8%A7-%D9%84%D9%84%D8%AD%D8%AF-%D9%85%D9%86/7652584",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:30:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "3 تعديلات بقانون التعليم لدعم ترقيات المعلمين.. سنة للماجستير وعامان للدكتوراه",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/3-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D9%84%D8%AF%D8%B9%D9%85-%D8%AA%D8%B1%D9%82%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D9%8A%D9%86-%D8%B3%D9%86%D8%A9-%D9%84%D9%84%D9%85%D8%A7%D8%AC%D8%B3%D8%AA%D9%8A%D8%B1-%D9%88%D8%B9%D8%A7%D9%85%D8%A7%D9%86/7652605",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:30:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "فى ذكرى ميلاده.. صالح جودت شاعر غنى بكلماته كبار المطربين",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D9%81%D9%89-%D8%B0%D9%83%D8%B1%D9%89-%D9%85%D9%8A%D9%84%D8%A7%D8%AF%D9%87-%D8%B5%D8%A7%D9%84%D8%AD-%D8%AC%D9%88%D8%AF%D8%AA-%D8%B4%D8%A7%D8%B9%D8%B1-%D8%BA%D9%86%D9%89-%D8%A8%D9%83%D9%84%D9%85%D8%A7%D8%AA%D9%87-%D9%83%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%B7%D8%B1%D8%A8%D9%8A%D9%86/7652520",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:30:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "عبد الهادي القصبي رئيسا لمنتدى البرلمانيين للسكان والتنمية في كولومبو",
+   "summary": "",
+   "link": "https://www.elwatannews.com/news/details/8415349",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:29:38+00:00",
+   "via": "google_news_site",
+   "source": "الوطن",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "تصعيد ميداني متواصل.. غارات وقصف إسرائيلي يضرب بلدات الجنوب اللبناني",
+   "summary": "",
+   "link": "https://www.elwatannews.com/news/details/8415352",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:29:23+00:00",
+   "via": "google_news_site",
+   "source": "الوطن",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "شح في الماء والغذاء والاتصالات... الحوثيون يخنقون سكان تعز",
+   "summary": "شدّدت الجماعة الحوثية حصار تعز بإغلاق آخر منافذها وقطع الاتصالات ومنع الإمدادات، وسط تراجع المخزون الغذائي 90 % ومقتل 6 مدنيين وإصابة 42 آخرين خلال يومين.",
+   "link": "https://aawsat.com/node/5351904",
+   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910275_0.jpeg.webp?VersionId=DVTS_R0X0fpOd3JtuLxmxym02qySv8Jd",
+   "video": "",
+   "time": "2026-12-12T12:29:22+00:00",
+   "source": "الشرق الأوسط",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "محمد صلاح يزين قائمة طرابزون سبور قبل مواجهة فنربخشة غداً",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D9%85%D8%AD%D9%85%D8%AF-%D8%B5%D9%84%D8%A7%D8%AD-%D9%8A%D8%B2%D9%8A%D9%86-%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%B7%D8%B1%D8%A7%D8%A8%D8%B2%D9%88%D9%86-%D8%B3%D8%A8%D9%88%D8%B1-%D9%82%D8%A8%D9%84-%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D9%81%D9%86%D8%B1%D8%A8%D8%AE%D8%B4%D8%A9-%D8%BA%D8%AF%D8%A7%D9%8B/7652614",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:29:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "وزيرة الدفاع البلجيكية السابقة تشبه شراء طائرات \"إف-35\" باقتناء الألعاب",
+   "summary": "شبّهت وزيرة الدفاع البلجيكية السابقة لوديفين ديدوندر، قرار خلفها ثيو فرانكن بشراء 11 مقاتلة إضافية من طراز \"إف-35\"، بـ\"اقتناء الألعاب\"، مشيرة إلى التحديات المالية في البلاد.",
+   "link": "https://rtarabic.com/world/1862984-%D9%88%D8%B2%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%A8%D9%84%D8%AC%D9%8A%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D9%82%D8%A9-%D8%AA%D8%B4%D8%A8%D9%87-%D8%B4%D8%B1%D8%A7%D8%A1-%D8%B7%D8%A7%D8%A6%D8%B1%D8%A7%D8%AA-%D8%A5%D9%81-35-%D8%A8%D8%A7%D9%82%D8%AA%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%A3%D9%84%D8%B9%D8%A7%D8%A8/",
+   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d3e3c423604661d7ec5c0.jpg",
+   "video": "",
+   "time": "2026-12-12T12:28:06+00:00",
+   "source": "آر تي عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "محمد معيط: اختلفت في قرارات كثيرة مع محافظ البنك المركزي.. وخدمة الدين قفزت من 550 مليار جنيه إلى نحو 2.2 تريليون",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=224699c6-cc2b-4c2a-a6c8-05d50182125c",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/463777833333333333333333333.JPG",
+   "video": "",
+   "time": "2026-12-12T12:27:02+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "صندوق النقد: مصر أحرزت تقدما ملموسا فى استعادة استقرار الاقتصاد",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%B5%D9%86%D8%AF%D9%88%D9%82-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D9%85%D8%B5%D8%B1-%D8%A3%D8%AD%D8%B1%D8%B2%D8%AA-%D8%AA%D9%82%D8%AF%D9%85%D8%A7-%D9%85%D9%84%D9%85%D9%88%D8%B3%D8%A7-%D9%81%D9%89-%D8%A7%D8%B3%D8%AA%D8%B9%D8%A7%D8%AF%D8%A9-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/7652625",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:26:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "انفجارات عنيفة تهز عدن",
+   "summary": "أفاد مراسل سكاي نيوز عربية، السبت، بسماع دوي 5 انفجارات عنيفة في مدينة عدن جنوبي اليمن، ناجمة عن استهداف الحوثيين معسكرات تابعة لقوات خفر السواحل.",
+   "link": "https://www.skynewsarabia.com/middle-east/1910776-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B9%D9%86%D9%8A%D9%81%D8%A9-%D8%AA%D9%87%D8%B2-%D8%B9%D8%AF%D9%86",
+   "image": "https://images.skynewsarabia.com/images/v1/2021/10/31/1475127/95/53/1-1475127.JPG",
+   "video": "",
+   "time": "2026-12-12T12:25:46+00:00",
+   "source": "سكاي نيوز عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "السيسي عقب تولي آيزنكوت رئاسة الحكومة: مهتمون بالسلام وفق المعاهدة مع إسرائيل",
+   "summary": "القاهرة: أكد الرئيس المصري عبد الفتاح السيسي، السبت، اهتمام بلاده بتحقيق السلام والاستقرار في الشرق الأوسط، على أسس معاهدة السلام المبرمة مع إسرائيل عام 1979. جاء ذلك في بيان للسيسي بمناسبة تولي غادي آيزنكوت رئاسة الحكومة الإسرائيلية الجديدة، التي نالت ثقة الكنيست (البرلمان)، الخميس، خلفا لحكومة بنيامين نتنياهو. وقال ا",
+   "link": "https://www.alquds.co.uk/%d8%a7%d9%84%d8%b3%d9%8a%d8%b3%d9%8a-%d8%b9%d9%82%d8%a8-%d8%aa%d9%88%d9%84%d9%8a-%d8%a2%d9%8a%d8%b2%d9%86%d9%83%d9%88%d8%aa-%d8%b1%d8%a6%d8%a7%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%83%d9%88%d9%85%d8%a9/",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:24:23+00:00",
+   "source": "القدس العربي",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "قصة ضحية هجوم ميلووكي.. أول يوم عمل ينتهي بمأساة",
+   "summary": "كشفت تقارير إعلامية أميركية عن هوية ضحية الهجوم الذي استهدف مركزا إسلاميا في مدينة ميلووكي بولاية ويسكونسن، ليتبين أنه حارس أمن شاب كان يؤدي مهامه في المركز للمرة الأولى.",
+   "link": "https://www.skynewsarabia.com/world/1910771-%D9%82%D8%B5%D8%A9-%D8%B6%D8%AD%D9%8A%D8%A9-%D9%87%D8%AC%D9%88%D9%85-%D9%85%D9%8A%D9%84%D9%88%D9%88%D9%83%D9%8A-%D9%8A%D9%88%D9%85-%D8%B9%D9%85%D9%84-%D9%8A%D9%86%D8%AA%D9%87%D9%8A-%D8%A8%D9%85%D8%A3%D8%B3%D8%A7%D8%A9",
+   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910768/95/53/1-1910768.jpg",
+   "video": "",
+   "time": "2026-12-12T12:22:33+00:00",
+   "source": "سكاي نيوز عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "2.7 مليون يورو تقرّب رونالدو «جونيور» من تحقيق حلم تاريخي مع النصر",
+   "summary": "كشفت تقارير صحافية عن تحركات إدارة النصر لمنح البرتغالي كريستيانو رونالدو جونيور عقده الاحترافي الأول.",
+   "link": "https://aawsat.com/node/5351901",
+   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910303.jpeg.webp?VersionId=eiCvojUjPftt5a0PSzuvORdNgyQAN4iI",
+   "video": "",
+   "time": "2026-12-12T12:21:54+00:00",
+   "source": "الشرق الأوسط",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "أوكرانيا تستهدف روسيا بالمسيرات وزيلينسكي يدعو ترامب لزيارة كييف",
+   "summary": "لحقت أضرار بمنشأة صناعية روسية جراء هجوم أوكراني، فيما أعلنت موسكو إسقاط 892 مسيرة، في وقتٍ جدد فيه الرئيس الأوكراني زيلينسكي دعوة ترامب لزيارة كييف.",
+   "link": "https://www.alaraby.co.uk/politics/%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7-%D8%AA%D8%B3%D8%AA%D9%87%D8%AF%D9%81-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D8%A8%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%B1%D8%A7%D8%AA-%D9%88%D8%B2%D9%8A%D9%84%D9%8A%D9%86%D8%B3%D9%83%D9%8A-%D9%8A%D8%AF%D8%B9%D9%88-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D9%83%D9%8A%D9%8A%D9%81",
+   "image": "https://www.alaraby.co.uk/sites/default/files/styles/meduim_16_9/public/2309476998.jpeg?h=098dea43&itok=XQZvrbFi",
+   "video": "",
+   "time": "2026-12-12T12:21:28+00:00",
+   "source": "العربي الجديد",
+   "region": "عربي",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "حظر السيارات الصينية يشعل مواجهة جديدة بين واشنطن وبكين",
+   "summary": "تتسع المواجهة بين واشنطن وبكين في قطاع السيارات، مع مشروع حظر أميركي ورد صيني، وصادرات تجاوزت 10 ملايين مركبة خلال 11 شهراً من 2026.",
+   "link": "https://www.alaraby.co.uk/economy/%D8%AD%D8%B8%D8%B1-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D9%8A%D8%B4%D8%B9%D9%84-%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%A8%D9%8A%D9%86-%D9%88%D8%A7%D8%B4%D9%86%D8%B7%D9%86-%D9%88%D8%A8%D9%83%D9%8A%D9%86",
+   "image": "https://www.alaraby.co.uk/sites/default/files/styles/meduim_16_9/public/2026-12/GettyImages-2307644587_0.jpg?h=4c144749&itok=MGHdwt6-",
+   "video": "",
+   "time": "2026-12-12T12:21:17+00:00",
+   "source": "العربي الجديد",
+   "region": "عربي",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "هيئة سلامة الغذاء تجتاز للمرة الثانية تقييم نظام إدارة الجودة وفق مواصفة ISO 9001",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D9%87%D9%8A%D8%A6%D8%A9-%D8%B3%D9%84%D8%A7%D9%85%D8%A9-%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A1-%D8%AA%D8%AC%D8%AA%D8%A7%D8%B2-%D9%84%D9%84%D9%85%D8%B1%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D8%AA%D9%82%D9%8A%D9%8A%D9%85-%D9%86%D8%B8%D8%A7%D9%85-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AC%D9%88%D8%AF%D8%A9/7652603",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:21:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "«تعليم القاهرة» تسليم التابلت لطلاب أولى ثانوي الاثنين المقبل",
+   "summary": "",
+   "link": "https://www.elwatannews.com/news/details/8415344",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:20:16+00:00",
+   "via": "google_news_site",
+   "source": "الوطن",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "طوارئ بغرف عمليات المرور تحسبا لسقوط أمطار على الطرق السريعة",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%B7%D9%88%D8%A7%D8%B1%D8%A6-%D8%A8%D8%BA%D8%B1%D9%81-%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%AA%D8%AD%D8%B3%D8%A8%D8%A7-%D9%84%D8%B3%D9%82%D9%88%D8%B7-%D8%A3%D9%85%D8%B7%D8%A7%D8%B1-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B7%D8%B1%D9%82-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9/7652619",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:20:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "اللجنة البارالمبية تسلم شهادات دورة تحكيم رفع الأثقال بإشراف الأكاديمية البارالمبية",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=caf6c3c5-21fe-45ca-bfa6-48a35c8580da",
+   "image": "https://www.shorouknews.com/uploadedimages/Sections/Sports/original/%d8%b4%d9%87%d8%a7%d8%af%d8%a7%d8%aa%20%d8%aa%d8%ad%d9%83%d9%8a%d9%85%20%d8%a7%d9%84%d8%a8%d8%a7%d8%b1%d8%a7%d9%84%d9%85%d8%a8%d9%8a%d8%a9.jpg",
+   "video": "",
+   "time": "2026-12-12T12:19:42+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "بين قصف الاحتلال ومنخفض جوي جديد.. تحذير من كارثة إنسانية تهدد خيام النازحين بغزة",
+   "summary": "",
+   "link": "https://www.elwatannews.com/news/details/8415340",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:17:03+00:00",
+   "via": "google_news_site",
+   "source": "الوطن",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "البرغر والبيتزا يهدّدان سرّ طول العمر في «أرض المعمّرين»",
+   "summary": "ميزة طول العمر اللافتة في شبه جزيرة نيكويا بكوستاريكا آخذة في التلاشي...",
+   "link": "https://aawsat.com/node/5351895",
+   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910320.jpeg.webp?VersionId=5MLJiDa8lDuHMAil7ELflkByUx8dS4BC",
+   "video": "",
+   "time": "2026-12-12T12:16:10+00:00",
+   "source": "الشرق الأوسط",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "محمد معيط: الدين الخارجي لمصر 167 مليار دولار.. ونحو 82 مليارا فقط على الموازنة و«هستلف تاني» كانت إجابة عن تمويل العجز",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=48722eeb-12c9-4f92-9039-1d8742df92ba",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/%d8%ba78%d8%b9%d9%86%d8%ba%d8%b98%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%85%d9%8509.JPG",
+   "video": "",
+   "time": "2026-12-12T12:13:22+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "خلال 24 ساعة.. قتلى فلسطينيون بنيران إسرائيلية في غزة",
+   "summary": "قتل 6 فلسطينيين، بينهم امرأة حامل، وأصيب آخرون جراء قصف إسرائيلي استهدف مناطق متفرقة من قطاع غزة، منذ فجر السبت، لترتفع حصيلة القتلى إلى 16 فلسطينيا خلال 24 ساعة.",
+   "link": "https://www.skynewsarabia.com/middle-east/1910774-24-%D8%B3%D8%A7%D8%B9%D8%A9-%D9%82%D8%AA%D9%84%D9%89-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D9%88%D9%86-%D8%A8%D9%86%D9%8A%D8%B1%D8%A7%D9%86-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D8%BA%D8%B2%D8%A9",
+   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910773/95/53/1-1910773.jpeg",
+   "video": "",
+   "time": "2026-12-12T12:13:00+00:00",
+   "source": "سكاي نيوز عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "حديقة إيتشيكاوا في اليابان تستقبل ألفي زائر لتوديع القرد \"بانش\"",
+   "summary": "توافد زوار حديقة حيوانات قرب طوكيو اليوم السبت لوضع الزهور توديعا لبانش، قرد المكاك الصغير الذي نفق الجمعة متأثرا بعدوى يشتبه أنها معوية.",
+   "link": "https://rtarabic.com/funny/1862981-%D8%AD%D8%AF%D9%8A%D9%82%D8%A9-%D8%A5%D9%8A%D8%AA%D8%B4%D9%8A%D9%83%D8%A7%D9%88%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%A3%D9%84%D9%81%D9%8A-%D8%B2%D8%A7%D8%A6%D8%B1-%D9%84%D8%AA%D9%88%D8%AF%D9%8A%D8%B9-%D8%A7%D9%84%D9%82%D8%B1%D8%AF-%D8%A8%D8%A7%D9%86%D8%B4/",
+   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d3ae74236046460406cde.jpg",
+   "video": "",
+   "time": "2026-12-12T12:11:20+00:00",
+   "source": "آر تي عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "السيطرة على حريق شقة سكنية فى منطقة الطالبية",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%84%D8%B3%D9%8A%D8%B7%D8%B1%D8%A9-%D8%B9%D9%84%D9%89-%D8%AD%D8%B1%D9%8A%D9%82-%D8%B4%D9%82%D8%A9-%D8%B3%D9%83%D9%86%D9%8A%D8%A9-%D9%81%D9%89-%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8%D9%8A%D8%A9/7652598",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:11:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "متحدث الخارجية: لا حل عسكريا للأزمة مع إيران.. وكل الأطراف «عينها على طاولة المفاوضات»",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=4801129e-f80b-438b-96d0-8cb76243bb70",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:09:12+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "الدفاع المدني السعودي يعلن زوال الخطر في محافظة فرسان",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%8A%D8%B9%D9%84%D9%86-%D8%B2%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%AE%D8%B7%D8%B1-%D9%81%D9%8A-%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9-%D9%81%D8%B1%D8%B3%D8%A7%D9%86/7652585",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:09:04+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "غدا.. كلية الدراسات الإفريقية تنظم ملتقى شباب الباحثين الأنثروبولوجيين حول المرأة الإفريقية بين الواقع والمأمول",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=18fc6e66-5c7e-46a8-b794-6e1e89ed800b",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:08:02+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "لهذا السبب.. ترامب يمهل الإدارات الفدرالية 90 يوما",
+   "summary": "منح الرئيس الأميركي دونالد ترامب الجمعة الإدارات الفدرالية المدنية مهلة 90 يوما لتقييم مخاطر القرصنة التي قد تتعرض لها أنظمتها المتاحة عبر الإنترنت، وفق مذكرة أصدرها البيت الأبيض.",
+   "link": "https://www.skynewsarabia.com/technology/1910737-%D9%84%D9%87%D8%B0%D8%A7-%D8%A7%D9%84%D8%B3%D8%A8%D8%A8-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D9%85%D9%87%D9%84-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%81%D8%AF%D8%B1%D8%A7%D9%84%D9%8A%D8%A9-90-%D9%8A%D9%88%D9%85%D8%A7",
+   "image": "https://images.skynewsarabia.com/images/v2/2026/12/02/1908564/95/53/1-1908564.JPG",
+   "video": "",
+   "time": "2026-12-12T12:07:43+00:00",
+   "source": "سكاي نيوز عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "تطورات جديدة بشأن إصابة صلاح قبل ديربي طرابزون سبور وفنربخشة",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=cc9a06d2-811a-4e3b-ac66-06cda7190abc",
+   "image": "https://www.shorouknews.com/uploadedimages/Sections/Sports/original/salah-trabzonspor-2027-11.jpg",
+   "video": "",
+   "time": "2026-12-12T12:06:03+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "الليلة.. أوبريت الليلة الكبيرة يفتتح مهرجان مصر الدولي لمسرح الطفل والعرائس بمشاركة 3 عروض",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=6db02060-0b90-41c2-8350-7dadcebeba2d",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/8%d8%ba%d8%b9%d9%86%d8%b9%d9%879%d9%850%d9%830-%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d9%830-.JPG",
+   "video": "",
+   "time": "2026-12-12T12:06:02+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "قطاع الفنون التشكيلية يشارك في الاحتفال بيوم اللغة العربية",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=a474cbbc-ed04-4d03-be8d-6a1e07ac4001",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:06:02+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "دوي 3 انفجارات قوية في مدينة عدن جنوب اليمن",
+   "summary": "أفادت وكالة الصحافة الفرنسية السبت، نقلا عن شهود عيان بسماع دوي 3 انفجارات قوية في مدينة عدن جنوب اليمن، بالتزامن مع تقارير إعلامية أولية تشير إلى استهداف صاروخي للمدينة.",
+   "link": "https://rtarabic.com/middle_east/1862979-%D8%AF%D9%88%D9%8A-3-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA-%D9%82%D9%88%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%B9%D8%AF%D9%86-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%8A%D9%85%D9%86/",
+   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d3fe842360463cf79a487.jpg",
+   "video": "",
+   "time": "2026-12-12T12:04:48+00:00",
+   "source": "آر تي عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "فتح باب التقدم للعمل بكنترول الشهادتين الابتدائية والإعدادية أزهر بالإسماعيلية",
+   "summary": "",
+   "link": "https://www.youm7.com/story/2026/12/12/%D9%81%D8%AA%D8%AD-%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%85-%D9%84%D9%84%D8%B9%D9%85%D9%84-%D8%A8%D9%83%D9%86%D8%AA%D8%B1%D9%88%D9%84-%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%AA%D9%8A%D9%86-%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A%D8%A9-%D8%A3%D8%B2%D9%87%D8%B1-%D8%A8%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9/7652558",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T12:04:00+00:00",
+   "via": "google_news_site",
+   "source": "اليوم السابع",
+   "region": "مصر",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "فقس نادر لتنانين كومودو في حديقة حيوانات ميامي للمرة الأولى منذ 1998",
+   "summary": "نجاح نادر.. حديقة حيوانات ميامي تعلن فقس 11 بيضة لتنانين كومودو المهدّدة بالانقراض، للمرة الأولى منذ عام 1998.",
+   "link": "https://arabic.cnn.com/travel/video/2026/12/12/v206937-komodo-dragon-eggs-hatch",
+   "image": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/12/images/352521.jpg",
+   "video": "",
+   "time": "2026-12-12T12:02:35+00:00",
+   "source": "سي إن إن عربي",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "مصر تكشف عن مقبرة أثرية تضم مقتنيات نادرة بالأقصر",
+   "summary": "أعلنت مصر اكتشاف مقبرة أثرية لأحد كبار رجال الدولة في عصر الأسرة السابعة عشرة، بمنطقة العساسيف الشرقية في البر الغربي بالأقصر، تحتفظ بكامل محتوياتها الجنائزية، وتضم مقتنيات نادرة تكشف جوانب جديدة من حياة المصريين القدماء.",
+   "link": "https://www.skynewsarabia.com/varieties/1910764-%D9%85%D8%B5%D8%B1-%D8%AA%D9%83%D8%B4%D9%81-%D9%85%D9%82%D8%A8%D8%B1%D8%A9-%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9-%D8%AA%D8%B6%D9%85-%D9%85%D9%82%D8%AA%D9%86%D9%8A%D8%A7%D8%AA-%D9%86%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A8%D8%A7%D9%84%D8%A3%D9%82%D8%B5%D8%B1",
+   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910769/95/53/1-1910769.jpeg",
+   "video": "",
+   "time": "2026-12-12T12:01:05+00:00",
+   "source": "سكاي نيوز عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "6 مكملات غذائية قد يحتاجها جسمك",
+   "summary": "وسط سيل من الإعلانات والوعود الصحية التي تروج لها شركات المكملات الغذائية، يواجه كثيرون حيرة بشأن المنتجات التي تستحق الشراء وتلك التي لا تعدو كونها هدرا للمال.",
+   "link": "https://www.skynewsarabia.com/technology/1910738-6-%D9%85%D9%83%D9%85%D9%84%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9-%D9%8A%D8%AD%D8%AA%D8%A7%D8%AC%D9%87%D8%A7-%D8%AC%D8%B3%D9%85%D9%83",
+   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910736/95/53/1-1910736.jpg",
+   "video": "",
+   "time": "2026-12-12T11:58:26+00:00",
+   "source": "سكاي نيوز عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "رامي ربيعة أساسيًا في تشكيل العين أمام حتا بالدوري الإماراتي",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=e8ced5dd-5f0b-460c-b194-077c09d9861d",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T11:57:32+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "تنطلق 13 ديسمبر.. صالونات فكرية وأمسيات شعرية ومحاضرات توعوية في احتفال قصور الثقافة بيوم اللغة العربية",
+   "summary": "",
+   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=a21d35a8-a96b-404d-afe9-4e9b8d3758e3",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T11:56:32+00:00",
+   "via": "google_news_site",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "الخطوط الجوية الليبية تطالب بتعويض خسائر حرب 2014",
+   "summary": "ربطت الخطوط الجوية الليبية استعادة نشاطها من مطار طرابلس الدولي بمعالجة الأضرار التي لحقت بها خلال أحداث عام 2014، وتعويض خسائرها وإعادة تأهيل أسطولها.",
+   "link": "https://www.alaraby.co.uk/economy/%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%B7-%D8%A7%D9%84%D8%AC%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D9%84%D9%8A%D8%A8%D9%8A%D8%A9-%D8%AA%D8%B7%D8%A7%D9%84%D8%A8-%D8%A8%D8%AA%D8%B9%D9%88%D9%8A%D8%B6-%D8%AE%D8%B3%D8%A7%D8%A6%D8%B1-%D8%AD%D8%B1%D8%A8-2014",
+   "image": "https://www.alaraby.co.uk/sites/default/files/styles/meduim_16_9/public/2026-12/libyan%20airlines_fullhd_1797075690454.jpg?h=d1cb525d&itok=tXtBNdS2",
+   "video": "",
+   "time": "2026-12-12T11:55:51+00:00",
+   "source": "العربي الجديد",
+   "region": "عربي",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "عبد الرحمن رضيعٌ انتُشل مصاباً من رحم أمه الشهيدة في خانيونس",
+   "summary": "لم يكن عبد الرحمن أبو موسى قد رأى النور بعد، حين اخترقت الشظايا جسده الصغير داخل رحم والدته في خيمة النزوح بمنطقة المواصي غرب خانيونس جنوب قطاع غزة.",
+   "link": "https://www.alaraby.co.uk/society/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%B1%D8%B6%D9%8A%D8%B9%D9%8C-%D8%A7%D9%86%D8%AA%D9%8F%D8%B4%D9%84-%D9%85%D8%B5%D8%A7%D8%A8%D8%A7%D9%8B-%D9%85%D9%86-%D8%B1%D8%AD%D9%85-%D8%A3%D9%85%D9%87-%D8%A7%D9%84%D8%B4%D9%87%D9%8A%D8%AF%D8%A9-%D9%81%D9%8A-%D8%AE%D8%A7%D9%86%D9%8A%D9%88%D9%86%D8%B3",
+   "image": "https://www.alaraby.co.uk/sites/default/files/styles/meduim_16_9/public/2026-12/%D8%B7%D9%81%D9%84.jpg?h=e224a581&itok=37WW71l3",
+   "video": "",
+   "time": "2026-12-12T11:55:48+00:00",
+   "source": "العربي الجديد",
+   "region": "عربي",
+   "cat": "أخبار عاجلة"
+  },
+  {
+   "title": "«برافو يا فنانة».. إلهام شاهين تشيد بأداء سما إبراهيم في مسرحية «أنا كارمن»",
+   "summary": "",
+   "link": "https://www.elwatannews.com/news/details/8415323",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T11:55:16+00:00",
+   "via": "google_news_site",
+   "source": "الوطن",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "وزير الأوقاف يكرّم حفظة القرآن الكريم والمتون العلمية في الأقصر",
+   "summary": "",
+   "link": "https://www.elwatannews.com/news/details/8415326",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T11:54:01+00:00",
+   "via": "google_news_site",
+   "source": "الوطن",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "العلم يجيب.. لماذا يتعرق بعض الناس أكثر من غيرهم؟",
+   "summary": "بينما يتصبب بعض الأشخاص عرقا عند بذل أدنى مجهود بدني، يستطيع آخرون ممارسة تمارين رياضية شاقة دون أن تظهر على أجسامهم سوى قطرات قليلة من العرق.",
+   "link": "https://www.skynewsarabia.com/technology/1910765-%D8%A7%D9%84%D8%B9%D9%84%D9%85-%D9%8A%D8%AC%D9%8A%D8%A8-%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D9%8A%D8%AA%D8%B9%D8%B1%D9%82-%D8%A7%D9%84%D9%86%D8%A7%D8%B3-%D8%A3%D9%83%D8%AB%D8%B1-%D8%BA%D9%8A%D8%B1%D9%87%D9%85",
+   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910761/95/53/1-1910761.png",
+   "video": "",
+   "time": "2026-12-12T11:53:15+00:00",
+   "source": "سكاي نيوز عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
   {
    "title": "3 انفجارات تهز مدينة عدن",
    "summary": "",
    "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=7dd68d51-3c75-42af-9201-c4761fd208f2",
    "image": "",
    "video": "",
-   "time": "2026-12-12T11:52:12+00:00",
+   "time": "2026-12-12T11:52:14+00:00",
    "via": "google_news_site",
    "source": "الشروق",
    "region": "مصر",
@@ -164,38 +1013,48 @@
    "cat": "أخبار مصر"
   },
   {
-   "title": "أستاذ إدارة وتنمية: موافقة صندوق النقد على منح مصر أكثر من ملياري دولار تعكس صلابة الاقتصاد",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=1fee4cf3-7c0b-4dc8-8491-ed573c35dfbe",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/0987896785678697089-=.JPG",
+   "title": "بمشاركة قادة إقليم كردستان.. بغداد تستضيف الحوار الوطني الثاني",
+   "summary": "أعلن المتحدث باسم حكومة إقليم كردستان أن رئيس حكومة الإقليم مسرور بارزاني ورئيس الاتحاد الوطني الكردستاني بافل طالباني سيشاركان في الحوار الوطني الثاني الذي ينعقد السبت في بغداد.",
+   "link": "https://rtarabic.com/middle_east/1862980-%D8%A8%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D9%82%D8%A7%D8%AF%D8%A9-%D8%A5%D9%82%D9%84%D9%8A%D9%85-%D9%83%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86-%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF-%D8%AA%D8%B3%D8%AA%D8%B6%D9%8A%D9%81-%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A/",
+   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d37cf4c59b71419095e18.jpg",
    "video": "",
-   "time": "2026-12-12T11:48:14+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
+   "time": "2026-12-12T11:47:35+00:00",
+   "source": "آر تي عربية",
+   "region": "عربي",
+   "cat": "أخبار"
   },
   {
-   "title": "في ليلة لتوثيق ذاكرة الأغنية المصرية.. علي الحجار يحتفي بمحمود الشريف بالأوبرا",
+   "title": "تطورات الحرب الروسية الأوكرانية.. كييف تتكبد خسائر جديدة بعد هجمات متفرقة",
    "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=9f5da2c6-536d-4ae3-ba43-1d88f703745b",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/1787b789-d3fb-4046-a4f2-e1d607c8ec3a.jpg",
-   "video": "",
-   "time": "2026-12-12T11:45:02+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "الفيوم.. تحصين 15.3 ألف رأس ماشية ضد الحمى القلاعية والوادي المتصدع خلال نوفمبر",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=dc582b80-8c2b-4999-bfa5-7fb09722148c",
+   "link": "https://www.elwatannews.com/news/details/8415321",
    "image": "",
    "video": "",
-   "time": "2026-12-12T11:44:02+00:00",
+   "time": "2026-12-12T11:46:42+00:00",
    "via": "google_news_site",
-   "source": "الشروق",
+   "source": "الوطن",
+   "region": "مصر",
+   "cat": "أخبار مصر"
+  },
+  {
+   "title": "بورنهام لا يستبعد العودة إلى التجنيد الإجباري في بريطانيا",
+   "summary": "رفض رئيس الوزراء البريطاني أندي بورنهام استبعاد احتمال عودة التجنيد الإجباري في بلاده، مؤكدا ضرورة حفاظ الجيش البريطاني على درجة عالية من الجاهزية تحسبا لأي سيناريوهات.",
+   "link": "https://rtarabic.com/world/1862977-%D8%A8%D9%88%D8%B1%D9%86%D9%87%D8%A7%D9%85-%D9%84%D8%A7-%D9%8A%D8%B3%D8%AA%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%B9%D9%88%D8%AF%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AA%D8%AC%D9%86%D9%8A%D8%AF-%D8%A7%D9%84%D8%A5%D8%AC%D8%A8%D8%A7%D8%B1%D9%8A-%D9%81%D9%8A-%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A7/",
+   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d36fa4c59b7353655227f.jpg",
+   "video": "",
+   "time": "2026-12-12T11:45:17+00:00",
+   "source": "آر تي عربية",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "زيلينسكي: لا يمكن الحفاظ على استقلال أوكرانيا ومواجهة بوتين دون دعم أمريكي",
+   "summary": "",
+   "link": "https://www.elwatannews.com/news/details/8415320",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T11:41:06+00:00",
+   "via": "google_news_site",
+   "source": "الوطن",
    "region": "مصر",
    "cat": "أخبار مصر"
   },
@@ -233,26 +1092,14 @@
    "cat": "أخبار عاجلة"
   },
   {
-   "title": "قنصوة يعتمد برنامج الاحتفاء باليوم العالمي للغة العربية",
+   "title": "\"الصحة الفلسطينية\": ارتفاع حصيلة حرب الإبادة الإسرائيلية على غزة إلى 74 ألفا و883 شهيدا و176 ألفا و526 مصابا",
    "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=fd0c74c3-f796-4a6b-ad87-f77faa154d34",
+   "link": "https://gate.ahram.org.eg/News/6031644.aspx",
    "image": "",
    "video": "",
-   "time": "2026-12-12T11:39:27+00:00",
+   "time": "2026-12-12T11:37:00+00:00",
    "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "المكتب الثقافي التعليمي بنيودلهي يحتفي بمعمارية مصرية شاركت في بناء وتصميم نايا كيلا الهندية",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=fdfcde9f-44c3-47c8-8e1b-4c2ac6819ea2",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/54%d8%ae5%d9%87454856%d8%b9%d9%87655555555555555555555555555555555555555555.JPG",
-   "video": "",
-   "time": "2026-12-12T11:37:32+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
+   "source": "الأهرام",
    "region": "مصر",
    "cat": "أخبار مصر"
   },
@@ -268,16 +1115,15 @@
    "cat": "أخبار"
   },
   {
-   "title": "بعد رفع تعريفة الأجرة.. مدير أمن أسيوط يتفقد الحالة الأمنية والمرورية بمواقف السيارات",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=563e261c-72e5-4f66-879c-9a2676a9d376",
-   "image": "",
+   "title": "رئيس الوزراء البلجيكي يتجه للاستقالة",
+   "summary": "قرر رئيس الوزراء البلجيكي بارت دي ويفر، تقديم استقالته مع حكومته على خلفية فشل محاولات التوصل إلى اتفاق بشأن الميزانية الفيدرالية.",
+   "link": "https://rtarabic.com/world/1862975-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%A8%D9%84%D8%AC%D9%8A%D9%83%D9%8A-%D9%8A%D8%B9%D8%AA%D8%B2%D9%85-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%A7%D9%84%D8%A9-%D8%A8%D8%B9%D8%AF-%D9%81%D8%B4%D9%84-%D9%85%D8%AD%D8%A7%D9%88%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%84-%D8%A5%D9%84%D9%89-%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D8%A8%D8%B4%D8%A3%D9%86-%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D8%B1%D8%A7%D9%84%D9%8A%D8%A9/",
+   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d320c4236043e56411b8a.jpg",
    "video": "",
-   "time": "2026-12-12T11:35:27+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
+   "time": "2026-12-12T11:36:03+00:00",
+   "source": "آر تي عربية",
+   "region": "عربي",
+   "cat": "أخبار"
   },
   {
    "title": "مقتل لاعب كرة سلة فلسطيني في غارة إسرائيلية على غزة",
@@ -289,30 +1135,6 @@
    "source": "الشرق الأوسط",
    "region": "عربي",
    "cat": "أخبار"
-  },
-  {
-   "title": "محافظ الجيزة يعاين نسب تنفيذ أعمال إحلال وتجديد وربط خط مياه الشرب قطر 1000 مم بشارع ربيع الجيزي",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=74af2664-0219-4984-86e9-3c999266b456",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T11:33:22+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "جهاز العاشر من رمضان ينفذ تجربة إخلاء عملي بمشاركة الحماية المدنية والإسعاف",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=1be69943-b475-4a83-9f31-98ad529c1977",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T11:33:22+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
   },
   {
    "title": "خطة بوتشيتينو لإنقاذ يونايتد.. نجم برازيلي مخضرم لإحياء خط الهجوم",
@@ -357,18 +1179,6 @@
    "source": "سكاي نيوز عربية",
    "region": "عربي",
    "cat": "أخبار"
-  },
-  {
-   "title": "استنفار أمني وفني.. انفجار خط الغاز بقرية أولاد خلف في دار السلام بسوهاج",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=05ac44ba-ca27-432b-95fc-c8157d05d996",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T11:28:13+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
   },
   {
    "title": "بريطانيا تدرس استعادة عناصر في \"داعش\" من العراق",
@@ -416,30 +1226,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "محافظ المنوفية يوجه بسرعة تجهيز مكتبة مصر العامة بشبين الكوم ودخولها الخدمة",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=c99869f7-9134-40da-a16b-14a46cadb2f2",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T11:25:04+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "وكيل تعليم الوادي الجديد: الالتزام بخطة المناهج ومصلحة الطالب هدف أساسي",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=9236a8ba-5f85-4c99-865b-a46acac326dd",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T11:25:02+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
    "title": "جبل طارق.. مدريد تؤخّر اتفاق بروكسل ولندن والرباط تريد ميثاقاً",
    "summary": "يواجه الاتفاق الأوروبي البريطاني بشأن جبل طارق تأجيلا وضغوطا إسبانية، فيما تتنافس موانئ الجزيرة الخضراء وطنجة المتوسط على حركة الشحن.",
    "link": "https://www.alaraby.co.uk/economy/%D8%AC%D8%A8%D9%84-%D8%B7%D8%A7%D8%B1%D9%82-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D8%AA%D8%A4%D8%AE%D9%91%D8%B1-%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D8%A8%D8%B1%D9%88%D9%83%D8%B3%D9%84-%D9%88%D9%84%D9%86%D8%AF%D9%86-%D9%88%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7-%D8%AA%D8%B1%D9%8A%D8%AF-%D9%85%D9%8A%D8%AB%D8%A7%D9%82%D8%A7%D9%8B",
@@ -449,42 +1235,6 @@
    "source": "العربي الجديد",
    "region": "عربي",
    "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "النائبة ولاء الصبان تقدم طلب إحاطة بشأن امتناع بعض الحاضنات عن تنفيذ أحكام الرؤية الصادرة لصالح الآباء",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=8d4c48be-deb7-4e1f-8ede-263eb43bf37c",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/475c382a-ab5a-4926-84a3-91ffc331361e.jpg",
-   "video": "",
-   "time": "2026-12-12T11:22:53+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "جدو يكشف حقيقة اهتمام بيراميدز بالتعاقد مع مصطفى محمد",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=d94fe331-28ee-44e6-ae7e-5703092f264b",
-   "image": "https://www.shorouknews.com/uploadedimages/Sections/Sports/original/mostafa-mohamed-2027-1.jpg",
-   "video": "",
-   "time": "2026-12-12T11:22:51+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "النائب مختار همام يطالب بإنشاء مناطق تكنولوجية متخصصة لجذب الاستثمارات العالمية وتعزيز مكانة مصر الرقمية",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=88dccb65-1d24-4a25-841f-2a99c7d7d3dd",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/7%d9%816%d8%aa%d9%86%d8%b9%d8%ba%d9%868%d8%ba%d8%b97%d9%86%d9%85%d9%879%d9%85%d8%ae0%d9%87.JPG",
-   "video": "",
-   "time": "2026-12-12T11:20:41+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
   },
   {
    "title": "غزة… استشهاد 5 فلسطينيين بينهم حامل وزوجها في قصف إسرائيلي وإنقاذ جنينها حيا",
@@ -498,19 +1248,7 @@
    "cat": "أخبار"
   },
   {
-   "title": "طهران تصف مزاعم عرض واشنطن إرسال أدوية بالكذبة المخزية.. وتؤكد: لم نتلق أي مقترح إنساني",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=1683cc36-ad8b-427e-80f8-cf2c7f148649",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T11:19:41+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "دوي انفجار في صنعاء والحوثيون يتحدثون عن غارة سعودية على المدينة",
+   "title": "انفجارات في صنعاء بعد غارة سعودية وصواريخ حوثية على عدن",
    "summary": "صنعاء: سمع دوي انفجار في صنعاء السبت وشوهد عمود من الدخان يتصاعد، فيما أفادت قناة “المسيرة” التابعة للحوثيين المدعومين من إيران عن غارة سعودية على العاصمة اليمنية. وأوردت القناة في منشور عبر تلغرام “عدوان سعودي على العاصمة صنعاء”، من دون تقديم مزيد من التفاصيل. #عاجلغارات جوية قوية تستهدف مناطق في صنعاء ومحيطها الآن pi",
    "link": "https://www.alquds.co.uk/%d8%af%d9%88%d9%8a-%d8%a7%d9%86%d9%81%d8%ac%d8%a7%d8%b1-%d9%81%d9%8a-%d8%b5%d9%86%d8%b9%d8%a7%d8%a1-%d9%88%d8%a7%d9%84%d8%ad%d9%88%d8%ab%d9%8a%d9%88%d9%86-%d9%8a%d8%aa%d8%ad%d8%af%d8%ab%d9%88%d9%86/",
    "image": "",
@@ -519,18 +1257,6 @@
    "source": "القدس العربي",
    "region": "عربي",
    "cat": "أخبار"
-  },
-  {
-   "title": "إيران: انفجار ناقلة نفط جنوب هرمز لاصطدامها بلغم بحرى.. بريطانيا: مقذوف مجهول",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%86%D9%81%D8%B7-%D8%AC%D9%86%D9%88%D8%A8-%D9%87%D8%B1%D9%85%D8%B2-%D9%84%D8%A7%D8%B5%D8%B7%D8%AF%D8%A7%D9%85%D9%87%D8%A7-%D8%A8%D9%84%D8%BA%D9%85-%D8%A8%D8%AD%D8%B1%D9%89-%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A7/7652526",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T11:19:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
   },
   {
    "title": "بعد 36 ساعة في البحر.. إنقاذ 10 أشخاص قبالة البرازيل",
@@ -542,18 +1268,6 @@
    "source": "آر تي عربية",
    "region": "عربي",
    "cat": "أخبار"
-  },
-  {
-   "title": "هنادي عبد الخالق: منة شلبي ممثلة قوية جدا وإنسانة أوي في كواليس أي عمل",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=c8c04aca-be70-431f-b4e1-966371ca2983",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/098767890987654444444444444.JPG",
-   "video": "",
-   "time": "2026-12-12T11:16:30+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
   },
   {
    "title": "“هل فات الأوان؟“.. فريد زكريا يناقش فرص التغيير في إسرائيل بعد نتنياهو",
@@ -589,18 +1303,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "التصريح بدفن جثماني زوجين لقيا مصرعهما اختناقا بغاز مدفأة في حدائق أكتوبر",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=ff5713ee-e101-4ca1-bb25-58533c76d0b7",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/elaosboa48109-346x220.jpg",
-   "video": "",
-   "time": "2026-12-12T11:12:20+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
    "title": "ميدان المحطة بالمنيا في ثوبه الجديد.. تطوير للمظهر الحضاري وتوسعة المحور المروري",
    "summary": "",
    "link": "https://www.elwatannews.com/news/details/8415307",
@@ -624,26 +1326,16 @@
    "cat": "أخبار"
   },
   {
-   "title": "غزة: زيادة أعداد المواليد تضاعف أزمة الحضانات وأقسام العناية",
-   "summary": "تواجه حضانات الأطفال، وأقسام العناية بحديثي الولادة في مستشفيات قطاع غزة أزمات متصاعدة في ظل الارتفاع في أعداد المواليد خلال الأشهر الأخيرة.",
-   "link": "https://www.alaraby.co.uk/society/%D8%BA%D8%B2%D8%A9-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A3%D8%B9%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%84%D9%8A%D8%AF-%D8%AA%D8%B6%D8%A7%D8%B9%D9%81-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D8%AD%D8%B6%D8%A7%D9%86%D8%A7%D8%AA-%D9%88%D8%A3%D9%82%D8%B3%D8%A7%D9%85-%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D9%8A%D8%A9",
-   "image": "https://www.alaraby.co.uk/sites/default/files/styles/meduim_16_9/public/2026-12/GettyImages-2293500183.jpg?h=790be497&itok=o1jEYoUX",
+   "title": "محافظ سوهاج يوجه برفع تراكمات القمامة والحشائش أعلى المفيض فوراً | صور",
+   "summary": "",
+   "link": "https://gate.ahram.org.eg/News/6031627.aspx",
+   "image": "",
    "video": "",
-   "time": "2026-12-12T11:08:44+00:00",
-   "source": "العربي الجديد",
-   "region": "عربي",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "غزة: تحذير من تعاظم الكارثة الإنسانية مع اقتراب منخفض جوّي",
-   "summary": "حذّرت لجنة طوارئ الشتاء في قطاع غزة، السبت، من كارثة إنسانية وبيئية وشيكة مع اقتراب منخفض جوي جديد، مؤكدة أن الحلول المؤقتة استنفدت جدواها.",
-   "link": "https://www.alaraby.co.uk/node/15286199",
-   "image": "https://www.alaraby.co.uk/sites/default/files/styles/meduim_16_9/public/2026-12/GettyImages-2308433086.jpg?h=8bfb6159&itok=THS0bqf_",
-   "video": "",
-   "time": "2026-12-12T11:08:28+00:00",
-   "source": "العربي الجديد",
-   "region": "عربي",
-   "cat": "أخبار عاجلة"
+   "time": "2026-12-12T11:08:00+00:00",
+   "via": "google_news_site",
+   "source": "الأهرام",
+   "region": "مصر",
+   "cat": "أخبار مصر"
   },
   {
    "title": "سنجاب يباغت بومة صغيرة.. صورة تفوز بجائزة أطرف صور الحياة البرية لعام 2026",
@@ -657,26 +1349,14 @@
    "cat": "أخبار"
   },
   {
-   "title": "انتشار أمني بالعاصمة اللبنانية قبيل انطلاق تحرك جديد لمناصري حزب الله في الحمرا",
+   "title": "الحماية المدنية تُسيطر على حريق سيارة نقل ببولاق الدكرور",
    "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1-%D8%A3%D9%85%D9%86%D9%8A-%D8%A8%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9-%D8%A7%D9%84%D9%84%D8%A8%D9%86%D8%A7%D9%86%D9%8A%D8%A9-%D9%82%D8%A8%D9%8A%D9%84-%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D8%AA%D8%AD%D8%B1%D9%83-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%84%D9%85%D9%86%D8%A7%D8%B5%D8%B1%D9%8A-%D8%AD%D8%B2%D8%A8/7652509",
+   "link": "https://gate.ahram.org.eg/News/6031607.aspx",
    "image": "",
    "video": "",
-   "time": "2026-12-12T11:05:00+00:00",
+   "time": "2026-12-12T11:07:00+00:00",
    "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "الذهب يرتفع 45 جنيها خلال تعاملات الأسبوع الماضي",
-   "summary": "",
-   "link": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=12122026&id=7a3b71ff-cbf9-4a59-a8cf-9b9610aaa45f",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/776868647777.JPG",
-   "video": "",
-   "time": "2026-12-12T11:04:59+00:00",
-   "via": "google_news_site",
-   "source": "الشروق",
+   "source": "الأهرام",
    "region": "مصر",
    "cat": "أخبار مصر"
   },
@@ -702,17 +1382,6 @@
    "source": "الوطن",
    "region": "مصر",
    "cat": "أخبار مصر"
-  },
-  {
-   "title": "سماع دوي انفجار في صنعاء، واعتراض صاروخين باتجاه الرياض",
-   "summary": "أعلنت السعودية اعتراض صاروخين ومسيّرتين حوثيتين، فيما أفادت جماعة أنصار الله بمقتل العشرات في غارات سعودية على اليمن.",
-   "link": "https://www.bbc.com/arabic/articles/cmlyw5gjq1glo?at_medium=RSS&at_campaign=rss",
-   "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/0b26/live/d2d3c9c0-f5ef-11f1-8981-cf290249d81b.jpg",
-   "video": "",
-   "time": "2026-12-12T11:02:36+00:00",
-   "source": "بي بي سي عربي",
-   "region": "عربي",
-   "cat": "أخبار"
   },
   {
    "title": "مقتل 16 فلسطينياً بنيران إسرائيلية خلال 24 ساعة في غزة",
@@ -744,17 +1413,6 @@
    "video": "",
    "time": "2026-12-12T11:01:12+00:00",
    "source": "آر تي عربية",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "«محيسن»... دراما سعودية تستعيد ذاكرة النخيل والماء",
-   "summary": "يستعيد مسلسل «محيسن» تحوّلات اجتماعية شهدتها الأحساء بين خمسينات وستينات وبداية سبعينات القرن الماضي.",
-   "link": "https://aawsat.com/node/5351877",
-   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1908140.jpeg.webp?VersionId=eUPbG0h9l8W5Z86Z2idXWLVrfPRcHC.9",
-   "video": "",
-   "time": "2026-12-12T11:00:06+00:00",
-   "source": "الشرق الأوسط",
    "region": "عربي",
    "cat": "أخبار"
   },
@@ -818,17 +1476,6 @@
    "cat": "أخبار مصر"
   },
   {
-   "title": "نتنياهو .. أوت !",
-   "summary": "",
-   "link": "https://www.alaraby.co.uk/caricature/%D9%86%D8%AA%D9%86%D9%8A%D8%A7%D9%87%D9%88-%D8%A3%D9%88%D8%AA",
-   "image": "https://www.alaraby.co.uk/sites/default/files/styles/meduim_16_9/public/2026-12/IMG_1635.jpeg?h=d1cb525d&itok=1ddFuuj-",
-   "video": "",
-   "time": "2026-12-12T10:56:01+00:00",
-   "source": "العربي الجديد",
-   "region": "عربي",
-   "cat": "أخبار عاجلة"
-  },
-  {
    "title": "تعثر حظر السلاح الأممي المعدّل رغم حصره بدارفور.. والسودان يُدرج في قانون الدفاع الأمريكي | إقالة وزير النفط في التعديل الوزاري بعد قيادته مساعي إحياء الشراكة الصينية | اقتحام سجن زالنجي يُبرز أزمات «",
    "summary": "في نشرة السودان هذا الأسبوع: توجهت الولايات المتحدة إلى مجلس الأمن هذا الأسبوع بمقترح معدّل تراجعت فيه عن جانب من مسعاها لتشديد العقوبات على السودان، لكنها خرجت بتمديد مؤقت جديد للنظام القائم. فعلى الرغم من تخلي واشنطن عن توسيع حظر السلاح ليشمل البلاد كافة، والاكتفاء بتشديد القيود على المسيّرات في دارفور، فإنها لم تتمك",
    "link": "https://www.madamasr.com/2026/12/12/news/u/%d8%aa%d8%b9%d8%ab%d8%b1%d8%ad%d8%b8%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%a7%d8%ad-%d8%a7%d9%84%d8%a3%d9%85%d9%85%d9%8a-%d8%a7%d9%84%d9%85%d8%b9%d8%af%d9%91%d9%84-%d8%b1%d8%ba%d9%85-%d8%ad%d8%b5%d8%b1/",
@@ -837,51 +1484,6 @@
    "time": "2026-12-12T10:55:08+00:00",
    "source": "مدى مصر",
    "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
-   "title": "ضبط قضايا اتجار بالنقد الأجنبي بقيمة بأكثر من 3 ملايين جنيه خلال 24 ساعة",
-   "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415294",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T10:55:01+00:00",
-   "via": "google_news_site",
-   "source": "الوطن",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "كيريوس يعود إلى ملاعب التنس بعد إيقافه بسبب تعاطي الكوكايين",
-   "summary": "عاد لاعب التنس الأسترالي نيك كيريوس إلى المنافسات بصورة هادئة، عقب إيقافه بسبب تعاطي الكوكايين.",
-   "link": "https://aawsat.com/node/5351875",
-   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910261.jpeg.webp?VersionId=xYzSfqftslwmdFdQYHxl9lybaM4Ditxt",
-   "video": "",
-   "time": "2026-12-12T10:54:39+00:00",
-   "source": "الشرق الأوسط",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "أرباح شركات التقنية السعودية ترتفع 10 % إلى 913 مليون دولار في 9 أشهر",
-   "summary": "سجلت شركات قطاع التطبيقات وخدمات التقنية المدرجة في السوق المالية السعودية نمواً في نتائجها المالية خلال الأشهر التسعة الأولى من عام 2026.",
-   "link": "https://aawsat.com/node/5351874",
-   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910256.jpeg.webp?VersionId=WP.Y1gCrXk3dKkCmMU34FtVhiZQN6zHK",
-   "video": "",
-   "time": "2026-12-12T10:54:28+00:00",
-   "source": "الشرق الأوسط",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "قصف مدفعي وغارات إسرائيلية وتقدّم للآليات في جنوب لبنان",
-   "summary": "حلّق الطيران المسيّر الإسرائيلي على مستوى منخفض فوق مناطق بيروت والضاحية الجنوبية، بعد غياب استمر 10 أيام.",
-   "link": "https://aawsat.com/node/5351873",
-   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910316.jpeg.webp?VersionId=UkWjPe3U3NVYtaqOoyvL42hAzVBgYL5A",
-   "video": "",
-   "time": "2026-12-12T10:53:53+00:00",
-   "source": "الشرق الأوسط",
-   "region": "عربي",
    "cat": "أخبار"
   },
   {
@@ -967,17 +1569,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "سارة تشيهايا ترحل بعيداً عن الكتب التي أحبّتها وأرهقتها",
-   "summary": "تركت الناقدة الأدبية الأميركية سارة تشيهايا، التي رحلت الخميس الماضي، تجربة تتمحور حول علاقتها المعقدة بالكتابة، وتداخل الأدب مع تجربتها النفسية.",
-   "link": "https://www.alaraby.co.uk/culture/%D8%B3%D8%A7%D8%B1%D8%A9-%D8%AA%D8%B4%D9%8A%D9%87%D8%A7%D9%8A%D8%A7-%D8%AA%D8%B1%D8%AD%D9%84-%D8%A8%D8%B9%D9%8A%D8%AF%D8%A7%D9%8B-%D8%B9%D9%86-%D8%A7%D9%84%D9%83%D8%AA%D8%A8-%D8%A7%D9%84%D8%AA%D9%8A-%D8%A3%D8%AD%D8%A8%D9%91%D8%AA%D9%87%D8%A7-%D9%88%D8%A3%D8%B1%D9%87%D9%82%D8%AA%D9%87%D8%A7",
-   "image": "https://www.alaraby.co.uk/sites/default/files/styles/meduim_16_9/public/2026-12/12_3.jpg?h=cd745504&itok=FuwzY2Ib",
-   "video": "",
-   "time": "2026-12-12T10:41:57+00:00",
-   "source": "العربي الجديد",
-   "region": "عربي",
-   "cat": "أخبار عاجلة"
-  },
-  {
    "title": "أسعار الفضة اليوم السبت 12 ديسمبر 2026.. الجرام والسبيكة",
    "summary": "",
    "link": "https://www.elwatannews.com/news/details/8415281",
@@ -1012,17 +1603,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "ضريبة زوكمان على الأثرياء.. المجر تبدأ التطبيق ودول أوروبية قد تلتحق",
-   "summary": "أقرّت المجر ضريبة سنوية على الثروات الصافية فوق مليار فورنت، في خطوة وصفها زوكمان بأنها الأولى عالمياً لاستهداف ثروات فاحشي الثراء.",
-   "link": "https://www.alaraby.co.uk/economy/%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9-%D8%B2%D9%88%D9%83%D9%85%D8%A7%D9%86-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%AC%D8%B1-%D8%AA%D8%A8%D8%AF%D8%A3-%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%88%D8%AF%D9%88%D9%84-%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A%D8%A9-%D9%82%D8%AF-%D8%AA%D9%84%D8%AA%D8%AD%D9%82",
-   "image": "https://www.alaraby.co.uk/sites/default/files/styles/meduim_16_9/public/2026-12/GettyImages-2306510880.jpg?h=b3cc404e&itok=Pf9n0_Ef",
-   "video": "",
-   "time": "2026-12-12T10:38:34+00:00",
-   "source": "العربي الجديد",
-   "region": "عربي",
-   "cat": "أخبار عاجلة"
-  },
-  {
    "title": "الرئيس السيسي يهنئ رئيس بوركينا فاسو بذكرى العيد القومي",
    "summary": "",
    "link": "https://gate.ahram.org.eg/News/6031616.aspx",
@@ -1035,38 +1615,16 @@
    "cat": "أخبار مصر"
   },
   {
-   "title": "نشاط سيبراني \"غير اعتيادي\" يوقف منصات التأمين الصحي في 9 ولايات أمريكية",
+   "title": "أوليسيه يزيد متاعب كومباني في بايرن ميونخ",
    "summary": "",
-   "link": "https://gate.ahram.org.eg/News/6031621.aspx",
+   "link": "https://www.alarabiya.net/sport/2026/12/12/%D8%A7%D9%88%D9%84%D9%8A%D8%B3%D9%8A%D9%87-%D9%8A%D8%B2%D9%8A%D8%AF-%D9%85%D8%AA%D8%A7%D8%B9%D8%A8-%D9%83%D9%88%D9%85%D8%A8%D8%A7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A8%D8%A7%D9%8A%D8%B1%D9%86-%D9%85%D9%8A%D9%88%D9%86%D8%AE",
    "image": "",
    "video": "",
    "time": "2026-12-12T10:38:00+00:00",
    "via": "google_news_site",
-   "source": "الأهرام",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "فيديو يرصد انفجار بلغراد.. حصيلة ثقيلة وأضرار واسعة",
-   "summary": "هز انفجار في مصنع متفجرات إحدى ضواحي العاصمة الصربية بلغراد في وقت مبكر من، السبت، مما تسبب في إصابة نحو 700 شخص ومقتل ⁠عدد غير معروف وإلحاق أضرار كبيرة بالمناطق السكنية.",
-   "link": "https://www.skynewsarabia.com/world/1910752-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%8A%D8%B1%D8%B5%D8%AF-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-%D8%A8%D9%84%D8%BA%D8%B1%D8%A7%D8%AF-%D8%AD%D8%B5%D9%8A%D9%84%D8%A9-%D8%AB%D9%82%D9%8A%D9%84%D8%A9-%D9%88%D8%A3%D8%B6%D8%B1%D8%A7%D8%B1-%D9%88%D8%A7%D8%B3%D8%B9%D8%A9",
-   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910749/95/53/1-1910749.JPG",
-   "video": "",
-   "time": "2026-12-12T10:37:08+00:00",
-   "source": "سكاي نيوز عربية",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "الدفاع الروسية: تحييد نحو 1100 جندي أوكراني و1500 مسيرة خلال 24 ساعة",
-   "summary": "أفادت الدفاع الروسية اليوم السبت بأن خسائر أوكرانيا خلال اليوم الماضي بلغت نحو 1095 جنديا، بينما واصل الجيش الروسي ضرب مرافق البنية التحتية التي تستخدمها القوات الأوكرانية.",
-   "link": "https://rtarabic.com/russia/1862965-%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A%D8%A9-%D8%AA%D8%AD%D9%8A%D9%8A%D8%AF-%D9%86%D8%AD%D9%88-1100-%D8%AC%D9%86%D8%AF%D9%8A-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A-%D9%881500-%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-24-%D8%B3%D8%A7%D8%B9%D8%A9/",
-   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d25024c59b73536552273.jpg",
-   "video": "",
-   "time": "2026-12-12T10:36:45+00:00",
-   "source": "آر تي عربية",
-   "region": "عربي",
-   "cat": "أخبار"
+   "source": "العربية",
+   "region": "عربي/خليج",
+   "cat": "أخبار عربية وعالمية"
   },
   {
    "title": "انفجارات قوية بمصنع للمتفجرات في صربيا.. سقوط قتلى ومئات المصابين",
@@ -1092,18 +1650,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "رئيس مياه القناة يتفقد محطات الشرب والصرف الصحي في بورسعيد والإسماعيلية والسويس",
-   "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415268",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T10:29:45+00:00",
-   "via": "google_news_site",
-   "source": "الوطن",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
    "title": "إسبانيا: عودة الزعيم الانفصالي الكاتالوني كارلس بيغديمونت إلى برشلونة بعد سنوات في المنفى",
    "summary": "بعد تسع سنوات قضاها في المنفى ببلجيكا، عاد الزعيم الانفصالي الكاتالوني كارلس بيغديمونت إلى إسبانيا السبت، مستفيدا من قانون العفو الذي أتاح إسقاط الملاحقات القضائية بحقه. وتأتي عودته في ظل تحولات سياسية تشهدها البلاد، مع تصاعد نفوذ اليمين المعارض لاستقلال كاتالونيا.",
    "link": "https://www.france24.com/ar/%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7/20261212-%D8%A7%D9%84%D8%B2%D8%B9%D9%8A%D9%85-%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%B5%D8%A7%D9%84%D9%8A-%D8%A7%D9%84%D9%83%D8%A7%D8%AA%D8%A7%D9%84%D9%88%D9%86%D9%8A-%D8%B9%D9%88%D8%AF%D8%A9-%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D9%86%D9%81%D9%89",
@@ -1115,18 +1661,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "ضبط منادي سيارات يطلب مبالغ مالية دون وجه حق في العجوزة",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%B6%D8%A8%D8%B7-%D9%85%D9%86%D8%A7%D8%AF%D9%8A-%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D9%8A%D8%B7%D9%84%D8%A8-%D9%85%D8%A8%D8%A7%D9%84%D8%BA-%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%AF%D9%88%D9%86-%D9%88%D8%AC%D9%87-%D8%AD%D9%82-%D9%81%D9%8A/7652431",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T10:26:32+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
    "title": "الجزائريون يؤدون صلاة الاستسقاء وسط موجة جفاف حادة",
    "summary": "الجزائر: أدى جزائريون، السبت، صلاة الاستسقاء في مساجد بمختلف أنحاء البلاد طلبا لهطول الأمطار، استجابة لدعوة السلطات، إثر موجة جفاف تسببت في تأخر موسم الحرث والبذر بمناطق واسعة. وجاءت إقامة الصلاة استجابة لدعوة وجهتها وزارة الشؤون الدينية والأوقاف، الثلاثاء الماضي، إلى المواطنين لأداء صلاة الاستسقاء في جميع مساجد البلاد",
    "link": "https://www.alquds.co.uk/%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1%d9%8a%d9%88%d9%86-%d9%8a%d8%a4%d8%af%d9%88%d9%86-%d8%b5%d9%84%d8%a7%d8%a9-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d8%b3%d9%82%d8%a7%d8%a1-%d9%88%d8%b3%d8%b7-%d9%85/",
@@ -1136,6 +1670,18 @@
    "source": "القدس العربي",
    "region": "عربي",
    "cat": "أخبار"
+  },
+  {
+   "title": "\"أوبن إيه آي\" تطلق نموذجها الجديد \"استرا 6.3\" بقدرات متطورة في الذكاء الاصطناعي",
+   "summary": "",
+   "link": "https://gate.ahram.org.eg/News/6031550.aspx",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T10:21:00+00:00",
+   "via": "google_news_site",
+   "source": "الأهرام",
+   "region": "مصر",
+   "cat": "أخبار مصر"
   },
   {
    "title": "ماتشيدا زيلفيا يفوز على سيريزو أوساكا في الدوري الياباني",
@@ -1162,63 +1708,6 @@
    "cat": "أخبار مصر"
   },
   {
-   "title": "مصرع شخص إثر سقوط لوح رخام عليه بالقرب من مزلقان العصلوجي بالشرقية",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D9%85%D8%B5%D8%B1%D8%B9-%D8%B4%D8%AE%D8%B5-%D8%A5%D8%AB%D8%B1-%D8%B3%D9%82%D9%88%D8%B7-%D9%84%D9%88%D8%AD-%D8%B1%D8%AE%D8%A7%D9%85-%D8%B9%D9%84%D9%8A%D9%87-%D8%A8%D8%A7%D9%84%D9%82%D8%B1%D8%A8-%D9%85%D9%86-%D9%85%D8%B2%D9%84%D9%82%D8%A7%D9%86/7652433",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T10:18:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "عمار قناة أستاذ العلوم السياسية: تبادل الأسرى من أبرز الملفات المرتبطة بالهدن الروسية",
-   "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415262",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T10:17:37+00:00",
-   "via": "google_news_site",
-   "source": "الوطن",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "غزة: إنقاذ جنين من رحم والدته بعد مقتلها في قصف إسرائيلي",
-   "summary": "تمكنت الطواقم الطبية في قطاع غزة من استخراج جنين من رحم سيدة توفيت مع زوجها إثر قصف إسرائيلي.",
-   "link": "https://aawsat.com/node/5351849",
-   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910278.jpeg.webp?VersionId=BK5bLP5zskZ7hjXkUmrrHRdG6NEvxLhX",
-   "video": "",
-   "time": "2026-12-12T10:17:23+00:00",
-   "source": "الشرق الأوسط",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "اختراق بيانات يصيب شركات طيران أوروبية منخفضة التكلفة",
-   "summary": "بيانات شخصية لأكثر من 575 ألف مسافر سُرقت في هجمات إلكترونية استهدفت شركات طيران منخفض التكلفة في أوروبا مثل «رايان إير»، و«ويز إير»، و«جيت2».",
-   "link": "https://aawsat.com/node/5351848",
-   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910243.jpeg.webp?VersionId=Uxc7xVL1LwG82Wq6icJgA2Xri7tsKOsK",
-   "video": "",
-   "time": "2026-12-12T10:17:12+00:00",
-   "source": "الشرق الأوسط",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "القضاء الأميركي يوقف مساعي البنتاغون لمعاقبة سيناتور بسبب فيديو",
-   "summary": "أيّدت محكمة استئناف أميركية قراراً يمنع البنتاغون من فرض عقوبات على السيناتور مارك كيلي، على خلفية مقطع فيديو دعا فيه العسكريين لرفض الأوامر غير «القانونية».",
-   "link": "https://aawsat.com/node/5351847",
-   "image": "https://static.srpcdigital.com/styles/414x217/public/2026-12/1910255.jpeg.webp?VersionId=M6iqeOv3lf88hwuNZ9hR.VbT20RPWEz2",
-   "video": "",
-   "time": "2026-12-12T10:16:56+00:00",
-   "source": "الشرق الأوسط",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
    "title": "انقلاب جماعي في ريال مدريد على فينيسيوس جونيور",
    "summary": "مدريد- “القدس العربي”: فجرت مصادر صحافية إسبانية، مفاجأة من الوزن الثقيل بشأن موقف لاعبي ريال مدريد من غياب زميلهم البرازيلي فينيسيوس جونيور عن التشكيل الأساسي للفريق، وذلك بعد جلوسه على مقاعد البدلاء طوال الـ90 دقيقة في مباراة منتصف الأسبوع أمام أرسنال، التي احتضنها ملعب “الإمارات” وانتهت بفوز عملاق الليغا بأربعة أهدا",
    "link": "https://www.alquds.co.uk/%d8%a7%d9%86%d9%82%d9%84%d8%a7%d8%a8-%d8%ac%d9%85%d8%a7%d8%b9%d9%8a-%d9%81%d9%8a-%d8%b1%d9%8a%d8%a7%d9%84-%d9%85%d8%af%d8%b1%d9%8a%d8%af-%d8%b9%d9%84%d9%89-%d9%81%d9%8a%d9%86%d9%8a%d8%b3%d9%8a%d9%88/",
@@ -1226,51 +1715,6 @@
    "video": "",
    "time": "2026-12-12T10:10:12+00:00",
    "source": "القدس العربي",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "مصر ضمن أقوى 20 جيشا في العالم عام 2026.. وإسرائيل في المركز الـ15",
-   "summary": "قالت منصة ناتسيف نت الإسرائيلية إن تصنيف أقوى 25 قوة عسكرية في العالم لعام 2026 وضع مصر في المركز الـ19 عالميا، بينما احتلت إسرائيل المركز الـ15.",
-   "link": "https://rtarabic.com/middle_east/1862955-%D9%85%D8%B5%D8%B1-%D8%B6%D9%85%D9%86-%D8%A3%D9%82%D9%88%D9%89-20-%D8%AC%D9%8A%D8%B4%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%B9%D8%A7%D9%85-2026-%D9%88%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%8015/",
-   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d193f4236043a2445723f.jpg",
-   "video": "",
-   "time": "2026-12-12T10:06:25+00:00",
-   "source": "آر تي عربية",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "جدول ترتيب الدوري التركي قبل مباريات اليوم وقمة طرابزون وفنربخشة غدًا",
-   "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415255",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T10:03:30+00:00",
-   "via": "google_news_site",
-   "source": "الوطن",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "كمية القهوة التي يمكن تناولها في اليوم دون ضرر",
-   "summary": "يشير الدكتور أنطون فاخليايف أخصائي أمراض القلب، إلى أن كوبا أو كوبين من القهوة لا يشكلان أي خطر على البالغين الأصحاء، ولكن ينبغي على الأطفال تجنب شرب القهوة.",
-   "link": "https://rtarabic.com/health/1862544-%D9%83%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9-%D8%A7%D9%84%D8%AA%D9%8A-%D9%8A%D9%85%D9%83%D9%86-%D8%AA%D9%86%D8%A7%D9%88%D9%84%D9%87%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%AF%D9%88%D9%86-%D8%B6%D8%B1%D8%B1/",
-   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1baa94423604422d715b25.jpg",
-   "video": "",
-   "time": "2026-12-12T09:58:38+00:00",
-   "source": "آر تي عربية",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "قبيل قمة مجموعة العشرين.. موسكو توضح العوامل الرئيسية التي تقوض النظام الاقتصادي العالمي",
-   "summary": "أعلنت وزارة الخارجية الروسية في بيان لها اليوم السبت، أن موسكو تتوقع أن تقدم نتائج قمة مجموعة العشرين (G20) دفعة نحو العودة إلى تعاون عادل ومفيد لجميع الأطراف.",
-   "link": "https://rtarabic.com/world/1862958-%D9%82%D8%A8%D9%8A%D9%84-%D9%82%D9%85%D8%A9-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%8A%D9%86-%D9%85%D9%88%D8%B3%D9%83%D9%88-%D8%AA%D9%88%D8%B6%D8%AD-%D8%A7%D9%84%D8%B9%D9%88%D8%A7%D9%85%D9%84-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA%D9%82%D9%88%D8%B6-%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A/",
-   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d1aec4c59b73667170262.jpg",
-   "video": "",
-   "time": "2026-12-12T09:57:20+00:00",
-   "source": "آر تي عربية",
    "region": "عربي",
    "cat": "أخبار"
   },
@@ -1286,18 +1730,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "تشكيل النصر المتوقع أمام الشباب في الدوري السعودي.. موقف رونالدو والموعد",
-   "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415250",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:56:02+00:00",
-   "via": "google_news_site",
-   "source": "الوطن",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
    "title": "الأهلي راحة من التدريبات اليوم",
    "summary": "",
    "link": "https://gate.ahram.org.eg/News/6031601.aspx",
@@ -1308,18 +1740,6 @@
    "source": "الأهرام",
    "region": "مصر",
    "cat": "أخبار مصر"
-  },
-  {
-   "title": "تقديم موعد مباراة النصر ضد الشباب فى الدوري السعودي",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D9%85%D9%88%D8%B9%D8%AF-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%B6%D8%AF-%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D9%81%D9%89-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A/7652355",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:56:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
   },
   {
    "title": "لبنان… نسف إسرائيلي بمرجعيون وغارات على صور وقصف في النبطية",
@@ -1333,17 +1753,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "جدل بشأن استضافة قمة الـ20 بمنتجع ترامب.. والبيت الأبيض يرد",
-   "summary": "دافع البيت الأبيض، الجمعة، عن قرار الرئيس الأميركي دونالد ترامب استضافة قمة مجموعة العشرين في ناد للغولف يملكه في ميامي، مؤكدا أنه لن يحقق أي أرباح شخصية من الحدث، وسط انتقادات بشأن تضارب محتمل في المصالح.",
-   "link": "https://www.skynewsarabia.com/world/1910735-%D8%AC%D8%AF%D9%84-%D8%A8%D8%B4%D8%A3%D9%86-%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9-%D9%82%D9%85%D8%A9-%D8%A7%D9%8420-%D8%A8%D9%85%D9%86%D8%AA%D8%AC%D8%B9-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%88%D8%A7%D9%84%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6-%D9%8A%D8%B1%D8%AF",
-   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910734/95/53/1-1910734.jpg",
-   "video": "",
-   "time": "2026-12-12T09:54:23+00:00",
-   "source": "سكاي نيوز عربية",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
    "title": "ما نعرفه عن المصنع الصربي ومدى قوة الانفجار الذي وقع به",
    "summary": "أعلنت السلطات الصربية وقوع انفجارات في شركة برفا إسكرا-نامنسكا برويزفودنيا، وهي شركة صربية لتصنيع المواد الدفاعية والكيميائية، تقع على بعد حوالي 12 ميلا جنوب غرب بلغراد.",
    "link": "https://arabic.cnn.com/world/article/2026/12/12/what-we-know-about-the-serbian-factory-explosion",
@@ -1351,40 +1760,6 @@
    "video": "",
    "time": "2026-12-12T09:54:03+00:00",
    "source": "سي إن إن عربي",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "التحقيق مع شاب اشترى تمساح عبر الإنترنت في الوراق",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D9%85%D8%B9-%D8%B4%D8%A7%D8%A8-%D8%A7%D8%B4%D8%AA%D8%B1%D9%89-%D8%AA%D9%85%D8%B3%D8%A7%D8%AD-%D8%B9%D8%A8%D8%B1-%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82/7652390",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:53:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "300 ألف دولار و3 أبطال عرب.. ختام مثير لموسم دوري المقاتلين المحترفين في السعودية",
-   "summary": "أسدل دوري المقاتلين المحترفين للفنون القتالية المختلطة (PFL MENA) الستار على منافسات موسم 2026 بتتويج 3 أبطال عرب بألقاب فئات الويلتر والوزن الخفيف والريشة ضمن منافسات PFL MENA 12.",
-   "link": "https://rtarabic.com/sport/1862959-300-%D8%A3%D9%84%D9%81-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%883-%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D8%B9%D8%B1%D8%A8-%D8%AE%D8%AA%D8%A7%D9%85-%D9%85%D8%AB%D9%8A%D8%B1-%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%AA%D9%84%D9%8A%D9%86-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/",
-   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d1cc64236043e4b2f61a0.jpg",
-   "video": "",
-   "time": "2026-12-12T09:51:01+00:00",
-   "source": "آر تي عربية",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "صربيا.. مقتل عنصر إطفاء وإصابة نحو 700 شخص بانفجارات مصنع عسكري",
-   "summary": "أعلن رئيس قطاع الطوارئ بوزارة الداخلية الصربية لوكا تشاوشيتش إصابة نحو 700 شخص جراء انفجارات المصنع العسكري قرب العاصمة بلغراد، فيما أفادت تقارير بمقتل أحد عناصر الإطفاء.",
-   "link": "https://rtarabic.com/world/1862924-%D8%B5%D8%B1%D8%A8%D9%8A%D8%A7-%D9%85%D9%82%D8%AA%D9%84-%D8%B9%D9%86%D8%B5%D8%B1-%D8%A5%D8%B7%D9%81%D8%A7%D8%A1-%D9%88%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D9%86%D8%AD%D9%88-700-%D8%B4%D8%AE%D8%B5-%D8%A8%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA-%D9%85%D8%B5%D9%86%D8%B9-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A/",
-   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1cf94b4236043cec5bef8f.jpg",
-   "video": "",
-   "time": "2026-12-12T09:49:01+00:00",
-   "source": "آر تي عربية",
    "region": "عربي",
    "cat": "أخبار"
   },
@@ -1411,17 +1786,6 @@
    "source": "الأهرام",
    "region": "مصر",
    "cat": "أخبار مصر"
-  },
-  {
-   "title": "إسبانيا.. زعيم كتالونيا الانفصالي ينهي منفاه في بلجيكا",
-   "summary": "عاد الزعيم الانفصالي الكتالوني كارليس بوجديمون إلى إسبانيا السبت، بعد مرور ما يزيد قليلا على تسع سنوات على فراره إلى بلجيكا، عقب بعد قيادته محاولة استقلال فاشلة لإقليم كتالونيا.",
-   "link": "https://rtarabic.com/world/1862957-%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A7-%D8%B2%D8%B9%D9%8A%D9%85-%D9%83%D8%AA%D8%A7%D9%84%D9%88%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%B5%D8%A7%D9%84%D9%8A-%D9%8A%D9%86%D9%87%D9%8A-%D9%85%D9%86%D9%81%D8%A7%D9%87-%D9%81%D9%8A-%D8%A8%D9%84%D8%AC%D9%8A%D9%83%D8%A7/",
-   "image": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d1a274c59b7366717025c.jpg",
-   "video": "",
-   "time": "2026-12-12T09:47:02+00:00",
-   "source": "آر تي عربية",
-   "region": "عربي",
-   "cat": "أخبار"
   },
   {
    "title": "تشكيل برشلونة المتوقع لمواجهة ملقا في الدوري الإسباني",
@@ -1460,18 +1824,6 @@
    "cat": "أخبار مصر"
   },
   {
-   "title": "أنصار نتنياهو يستعدون للتظاهر بعد يوم من تولي آيزنكوت رئاسة الحكومة",
-   "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415247",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:45:40+00:00",
-   "via": "google_news_site",
-   "source": "الوطن",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
    "title": "القضاء الأميركي يوقف مساعي البنتاغون لمعاقبة سيناتور ديموقراطي بسبب فيديو",
    "summary": "",
    "link": "https://www.alarabiya.net/arab-and-world/american-elections-2016/2026/12/12/%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D9%88%D9%82%D9%81-%D9%85%D8%B3%D8%A7%D8%B9%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D8%AA%D8%A7%D8%BA%D9%88%D9%86-%D9%84%D9%85%D8%B9%D8%A7%D9%82%D8%A8%D8%A9-%D8%B3%D9%8A%D9%86%D8%A7%D8%AA%D9%88%D8%B1-%D8%A8%D8%B3%D8%A8%D8%A8-%D9%81%D9%8A%D8%AF%D9%8A%D9%88",
@@ -1495,29 +1847,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "أسوان تستقبل الفوج الثاني من «قطار الشباب» بـ 260 شابا لتنشيط السياحة الداخلية",
-   "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415241",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:42:55+00:00",
-   "via": "google_news_site",
-   "source": "الوطن",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "صليب معقوف وبيان عنصري.. من هو منفذ هجوم ميلووكي؟",
-   "summary": "أعلنت الشرطة الأميركية أن شابا يبلغ من العمر 19 عاما نفذ هجوما على مركز الدعوة الإسلامي في مدينة ميلووكي بولاية ويسكونسن، الجمعة، في واقعة وصفتها السلطات بأنها \"هجوم استهدف المجتمع المسلم\".",
-   "link": "https://www.skynewsarabia.com/world/1910713-%D8%B5%D9%84%D9%8A%D8%A8-%D9%85%D8%B9%D9%82%D9%88%D9%81-%D9%88%D8%A8%D9%8A%D8%A7%D9%86-%D8%B9%D9%86%D8%B5%D8%B1%D9%8A-%D9%87%D9%88-%D9%85%D9%86%D9%81%D8%B0-%D9%87%D8%AC%D9%88%D9%85-%D9%85%D9%8A%D9%84%D9%88%D9%88%D9%83%D9%8A",
-   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910712/95/53/1-1910712.jpg",
-   "video": "",
-   "time": "2026-12-12T09:42:43+00:00",
-   "source": "سكاي نيوز عربية",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
    "title": "النفط الكويتي ينخفض بمقدار 3.88 دولار إلى 70.58 دولار للبرميل",
    "summary": "",
    "link": "https://gate.ahram.org.eg/News/6031586.aspx",
@@ -1530,9 +1859,9 @@
    "cat": "أخبار مصر"
   },
   {
-   "title": "تشكيل صن داونز المتوقع لمواجهة بالميراس في كأس إنتركونتيننتال",
+   "title": "6 شهداء في غارات إسرائيلية على قطاع غزة منذ فجر اليوم",
    "summary": "",
-   "link": "https://gate.ahram.org.eg/News/6031584.aspx",
+   "link": "https://gate.ahram.org.eg/News/6031585.aspx",
    "image": "",
    "video": "",
    "time": "2026-12-12T09:41:00+00:00",
@@ -1542,9 +1871,9 @@
    "cat": "أخبار مصر"
   },
   {
-   "title": "6 شهداء في غارات إسرائيلية على قطاع غزة منذ فجر اليوم",
+   "title": "تشكيل صن داونز المتوقع لمواجهة بالميراس في كأس إنتركونتيننتال",
    "summary": "",
-   "link": "https://gate.ahram.org.eg/News/6031585.aspx",
+   "link": "https://gate.ahram.org.eg/News/6031584.aspx",
    "image": "",
    "video": "",
    "time": "2026-12-12T09:41:00+00:00",
@@ -1577,113 +1906,41 @@
    "cat": "أخبار مصر"
   },
   {
-   "title": "تشكيل تشيلسي المتوقع لمواجهة مانشستر سيتي في الدوري الإنجليزي",
-   "summary": "",
-   "link": "https://gate.ahram.org.eg/News/6031578.aspx",
+   "title": "\"أبو الهول التشيكي\".. قصة الملياردير كريتينسكي رئيس وست هام الجديد",
+   "summary": "دانييل كريتينسكي ليس دخيلا على عالم كرة القدم بشكل عام، لكن بالتأكيد ستكون خطوته لإعادة وست هام إلى سابق عهده هامة للغاية.",
+   "link": "https://www.aljazeera.net/sport/2026/12/12/%d8%a3%d8%a8%d9%88-%d8%a7%d9%84%d9%87%d9%88%d9%84-%d8%a7%d9%84%d8%aa%d8%b4%d9%8a%d9%83%d9%8a-%d9%82%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d9%84%d9%8a%d8%a7%d8%b1%d8%af%d9%8a%d8%b1?traffic_source=rss",
    "image": "",
    "video": "",
-   "time": "2026-12-12T09:40:00+00:00",
-   "via": "google_news_site",
-   "source": "الأهرام",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "تحت رقابة الأقمار الصناعية.. «الزراعة» تستعد لموسم تصدير البطاطس",
-   "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415239",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:38:04+00:00",
-   "via": "google_news_site",
-   "source": "الوطن",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "مصر وإسرائيل.. تفاصيل أول اتصال في عهد آيزنكوت",
-   "summary": "بحث وزير الخارجية المصري بدر عبد العاطي، مساء الجمعة، مع نظيره الإسرائيلي يائير لابيد الأوضاع الإنسانية في قطاع غزة والضفة الغربية، وهو أول اتصال معلن بين الجانبين منذ تشكيل الحكومة الإسرائيلية الجديدة برئاسة غادي آيزنكوت.",
-   "link": "https://www.skynewsarabia.com/middle-east/1910733-%D9%85%D8%B5%D8%B1-%D9%88%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-%D8%B9%D9%87%D8%AF-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA",
-   "image": "https://images.skynewsarabia.com/images/v2/2026/11/28/1907750/95/53/1-1907750.jpg",
-   "video": "",
-   "time": "2026-12-12T09:36:07+00:00",
-   "source": "سكاي نيوز عربية",
+   "time": "2026-12-12T09:32:11+00:00",
+   "source": "الجزيرة نت",
    "region": "عربي",
    "cat": "أخبار"
   },
   {
-   "title": "تشكيل مانشستر سيتي المتوقع لمواجهة تشيلسي في الدوري الإنجليزي",
-   "summary": "",
-   "link": "https://gate.ahram.org.eg/News/6031576.aspx",
+   "title": "ارتطم بعمود إنارة ولوحة إعلانية.. ماذا حدث لمدافع إنتر ومنتخب ألمانيا؟",
+   "summary": "يان بيسيك مدافع إنتر الإيطالي ومنتخب ألمانيا اصطدم خلال حادث سيارة بعمود إنارة ثم لوحة إعلانية وتسبب الحادث في كدمات مختلفة.",
+   "link": "https://www.aljazeera.net/sport/2026/12/12/%d8%a7%d8%b1%d8%aa%d8%b7%d9%85-%d8%a8%d8%b9%d9%85%d9%88%d8%af-%d8%a5%d9%86%d8%a7%d8%b1%d8%a9-%d9%88%d9%84%d9%88%d8%ad%d8%a9-%d8%a5%d8%b9%d9%84%d8%a7%d9%86%d9%8a%d8%a9-%d9%85%d8%a7%d8%b0%d8%a7?traffic_source=rss",
    "image": "",
    "video": "",
-   "time": "2026-12-12T09:32:00+00:00",
-   "via": "google_news_site",
-   "source": "الأهرام",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "ضبط قضايا إتجار بالنقد الأجنبى بأكثر من 3 ملايين جنيه خلال 24 ساعة",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%B6%D8%A8%D8%B7-%D9%82%D8%B6%D8%A7%D9%8A%D8%A7-%D8%A5%D8%AA%D8%AC%D8%A7%D8%B1-%D8%A8%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%89-%D8%A8%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-3-%D9%85%D9%84%D8%A7%D9%8A%D9%8A%D9%86-%D8%AC%D9%86%D9%8A%D9%87/7652348",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:32:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "نقابة الموسيقيين تبحث الموافقة على رفع الإيقاف عن عصام صاصا وتسمح بعودته للغناء",
-   "summary": "",
-   "link": "https://gate.ahram.org.eg/News/6031580.aspx",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:31:00+00:00",
-   "via": "google_news_site",
-   "source": "الأهرام",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
-   "title": "ضبط نحو 3 أطنان دقيق أبيض في حملات تموينية على المخابز خلال 24 ساعة",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%B6%D8%A8%D8%B7-%D9%86%D8%AD%D9%88-3-%D8%A3%D8%B7%D9%86%D8%A7%D9%86-%D8%AF%D9%82%D9%8A%D9%82-%D8%A3%D8%A8%D9%8A%D8%B6-%D9%81%D9%8A-%D8%AD%D9%85%D9%84%D8%A7%D8%AA-%D8%AA%D9%85%D9%88%D9%8A%D9%86%D9%8A%D8%A9-%D8%B9%D9%84%D9%89/7652346",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:29:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "بغداد تحسم الجدل بشأن شراء منظومة \"إس-400\" الروسية",
-   "summary": "نفى العراق، السبت، الأنباء المتداولة بشأن اعتزامه شراء منظومة الدفاع الجوي الروسية \"إس-400\"، مؤكدا أن خططه لتطوير قدراته الدفاعية تسير وفق برامج وموازنات محددة.",
-   "link": "https://www.skynewsarabia.com/middle-east/1910717-%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B3%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%84-%D8%A8%D8%B4%D8%A3%D9%86-%D8%B4%D8%B1%D8%A7%D8%A1-%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9-%D8%A5%D8%B3-400-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A%D8%A9",
-   "image": "https://images.skynewsarabia.com/images/v2/2025/12/18/1840904/95/53/1-1840904.jpeg",
-   "video": "",
-   "time": "2026-12-12T09:25:48+00:00",
-   "source": "سكاي نيوز عربية",
+   "time": "2026-12-12T09:30:00+00:00",
+   "source": "الجزيرة نت",
    "region": "عربي",
    "cat": "أخبار"
   },
   {
-   "title": "نيويورك تايمز: واشنطن طرحت على مسؤولين كوبيين الانتقال للمنفى في تركيا",
-   "summary": "واشنطن (الولايات المتحدة): كثّفت إدارة الرئيس الأمريكي دونالد ترامب جهودها لإطاحة الحكم الشيوعي في كوبا واقترحت حتّى على مسؤولين كوبيين الانتقال إلى المنفى في تركيا، وفق ما كشفت صحيفة “نيويورك تايمز” الجمعة. وأفادت بأن واشنطن عرضت على ما بين ثلاثة إلى ستة مسؤولين كوبيين، من بينهم الرئيس ميغيل دياز-كانيل وسلفه راوول كاس",
-   "link": "https://www.alquds.co.uk/%d9%86%d9%8a%d9%88%d9%8a%d9%88%d8%b1%d9%83-%d8%aa%d8%a7%d9%8a%d9%85%d8%b2-%d9%88%d8%a7%d8%b4%d9%86%d8%b7%d9%86-%d8%b7%d8%b1%d8%ad%d8%aa-%d8%b9%d9%84%d9%89-%d9%85%d8%b3%d8%a4%d9%88%d9%84%d9%8a%d9%86/",
+   "title": "صندوق النقد الدولي يوافق على صرف 1.2 مليار دولار لباكستان",
+   "summary": "وافق صندوق النقد الدولي على صرف نحو 1.2 مليار دولار لباكستان ضمن برنامجين تمويليين، ليرتفع إجمالي المدفوعات إلى 6 مليارات دولار، محذرا من مخاطر اقتصادية وداعيا إلى مواصلة الإصلاحات.",
+   "link": "https://www.aljazeera.net/ebusiness/2026/12/12/%d8%b5%d9%86%d8%af%d9%88%d9%82-%d8%a7%d9%84%d9%86%d9%82%d8%af-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a-%d9%8a%d9%88%d8%a7%d9%81%d9%82-%d8%b9%d9%84%d9%89-%d8%b5%d8%b1%d9%81-1-2?traffic_source=rss",
    "image": "",
    "video": "",
-   "time": "2026-12-12T09:25:48+00:00",
-   "source": "القدس العربي",
+   "time": "2026-12-12T09:27:34+00:00",
+   "source": "الجزيرة نت",
    "region": "عربي",
    "cat": "أخبار"
   },
   {
-   "title": "صربيا: قتلى ومئات الجرحى جراء انفجار في مصنع للمتفجرات قرب بلغراد",
-   "summary": "هز انفجار عنيف مصنعا لإنتاج المتفجرات في صربيا، ليل الجمعة السبت، متسببا في مقتل أشخاص وإصابة نحو 700 آخرين، وفق حصيلة أولية أعلنتها هيئات الإغاثة المحلية. ووقعت الانفجارات في بلدة باريتش، الواقعة جنوب غرب العاصمة بلغراد، فيما أمرت السلطات بإجلاء السكان ومراقبة مستويات تلوث الهواء.",
+   "title": "صربيا: سبعة قتلى على الأقل وأكثر من ألف جريح جراء انفجار في مصنع للمتفجرات قرب بلغراد",
+   "summary": "هز انفجار عنيف مصنعا لإنتاج المتفجرات في صربيا، ليل الجمعة السبت، متسببا في مقتل سبعة أشخاص على الأقل وإصابة 1300 آخرين، وفق حصيلة أولية أعلنتها هيئات الإغاثة المحلية. ووقعت الانفجارات في بلدة باريتش، الواقعة جنوب غرب العاصمة بلغراد، فيما أمرت السلطات بإجلاء السكان ومراقبة مستويات تلوث الهواء.",
    "link": "https://www.france24.com/ar/%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7/20261212-%D8%B5%D8%B1%D8%A8%D9%8A%D8%A7-%D9%82%D8%AA%D9%84%D9%89-%D9%85%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%B1%D8%AD%D9%89-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-%D9%85%D8%B5%D9%86%D8%B9-%D9%85%D8%AA%D9%81%D8%AC%D8%B1%D8%A7%D8%AA-%D8%A8%D9%84%D8%BA%D8%B1%D8%A7-%D8%A5%D8%BA%D8%A7%D8%AB%D8%A9",
    "image": "https://s.france24.com/media/display/a7e2932c-f608-11f1-aba6-efe0e62d6892/w:1024/p:16x9/AFP-20261212-E2B8866-v2-HighRes-SerbiaExplosionFactoryWeaponry.jpg",
    "video": "",
@@ -1693,38 +1950,15 @@
    "cat": "أخبار"
   },
   {
-   "title": "مداهمات إسرائيلية في نابلس وطوباس.. واعتقالات بالعشرات",
-   "summary": "شنت القوات الإسرائيلية، السبت، حملة اقتحامات ومداهمات واسعة في شمالي الضفة الغربية، أسفرت عن اعتقال واحتجاز عشرات الفلسطينيين في محافظتي نابلس وطوباس.",
-   "link": "https://www.skynewsarabia.com/middle-east/1910716-%D9%85%D8%AF%D8%A7%D9%87%D9%85%D8%A7%D8%AA-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D9%86%D8%A7%D8%A8%D9%84%D8%B3-%D9%88%D8%B7%D9%88%D8%A8%D8%A7%D8%B3-%D9%88%D8%A7%D8%B9%D8%AA%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D8%A7%D8%AA",
-   "image": "https://images.skynewsarabia.com/images/v1/2024/04/15/1706810/95/53/1-1706810.jpg",
-   "video": "",
-   "time": "2026-12-12T09:24:54+00:00",
-   "source": "سكاي نيوز عربية",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "حكومة آيزنكوت.. معركة لمنع الانشقاقات وتفكيك المعارضة",
-   "summary": "أفاد التلفزيون الإسرائيلي، الجمعة، بأن الدائرة المقربة من رئيس الوزراء غادي آيزنكوت تخطط لاتخاذ إجراءات ضد أعضاء الكنيست الذين قد ينشقون عن الائتلاف الحاكم، بعدما انضم خمسة نواب إلى المعارضة في التصويت ضد الحكومة الجديدة.",
-   "link": "https://www.skynewsarabia.com/world/1910729-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D9%85%D8%B9%D8%B1%D9%83%D8%A9-%D9%84%D9%85%D9%86%D8%B9-%D8%A7%D9%84%D8%A7%D9%86%D8%B4%D9%82%D8%A7%D9%82%D8%A7%D8%AA-%D9%88%D8%AA%D9%81%D9%83%D9%8A%D9%83-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B1%D8%B6%D8%A9",
-   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910727/95/53/1-1910727.JPG",
-   "video": "",
-   "time": "2026-12-12T09:22:51+00:00",
-   "source": "سكاي نيوز عربية",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "تشكيل ليفربول المتوقع أمام ليدز في الدوري الإنجليزي.. الموعد والقناة الناقلة",
-   "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415233",
+   "title": "إسرائيل في المخيال اليميني.. كيف تحولت النبوءة إلى \"انشقاق الماغا\"؟",
+   "summary": "تتتبع حلقة من سلسلة “انشقاق الماغا” جذور التأييد الإنجيلي لإسرائيل وتحوله إلى نفوذ سياسي أمريكي، قبل أن ترصد تصاعد الخلاف داخل \"ماغا\" حول حدود التحالف وكلفة الالتزام به.",
+   "link": "https://www.aljazeera.net/video/al-jazeeraspecialprograms/2026/12/12/%d8%a5%d8%b3%d8%b1%d8%a7%d8%a6%d9%8a%d9%84-%d9%81%d9%8a-%d8%a7%d9%84%d9%85%d8%ae%d9%8a%d8%a7%d9%84-%d8%a7%d9%84%d9%8a%d9%85%d9%8a%d9%86%d9%8a-%d9%83%d9%8a%d9%81-%d8%aa%d8%ad%d9%88%d9%84%d8%aa?traffic_source=rss",
    "image": "",
    "video": "",
-   "time": "2026-12-12T09:20:57+00:00",
-   "via": "google_news_site",
-   "source": "الوطن",
-   "region": "مصر",
-   "cat": "أخبار مصر"
+   "time": "2026-12-12T09:19:53+00:00",
+   "source": "الجزيرة نت",
+   "region": "عربي",
+   "cat": "أخبار"
   },
   {
    "title": "التعرف على هوية الرجل المقتول في هجوم مسجد ميلووكي بأمريكا",
@@ -1738,39 +1972,92 @@
    "cat": "أخبار"
   },
   {
-   "title": "من شخص واحد إلى العالم.. قصة متحور كورونا الجديد",
-   "summary": "ينتشر متحور جديد من فيروس كورونا في الولايات المتحدة ومختلف أنحاء العالم، وسط مخاوف بشأن الظروف التي أدت إلى ظهوره.",
-   "link": "https://www.skynewsarabia.com/technology/1910715-%D8%B4%D8%AE%D8%B5-%D9%88%D8%A7%D8%AD%D8%AF-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%82%D8%B5%D8%A9-%D9%85%D8%AA%D8%AD%D9%88%D8%B1-%D9%83%D9%88%D8%B1%D9%88%D9%86%D8%A7-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF",
-   "image": "https://images.skynewsarabia.com/images/v1/2026/12/12/1910714/95/53/1-1910714.jpg",
+   "title": "خطاب يستعرض إنجازات الداخلية السورية.. 7 آلاف معتقل من \"الفلول\" وهيكلة الأمن وضبط الكبتاغون",
+   "summary": "كشف وزير الداخلية السوري أنس خطاب عن ارتفاع كوادر وزارته إلى 135 ألف عنصر، وإطلاق هيكلة معدلة، وفصل السجون عن الأفرع الأمنية وإخضاعها للرقابة، وتوحيد ٤ قواعد بيانات لإصدار البطاقة الشخصية الجديدة.",
+   "link": "https://www.aljazeera.net/news/2026/12/12/%d8%b3%d9%88%d8%b1%d9%8a%d8%a7-%d8%ae%d8%b7%d8%a7%d8%a8-%d9%8a%d9%83%d8%b4%d9%81-%d8%b6%d8%a8%d8%b7-720-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d8%ad%d8%a8%d8%a9-%d9%83%d8%a8%d8%aa%d8%a7%d8%ba%d9%88%d9%86?traffic_source=rss",
+   "image": "",
    "video": "",
-   "time": "2026-12-12T09:17:30+00:00",
-   "source": "سكاي نيوز عربية",
+   "time": "2026-12-12T09:18:22+00:00",
+   "source": "الجزيرة نت",
    "region": "عربي",
    "cat": "أخبار"
   },
   {
-   "title": "تركيا تدعو لاحترام السيادة.. إسرائيل تقصف جباليا بغزة والقنيطرة ودرعا في سوريا",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7-%D8%AA%D8%AF%D8%B9%D9%88-%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%85-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D9%82%D8%B5%D9%81-%D8%AC%D8%A8%D8%A7%D9%84%D9%8A%D8%A7-%D8%A8%D8%BA%D8%B2%D8%A9-%D9%88%D8%A7%D9%84%D9%82%D9%86%D9%8A%D8%B7%D8%B1%D8%A9-%D9%88%D8%AF%D8%B1%D8%B9%D8%A7/7652314",
+   "title": "من أجل ملعب غولف لترمب.. فيتناميون ينبشون قبور أجدادهم",
+   "summary": "يكشف التقرير تداعيات مشاريع تطوير عقاري في فيتنام، وبالذات ملعب غولف باسم \"ترمب\"، حيث يُجبر سكان قرى قرب هانوي على إخلاء أراضيهم ونقل قبور أجدادهم، وسط اعتراضات لم تغيّر مسار المشاريع.",
+   "link": "https://www.aljazeera.net/politics/2026/12/12/%d9%85%d9%86-%d8%a3%d8%ac%d9%84-%d9%85%d9%84%d8%b9%d8%a8-%d8%ba%d9%88%d9%84%d9%81-%d9%84%d8%aa%d8%a7%d9%85%d8%a8-%d9%81%d9%8a%d8%aa%d9%86%d8%a7%d9%85%d9%8a%d9%88%d9%86?traffic_source=rss",
    "image": "",
    "video": "",
-   "time": "2026-12-12T09:16:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
+   "time": "2026-12-12T09:18:18+00:00",
+   "source": "الجزيرة نت",
+   "region": "عربي",
+   "cat": "أخبار"
   },
   {
-   "title": "الشباب والرياضة بسوهاج تنظم معرضا للحرف اليدوية والتراثية بمشاركة 16 عارضا",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D8%A8%D8%B3%D9%88%D9%87%D8%A7%D8%AC-%D8%AA%D9%86%D8%B8%D9%85-%D9%85%D8%B9%D8%B1%D8%B6%D8%A7-%D9%84%D9%84%D8%AD%D8%B1%D9%81-%D8%A7%D9%84%D9%8A%D8%AF%D9%88%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AB%D9%8A%D8%A9-%D8%A8%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-16/7652275",
+   "title": "التايمز ترصد ترسيخ إسرائيل احتلالها جنوبي سوريا ومعاناة عائلات المعتقلين",
+   "summary": "رصدت صحيفة التايمز البريطانية تصاعد الانتهاكات الإسرائيلية جنوبي سوريا بعد عامين من سقوط نظام الأسد، ونقلت عن عائلات معتقلين سوريين اتهامات للحكومة في دمشق والأمم المتحدة بتجاهل مناشداتها.",
+   "link": "https://www.aljazeera.net/news/2026/12/12/%d8%a7%d9%84%d8%aa%d8%a7%d9%8a%d9%85%d8%b2-%d8%aa%d8%b1%d8%b5%d8%af-%d9%85%d8%b9%d8%a7%d9%86%d8%a7%d8%a9-%d8%b9%d8%a7%d8%a6%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b9%d8%aa%d9%82%d9%84%d9%8a%d9%86?traffic_source=rss",
    "image": "",
    "video": "",
-   "time": "2026-12-12T09:03:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
+   "time": "2026-12-12T09:18:06+00:00",
+   "source": "الجزيرة نت",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "غارات ونسف إسرائيلي جنوبي لبنان وعون يدعو للالتفاف حول الجيش",
+   "summary": "شنت إسرائيل غارات على قضائي النبطية وصور ونفذت عملية نسف كبيرة في مرجعيون جنوبي لبنان، في حين دعا الرئيس جوزيف عون إلى الالتفاف حول الجيش وتعزيز قدراته.",
+   "link": "https://www.aljazeera.net/news/2026/12/12/%d8%ba%d8%a7%d8%b1%d8%a7%d8%aa-%d9%88%d9%86%d8%b3%d9%81-%d8%a5%d8%b3%d8%b1%d8%a7%d8%a6%d9%8a%d9%84%d9%8a-%d8%ac%d9%86%d9%88%d8%a8%d9%8a-%d9%84%d8%a8%d9%86%d8%a7%d9%86-%d9%88%d8%b9%d9%88%d9%86?traffic_source=rss",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T09:17:10+00:00",
+   "source": "الجزيرة نت",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "بعد تعطل أنظمة البطالة.. ترمب يضع خطة لمواجهة هجمات سيبرانية غير مسبوقة",
+   "summary": "أمهل الرئيس الأمريكي دونالد ترمب الإدارات الفدرالية المدنية 90 يوما لتقييم مخاطر القرصنة وتحديث أنظمتها المتقادمة بالذكاء الاصطناعي، وذلك وسط هجمات إلكترونية تعطل أنظمة إعانات البطالة في عدة ولايات.",
+   "link": "https://www.aljazeera.net/politics/2026/12/12/%d8%aa%d8%b1%d9%85%d8%a8-%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d9%87%d8%ac%d9%85%d8%a7%d8%aa-%d8%b3%d9%8a%d8%a8%d8%b1%d8%a7%d9%86%d9%8a%d8%a9?traffic_source=rss",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T09:17:06+00:00",
+   "source": "الجزيرة نت",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "\"تجربة تجاوزت حدود كرة القدم\".. لوبيتيغي يستدعي أجمل أيامه في قطر",
+   "summary": "وجه جولين لوبيتيغي مدرب منتخب قطر المنتهية تجربته مع \"العنابي\" رسالة للقيادة والجماهير واللاعبين وكافة الأطراف التي شاركته التجربة التي وصفها بأنها \"تجاوزت حدود كرة القدم\".",
+   "link": "https://www.aljazeera.net/sport/2026/12/12/%d8%aa%d8%ac%d8%b1%d8%a8%d8%a9-%d8%aa%d8%ac%d8%a7%d9%88%d8%b2%d8%aa-%d8%ad%d8%af%d9%88%d8%af-%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%85-%d9%84%d9%88%d8%a8%d9%8a%d8%aa%d9%8a%d8%ba%d9%8a?traffic_source=rss",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T09:15:00+00:00",
+   "source": "الجزيرة نت",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "نازحون في العراق يترقبون تنفيذ وعود الحكومة بإعادتهم إلى مناطقهم",
+   "summary": "يترقب النازحون العراقيون منذ عام 2014 تنفيذ وعود الحكومة بإعادتهم إلى مناطقهم. وتقدر منظمة الهجرة الدولية عددهم بمليون شخص، يقيم جزء منهم في مخيمات تتوزع على مناطق مختلفة من المحافظات.",
+   "link": "https://www.aljazeera.net/video/2026/12/12/%d9%86%d8%a7%d8%b2%d8%ad%d9%88%d9%86-%d9%81%d9%8a-%d8%a7%d9%84%d8%b9%d8%b1%d8%a7%d9%82-%d9%8a%d8%aa%d8%b1%d9%82%d8%a8%d9%88%d9%86-%d8%aa%d9%86%d9%81%d9%8a%d8%b0-%d9%88%d8%b9%d9%88%d8%af?traffic_source=rss",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T09:10:03+00:00",
+   "source": "الجزيرة نت",
+   "region": "عربي",
+   "cat": "أخبار"
+  },
+  {
+   "title": "لم يمهله القصف ليرى وجهها.. إنقاذ جنين من رحم أمه إثر استشهادها بخان يونس",
+   "summary": "استخرج أطباء في مجمع ناصر الطبي جنينا من رحم والدته التي استشهدت في قصف إسرائيلي بخان يونس، لكن الرضيع لا يزال في حالة حرجة ويعاني من إصابات بشظايا ونقص الأكسجين، ويخضع للتنفس الصناعي.",
+   "link": "https://www.aljazeera.net/news/2026/12/12/%d9%84%d9%85-%d9%8a%d9%85%d9%87%d9%84%d9%87-%d8%a7%d9%84%d9%82%d8%b5%d9%81-%d9%84%d9%8a%d8%b1%d9%89-%d9%88%d8%ac%d9%87-%d8%a3%d9%85%d9%87-%d8%a5%d9%86%d9%82%d8%a7%d8%b0-%d8%ac%d9%86%d9%8a%d9%86?traffic_source=rss",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T09:05:11+00:00",
+   "source": "الجزيرة نت",
+   "region": "عربي",
+   "cat": "أخبار"
   },
   {
    "title": "بعد 3 عقود من الهيمنة.. فريد زكريا يحلل إرث نتنياهو ومستقبل إسرائيل",
@@ -1784,18 +2071,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "عاجل| بمرتب يصل إلى 20 ألف جنيه.. أكثر من 3100 وظيفة جديدة في 53 شركة قطاع خاص",
-   "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415216",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:02:24+00:00",
-   "via": "google_news_site",
-   "source": "الوطن",
-   "region": "مصر",
-   "cat": "أخبار مصر"
-  },
-  {
    "title": "بعد خلاف بين السلطات الصحية.. أمريكا ترفع حصيلة وفيات الحصبة",
    "summary": "حدّثت المراكز الأمريكية لمكافحة الأمراض والسيطرة عليها (CDC)، الجمعة، بياناتها الخاصة بالحصبة، معلنة تسجيل أكثر من 7,800 إصابة و17 حالة وفاة مرتبطة بالمرض خلال عام 2026.",
    "link": "https://arabic.cnn.com/science-and-health/article/2026/12/12/cdc-measles-death-count",
@@ -1807,18 +2082,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "مصرع 3 شباب غرقا إثر انقلاب قارب صيد في نهر النيل بالمعادى",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D9%85%D8%B5%D8%B1%D8%B9-3-%D8%B4%D8%A8%D8%A7%D8%A8-%D8%BA%D8%B1%D9%82%D8%A7-%D8%A5%D8%AB%D8%B1-%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8-%D9%82%D8%A7%D8%B1%D8%A8-%D8%B5%D9%8A%D8%AF-%D9%81%D9%8A-%D9%86%D9%87%D8%B1/7652274",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T09:00:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
    "title": "جنوب أفريقيا.. كيف تحولت إلى وجهة عالمية لصناعة أفلام هوليوود؟",
    "summary": "أسهم المنتج السينمائي الجنوب أفريقي أنانت سينغ واستوديوهات كيب تاون السينمائية، التي افتُتحت عام 2010، في تحويل جنوب أفريقيا إلى وجهة عالمية للإنتاج السينمائي، وجعل كيب تاون أحد أبرز مراكز التصوير في العالم.",
    "link": "https://arabic.cnn.com/style/article/2026/12/12/south-africa-filmmaking-heavyweight-spc",
@@ -1828,30 +2091,6 @@
    "source": "سي إن إن عربي",
    "region": "عربي",
    "cat": "أخبار"
-  },
-  {
-   "title": "سيول باراجواي تجلي سكانا إلى مراكز إيواء وجرف لسيارة بالعاصمة أسونسيون",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%B3%D9%8A%D9%88%D9%84-%D8%A8%D8%A7%D8%B1%D8%A7%D8%AC%D9%88%D8%A7%D9%8A-%D8%AA%D8%AC%D9%84%D9%8A-%D8%B3%D9%83%D8%A7%D9%86%D8%A7-%D8%A5%D9%84%D9%89-%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A5%D9%8A%D9%88%D8%A7%D8%A1-%D9%88%D8%AC%D8%B1%D9%81-%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A8%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9/7652234",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:51:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "لطلاب الشهادة الإعدادية.. مواعيد عرض النماذج الاسترشادية على قناة مدرستنا",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D9%84%D8%B7%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A%D8%A9-%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF-%D8%B9%D8%B1%D8%B6-%D8%A7%D9%84%D9%86%D9%85%D8%A7%D8%B0%D8%AC-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D9%82%D9%86%D8%A7%D8%A9-%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%86%D8%A7/7652230",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:40:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
   },
   {
    "title": "الرئيس العراقي يدعو لمعالجة الخلافات بالحوار وعمار الحكيم يدعو لميثاق وطني",
@@ -1866,74 +2105,6 @@
    "cat": "أخبار عربية وعالمية"
   },
   {
-   "title": "اشتعال النيران فى سيارة بمنطقة بولاق الدكرور",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D8%B4%D8%AA%D8%B9%D8%A7%D9%84-%D8%A7%D9%84%D9%86%D9%8A%D8%B1%D8%A7%D9%86-%D9%81%D9%89-%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A8%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A8%D9%88%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D8%AF%D9%83%D8%B1%D9%88%D8%B1/7652216",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:29:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "\"كي لا نكرر الخطأ الذي وقع قبل ألفي عام\".. آيزنكوت يبين من الحائط الغربي ما يتوجب فعله",
-   "summary": "زار رئيس الوزراء الإسرائيلي المكلف، غادي آيزنكوت، الحائط الغربي في القدس، مدليا بتصريح يبين فيه ما يتوجب فعله \"كي لا نكرر الخطأ الذي وقع قبل ألفي عام\"، في جملة أثارت تفاعلا بين نشطاء على مواقع التواصل الاجتماعي خلال اليومين الماضيين",
-   "link": "https://arabic.cnn.com/middle-east/article/2026/12/12/eisenkot-mistake-2000-years-ago",
-   "image": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/12/images/352542.jpg",
-   "video": "",
-   "time": "2026-12-12T08:28:19+00:00",
-   "source": "سي إن إن عربي",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "السيطرة على حريق بسيارة ملاكى بمنطقة الشروق",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%84%D8%B3%D9%8A%D8%B7%D8%B1%D8%A9-%D8%B9%D9%84%D9%89-%D8%AD%D8%B1%D9%8A%D9%82-%D8%A8%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%85%D9%84%D8%A7%D9%83%D9%89-%D8%A8%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D9%82/7652213",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:26:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "سوريا.. توغل إسرائيلي في قرى بريف القنيطرة",
-   "summary": "توغلت قوات إسرائيلية في قرى الصمدانية الغربية والصمدانية الشرقية وتل كروم بريف القنيطرة عبر 15 آلية.",
-   "link": "https://www.aljazeera.net/news/2026/12/12/%d8%b3%d9%88%d8%b1%d9%8a%d8%a7-%d8%aa%d9%88%d8%ba%d9%84-%d8%a5%d8%b3%d8%b1%d8%a7%d8%a6%d9%8a%d9%84%d9%8a-%d9%81%d9%8a-%d9%82%d8%b1%d9%89-%d8%a8%d8%b1%d9%8a%d9%81?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:22:42+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "السلطات في تعز: 1.6 مليون مدني أمام كارثة إنسانية جراء تصعيد الحوثيين وحصارهم الشامل",
-   "summary": "كشفت السلطات اليمنية أن الأوضاع الإنسانية في مدينة تعز بلغت مستويات غير مسبوقة من الخطورة مع تجدد هجمات الحوثيين البرية وإغلاقهم الشامل للطرق لليوم الثالث على التوالي.",
-   "link": "https://www.aljazeera.net/news/2026/12/12/%d8%a7%d9%84%d8%b3%d9%84%d8%b7%d8%a7%d8%aa-%d8%a8%d8%aa%d8%b9%d8%b2-1-6-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d9%85%d8%af%d9%86%d9%8a-%d8%a3%d9%85%d8%a7%d9%85-%d9%83%d8%a7%d8%b1%d8%ab%d8%a9?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:22:16+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "الرئيس العراقي يدعو لصون وحدة البلاد والبرلمان يتعهد بفتح ملفات الفساد",
-   "summary": "دعا الرئيس العراقي إلى صون وحدة البلاد وحصر السلاح بيد الدولة والالتزام بالدستور لإنهاء الخلافات مع إقليم كردستان.",
-   "link": "https://www.aljazeera.net/news/2026/12/12/%d8%a7%d9%84%d8%b9%d8%b1%d8%a7%d9%82-%d8%a7%d9%84%d8%b1%d8%a6%d9%8a%d8%b3-%d9%8a%d8%af%d8%b9%d9%88-%d9%84%d9%84%d8%ad%d9%88%d8%a7%d8%b1-%d9%88%d8%b5%d9%88%d9%86-%d9%88%d8%ad%d8%af%d8%a9?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:22:07+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
    "title": "مستشار أبومازن: نأمل أن تحمل حكومة أيزنكوت ثقافة جديدة في التفاوض وتحقيق السلام",
    "summary": "",
    "link": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/12/%D9%85%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1-%D8%A7%D8%A8%D9%88%D9%85%D8%A7%D8%B2%D9%86-%D9%86%D8%A7%D9%85%D9%84-%D8%A7%D9%86-%D8%AA%D8%AD%D9%85%D9%84-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D9%88%D8%B6-%D9%88%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85",
@@ -1944,18 +2115,6 @@
    "source": "العربية",
    "region": "عربي/خليج",
    "cat": "أخبار عربية وعالمية"
-  },
-  {
-   "title": "انطلاق مهرجان النباتات الطبية والعطرية 2026 في بني سويف.. بعد قليل",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D8%B7%D8%B1%D9%8A%D8%A9-2026-%D9%81%D9%8A-%D8%A8%D9%86%D9%8A-%D8%B3%D9%88%D9%8A%D9%81-%D8%A8%D8%B9%D8%AF/7652200",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:11:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
   },
   {
    "title": "طوارئ تعز تحذر من كارثة إنسانية تهدد 1.6 مليون مدني",
@@ -1982,17 +2141,6 @@
    "cat": "أخبار عربية وعالمية"
   },
   {
-   "title": "معركة الكيلومتر الأخير.. كيف انتصرت الوثائق المصرية في ملحمة طابا؟",
-   "summary": "يتتبع \"الدحيح\" معركة استعادة طابا، كاشفا كيف واجهت مصر محاولات إسرائيلية لتغيير الحدود، وحشدت الوثائق والخرائط والشهود حتى انتزعت حكما دوليا أعاد إليها الكيلومتر الأخير.",
-   "link": "https://www.aljazeera.net/video/aldahih/2026/12/12/%d9%85%d8%b9%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d9%83%d9%8a%d9%84%d9%88%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%a3%d8%ae%d9%8a%d8%b1-%d9%83%d9%8a%d9%81-%d8%a7%d9%86%d8%aa%d8%b5%d8%b1%d8%aa?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:05:06+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
    "title": "\"أوبن إيه آي\" لن تكشف عن أول أجهزتها الذكية قبل 2027",
    "summary": "",
    "link": "https://www.alarabiya.net/technology/smart-phones/2026/12/12/%D8%A7%D9%88%D8%A8%D9%86-%D8%A7%D9%8A%D9%87-%D8%A7%D9%8A-%D9%84%D9%86-%D8%AA%D9%83%D8%B4%D9%81-%D8%B9%D9%86-%D8%A7%D9%88%D9%84-%D8%A7%D8%AC%D9%87%D8%B2%D8%AA%D9%87%D8%A7-%D8%A7%D9%84%D8%B0%D9%83%D9%8A%D8%A9-%D9%82%D8%A8%D9%84-2027",
@@ -2003,87 +2151,6 @@
    "source": "العربية",
    "region": "عربي/خليج",
    "cat": "أخبار عربية وعالمية"
-  },
-  {
-   "title": "أسعار الخضراوات والفاكهة اليوم السبت 12-12-2026 في المنوفية",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D8%A7%D9%88%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%81%D8%A7%D9%83%D9%87%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-12-12-2026-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%86%D9%88%D9%81%D9%8A%D8%A9/7652145",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:03:43+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "هل ينتقل مصطفى محمد لبيراميدز ؟\"فيديو\"",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D9%87%D9%84-%D9%8A%D9%86%D8%AA%D9%82%D9%84-%D9%85%D8%B5%D8%B7%D9%81%D9%89-%D9%85%D8%AD%D9%85%D8%AF-%D9%84%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-%D9%81%D9%8A%D8%AF%D9%8A%D9%88/7651827",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:03:37+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "اختراق أمنى يكشف بيانات 100 ألف شخص بمكتب التحقيقات الفيدرالى الأمريكى",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D8%A7%D8%AE%D8%AA%D8%B1%D8%A7%D9%82-%D8%A3%D9%85%D9%86%D9%89-%D9%8A%D9%83%D8%B4%D9%81-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-100-%D8%A3%D9%84%D9%81-%D8%B4%D8%AE%D8%B5-%D8%A8%D9%85%D9%83%D8%AA%D8%A8-%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%8A%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D8%B1%D8%A7%D9%84%D9%89/7651604",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T08:00:00+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "وقوع عدة إصابات إثر انفجار مصنع في صربيا",
-   "summary": "",
-   "link": "https://www.youm7.com/story/2026/12/12/%D9%88%D9%82%D9%88%D8%B9-%D8%B9%D8%AF%D8%A9-%D8%A5%D8%B5%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A5%D8%AB%D8%B1-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-%D9%85%D8%B5%D9%86%D8%B9-%D9%81%D9%8A-%D8%B5%D8%B1%D8%A8%D9%8A%D8%A7/7652187",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T07:59:41+00:00",
-   "via": "google_news_site",
-   "source": "اليوم السابع",
-   "region": "مصر",
-   "cat": "أخبار عاجلة"
-  },
-  {
-   "title": "\"كانت تنتظر مولودها فسقطت خيمتها\".. مشاهدات مسؤولة أممية في غزة",
-   "summary": "حذرت مسؤولة أممية من خطورة الأوضاع التي يعيشها قطاع غزة بفعل المنخفضات الجوية وإلحاقها أضرارا كبيرة بالنازحين وخيامهم، ونقلت مشاهداتها الفعلية، مؤكدة حاجتهم إلى الدعم وتوسيع نطاق الخدمات المقدمة لهم.",
-   "link": "https://www.aljazeera.net/politics/2026/12/12/%d9%83%d8%a7%d9%86%d8%aa-%d8%aa%d9%86%d8%aa%d8%b8%d8%b1-%d9%85%d9%88%d9%84%d9%88%d8%af%d9%87%d8%a7-%d9%81%d8%b3%d9%82%d8%b7%d8%aa-%d8%ae%d9%8a%d9%85%d8%aa%d9%87%d8%a7?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T07:55:50+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "محكمة في لندن تنظر في طعون بسجن ناشطين داعمين لفلسطين",
-   "summary": "عقدت محكمة الاستئناف في لندن جلسات للاستماع إلى طعون هيئة الدفاع عن 4 ناشطين من حركة العمل المباشر من أجل فلسطين \"بالستاين أكشن\" صدرت في حقهم أحكام بالسجن بعد اتهامهم بالإرهاب.",
-   "link": "https://www.aljazeera.net/video/2026/12/12/%d9%85%d8%ad%d9%83%d9%85%d8%a9-%d9%81%d9%8a-%d9%84%d9%86%d8%af%d9%86-%d8%aa%d9%86%d8%b8%d8%b1-%d9%81%d9%8a-%d8%b7%d8%b9%d9%88%d9%86-%d8%a8%d8%b3%d8%ac%d9%86-%d9%86%d8%a7%d8%b4%d8%b7%d9%8a%d9%86?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T07:49:29+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "بقيادة اتحاد الشغل.. مسيرات بتونس تطالب بالتنمية والحوار ووقف الملاحقات",
-   "summary": "خرجت مسيرات في 4 ولايات تونسية بقيادة اتحاد الشغل، مطالبة بالتشغيل والتنمية والحريات ووقف الملاحقات، وداعية إلى الحوار، وسط استعدادات لمسيرة وطنية في 17 ديسمبر/كانون الأول.",
-   "link": "https://www.aljazeera.net/news/2026/12/12/%d8%a8%d9%82%d9%8a%d8%a7%d8%af%d8%a9-%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b4%d8%ba%d9%84-%d9%85%d8%b3%d9%8a%d8%b1%d8%a7%d8%aa-%d8%a8%d8%aa%d9%88%d9%86%d8%b3-%d8%aa%d8%b7%d8%a7%d9%84%d8%a8?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T07:47:24+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
   },
   {
    "title": "تحديث One UI 9.5 قد يتيح تسجيل مكالمات واتساب وتلغرام على هواتف سامسونغ",
@@ -2108,50 +2175,6 @@
    "source": "العربية",
    "region": "عربي/خليج",
    "cat": "أخبار عربية وعالمية"
-  },
-  {
-   "title": "الزعيم الانفصالي الكتالوني ينهي 9 سنوات في المنفى ويعود إلى إسبانيا",
-   "summary": "يعود الزعيم الانفصالي الكتالوني كارلس بوجديمون إلى إسبانيا اليوم بعد ٩ سنوات في منفى بلجيكا إثر تبرئته بقانون العفو، ساعيا لإحياء الاستقلال وسط تراجع تأييده وصعود اليمين الإسباني.",
-   "link": "https://www.aljazeera.net/politics/2026/12/12/%d8%a8%d9%88%d8%ac%d8%af%d9%8a%d9%85%d9%88%d9%86-%d8%a5%d9%82%d9%84%d9%8a%d9%85-%d9%83%d8%aa%d8%a7%d9%84%d9%88%d9%86%d9%8a%d8%a7-%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a%d8%a7?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T07:42:56+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "عصيدة بيوم ونصف.. عمولات لقمة عيش تبتلع آلاف الأسر في دارفور",
-   "summary": "تلتهم عمولات الوسطاء في دارفور 50% من التحويلات الإلكترونية مقابل النقد، ما يحوّل تأمين وجبة \"عصيدة\" واحدة إلى رحلة تستغرق يوما ونصفا، وسط انهيار البنوك، واهتراء الأوراق القديمة، وغياب الرقابة.",
-   "link": "https://www.aljazeera.net/ebusiness/2026/12/12/%d8%b9%d8%b5%d9%8a%d8%af%d8%a9-%d8%a8%d9%8a%d9%88%d9%85-%d9%88%d9%86%d8%b5%d9%81-%d8%b9%d9%85%d9%88%d9%84%d8%a7%d8%aa-%d9%84%d9%82%d9%85%d8%a9-%d8%b9%d9%8a%d8%b4-%d8%aa%d8%a8%d8%aa%d9%84%d8%b9?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T07:42:55+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "معارك ضارية بتعز وغارات في 7 محافظات والتحالف يعترض صاروخين ومُسيرتين بالسعودية",
-   "summary": "يتواصل التصعيد العسكري باليمن بين القوات الحكومية والحوثيين حيث تشهد مدينة تعز معارك ضارية وسط غارات جوية على مواقع للحوثيين بالمحافظة، فيما أعلن التحالف التصدي لهجمات حوثية على السعودية.",
-   "link": "https://www.aljazeera.net/news/2026/12/12/%d9%85%d8%b9%d8%a7%d8%b1%d9%83-%d8%b6%d8%a7%d8%b1%d9%8a%d8%a9-%d8%a8%d8%aa%d8%b9%d8%b2-%d9%88%d8%ba%d8%a7%d8%b1%d8%a7%d8%aa-%d9%81%d9%8a-5-%d9%85%d8%ad%d8%a7%d9%81%d8%b8%d8%a7%d8%aa?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T07:42:42+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "الدفاع المدني بغزة: القصف يرهق فرق الإنقاذ ويقوض قدرتها على الاستجابة",
-   "summary": "حذر الدفاع المدني في غزة من تراجع قدرات الإنقاذ بعد تدمير نحو 85% من إمكانات الجهاز، وعجزه عن تلبية أغلب نداءات الاستغاثة.",
-   "link": "https://www.aljazeera.net/news/2026/12/12/%d8%ba%d8%b2%d8%a9-136?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T07:42:39+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
   },
   {
    "title": "تحليل: هل تقود التطورات في السودان إلى مواجهة عسكرية بين مصر وإثيوبيا؟",
@@ -2186,17 +2209,6 @@
    "source": "العربية",
    "region": "عربي/خليج",
    "cat": "أخبار عربية وعالمية"
-  },
-  {
-   "title": "العراق.. خطة لإنهاء ملف النزوح بحلول 2027 وتحديات أمنية بالميدان",
-   "summary": "تعمل الحكومة العراقية على إنهاء ملف النزوح بحلول 2027، وسط تحديات أمنية وخدمية تعرقل عودة السكان إلى مناطقهم، لا سيما في الأنبار وصلاح الدين، حيث تتواصل ترتيبات التأمين وإعادة الإعمار.",
-   "link": "https://www.aljazeera.net/news/2026/12/12/%d8%a7%d9%84%d8%b9%d8%b1%d8%a7%d9%82-%d8%ae%d8%b7%d8%a9-%d9%84%d8%a5%d9%86%d9%87%d8%a7%d8%a1-%d9%85%d9%84%d9%81-%d8%a7%d9%84%d9%86%d8%b2%d9%88%d8%ad-%d8%a8%d8%ad%d9%84%d9%88%d9%84-2027?traffic_source=rss",
-   "image": "",
-   "video": "",
-   "time": "2026-12-12T07:14:47+00:00",
-   "source": "الجزيرة نت",
-   "region": "عربي",
-   "cat": "أخبار"
   },
   {
    "title": "الكونغرس يُسقط محاولات تقييد الحرب على إيران.. 160 ديمقراطياً يصطفون مع الجمهوريين",
@@ -2326,8 +2338,8 @@
    "cat": "أخبار عربية وعالمية"
   },
   {
-   "title": "مباشر: الحوثيون يتحدثون عن \"عدوان سعودي\" بعد سماع انفجار في صنعاء",
-   "summary": "دوى انفجار عنيف في صنعاء، السبت، وفق ما نقل صحافي في وكالة الأنباء الفرنسية مشيرا أنه شاهد عمودا من الدخان يتصاعد، فيما أفادت قناة \"المسيرة\" التابعة للحوثيين المدعومين من إيران عن غارة سعودية على العاصمة اليمنية. وقال الحوثيون إنه \"عدوان سعودي\" على المدينة. تابعوا تغطيتنا المستمرة للأحداث.",
+   "title": "مباشر- اليمن: الحوثيون يعلنون ارتفاع حصيلة قتلى الغارة السعودية على سجن بصعدة إلى أكثر من 55 شخصا",
+   "summary": "أعلن الحوثيون السبت ارتفاع حصيلة قتلى هجوم نفّذته السعودية الجمعة ضد سجن في صعدة (شمال) إلى أكثر من 55 شخصا، فيما يواصل عناصر الإنقاذ البحث عن ناجين. فيما سمع مراسل وكالة الأنباء الفرنسية في صنعاء دوي انفجار ورأى سحب الدخان تتصاعد. ونقلت وكالة \"سبأ\" التابعة للحوثيين عن مصدر أمني في محافظة صعدة قوله إنه \"تم انتشال 55 جث",
    "link": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261212-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D8%A7%D9%84%D8%AA%D8%AD%D8%A7%D9%84%D9%81-%D8%B5%D8%A7%D8%B1%D9%88%D8%AE%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D8%AA%D9%87%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%8A%D9%86-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7",
    "image": "https://s.france24.com/media/display/c4c78450-f45c-11f1-b0ba-f7e012e49acf/w:1024/p:16x9/2026-12-09T093117Z-421343044-RC284PA15EQH-RTRMADP-3-IRAN-CRISIS-YEMEN-AFTERMATH.jpg",
    "video": "",
@@ -2373,16 +2385,70 @@
    "cat": "أخبار عربية وعالمية"
   },
   {
-   "title": "واشنطن تخطط لمهمة عسكرية تهدف للإطاحة بالقيادة في كوبا",
-   "summary": "",
-   "link": "https://www.alarabiya.net/arab-and-world/american-elections-2016/2026/12/12/%D9%88%D8%A7%D8%B4%D9%86%D8%B7%D9%86-%D8%AA%D8%AE%D8%B7%D8%B7-%D9%84%D9%85%D9%87%D9%85%D8%A9-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%AA%D9%87%D8%AF%D9%81-%D9%84%D9%84%D8%A7%D8%B7%D8%A7%D8%AD%D8%A9-%D8%A8%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%81%D9%8A-%D9%83%D9%88%D8%A8%D8%A7",
+   "title": "اليوم.. محاكمة محامي ضحايا واقعة الاعتداء على أطفال «مدرسة سيدز»",
+   "summary": "تنظر محكمة جنح مستأنف التجمع الأول، السبت، محاكمة محامي عدد من ضحايا واقعة الاعتداء على أطفال داخل مدرسة سيدز للغات، لاتهامه بنشر أخبار وتفاصيل تتعلق بالتحقيقات في القضية.تعود تفاص...",
+   "link": "https://www.almasryalyoum.com/news/details/4435634",
    "image": "",
    "video": "",
-   "time": "2026-12-12T03:23:00+00:00",
-   "via": "google_news_site",
-   "source": "العربية",
-   "region": "عربي/خليج",
-   "cat": "أخبار عربية وعالمية"
+   "time": "2026-12-12T00:53:39+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
+   "title": "أحمد سعد عن ارتدائه ملابس صيفية في الشتاء: «سألت شات GPT عن الجو قاللي حلو» (فيديو)",
+   "summary": "تصدر الفنان أحمد صعد التريند بعد حفله الغنائي الأخير في العاصمة العراقية بغداد، بعدما ظهر بإطلالة صيفية خفيفة رغم انخفاض درجات الحرارة إلى مستويات قاربت الصفر المئوي، في موقف طريف...",
+   "link": "https://www.almasryalyoum.com/news/details/4435633",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:49:41+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
+   "title": "فرصة ذهبية لـ النصر بعد تعثر الهلال.. جدول ترتيب الدوري السعودي",
+   "summary": "يشهد جدول ترتيب الدوري السعودي منافسة شرسة على الصدارة، وذلك بعد تعثر الهلال بالأمس أمام الخلود بهدفين لمثليهما، وفوز القادسية على الفتح بهدفين لهدف، وتعادل الاتحاد مع الأهلي في دي...",
+   "link": "https://www.almasryalyoum.com/news/details/4435632",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:45:12+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
+   "title": "«القانون هيحميك».. هل يحق للورثة طرد المستأجر بعد وفاة صاحب العقار؟",
+   "summary": "تثير وفاة مالك العقار تساؤلات بشأن الوضع القانوني للمستأجرين ومدى أحقية الورثة في مطالبتهم بإخلاء الشقق أو المحال المؤجرة بعد انتقال ملكية العقار إليهم خاصة في الحالات التي لا يزال...",
+   "link": "https://www.almasryalyoum.com/news/details/4435631",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:39:55+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
+   "title": "حقيقة إلغاء ضريبة الهواتف المحمولة في مصر.. آخر التطورات بعد توجيهات مدبولي",
+   "summary": "حالة من الترقب تسود سوق الهواتف المحمولة بين المواطنين والتجار والمستوردين لمعرفة حقيقة إلغاء ضريبة الهواتف المحمولة في مصر، تزامنًا مع تحركات الحكومة ومراجعتها لملف الرسوم وتيسير...",
+   "link": "https://www.almasryalyoum.com/news/details/4435630",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:39:29+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
+   "title": "جاهزية لسحب 2.3 مليار دولار فورًا.. صندوق النقد ينهي المراجعات النهائية لبرنامج مصر",
+   "summary": "أعلن صندوق النقد الدولي، الجمعة، أن مجلسه أتم المراجعات النهائية لاتفاقيتين تمويليتين مع مصر، ما يتيحسحب نحو 2.3 مليار دولار فوراً.وناقش المجلس التنفيذي لصندوق النقد الدولي، الجمعة...",
+   "link": "https://www.almasryalyoum.com/news/details/4435629",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:39:15+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
   },
   {
    "title": "روسيا وأوكرانيا توافقان على وقف لإطلاق النار خلال فترة عيد الميلاد",
@@ -2396,6 +2462,72 @@
    "cat": "أخبار"
   },
   {
+   "title": "صلاح عبدالله ينشر صورة قديمة مع سليمان عيد: «لقيتها بالصدفة وتعالوا ندعيله»",
+   "summary": "استعاد الفنان صلاح عبدالله ذكرياته مع الفنان الراحل سليمان عيد، ونشر صورة قديمة جمعتهما عبر حسابه الرسمي على موقع التواصل الاجتماعي «فيسبوك»، داعيًا جمهوره ومتابعيه إلى الدعاء له.و...",
+   "link": "https://www.almasryalyoum.com/news/details/4435628",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:24:22+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
+   "title": "تصل لـ100 ألف جنيه.. طريقة الحصول على منحة الزواج من التأمينات الاجتماعية (الخطوات والأوراق المطلوبة)",
+   "summary": "منحة الزواج.. تُعد منحة الزواج واحدة من أبرز الحقوق التأمينية التي كفلها قانون التأمينات الاجتماعية والمعاشات للمستحقات من البنات أو الأخوات اللاتي ينقطع نصيبهن في المعاش بسبب الزو...",
+   "link": "https://www.almasryalyoum.com/news/details/4435627",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:24:09+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
+   "title": "عمرو أديب: الاحتفاء برحيل نتنياهو لا يعني أن خليفته صانع سلام",
+   "summary": "أكد الإعلامي عمرو أديب أن رحيل بنيامين نتنياهو عن رئاسة الحكومة الإسرائيلية يستحق الاحتفاء، لكنه لا يعني أن المرحلة المقبلة ستشهد تغييرًا في السياسات الإسرائيلية أو أن رئيس الحكومة...",
+   "link": "https://www.almasryalyoum.com/news/details/4435626",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:20:02+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
+   "title": "رسميًا بعد قرار المركزي.. أعلى عائد على شهادات الادخار في البنوك المصرية (الـ100 ألف جنيه تكسب كام؟)",
+   "summary": "شهادات الادخار.. تشهد البنوك المصرية في ديسمبر 2026 سباقًا لافتًا على جذب المدخرات مع استمرار أسعار الفائدة الأساسية لدى البنك المركزي عند 20% للإيداع و21% للإقراض لليلة واحدة عقب...",
+   "link": "https://www.almasryalyoum.com/news/details/4435625",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:19:24+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
+   "title": "جدول ترتيب الدوري الإنجليزي قبل مباريات السبت.. أرسنال في خطر بسبب مانشستر سيتي",
+   "summary": "يتصدر أرسنال جدول ترتيب الدوري الإنجليزي وذلك بالتزامن مع انطلاق الجولة 15 من المسابقة المحلية اليوم السبت.وتقام اليوم 4 مباريات في الجولة 15 ببطولة الدوري الإنجليزي، كالتالي: ليفر...",
+   "link": "https://www.almasryalyoum.com/news/details/4435624",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:14:35+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
+   "title": "من غير مكونات كثيرة.. سر تحضير الثوم المشوي بقوام كريمي يدهن على الخبز مثل المطاعم",
+   "summary": "يعد الثوم المشوي من الإضافات التي يمكن أن تحول مكونات بسيطة إلى وصفة شهية، إذ يفقد الثوم جزءًا من حدته بعد تعرضه للحرارة، ويصبح أكثر نعومة وحلاوة، مع قوام طري يشبه المعجون، ما يجعل...",
+   "link": "https://www.almasryalyoum.com/news/details/4435623",
+   "image": "",
+   "video": "",
+   "time": "2026-12-12T00:13:01+00:00",
+   "source": "المصري اليوم",
+   "region": "مصر",
+   "cat": "أخبار"
+  },
+  {
    "title": "انخفاض أسعار النفط إلى أدنى مستوياتها منذ أغسطس",
    "summary": "هبط سعر خام برنت بنسبة 6 في المئة عند نقطة ما خلال يوم الجمعة، لينزل عن مستوى 85 دولاراً للبرميل، وذلك عقب تصويت في الكونغرس الأمريكي يهدف إلى كبح جماح الصراع في الشرق الأوسط، وبالتزامن مع الإطاحة ببنيامين نتنياهو من منصبه كرئيس لوزراء إسرائيل",
    "link": "https://www.bbc.com/arabic/articles/c893r574vy9wo?at_medium=RSS&at_campaign=rss",
@@ -2404,17 +2536,6 @@
    "time": "2026-12-11T22:33:50+00:00",
    "source": "بي بي سي عربي",
    "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "بصعود 18.3%.. أكثر أسهم البورصة ارتفاعًا وانخفاضًا في أسبوع",
-   "summary": "تصدرت أسهم جولدن تكس للاصواف أسهم البورصة الأكثر ارتفاعًا خلال الأسبوع المنقضي، بمعدل 18.32%، يليها أم بي للهندسة بنسبة 16.82%، ثم العربية للصناعات المعدنية والاستثمارات الصناعية ب...",
-   "link": "https://www.almasryalyoum.com/news/details/4435576",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T22:09:04+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
    "cat": "أخبار"
   },
   {
@@ -2484,17 +2605,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "تتضمن 4 مشروعات.. نائب رئيس هيئة البترول الأسبق يكشف عن خطة الحكومة لتحقيق الاكتفاء الذاتي من النفط",
-   "summary": "كشف الدكتور مدحت يوسف نائب رئيس هيئة البترول الأسبق، عن تفاصيل خطة كبرى كانت تستهدف تحقيق الاكتفاء الذاتي من المنتجات البترولية في مصر، لكنها لم تكتمل حتى الآن، موضحًا أنها كانت تت...",
-   "link": "https://www.almasryalyoum.com/news/details/4435558",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T21:22:26+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
    "title": "قتيلان أحدهما المهاجم في إطلاق نار استهدف مركزاً إسلامياً بمدينة ميلووكي الأمريكية",
    "summary": "هجوم عند مركز إسلامي في مدينة ميلووكي الأمريكية، نفذه شاب بحوزته شعار الصليب المعقوف قبل أن يرديه أحد المارة المسلحين قتيلاً",
    "link": "https://www.bbc.com/arabic/articles/cm8x0np8lw5po?at_medium=RSS&at_campaign=rss",
@@ -2503,61 +2613,6 @@
    "time": "2026-12-11T21:08:32+00:00",
    "source": "بي بي سي عربي",
    "region": "عربي",
-   "cat": "أخبار"
-  },
-  {
-   "title": "بعد تسجيلها 50 جنيهًا.. شعبة الخضار تحدد أقصى سعر لكيلو البطاطس للمستهلك في الأسواق",
-   "summary": "أكد حاتم النجيب، نائب رئيس شعبة الخضروات والفاكهة بالاتحاد العام للغرف التجارية، أن أسعار البطاطس في أسواق الخضروات لا تزيد عن 30 جنيهًا للمستهلك حاليًا، بأي حال من الأحوال، وأن مت...",
-   "link": "https://www.almasryalyoum.com/news/details/4435551",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T20:58:52+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
-   "title": "الأجانب يضخون الأموال الساخنة للأسبوع الثاني على التوالي.. كيف تأثر سعر الدولار؟",
-   "summary": "شهد الأسبوع المنقضي، استمرار تدفقات الأموال الساخنة للأسبوع الثاني على التوالي، بقيادة مشتريات المستثمرين الأجانب في أدوات الدين الحكومية، وسط توجه المحليين والعرب للبيع.وسجل صافي...",
-   "link": "https://www.almasryalyoum.com/news/details/4435490",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T19:29:30+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
-   "title": "ارتفاع مكاسب الدولار الأمريكي مقابل العملات بعد رفع الفائدة وتوقعات بزيادة جديدة يناير المقبل",
-   "summary": "انخفض مؤشر الدولار الأمريكي، الذي يقيس قيمة العملة الأمريكية مقابل 6 عملات رئيسية، بنسبة 0.22% ليصل إلى 105.46، فيما يتجه المؤشر نحو تحقيق مكاسبه الأسبوعية السابعة على التوالي، وهو...",
-   "link": "https://www.almasryalyoum.com/news/details/4435467",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T18:57:17+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
-   "title": "سعر برميل النفط قفز من 70 دولارًا إلى ما بين 110 و120.. الفقي: أزمة إيران قلبت حسابات الموازنة",
-   "summary": "قال الدكتور فخري الفقي، رئيس لجنة الخطة والموازنة بمجلس النواب السابق، إن الموازنة الحالية بُنيت، بعد مناقشتها وإقرارها من مجلس النواب بأغلبيته ومعارضته، على فرضية أساسية تتمثل في...",
-   "link": "https://www.almasryalyoum.com/news/details/4435455",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T18:38:51+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
-   "title": "«مصر تستورد نصف احتياجاتها البترولية».. فخري الفقي يوضح كيف انعكست توترات هرمز على الدولار والموازنة؟",
-   "summary": "رد الدكتور فخري الفقي، رئيس لجنة الخطة والموازنة بمجلس النواب السابق، على تساؤل شائع حول قدرة الرئيس الأمريكي دونالد ترامب على التأثير في صعود الدولار أو هبوطه داخل مصر، موضحًا أن...",
-   "link": "https://www.almasryalyoum.com/news/details/4435453",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T18:34:03+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
    "cat": "أخبار"
   },
   {
@@ -2572,28 +2627,6 @@
    "cat": "رياضة"
   },
   {
-   "title": "رغم انخفاض عالمي.. ارتفاع سعر الدولار في البنوك يصعد بسعر الذهب محليًا خلال أسبوع",
-   "summary": "ارتفع سعر الذهب في أسواق الصاغة المحلية بقيمة 70 جنيهًا لعيار 21 الأكثر تداولًا في أسواق الصاغة المحلية، رغم اتجاه سعر الذهب العالمي لتسجيل انخفاض بنسبة 1.7%.وسجل سعر جرام الذهب عي...",
-   "link": "https://www.almasryalyoum.com/news/details/4435430",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T17:44:33+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
-   "title": "بعد زيادات فردية ببعض المقاهي.. «شعبة البن» تحسم موقف تحريك الأسعار بسبب الوقود",
-   "summary": "أكد حسن فوزي، رئيس شعبة البن بغرفة القاهرة التجارية، أن أسعار البن لا تزال مستقرة في الأسواق دون تغير، ولم تتأثر بتحريك أسعار المحروقات.وأضاف فوزي في تصريح لـ المصري اليوم، أن أسعا...",
-   "link": "https://www.almasryalyoum.com/news/details/4435421",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T17:25:23+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
    "title": "مسؤول عسكري إسرائيلي لبي بي سي: تسليم خرائط أنفاق غزة ضمن مطالب إسرائيل لنزع سلاح الفصائل",
    "summary": "تتناول القصة تعقيدات ترتيبات نزع السلاح في غزة، في ظل المطالب الإسرائيلية بتسليم خرائط الأنفاق، وتوسع السيطرة العسكرية على القطاع، ومستقبل الاتفاق ومواقف الأطراف المعنية.",
    "link": "https://www.bbc.com/arabic/articles/cj752yd3e9z4o?at_medium=RSS&at_campaign=rss",
@@ -2605,17 +2638,6 @@
    "cat": "أخبار"
   },
   {
-   "title": "«2.5 مليون برميل يوميا».. وكالة الطاقة الدولية تخفض توقعاتها لفائض النفط العالمي في 2027",
-   "summary": "ذكرت وكالة الطاقة الدولية، إن فائض المعروض في سوق النفط العالمية خلال عام 2027 يتوقع أن يكون أقل مما قدرته سابقا، في ظل تأثير الحرب في إيران وأوكرانيا على آفاق الإمدادات، بالتزامن...",
-   "link": "https://www.almasryalyoum.com/news/details/4435281",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T13:25:16+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
    "title": "فين السعادة؟",
    "summary": "#288| دليل يصدر في الويك إند للتخلص من أعباء الأسبوع The post فين السعادة؟ first appeared on Mada Masr .",
    "link": "https://www.madamasr.com/2026/12/11/feature/%d8%ab%d9%82%d8%a7%d9%81%d8%a9/%d9%81%d9%8a%d9%86-%d8%a7%d9%84%d8%b3%d8%b9%d8%a7%d8%af%d8%a9%d8%9f/",
@@ -2623,28 +2645,6 @@
    "video": "",
    "time": "2026-12-11T11:24:04+00:00",
    "source": "مدى مصر",
-   "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
-   "title": "ضغوط الفائدة الأمريكية تدفع الذهب للتراجع.. ومجلس الذهب العالمي يراهن على تعافي 2027",
-   "summary": "تعرضت أسعار الذهب لضغوط بيعية في الأسواق العالمية، حيث هبطت العقود الآجلة للمعدن الأصفر في بورصة كومكس إلى نحو 3،741.80 دولاراً للأونصة، مسجلة انخفاض يوميا بنحو 60 دولار أو ما يعاد...",
-   "link": "https://www.almasryalyoum.com/news/details/4435154",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T10:43:17+00:00",
-   "source": "المصري اليوم",
-   "region": "مصر",
-   "cat": "أخبار"
-  },
-  {
-   "title": "أزمة الملاحة تشعل تقلبات الغاز الطبيعي عند مستويات قياسية",
-   "summary": "تتحرك أسواق الغاز الطبيعي العالمية وسط تباين حاد بين السوقين الأمريكي والأوروبي ففي الولايات المتحدة ارتفعت العقود الآجلة للغاز الطبيعي إلى نحو 4.03 دولارات لكل مليون وحدة حرارية ب...",
-   "link": "https://www.almasryalyoum.com/news/details/4435152",
-   "image": "",
-   "video": "",
-   "time": "2026-12-11T10:42:07+00:00",
-   "source": "المصري اليوم",
    "region": "مصر",
    "cat": "أخبار"
   },
@@ -3001,10 +3001,10 @@
    "cat": "رياضة"
   },
   {
-   "title": "فلسطين: استهداف كنائس القدس مؤشر خطير يستدعي موقفا جديا",
+   "title": "صندوق مكافحة الإدمان يكثّف أنشطته بالجامعات عبر بيوت التطوع لرفع وعي الطلاب بخطورة المخدرات",
    "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=2520cb70-aee8-4e94-8793-42a4a3362ea4",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/23%d8%b6%d8%a8%d8%b5%d8%ab%d9%84%d9%81%d8%aa6%d8%b9%d8%ba7%d9%86%d9%85%d8%ae9%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae%d8%ae.JPG",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=49e7b290-5336-4691-837a-bdb96bf07fc3",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/932737601_1618377206999788_1989624675375987366_n.jpg",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3014,10 +3014,10 @@
    "via": "browser"
   },
   {
-   "title": "بعد هجوم ميلووكي.. أبرز الاعتداءات على المساجد في الولايات المتحدة خلال 10 سنوات",
+   "title": "النائب فريدي البياضي يتقدم بطلب إحاطة لتعديل جداول الامتحانات بجميع الجامعات مراعاة لأعياد المسيحيين",
    "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=5a279373-d628-4a87-96a2-bc39a8411efe",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/9878908765444444444444444.JPG",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=ee18d421-9a6a-4fc6-92e1-474ce1bd1dcc",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/545754777777777777777777777777777777.JPG",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3027,10 +3027,36 @@
    "via": "browser"
   },
   {
-   "title": "مورينيو: فينيسيوس يستحق الاحترام تقديرًا لكل ما قدمه لريال مدريد",
+   "title": "يونيسيف: أطفال غزة يواجهون البرد والأمطار بلا مأوى آمن",
    "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=4981131c-b830-4ab8-9b2e-6a10a8efb5e4",
-   "image": "https://www.shorouknews.com/uploadedimages/Sections/Sports/original/mourinho-vinicus-2026.jpg",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=12b2831c-842c-422a-99d1-7707acd08c9f",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/%d9%87%d8%ae%d8%a9%d9%8380%d8%b9%d8%ae%d9%86%d9%870999.JPG",
+   "video": "",
+   "time": "",
+   "time_text": "",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر",
+   "via": "browser"
+  },
+  {
+   "title": "في ليلة لتوثيق ذاكرة الأغنية المصرية.. علي الحجار يحتفي بمحمود الشريف بالأوبرا",
+   "summary": "",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=9f5da2c6-536d-4ae3-ba43-1d88f703745b",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/1787b789-d3fb-4046-a4f2-e1d607c8ec3a.jpg",
+   "video": "",
+   "time": "",
+   "time_text": "",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر",
+   "via": "browser"
+  },
+  {
+   "title": "هنادي عبد الخالق: منة شلبي ممثلة قوية جدا وإنسانة أوي في كواليس أي عمل",
+   "summary": "",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=c8c04aca-be70-431f-b4e1-966371ca2983",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/098767890987654444444444444.JPG",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3053,10 +3079,10 @@
    "via": "browser"
   },
   {
-   "title": "مهرجان مصر الدولي لمسرح الطفل والعرائس يعلن تشكيل لجان تحكيم دورته الثانية",
+   "title": "أستاذ إدارة وتنمية: موافقة صندوق النقد على منح مصر أكثر من ملياري دولار تعكس صلابة الاقتصاد",
    "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=0c123b3a-b877-44e1-87e1-463511f9c592",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/4b3e2d02-accb-44bd-90e7-80e0cd93b669.jpg",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=1fee4cf3-7c0b-4dc8-8491-ed573c35dfbe",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/0987896785678697089-=.JPG",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3066,10 +3092,10 @@
    "via": "browser"
   },
   {
-   "title": "هيئة الأنفاق: محطة الإسكندرية بالقطار الكهربائي السريع تربط ساحلي البحر الأحمر والمتوسط",
+   "title": "التصريح بدفن جثماني زوجين لقيا مصرعهما اختناقا بغاز مدفأة في حدائق أكتوبر",
    "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=b60896a2-ebb3-4391-82c0-9209be27509f",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/2%d9%8a%d8%b3%d8%b6%d8%b5%d9%8a%d8%b623333333333333333333%d8%a823%d9%8a232%d9%8a23.JPG",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=ff5713ee-e101-4ca1-bb25-58533c76d0b7",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/elaosboa48109-346x220.jpg",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3118,49 +3144,23 @@
    "via": "browser"
   },
   {
+   "title": "محمد معيط: الإصلاح الاقتصادي لا يفترض أن يستغرق 20 عاما.. الشعب بدأ يرى نتائجه في 2019 قبل أن تقلب كورونا الحسابات",
+   "summary": "",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=7bf8380c-3ff3-42df-a72f-94c650b4067f",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/098767890876544444444444444.JPG",
+   "video": "",
+   "time": "",
+   "time_text": "",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر",
+   "via": "browser"
+  },
+  {
    "title": "متحدث الأوقاف: مبادرة «مكارم» تقوم على رصد علمي دقيق للمفاهيم المغلوطة في المجتمع بهدف تصحيحها",
    "summary": "",
    "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=b1b0369f-8378-4681-a474-07730a66827c",
    "image": "https://www.shorouknews.com/uploadedimages/Other/original/-08978685673567485986097-08.JPG",
-   "video": "",
-   "time": "",
-   "time_text": "",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر",
-   "via": "browser"
-  },
-  {
-   "title": "عمرو أديب: سعداء برحيل نتنياهو لكن أيزنكوت لن يكون حمامة سلام",
-   "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=11122026&id=863adb5a-2e8a-45a2-ad4b-d40234ea3d91",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/%d8%b9%d8%ba%d8%b53%d8%ba%d9%813434434444444444444444444444444444.JPG",
-   "video": "",
-   "time": "",
-   "time_text": "",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر",
-   "via": "browser"
-  },
-  {
-   "title": "عمرو أديب: تكلفة المواصلات في مصر تتراوح بين 3 و10 آلاف جنيه شهريا.. الناس هتجيب منين؟",
-   "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=11122026&id=87d5bdaf-4cd3-41df-87cb-7c0e8fa8b312",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/8786565467859860.JPG",
-   "video": "",
-   "time": "",
-   "time_text": "",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر",
-   "via": "browser"
-  },
-  {
-   "title": "متحدث البترول عن احتمالات رفع أسعار الوقود مجددا بعد الزيادة الأخيرة: كل الخيارات متاحة",
-   "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=11122026&id=b4214c40-876b-4113-84b9-f70ceeaa348e",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/%d9%81%d9%82%d9%82%d9%825%d9%81%d9%82%d9%81%d9%815%d8%ba5%d9%81%d9%81%d8%ba.jpg",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3287,6 +3287,19 @@
    "via": "browser"
   },
   {
+   "title": "الذهب يرتفع 45 جنيها خلال تعاملات الأسبوع الماضي",
+   "summary": "",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=7a3b71ff-cbf9-4a59-a8cf-9b9610aaa45f",
+   "image": "https://www.shorouknews.com/app_themes/images/fb-share.png",
+   "video": "",
+   "time": "",
+   "time_text": "1:03 م",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر",
+   "via": "browser"
+  },
+  {
    "title": "الأرصاد: أمطار رعدية على السواحل الشمالية غدا.. والطقس يشهد حالة من عدم الاستقرار اعتبارًا من الثلاثاء",
    "summary": "",
    "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=a16438b1-8a68-41ae-a14b-5608c123ddb0",
@@ -3307,6 +3320,19 @@
    "video": "",
    "time": "",
    "time_text": "12:50 م",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر",
+   "via": "browser"
+  },
+  {
+   "title": "بعد هجوم ميلووكي.. أبرز الاعتداءات على المساجد في الولايات المتحدة خلال 10 سنوات",
+   "summary": "",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=5a279373-d628-4a87-96a2-bc39a8411efe",
+   "image": "",
+   "video": "",
+   "time": "",
+   "time_text": "",
    "source": "الشروق",
    "region": "مصر",
    "cat": "أخبار مصر",
@@ -3430,10 +3456,10 @@
    "via": "browser"
   },
   {
-   "title": "وزيرة التنمية المحلية والبيئة تصل بني سويف لافتتاح مؤتمر التصنيع الزراعي ومهرجان النباتات الطبية والعطرية",
+   "title": "المكتب الثقافي التعليمي بنيودلهي يحتفي بمعمارية مصرية شاركت في بناء وتصميم نايا كيلا الهندية",
    "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=5e8d38e2-dcd9-4930-adad-7cab55200381",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/5e3a9c85-d488-4dc3-9fbd-326e6080d0ac.jpg",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=fdfcde9f-44c3-47c8-8e1b-4c2ac6819ea2",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/54%D8%AE5%D9%87454856%D8%B9%D9%87655555555555555555555555555555555555555555.JPG",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3443,10 +3469,23 @@
    "via": "browser"
   },
   {
-   "title": "النائب محمد زين الدين: تطوير التعليم الزراعي الفني ضرورة لسد فجوة المهارات ودعم الأمن الغذائي",
+   "title": "النائبة ولاء الصبان تقدم طلب إحاطة بشأن امتناع بعض الحاضنات عن تنفيذ أحكام الرؤية الصادرة لصالح الآباء",
    "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=17b06b8f-62e1-491e-9f8c-6e5eeceefcde",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=8d4c48be-deb7-4e1f-8ede-263eb43bf37c",
    "image": "",
+   "video": "",
+   "time": "",
+   "time_text": "",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر",
+   "via": "browser"
+  },
+  {
+   "title": "فلسطين: استهداف كنائس القدس مؤشر خطير يستدعي موقفا جديا",
+   "summary": "",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=2520cb70-aee8-4e94-8793-42a4a3362ea4",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/23%D8%B6%D8%A8%D8%B5%D8%AB%D9%84%D9%81%D8%AA6%D8%B9%D8%BA7%D9%86%D9%85%D8%AE9%D8%AE%D8%AE%D8%AE%D8%AE%D8%AE%D8%AE%D8%AE.JPG",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3459,32 +3498,6 @@
    "title": "اتهامات لصحفية فرنسية باختلاق رحلة إلى كوريا الشمالية في كتابها الجديد",
    "summary": "",
    "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=d75f8978-dafd-4011-bc84-0c98a3b335af",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/%D8%B5%D8%AD%D9%81%D9%8A%D8%A9%20%D8%A8%D9%84%D8%AA%D9%86%D9%85%D8%AA%D8%A8%D9%85%D9%84.jpg",
-   "video": "",
-   "time": "",
-   "time_text": "",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر",
-   "via": "browser"
-  },
-  {
-   "title": "بحضور أبطاله وصناعه.. صالون كلام في السيما يحتفي بمرور 35 عاما على عرض فيلم الكيت كات",
-   "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=11122026&id=636202e5-1d79-4137-82f3-43e74f654081",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/3659999999999999.JPG",
-   "video": "",
-   "time": "",
-   "time_text": "",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر",
-   "via": "browser"
-  },
-  {
-   "title": "رئيس قطاع المسرح يفتتح عرض لو بنحب على مسرح الهناجر",
-   "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=11122026&id=c4526735-6af4-4037-ba5c-1cd50482ead3",
    "image": "",
    "video": "",
    "time": "",
@@ -3498,7 +3511,7 @@
    "title": "متحف السكك الحديدية يستقبل طلاب مدارس القاهرة والإسكندرية لتعريفهم بتاريخ القطارات وقواعد السلامة",
    "summary": "",
    "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=107a923e-2eac-4094-b0e0-de8ddc069865",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/aa89e7b1-142a-451d-ad6f-ce3e7f4e2960.jpg",
+   "image": "",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3508,9 +3521,22 @@
    "via": "browser"
   },
   {
-   "title": "وزير العمل: نستهدف التوسع في توفير فرص عمل جديدة أمام العمالة المصرية بالأسواق الخارجية",
+   "title": "رد رسمي من بيراميدز بشأن اهتمامه بضم مصطفى محمد",
    "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=918f5785-8614-4aef-a0eb-c4f0f432c56b",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=d94fe331-28ee-44e6-ae7e-5703092f264b",
+   "image": "https://www.shorouknews.com/uploadedimages/Sections/Sports/original/mostafa-mohamed-2027-1.jpg",
+   "video": "",
+   "time": "",
+   "time_text": "",
+   "source": "الشروق",
+   "region": "مصر",
+   "cat": "أخبار مصر",
+   "via": "browser"
+  },
+  {
+   "title": "أحمد رضوان ينفي انضمامه للجهاز الفني للأهلي بقيادة سامي قمصان",
+   "summary": "",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=6caaf5a7-5fb5-4c32-83b4-3c5ee7c0b2b8",
    "image": "",
    "video": "",
    "time": "",
@@ -3524,7 +3550,7 @@
    "title": "أحمد سليمان يطالب بإعادة مباراة الزمالك والمصري بسبب تعطل تقنية الفيديو",
    "summary": "",
    "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=dc1cbb56-79aa-4e52-a7fb-f2ff93c87e0e",
-   "image": "https://www.shorouknews.com/uploadedimages/Sections/Sports/original/ahmed-soliman-2017.jpg",
+   "image": "",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3537,7 +3563,7 @@
    "title": "أيمن الجمل مديرا فنيا للإسماعيلي خلفا لأحمد كشري",
    "summary": "",
    "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=f78e30ec-1c8d-4566-a0bb-243a3c938696",
-   "image": "https://www.shorouknews.com/uploadedimages/Sections/Sports/original/aymen-algmel.jpg",
+   "image": "",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3573,19 +3599,6 @@
    "via": "browser"
   },
   {
-   "title": "مانشستر سيتي يواجه تشيلسي في قمة الدوري الإنجليزي",
-   "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=c147fb0b-0ec0-45f6-a733-c020b9f71077",
-   "image": "",
-   "video": "",
-   "time": "",
-   "time_text": "",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر",
-   "via": "browser"
-  },
-  {
    "title": "مواعيد مباريات اليوم السبت 12 ديسمبر 2026 والقنوات الناقلة.. مانشستر سيتي ضد تشيلسي",
    "summary": "",
    "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=3bb7619a-59aa-4d17-9125-53c3a0619ef9",
@@ -3599,36 +3612,10 @@
    "via": "browser"
   },
   {
-   "title": "رئيس لجنة الحكام يؤيد قرار أمين عمر بعدم طرد كريم العراقي أمام الزمالك",
+   "title": "عمرو أديب: سعداء برحيل نتنياهو لكن أيزنكوت لن يكون حمامة سلام",
    "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=11122026&id=4bf880a7-a2a4-403c-8d2e-a6d2dab11f30",
-   "image": "",
-   "video": "",
-   "time": "",
-   "time_text": "",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر",
-   "via": "browser"
-  },
-  {
-   "title": "جوميز: طالبت ببيع زيزو أثناء تدريبي للزمالك",
-   "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=11122026&id=492cc2de-394d-48f1-9ca2-7c178ca3a70b",
-   "image": "",
-   "video": "",
-   "time": "",
-   "time_text": "",
-   "source": "الشروق",
-   "region": "مصر",
-   "cat": "أخبار مصر",
-   "via": "browser"
-  },
-  {
-   "title": "تشييع جثمان طفل لقي مصرعه إثر سقوطه من عارضة مرمى ملعب كرة قدم بالشرقية",
-   "summary": "",
-   "link": "https://www.shorouknews.com/news/view.aspx?cdate=12122026&id=c08c8c0e-0466-4ef3-aab9-96372ae9d9eb",
-   "image": "https://www.shorouknews.com/uploadedimages/Other/original/%D9%8A%D8%A8%D9%84%D8%B4%D9%8A%D8%A8%D9%84%D8%A7%D8%B4%D8%AB%D9%82%D9%84%D8%A7%D8%B4%D8%B3%D8%AB%D9%82%D9%84%D8%B3%D8%AB%D9%82%D9%84%D8%B3%D8%AB%D9%82%D9%84%D8%A7%D8%B4%D8%AB%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8%D8%A8.jpg",
+   "link": "https://www.shorouknews.com/news/view.aspx?cdate=11122026&id=863adb5a-2e8a-45a2-ad4b-d40234ea3d91",
+   "image": "https://www.shorouknews.com/uploadedimages/Other/original/%D8%B9%D8%BA%D8%B53%D8%BA%D9%813434434444444444444444444444444444.JPG",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3755,10 +3742,10 @@
    "via": "browser"
   },
   {
-   "title": "وزيرة الإسكان تستعرض جهود منظومة الاستجابة السريعة خلال شهر نوفمبر",
+   "title": "عمرو أديب: أكثر من 60% من المساعدات الموجودة في غزة «مصرية خالصة»",
    "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415312",
-   "image": "https://media.elwatannews.com/media/img/Medium/2026/12/12/2026_12_12_13_20_36_900.jpeg",
+   "link": "https://www.elwatannews.com/news/details/8415363",
+   "image": "https://media.elwatannews.com/media/img/Medium/2026/12/12/2026_12_12_14_38_54_261.jfif",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3768,10 +3755,10 @@
    "via": "browser"
   },
   {
-   "title": "ركاب وإقليمي وبضائع.. كيف يعمل القطار الكهربائي السريع لخدمة المواطنين والتجارة؟",
+   "title": "وكيل «تعليم الجيزة» يتفقد 4 مدارس.. ويشارك طلاب التربية الفكرية احتفالات اليوم العالمي لذوي الهمم",
    "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415300",
-   "image": "https://media.elwatannews.com/media/img/Medium/2026/12/12/2026_12_12_13_20_36_900.jpeg",
+   "link": "https://www.elwatannews.com/news/details/8415356",
+   "image": "https://media.elwatannews.com/media/img/Medium/2026/12/12/2026_12_12_14_38_54_261.jfif",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3781,10 +3768,10 @@
    "via": "browser"
   },
   {
-   "title": "انطلاق الملتقى الثالث لشباب الأنثروبولوجيين بجامعة القاهرة حول «المرأة الإفريقية بين الواقع والمأمول» غدا",
+   "title": "المتحف المصري الكبير يحتفل باليوم العالمي لذوي الهمم بفعالية توعوية وتعليمية",
    "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415306",
-   "image": "https://media.elwatannews.com/media/img/small/2026/12/12/2026_12_12_13_7_3_772.png",
+   "link": "https://www.elwatannews.com/news/details/8415360",
+   "image": "https://media.elwatannews.com/media/img/small/2026/12/12/2026_12_12_14_35_6_202.jpeg",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3794,10 +3781,10 @@
    "via": "browser"
   },
   {
-   "title": "كشف أثري عالمي بالأقصر.. العثور على مقبرة «تيتي نفر» من عصر الأسرة الـ17 كاملة",
+   "title": "موعد مباراة طرابزون سبور وفنربخشة في الدوري التركي والقناة الناقلة",
    "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415304",
-   "image": "https://media.elwatannews.com/media/img/small/2026/12/12/2026_12_12_13_2_23_75.jpg",
+   "link": "https://www.elwatannews.com/news/details/8415358",
+   "image": "https://media.elwatannews.com/media/img/Thumb/2026/12/12/2026_12_12_13_50_58_6.jpg",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3807,10 +3794,10 @@
    "via": "browser"
   },
   {
-   "title": "النائب مختار همام يطالب بإنشاء مناطق تكنولوجية متخصصة لجذب الاستثمارات العالمية",
+   "title": "رغم استقرار الأوقية عالميًا.. لماذا ارتفعت أسعار الذهب في مصر الآن؟",
    "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415285",
-   "image": "https://media.elwatannews.com/media/img/small/2026/12/12/2026_12_12_12_43_44_412.jpg",
+   "link": "https://www.elwatannews.com/news/details/8415354",
+   "image": "https://media.elwatannews.com/media/img/small/2026/12/12/2026_12_12_14_27_50_159.jpeg",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3820,10 +3807,10 @@
    "via": "browser"
   },
   {
-   "title": "مقترح «كاف» لزيادة عدد منتخبات إفريقيا في مونديال 2030.. إلغاء الدور التمهيدي",
+   "title": "للمرة الثانية.. هيئة سلامة الغذاء تجتاز تقييم نظام إدارة الجودة «ISO 9001»",
    "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415317",
-   "image": "https://media.elwatannews.com/media/img/Thumb/2026/12/12/2026_12_12_13_29_35_956.jfif",
+   "link": "https://www.elwatannews.com/news/details/8415353",
+   "image": "https://media.elwatannews.com/media/img/small/2026/12/12/2026_12_12_14_8_46_363.jpeg",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3833,10 +3820,10 @@
    "via": "browser"
   },
   {
-   "title": "موعد كسوف الشمس في مصر 2027.. 6 دقائق من الظلام التام في الأقصر",
+   "title": "أسعار الذهب في 2027.. الدولار وتوقعات الفائدة الأمريكية يحددان اتجاه المعدن الأصفر",
    "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415315",
-   "image": "https://media.elwatannews.com/media/img/mediaarc/thumb/2504355321712600498.jpg",
+   "link": "https://www.elwatannews.com/news/details/8415335",
+   "image": "https://media.elwatannews.com/media/img/small/2026/12/12/2026_12_12_14_1_49_874.jpg",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3846,10 +3833,10 @@
    "via": "browser"
   },
   {
-   "title": "زيلينسكي: لا يمكن الحفاظ على استقلال أوكرانيا ومواجهة بوتين دون دعم أمريكي",
+   "title": "عيار 21 يرتفع 25 جنيهًا خلال أسبوع..الذهب يرتفع محليًا رغم ضغوط الفيدرالي الأمريكي وسط تحذيرات من فجوة التسعير",
    "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415320",
-   "image": "https://media.elwatannews.com/media/img/Thumb/2026/12/12/2026_12_12_13_37_45_37.jfif",
+   "link": "https://www.elwatannews.com/news/details/8415324",
+   "image": "https://media.elwatannews.com/media/img/small/2026/12/12/2026_12_12_13_39_11_800.jpg",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3859,10 +3846,10 @@
    "via": "browser"
   },
   {
-   "title": "«18 شهرا في الأسر».. صحفي فلسطيني يكشف ما تعرض له داخل السجون الإسرائيلية (حوار)",
+   "title": "أسعار الذهب عالميا تحقق مكاسب جديدة.. هل ينجح المعدن الأصفر في تعويض خسائره؟",
    "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415308",
-   "image": "https://media.elwatannews.com/media/img/Thumb/2026/12/12/2026_12_12_13_13_7_556.jpeg",
+   "link": "https://www.elwatannews.com/news/details/8415310",
+   "image": "https://media.elwatannews.com/media/img/small/2026/12/10/2026_12_10_20_19_46_662.jfif",
    "video": "",
    "time": "",
    "time_text": "",
@@ -3872,10 +3859,23 @@
    "via": "browser"
   },
   {
-   "title": "طالبة بالإعدادية تحاور محافظ الشرقية.. يوستينا على خطى ميار في تحدي القراءة",
+   "title": "وزير الإعلام اليمني: استهداف خفر السواحل في عدن تصعيد خطير يهدد الأمن البحري",
    "summary": "",
-   "link": "https://www.elwatannews.com/news/details/8415263",
-   "image": "https://media.elwatannews.com/media/img/Thumb/2026/12/12/2026_12_12_12_7_49_577.jpg",
+   "link": "https://www.elwatannews.com/news/details/8415359",
+   "image": "https://media.elwatannews.com/media/img/small/2026/12/12/2026_12_12_14_34_55_12.jpg",
+   "video": "",
+   "time": "",
+   "time_text": "",
+   "source": "الوطن",
+   "region": "مصر",
+   "cat": "أخبار مصر",
+   "via": "browser"
+  },
+  {
+   "title": "أبوها إيراني وأمها ليبية.. من هي وزيرة السياحة الإسرائيلية في حكومة آيزنكوت؟",
+   "summary": "",
+   "link": "https://www.elwatannews.com/news/details/8415343",
+   "image": "https://media.elwatannews.com/media/img/small/2026/12/12/2026_12_12_14_32_21_532.jpeg",
    "video": "",
    "time": "",
    "time_text": "",
