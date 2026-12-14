@@ -2267,6 +2267,70 @@ body.flow .credit{display:none}
 .prayer-module.pm-static .pm-svg .pm-wipe,
 .prayer-module.pm-static .pm-svg .pm-drop{opacity:.35}
 </style>
+<style id="hifz-chat-css">
+/* ============================================================
+   شات حِفظي — لحظي، بكود، بين اتنين بس. منفصل تمامًا عن باقي التطبيق.
+   ============================================================ */
+body.hc-open{overflow:hidden}
+.hc-ov{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:var(--sky);max-width:480px;margin:0 auto}
+.hc-ov[hidden]{display:none}
+.hc-head{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 10px;background:#fff;border-bottom:1px solid var(--line);flex:0 0 auto}
+.hc-av{width:40px;height:40px;border-radius:50%;background:#eaf7ff;color:var(--blue-d);display:grid;place-items:center;font-weight:800;font-size:16px;flex:0 0 auto;border:1px solid var(--line)}
+.hc-meta{flex:1;min-width:0}
+.hc-meta b{display:block;font-size:16px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+.hc-meta span{display:block;font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+.hc-ib{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#f2f9ff;border:1px solid var(--line);flex:0 0 auto;color:var(--ink)}
+.hc-ib svg{width:21px;height:21px}
+.hc-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 18px;
+  background:radial-gradient(circle at 16% 10%,#ddf0ff 0,transparent 44%),radial-gradient(circle at 84% 82%,#e6fbf2 0,transparent 42%),var(--sky)}
+.hc-day{width:fit-content;margin:12px auto 8px;background:#fff;color:var(--ink2);font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:9px;border:1px solid var(--line)}
+.hc-bub{position:relative;width:fit-content;max-width:82%;padding:7px 11px 6px;margin:4px 0;border-radius:14px;font-size:14.5px;line-height:1.5;
+  box-shadow:0 1px 2px rgba(28,86,132,.10);word-wrap:break-word;white-space:pre-wrap;overflow-wrap:anywhere}
+.hc-bub.them{background:#fff;color:var(--ink);margin-inline-end:auto;border:1px solid var(--line);border-start-start-radius:5px}
+.hc-bub.me{background:var(--blue);color:#fff;margin-inline-start:auto;border-start-end-radius:5px}
+.hc-bub.them::before{content:"";position:absolute;top:0;inset-inline-start:-6px;width:11px;height:12px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 0)}
+.hc-bub.me::before{content:"";position:absolute;top:0;inset-inline-end:-6px;width:11px;height:12px;background:var(--blue);clip-path:polygon(0 0,0 100%,100% 0)}
+.hc-bub.pend{opacity:.7}
+.hc-t{display:block;text-align:end;font-size:10.5px;margin-top:2px;opacity:.78;direction:ltr;unicode-bidi:isolate}
+.hc-t .tk{display:inline-block;margin-inline-start:4px;letter-spacing:-3px;font-weight:700}
+.hc-bub.me .hc-t .tk{color:#d8efff}
+.hc-empty{margin:30px auto;text-align:center;color:var(--ink3);font-size:13.5px;max-width:240px;line-height:1.7}
+.hc-err{margin:10px 0;background:#fff3f1;border:1px solid #ffd3cb;color:#a33b28;border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center}
+.hc-err button{margin-inline-start:auto;background:#fff;border:1px solid #ffd3cb;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;color:#a33b28}
+.hc-bar{display:flex;gap:8px;align-items:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);flex:0 0 auto}
+.hc-bar input{flex:1;min-width:0;border-radius:22px;border:1px solid var(--line);padding:11px 15px;background:#f7fcff;color:var(--ink);font:inherit;font-size:15px}
+.hc-bar input:focus{outline:none;border-color:#9fd2f2;background:#fff}
+.hc-send{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 6px 14px rgba(47,159,230,.35)}
+.hc-send:disabled{opacity:.45;box-shadow:none}
+.hc-send svg{width:22px;height:22px;transform:scaleX(-1)}
+/* ---- شاشة القائمة ---- */
+.hc-code{display:flex;align-items:center;gap:10px;margin-top:10px}
+.hc-code b{flex:1;font-family:'Baloo Bhaijaan 2',monospace;font-size:26px;letter-spacing:6px;font-weight:800;color:var(--blue-d);direction:ltr;text-align:center;
+  background:#f2f9ff;border:1px dashed #9fd2f2;border-radius:14px;padding:10px 6px}
+.hc-copy{border-radius:12px;background:#eaf7ff;border:1px solid var(--line);color:var(--blue-d);font-weight:800;font-size:13px;padding:9px 12px;flex:0 0 auto}
+.hc-row{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;font:inherit;color:var(--ink)}
+.hc-row:last-child{border-bottom:0}
+.hc-row .hc-av{width:44px;height:44px}
+.hc-row .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hc-row .m b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-row .m span{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-row .r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}
+.hc-row .r small{font-size:10.5px;color:var(--ink3)}
+.hc-un{min-width:20px;height:20px;border-radius:10px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+.hc-in{display:flex;gap:8px;margin-top:10px}
+.hc-in input{flex:1;min-width:0;border-radius:14px;border:1px solid var(--line);padding:11px 14px;background:#f7fcff;color:var(--ink);font:inherit;font-size:16px;letter-spacing:2px;text-transform:uppercase;direction:ltr;text-align:center}
+.hc-tip{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.6}
+html[data-theme="dark"] .hc-head,html[data-theme="dark"] .hc-bar{background:#132430;border-color:#22384a}
+html[data-theme="dark"] .hc-ov{background:#0f1f2b}
+html[data-theme="dark"] .hc-body{background:#0f1f2b}
+html[data-theme="dark"] .hc-bub.them{background:#182c3b;border-color:#22384a;color:#dbeaf5}
+html[data-theme="dark"] .hc-bub.them::before{background:#182c3b}
+html[data-theme="dark"] .hc-day{background:#182c3b;border-color:#22384a;color:#9fb8c8}
+html[data-theme="dark"] .hc-meta b{color:#e6f2fa}
+html[data-theme="dark"] .hc-bar input,html[data-theme="dark"] .hc-in input{background:#0d1a24;border-color:#22384a;color:#e6f2fa}
+html[data-theme="dark"] .hc-ib{background:#182c3b;border-color:#22384a;color:#cfe6f7}
+html[data-theme="dark"] .hc-code b{background:#182c3b;border-color:#2b4a61;color:#7fd4ff}
+</style>
 <footer id="credit" class="credit" aria-label="عن التطبيق"></footer>
 
 <nav class="tabbar" aria-label="التنقل">
@@ -5746,6 +5810,7 @@ function screenParent(){
     '<div class="stat"><b>'+ar(mem)+'</b><span>آية محفوظة من '+ar(TOTAL_AYAT)+'</span></div>'+
     '<div class="stat"><b>'+ar(done)+'</b><span>سورة كاملة</span></div>'+
     '<div class="stat"><b>'+mins(sec)+'</b><span>وقت التسميع</span></div></div>';
+  h+='<section class="card" style="margin-top:12px"><h2>شات بالكود</h2><p class="sub">كود من ٦ حروف بينكم انت وصاحبك. مفيش بحث ومفيش غرباء، واللي معاه الكود بس هو اللي يقدر يبعتلك.</p><button class="btn primary block" id="chatGo" style="margin-top:10px" type="button">افتح الشات</button></section>';
   h+='<section class="card" style="margin-top:12px"><h2>اسم الطفل</h2><p class="sub">اختياري — لو سِبته فاضي، الشهادة بتتكتب «باسم صاحبه».</p>'+
     '<div class="kidrow"><input id="kidName" type="text" maxlength="24" placeholder="اكتب اسم الطفل" value="'+esc(kidName())+'" /><button class="btn mint sm" id="kidSave" type="button">حفظ</button></div>'+
     '<div class="avpick" id="avPick">'+AVS.map(function(k){return '<button type="button" data-av="'+k+'" class="'+(kidAv()===k?'on':'')+'" aria-label="صورة">'+(ICONS[k]||ICONS.star)+'</button>';}).join('')+'</div>'+
@@ -5786,11 +5851,12 @@ function screenParent(){
       '<span class="nm"><b>'+esc(s.name)+'</b><span>'+ar(memorised(s.n))+' من '+ar(s.ayat)+' آية · '+mins(r.sec)+'</span></span></div>';
   });
   h+='</section>';
-  h+='<p class="note">كل حاجة محفوظة على الجهاز ده بس: مفيش حساب، مفيش تسجيل دخول، مفيش إعلانات، ومفيش أي بيانات بتتبعت لأي سيرفر. لو مسحت بيانات المتصفح، التقدّم يتمسح معاه.</p>';
+  h+='<p class="note">التقدّم كله محفوظ على الجهاز ده بس: مفيش إعلانات، مفيش تتبّع، ومفيش أي بيانات عن الطفل بتتبعت لأي سيرفر. الحاجة الوحيدة اللي بتوصل للسيرفر هي رسايل الشات — وبتشتغل بس لما تفتحها وتتبادل كود مع حد. لو مسحت بيانات المتصفح، التقدّم يتمسح معاه.</p>';
   h+='<button class="btn ghost block" id="reset" style="margin-top:12px;color:#c0402c">مسح كل البيانات</button>';
   h+='<section class="card" style="margin-top:12px"><h2>عن التطبيق</h2>'+
-    '<p class="sub" style="margin-top:6px">حِفظي — تطبيق تحفيظ القرآن للأطفال، جزء من موقع <b>eslam-atta.github.io</b> اللي بيملكه إسلام عطا. التطبيق صفحة ويب بتشتغل من نفس الموقع، ومفيش فيه أي محتوى من المستخدمين ولا تواصل بين الأطفال.</p>'+
-    '<p class="sub" style="margin-top:8px"><a href="privacy.html" style="color:#1a7fc0;font-weight:700">سياسة الخصوصية</a></p></section>';
+    '<p class="sub" style="margin-top:6px">حِفظي — تطبيق تحفيظ القرآن للأطفال، جزء من موقع <b>eslam-atta.github.io</b> اللي بيملكه إسلام عطا. التطبيق صفحة ويب بتشتغل من نفس الموقع، مفيش فيه محتوى عام ولا تواصل مع حد غريب: الشات بالكود بس، بين اتنين اتبادلوا الكود بنفسهم، ومقفول افتراضيًا.</p>'+
+    '<p class="sub" style="margin-top:8px"><a href="privacy.html" style="color:#1a7fc0;font-weight:700">سياسة الخصوصية</a></p>'+
+    '<p class="mini" style="margin-top:10px;color:#7d9cb5">الإصدار <bdi dir="ltr" style="font-weight:800">v2.0</bdi> — فيه شات بالكود</p></section>';
   h+='<section class="card" id="installCard" style="margin-top:12px;display:none"><h2>ثبّت حِفظي على الشاشة</h2>'+
     '<p class="sub" style="margin-top:6px">أيقونة على شاشة الموبايل، وتشتغل من غير نت بعد أول فتح.</p>'+
     '<button class="btn mint block" id="installBtn" style="margin-top:10px">ثبّت التطبيق</button>'+
@@ -5802,6 +5868,7 @@ function screenParent(){
     DB.level=+b.getAttribute('data-l');LVQ=null;setLevelStage(DB.level);save();toast('تم تغيير المستوى');screenParent();
   };});
   $('#recSel2').onchange=function(){DB.reciter=this.value;save();toast('تم تغيير القارئ');};
+  var cg=$('#chatGo'); if(cg)cg.onclick=function(){go('#/chat');};
   var wti=document.getElementById('wirdTime');
   if(wti)wti.oninput=wti.onchange=function(){
     var lb=document.getElementById('wirdTimeAr');
@@ -5875,6 +5942,7 @@ function dispatch(){
   if(p[0]==='g'&&p[1])return screenGame(p[1]);
   if(p[0]==='s'&&p[1])return screenListen(+p[1],+(p[2]||1));
   if(p[0]==='t')return screenTest(p[1]?+p[1]:null);
+  if(p[0]==='chat'&&typeof screenChatList==='function')return screenChatList(p[1]||null);
   if(p[0]==='parent')return screenParent();
   if(p[0]==='wird')return screenWird();
   if(p[0]==='seerah')return p[1]?(p[2]?screenSeerahScene(p[1],p[2]):screenSeerahScene(p[1],1)):screenSeerah();
@@ -9336,6 +9404,681 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
   if(document.readyState!=='loading'){ mkBtn(); parentRow(); }
   setInterval(paint,60000);          /* flips by itself when the clock crosses 19:00 / 06:00 */
   window.HIFZ_THEME={set:setMode,get:stored,resolve:resolve};
+})();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script id="hifz-chat-js">/* ============================================================================
+   شات حِفظي — لحظي، بكود ٦ حروف، بين اتنين بس.
+   - مفيش دليل ولا بحث ولا اكتشاف: اللي مش متبادل معاه كود ميقدرش يوصل لحد.
+   - مستند الشات بيتعمل قبل ما نربط المستمع. الترتيب ده مهم: قاعدة get() على
+     مستند مش موجود بترفض الاستعلام، والمستمع بيموت في صمت والرسايل ما بتوصلش.
+   - أي خطأ في المستمع بيظهر للمستخدم وبنجرب مرة واحدة تاني.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var FB_CONFIG = {
+    apiKey: "AIzaSyBkoEBtMteUURDwqupNyw1z-xkwTXPIv7M",
+    authDomain: "dolab-4ef35.firebaseapp.com",
+    projectId: "dolab-4ef35",
+    storageBucket: "dolab-4ef35.firebasestorage.app",
+    messagingSenderId: "391939706937",
+    appId: "1:391939706937:web:c0b5a3bbcff125fffbfde8"
+  };
+
+  var SKEY = 'hifz.chat.v1';
+  var MAXLEN = 2000;
+  var TYP_MS = 6000;      /* البيكتب بيسيب بعد ٦ ثواني */
+  var TYP_GAP = 2500;     /* أقل مسافة بين كتابتين للبيكتب */
+
+  var S = { uid: '', code: '', friends: [], chats: {}, msgs: {}, err: '', authing: null };
+  var TYP = { last: 0 };
+  var ENSURED = {};
+  var pending = [];
+  var unsubThread = null, threadFor = '', openUid = '', tick = null;
+
+  /* ---------------- أدوات ---------------- */
+  function q1(s, r) { return (r || document).querySelector(s); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function ar2(n) { return String(n).replace(/[0-9]/g, function (x) { return '٠١٢٣٤٥٦٧٨٩'[+x]; }); }
+  function pad2(n) { return ('0' + n).slice(-2); }
+  function hhmm(iso) {
+    try { var d = new Date(iso); return ar2(pad2(d.getHours())) + ':' + ar2(pad2(d.getMinutes())); }
+    catch (e) { return ''; }
+  }
+  function dlabel(iso) {
+    try {
+      var d = new Date(iso), now = new Date();
+      var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var y0 = new Date(t0.getTime() - 86400000);
+      var dd = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      if (dd.getTime() === t0.getTime()) return 'النهارده';
+      if (dd.getTime() === y0.getTime()) return 'إمبارح';
+      return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+    } catch (e) { return ''; }
+  }
+  function dkey(iso) {
+    try { var d = new Date(iso); return d.getFullYear() + '/' + d.getMonth() + '/' + d.getDate(); }
+    catch (e) { return ''; }
+  }
+  function errTxt(e) { return String((e && e.code) || (e && e.message) || e || '').slice(0, 90); }
+  /* التوست بتاع التطبيق نفسه — العنصر موجود في الصفحة، الدالة جوه الـ IIFE */
+  function msg(t) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = t;
+    el.classList.add('on');
+    clearTimeout(msg._t);
+    msg._t = setTimeout(function () { el.classList.remove('on'); }, 2200);
+  }
+  function nav(h) { if (location.hash !== h) location.hash = h; }
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  function tabOn(k) {
+    try {
+      var a = document.querySelectorAll('.tabbar a');
+      for (var i = 0; i < a.length; i++) a[i].classList.toggle('on', a[i].getAttribute('data-tab') === k);
+    } catch (e) {}
+  }
+  function vib() { try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {} }
+
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(SKEY));
+      if (o && typeof o === 'object') {
+        S.uid = o.uid || '';
+        S.code = o.code || '';
+        S.friends = o.friends || [];
+        S.chats = o.chats || {};
+      }
+    } catch (e) {}
+  }
+  function store() {
+    try {
+      localStorage.setItem(SKEY, JSON.stringify({
+        uid: S.uid, code: S.code, friends: S.friends, chats: S.chats
+      }));
+    } catch (e) {}
+  }
+  load();
+
+  /* ---------------- فايربيز ---------------- */
+  function fbApp() {
+    if (!window.firebase || !firebase.initializeApp) return null;
+    try {
+      if (firebase.apps && firebase.apps.length) return firebase.app();
+      return firebase.initializeApp(FB_CONFIG);
+    } catch (e) { return null; }
+  }
+  function db() { return firebase.firestore(); }
+  function ts() { return firebase.firestore.FieldValue.serverTimestamp(); }
+
+  function signIn() {
+    if (S.authing) return S.authing;
+    var a = fbApp();
+    if (!a) return Promise.reject(new Error('nosdk'));
+    var auth = firebase.auth();
+    if (auth.currentUser && auth.currentUser.uid) {
+      S.uid = auth.currentUser.uid;
+      return Promise.resolve(S.uid);
+    }
+    S.authing = new Promise(function (res, rej) {
+      var done = false;
+      function ok(u) { if (done) return; done = true; S.uid = u.uid; store(); res(S.uid); }
+      function no(e) { if (done) return; done = true; rej(e); }
+      var off = auth.onAuthStateChanged(function (u) { if (u) { try { off(); } catch (e) {} ok(u); } },
+        function (e) { try { off(); } catch (x) {} no(e); });
+      auth.signInAnonymously().catch(function (e) { setTimeout(function () { if (!auth.currentUser) no(e); }, 1200); });
+      setTimeout(function () { if (!auth.currentUser) no(new Error('auth-timeout')); }, 15000);
+    }).then(function (u) { S.authing = null; return u; }, function (e) { S.authing = null; throw e; });
+    return S.authing;
+  }
+
+  /* ---------------- الأكواد ---------------- */
+  function newCode() {
+    var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', o = '';
+    for (var i = 0; i < 6; i++) o += A.charAt(Math.floor(Math.random() * A.length));
+    return o;
+  }
+  function ensureCode() {
+    if (S.code) return Promise.resolve(S.code);
+    return signIn().then(function (me) {
+      var col = db().collection('hifzCodes');
+      function attempt(n) {
+        if (n <= 0) return Promise.reject(new Error('codegen'));
+        var c = newCode(), ref = col.doc(c), w;
+        if (typeof ref.create === 'function') {
+          w = ref.create({ code: c, uid: me, createdAt: ts() });
+        } else {
+          w = db().runTransaction(function (tx) {
+            return tx.get(ref).then(function (sn) {
+              if (sn.exists) throw new Error('taken');
+              tx.set(ref, { code: c, uid: me, createdAt: ts() });
+              return c;
+            });
+          });
+        }
+        return w.then(function () { S.code = c; store(); return c; }).catch(function (e) {
+          var ec = String((e && e.code) || (e && e.message) || '');
+          if (ec.indexOf('already-exists') >= 0 || ec.indexOf('taken') >= 0) return attempt(n - 1);
+          throw e;
+        });
+      }
+      return attempt(6);
+    });
+  }
+  function lookupCode(code) {
+    code = String(code || '').trim().toUpperCase();
+    if (!/^[A-Z0-9]{6}$/.test(code)) return Promise.reject(new Error('code'));
+    return signIn().then(function () { return db().collection('hifzCodes').doc(code).get(); })
+      .then(function (sn) {
+        if (!sn.exists) throw new Error('notfound');
+        var v = sn.data() || {};
+        if (!v.uid) throw new Error('notfound');
+        return { code: code, uid: v.uid };
+      });
+  }
+  function addFriend(code) {
+    return lookupCode(code).then(function (hit) {
+      if (hit.uid === S.uid) throw new Error('self');
+      if (S.friends.some(function (f) { return f.uid === hit.uid; })) throw new Error('dup');
+      S.friends.push({ uid: hit.uid, code: hit.code, name: hit.code });
+      store();
+      return hit;
+    });
+  }
+  function friendFor(uid) {
+    var f = null;
+    S.friends.forEach(function (x) { if (x.uid === uid) f = x; });
+    if (!f && uid) { f = { uid: uid, code: '', name: '' }; S.friends.push(f); store(); }
+    return f;
+  }
+  function chatIdFor(a, b) { var m = [String(a), String(b)].sort(); return m[0] + '_' + m[1]; }
+  function otherOf(row) {
+    var o = '';
+    (row.members || []).forEach(function (u) { if (u && u !== S.uid) o = u; });
+    return o;
+  }
+  function nameOf(uid, row) {
+    var f = null;
+    S.friends.forEach(function (x) { if (x.uid === uid) f = x; });
+    var c = (row && row.names && row.names[uid]) || (f && f.code) || '';
+    return c ? 'كود ' + c : 'صاحب الكود';
+  }
+
+  /* ---------------- الشات نفسه ---------------- */
+  function ensureChat(f) {
+    return ensureCode().then(function (me) {
+      var cid = chatIdFor(me, f.uid), n = {};
+      n[me] = S.code || '';
+      return db().collection('hifzChats').doc(cid).set({ members: [me, f.uid], names: n }, { merge: true })
+        .then(function () { ENSURED[cid] = 1; return cid; });
+    });
+  }
+
+  var READAT = {};
+  function markRead(f) {
+    if (!S.uid) return;
+    var cid = chatIdFor(S.uid, f.uid);
+    if (S.chats[cid]) S.chats[cid].unread = 0;
+    var now = Date.now();
+    if (READAT[cid] && now - READAT[cid] < 1200) return;
+    READAT[cid] = now;
+    var u = {};
+    u['unread.' + S.uid] = 0;
+    db().collection('hifzChats').doc(cid).update(u).catch(function () {});
+  }
+
+  function send(text) {
+    var f = friendFor(openUid);
+    if (!f || !f.uid) return;
+    text = String(text || '').trim();
+    if (!text) return;
+    var cidNow = chatIdFor(S.uid, f.uid);
+    if (S.chats[cidNow] && S.chats[cidNow].left && S.chats[cidNow].left.length) { msg('المحادثة دي اتقفلت'); return; }
+    if (text.length > MAXLEN) text = text.slice(0, MAXLEN);
+    var cidv = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    pending.push({ cid: cidv, text: text, at: new Date().toISOString(), err: '' });
+    paintThread(false);
+    typingStop(f);
+    ensureChat(f).then(function (cid) {
+      return db().collection('hifzChats').doc(cid).collection('messages').add({
+        senderId: S.uid, text: text, createdAt: ts(), cid: cidv
+      });
+    }).then(function () {
+      var cid = chatIdFor(S.uid, f.uid), u = {};
+      u.last = { text: text.slice(0, 80), at: ts(), from: S.uid };
+      u['unread.' + f.uid] = firebase.firestore.FieldValue.increment(1);
+      u['hifzTyping.' + S.uid] = null;
+      return db().collection('hifzChats').doc(cid).update(u).catch(function () {});
+    }).then(function () {
+      var p = findPending(cidv);
+      if (p) p.sent = true;
+      paintThread();
+    }).catch(function (e) {
+      var p = findPending(cidv);
+      if (p) { p.err = errTxt(e); }
+      S.err = errTxt(e);
+      paintThread();
+    });
+  }
+  function findPending(cid) {
+    var out = null;
+    pending.forEach(function (p) { if (p.cid === cid) out = p; });
+    return out;
+  }
+
+  function typingPing(f) {
+    if (!f || !f.uid || !S.uid) return;
+    var now = Date.now();
+    if (now - TYP.last < TYP_GAP) return;
+    TYP.last = now;
+    var cid = chatIdFor(S.uid, f.uid), u = {};
+    u['hifzTyping.' + S.uid] = ts();
+    var go = ENSURED[cid] ? Promise.resolve(cid) : ensureChat(f);
+    go.then(function () { return db().collection('hifzChats').doc(cid).update(u); }).catch(function () {});
+  }
+  function typingStop(f) {
+    if (!f || !f.uid || !S.uid) return;
+    TYP.last = 0;
+    var cid = chatIdFor(S.uid, f.uid), u = {};
+    u['hifzTyping.' + S.uid] = null;
+    db().collection('hifzChats').doc(cid).update(u).catch(function () {});
+  }
+  function typingLabel(row) {
+    if (!row || !row.typing) return '';
+    var other = otherOf(row);
+    if (!other) return '';
+    var t = row.typing[other];
+    if (!t) return '';
+    var ms = (t && t.toMillis) ? t.toMillis() : (t.seconds ? t.seconds * 1000 : 0);
+    if (!ms || Date.now() - ms > TYP_MS) return '';
+    return 'بيكتب…';
+  }
+
+  /* المستمع: مستند الشات موجود الأول، وبعدها نربط */
+  function subscribeThread(f, tryNo) {
+    tryNo = tryNo || 0;
+    if (unsubThread && threadFor === f.uid) return;
+    if (unsubThread) { try { unsubThread(); } catch (e) {} unsubThread = null; }
+    threadFor = f.uid;
+    ensureChat(f).then(function (cid) {
+      var q = db().collection('hifzChats').doc(cid).collection('messages').orderBy('createdAt');
+      unsubThread = q.onSnapshot(function (snap) {
+        var out = [];
+        snap.forEach(function (d) {
+          var m = d.data() || {};
+          out.push({
+            id: d.id, cid: m.cid || '', from: (m.senderId === S.uid ? 'me' : 'them'),
+            text: m.text || '',
+            ts: (m.createdAt && m.createdAt.toDate) ? m.createdAt.toDate().toISOString() : new Date().toISOString()
+          });
+        });
+        var known = out.map(function (m) { return m.cid; });
+        pending = pending.filter(function (p) { return known.indexOf(p.cid) < 0; });
+        S.msgs[cid] = out;
+        S.err = '';
+        if (openUid === f.uid) { paintThread(); }
+        markRead(f);
+        if (/^#\/chat/.test(location.hash || '')) paintList();
+      }, function (e) {
+        S.err = errTxt(e);
+        threadFor = '';
+        unsubThread = null;
+        if (openUid === f.uid) paintThread();
+        if (tryNo < 1) setTimeout(function () { if (openUid === f.uid) subscribeThread(f, tryNo + 1); }, 1600);
+      });
+    }).catch(function (e) {
+      S.err = errTxt(e);
+      threadFor = '';
+      if (openUid === f.uid) paintThread();
+      if (tryNo < 1) setTimeout(function () { if (openUid === f.uid) subscribeThread(f, tryNo + 1); }, 1600);
+    });
+  }
+
+  var unsubList = null, hadSnapshot = false;
+  function subscribeList() {
+    if (unsubList) return;
+    signIn().then(function (me) {
+      var q = db().collection('hifzChats').where('members', 'array-contains', me);
+      unsubList = q.onSnapshot(function (snap) {
+        var rows = {}, before = 0, after = 0;
+        for (var k in S.chats) { if (S.chats.hasOwnProperty(k)) before += (S.chats[k].unread || 0); }
+        snap.forEach(function (d) {
+          var v = d.data() || {};
+          rows[d.id] = {
+            id: d.id, members: v.members || [], names: v.names || {}, last: v.last || null,
+            unread: (v.unread && v.unread[me]) || 0, typing: v.hifzTyping || null,
+            left: v.left || []
+          };
+        });
+        for (var k2 in rows) { if (rows.hasOwnProperty(k2)) after += (rows[k2].unread || 0); }
+        S.chats = rows;
+        S.err = '';
+        store();
+        if (hadSnapshot && after > before && openUid === '') vib();
+        hadSnapshot = true;
+        if (/^#\/chat/.test(location.hash || '')) { paintList(); paintHead(); }
+      }, function (e) {
+        S.err = errTxt(e);
+        unsubList = null;
+        if (/^#\/chat/.test(location.hash || '')) paintList();
+        setTimeout(function () { if (/^#\/chat/.test(location.hash || '')) subscribeList(); }, 4000);
+      });
+    }).catch(function (e) { S.err = errTxt(e); if (/^#\/chat/.test(location.hash || '')) paintList(); });
+  }
+
+  /* ---------------- شاشة القائمة ---------------- */
+  function shellHTML() {
+    var h = '';
+    h += '<div class="bar"><button class="iconbtn" id="hcBack" type="button">' + ARROW + '</button>' +
+      '<div class="ttl"><b>الشات</b><span>بكود بينكم وبس</span></div><span style="width:44px"></span></div>';
+    h += '<section class="card" style="margin-top:12px"><h2>الكود بتاعك</h2>' +
+      '<p class="sub">ابعت الكود ده لصاحبك. اللي معاه الكود بس هو اللي يقدر يفتح شات معاك — مفيش بحث ومفيش غرباء.</p>' +
+      '<div class="hc-code"><b id="hcMyCode" dir="ltr">——————</b><button class="hc-copy" id="hcCopy" type="button">انسخ</button></div>' +
+      '<p class="hc-tip" id="hcCodeNote">بنجهز الكود…</p></section>';
+    h += '<section class="card"><h2>ضيف صاحبك بالكود</h2>' +
+      '<p class="sub">اكتب الكود اللي وصلك، ٦ حروف أو أرقام.</p>' +
+      '<div class="hc-in"><input id="hcJoin" type="text" maxlength="6" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123"><button class="btn primary sm" id="hcAdd" type="button">ضيف</button></div>' +
+      '<p class="hc-tip" id="hcJoinNote"></p></section>';
+    h += '<section class="card"><h2>المحادثات</h2><div id="hcList"></div></section>';
+    return h;
+  }
+
+  function paintList() {
+    var box = q1('#hcList');
+    if (!box) return;
+    var rows = [];
+    for (var k in S.chats) { if (S.chats.hasOwnProperty(k)) rows.push(S.chats[k]); }
+    rows.sort(function (a, b) {
+      var ta = (a.last && a.last.at && a.last.at.toMillis) ? a.last.at.toMillis() : 0;
+      var tb = (b.last && b.last.at && b.last.at.toMillis) ? b.last.at.toMillis() : 0;
+      return tb - ta;
+    });
+    var h = '';
+    if (S.err) {
+      h += '<div class="hc-err"><span>الشات مش متصل دلوقتي — بنحاول تاني…</span><button type="button" id="hcRetry">حاول</button></div>';
+    }
+    if (!rows.length) {
+      h += '<p class="hc-empty">لسه مفيش محادثات. ابعِت كودك أو اكتب كود صاحبك فوق، وأول رسالة هتفتح الشات لوحدها.</p>';
+    }
+    rows = rows.filter(function (row) { return !(row.left && row.left.length); });
+    rows.forEach(function (row) {
+      var other = otherOf(row);
+      if (!other) return;
+      var nm = nameOf(other, row);
+      var lastT = row.last ? (row.last.text || '') : '';
+      var when = row.last && row.last.at ? (row.last.at.toDate ? hhmm(row.last.at.toDate().toISOString()) : '') : '';
+      var tl = typingLabel(row);
+      h += '<button class="hc-row" type="button" data-uid="' + esc(other) + '">' +
+        '<span class="hc-av">' + esc(nm.replace('كود ', '').charAt(0) || '؟') + '</span>' +
+        '<span class="m"><b>' + esc(nm) + '</b><span>' + (tl ? '<b style="color:#2f9fe6">' + esc(tl) + '</b>' : esc(lastT || 'لسه مفيش رسايل')) + '</span></span>' +
+        '<span class="r"><small>' + esc(when) + '</small>' + (row.unread ? '<span class="hc-un">' + ar2(row.unread > 99 ? 99 : row.unread) + '</span>' : '') + '</span>' +
+        '</button>';
+    });
+    box.innerHTML = h;
+    var retry = q1('#hcRetry');
+    if (retry) retry.onclick = function () { S.err = ''; if (unsubList) { try { unsubList(); } catch (e) {} unsubList = null; } subscribeList(); paintList(); };
+    Array.prototype.forEach.call(box.querySelectorAll('.hc-row'), function (b) {
+      b.onclick = function () { nav('#/chat/' + b.getAttribute('data-uid')); };
+    });
+  }
+
+  function paintCode() {
+    var el = q1('#hcMyCode'), note = q1('#hcCodeNote');
+    if (!el) return;
+    if (S.code) {
+      el.textContent = S.code;
+      if (note) note.textContent = 'الكود ده بيتحفظ على الجهاز ده. اللي معاه الكود يقدر يبعتلك.';
+    } else if (S.err) {
+      el.textContent = '——————';
+      if (note) note.textContent = 'مش قادرين نجهز الكود دلوقتي — اتأكد من النت وجرب تاني.';
+    }
+  }
+
+  function bindList() {
+    var b = q1('#hcBack');
+    if (b) b.onclick = function () { nav('#/parent'); };
+    var cp = q1('#hcCopy');
+    if (cp) cp.onclick = function () {
+      var c = S.code;
+      if (!c) { msg('لسه الكود مش جاهز'); return; }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c);
+        else {
+          var t = document.createElement('textarea');
+          t.value = c; document.body.appendChild(t); t.select();
+          document.execCommand('copy'); document.body.removeChild(t);
+        }
+        msg('اتنسخ الكود');
+      } catch (e) { msg('الكود: ' + c); }
+    };
+    var add = q1('#hcAdd'), inp = q1('#hcJoin'), note = q1('#hcJoinNote');
+    function doAdd() {
+      var v = (inp && inp.value || '').trim().toUpperCase();
+      if (!/^[A-Z0-9]{6}$/.test(v)) { if (note) note.textContent = 'الكود ٦ حروف أو أرقام.'; return; }
+      if (note) note.textContent = 'بندوّر على الكود…';
+      addFriend(v).then(function (hit) {
+        if (inp) inp.value = '';
+        if (note) note.textContent = 'تمام — اتضاف. افتح المحادثة من تحت.';
+        paintList();
+        nav('#/chat/' + hit.uid);
+      }).catch(function (e) {
+        var t = String((e && message_of(e)) || '');
+        if (t.indexOf('notfound') >= 0) { if (note) note.textContent = 'الكود ده مش موجود — راجع الحروف.'; }
+        else if (t.indexOf('self') >= 0) { if (note) note.textContent = 'ده كودك انت.'; }
+        else if (t.indexOf('dup') >= 0) { if (note) note.textContent = 'الكود ده متضاف عندك خلاص.'; }
+        else if (t.indexOf('permission') >= 0 || t.indexOf('denied') >= 0) { if (note) note.textContent = 'مش مسموح — جرب تاني بعد شوية.'; }
+        else { if (note) note.textContent = 'مش عارفين نضيفه دلوقتي — اتأكد من النت.'; }
+      });
+    }
+    if (add) add.onclick = doAdd;
+    if (inp) inp.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); doAdd(); } };
+    ensureCode().then(function () { paintCode(); }).catch(function (e) { S.err = errTxt(e); paintCode(); });
+    subscribeList();
+  }
+  function message_of(e) { return (e && (e.message || e.code)) || ''; }
+
+  /* ---------------- شاشة المحادثة ---------------- */
+  function threadShell(f) {
+    var row = S.chats[chatIdFor(S.uid, f.uid)] || null;
+    var nm = nameOf(f.uid, row);
+    var h = '';
+    h += '<div class="hc-head"><button class="hc-ib" id="hcClose" type="button">' + ARROW + '</button>' +
+      '<span class="hc-av" id="hcAv">' + esc(nm.replace('كود ', '').charAt(0) || '؟') + '</span>' +
+      '<div class="hc-meta"><b id="hcName">' + esc(nm) + '</b><span id="hcSub">—</span></div>' +
+      '<button class="hc-ib" id="hcCut" type="button" aria-label="حذف المحادثة">✕</button></div>';
+    h += '<div class="hc-body" id="hcBody"></div>';
+    h += '<div class="hc-bar"><input id="hcIn" type="text" maxlength="2000" placeholder="اكتب رسالة…" autocomplete="off" enterkeyhint="send">' +
+      '<button class="hc-send" id="hcSend" type="button" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12 2-12 2z"/></svg></button></div>';
+    return h;
+  }
+
+  function paintHead() {
+    var sub = q1('#hcSub');
+    if (!sub) return;
+    var f = friendFor(openUid);
+    if (!f) return;
+    var row = S.chats[chatIdFor(S.uid, f.uid)] || null;
+    var nm = nameOf(f.uid, row);
+    var nb = q1('#hcName');
+    if (nb) nb.textContent = nm;
+    var av = q1('#hcAv');
+    if (av) av.textContent = nm.replace('كود ', '').charAt(0) || '؟';
+    var tl = typingLabel(row);
+    if (S.err) sub.textContent = 'الشات مش متصل — بنحاول تاني…';
+    else if (tl) sub.textContent = 'بيكتب…';
+    else sub.textContent = 'رسايلك بتوصل على طول';
+  }
+
+  function paintThread(keepScroll) {
+    var body = q1('#hcBody');
+    if (!body) return;
+    var f = friendFor(openUid);
+    if (!f) return;
+    var cid = chatIdFor(S.uid, f.uid);
+    var list = (S.msgs[cid] || []).slice();
+    var dead = !!(S.chats[cid] && S.chats[cid].left && S.chats[cid].left.length);
+    var nearBottom = (body.scrollHeight - body.scrollTop - body.clientHeight) < 80;
+    var h = '';
+    if (S.err) {
+      h += '<div class="hc-err"><span>الشات مش متصل دلوقتي — بنحاول تاني…</span><button type="button" id="hcRetry2">حاول</button></div>';
+    }
+    if (dead) {
+      h += '<div class="hc-err"><span>المحادثة دي اتقفلت. مفيش رسايل بتوصل من الطرف التاني.</span></div>';
+    }
+    if (!list.length && !pending.length) {
+      h += '<p class="hc-empty">لسه مفيش رسايل هنا.<br>اكتب أول رسالة تحت وهي هتوصل على طول.</p>';
+    }
+    var lastDay = '';
+    list.forEach(function (m) {
+      var dk = dkey(m.ts);
+      if (dk && dk !== lastDay) { h += '<div class="hc-day">' + esc(dlabel(m.ts)) + '</div>'; lastDay = dk; }
+      h += '<div class="hc-bub ' + (m.from === 'me' ? 'me' : 'them') + '">' + esc(m.text) +
+        '<span class="hc-t">' + esc(hhmm(m.ts)) + (m.from === 'me' ? '<span class="tk">✓✓</span>' : '') + '</span></div>';
+    });
+    pending.forEach(function (p) {
+      h += '<div class="hc-bub ' + (p.err ? 'them' : 'me') + ' pend">' + esc(p.text) +
+        '<span class="hc-t">' + esc(hhmm(p.at)) + (p.err ? '<span class="tk" style="color:#a33b28">✕</span>' : '<span class="tk">✓</span>') + '</span></div>';
+      if (p.err) h += '<div class="hc-err"><span>الرسالة ما اتبعتتش</span><button type="button" id="hcResend" data-t="' + esc(p.text) + '">جرب تاني</button></div>';
+    });
+    body.innerHTML = h;
+    var r2 = q1('#hcRetry2');
+    if (r2) r2.onclick = function () { S.err = ''; subscribeThread(f); paintThread(); };
+    var rs = q1('#hcResend');
+    if (rs) rs.onclick = function () {
+      var t = rs.getAttribute('data-t');
+      pending = pending.filter(function (x) { return x.text !== t; });
+      send(t);
+    };
+    var inp0 = q1('#hcIn'), btn0 = q1('#hcSend');
+    if (dead) {
+      if (inp0) { inp0.disabled = true; inp0.placeholder = 'المحادثة اتقفلت'; }
+      if (btn0) btn0.disabled = true;
+    }
+    if (!keepScroll || nearBottom) body.scrollTop = body.scrollHeight;
+    paintHead();
+  }
+
+  function bindThread(f) {
+    var close = q1('#hcClose');
+    if (close) close.onclick = function () { nav('#/chat'); };
+    var cut = q1('#hcCut');
+    if (cut) cut.onclick = function () { cutOff(f); };
+    var inp = q1('#hcIn'), btn = q1('#hcSend');
+    function fire() {
+      var v = inp ? inp.value : '';
+      if (!v || !v.trim()) return;
+      if (inp) inp.value = '';
+      send(v);
+    }
+    if (btn) btn.onclick = fire;
+    if (inp) {
+      inp.onkeydown = function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); fire(); }
+      };
+      inp.oninput = function () {
+        if (inp.value.trim()) typingPing(f);
+        else typingStop(f);
+      };
+      inp.onblur = function () { typingStop(f); };
+    }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && openUid) { var g = friendFor(openUid); if (g) typingStop(g); }
+  });
+
+  function cutOff(f) {
+    if (!f || !f.uid) return;
+    if (!window.confirm('تحذف المحادثة مع صاحب الكود ده؟ الرسايل هتختفي، والكود مش هيشتغل بينكم تاني.')) return;
+    var cid = chatIdFor(S.uid, f.uid);
+    function done() {
+      S.friends = S.friends.filter(function (x) { return x.uid !== f.uid; });
+      delete S.chats[cid];
+      delete S.msgs[cid];
+      delete ENSURED[cid];
+      store();
+      if (openUid === f.uid) { closeThread(); nav('#/chat'); }
+      paintList();
+      msg('اتحذفت المحادثة');
+    }
+    db().collection('hifzChats').doc(cid).update({ left: [S.uid] }).then(done, function (e) {
+      var c = String((e && e.code) || '');
+      if (c.indexOf('not-found') >= 0) { done(); return; }
+      S.err = errTxt(e);
+      paintThread();
+    });
+  }
+
+  function openThread(uid) {
+    if (!uid) return;
+    var f = friendFor(uid);
+    if (!f) return;
+    openUid = uid;
+    var ov = q1('#hcOv');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'hcOv';
+      ov.className = 'hc-ov';
+      document.body.appendChild(ov);
+    }
+    ov.innerHTML = threadShell(f);
+    ov.hidden = false;
+    document.body.classList.add('hc-open');
+    bindThread(f);
+    paintThread();
+    subscribeThread(f);
+    if (tick) clearInterval(tick);
+    tick = setInterval(function () { if (openUid) paintHead(); }, 3000);
+  }
+
+  function closeThread() {
+    openUid = '';
+    var ov = q1('#hcOv');
+    if (ov) { ov.hidden = true; ov.innerHTML = ''; }
+    document.body.classList.remove('hc-open');
+    if (tick) { clearInterval(tick); tick = null; }
+    if (unsubThread) { try { unsubThread(); } catch (e) {} unsubThread = null; }
+    threadFor = '';
+  }
+
+  /* ---------------- الربط بالتطبيق ---------------- */
+  function screenChatList(uid) {
+    tabOn('parent');
+    var app = document.getElementById('app');
+    if (!app) return;
+    app.innerHTML = shellHTML();
+    bindList();
+    paintCode();
+    paintList();
+    if (uid) openThread(uid); else closeThread();
+  }
+  window.screenChatList = screenChatList;
+
+  window.addEventListener('hashchange', function () {
+    if (!/^#\/chat/.test(location.hash || '')) {
+      if (openUid) closeThread();
+      if (document.body.classList.contains('hc-open')) document.body.classList.remove('hc-open');
+    }
+  });
+
+  /* لو الصفحة فتحت على #/chat قبل ما الموديول يتحمّل، ارسمها دلوقتي */
+  try {
+    var mm = (location.hash || '').match(/^#\/chat(?:\/([^\/]+))?/);
+    if (mm) screenChatList(mm[1] || null);
+  } catch (e) {}
+
+  window.HIFZ_CHAT = {
+    version: '1.0.0',
+    myCode: function () { return S.code; },
+    uid: function () { return S.uid; },
+    friends: function () { return S.friends.slice(); }
+  };
 })();
 </script>
 </body>
