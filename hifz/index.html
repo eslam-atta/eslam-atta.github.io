@@ -9613,11 +9613,14 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
 
   /* ---------------- الشات نفسه ---------------- */
   function ensureChat(f) {
-    return ensureCode().then(function (me) {
-      var cid = chatIdFor(me, f.uid), n = {};
-      n[me] = S.code || '';
-      return db().collection('hifzChats').doc(cid).set({ members: [me, f.uid], names: n }, { merge: true })
-        .then(function () { ENSURED[cid] = 1; return cid; });
+    return signIn().then(function (me) {
+      return ensureCode().then(function () {
+        var pair = [String(me), String(f.uid)].sort();
+        var cid = pair[0] + '_' + pair[1], n = {};
+        n[me] = S.code || '';
+        return db().collection('hifzChats').doc(cid).set({ members: pair, names: n }, { merge: true })
+          .then(function () { ENSURED[cid] = 1; return cid; });
+      });
     });
   }
 
