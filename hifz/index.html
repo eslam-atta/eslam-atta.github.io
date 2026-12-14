@@ -5856,7 +5856,7 @@ function screenParent(){
   h+='<section class="card" style="margin-top:12px"><h2>عن التطبيق</h2>'+
     '<p class="sub" style="margin-top:6px">حِفظي — تطبيق تحفيظ القرآن للأطفال، جزء من موقع <b>eslam-atta.github.io</b> اللي بيملكه إسلام عطا. التطبيق صفحة ويب بتشتغل من نفس الموقع، مفيش فيه محتوى عام ولا تواصل مع حد غريب: الشات بالكود بس، بين اتنين اتبادلوا الكود بنفسهم، ومقفول افتراضيًا.</p>'+
     '<p class="sub" style="margin-top:8px"><a href="privacy.html" style="color:#1a7fc0;font-weight:700">سياسة الخصوصية</a></p>'+
-    '<p class="mini" style="margin-top:10px;color:#7d9cb5">الإصدار <bdi dir="ltr" style="font-weight:800">v2.0</bdi> — فيه شات بالكود</p></section>';
+    '<p class="mini" style="margin-top:10px;color:#7d9cb5">الإصدار <bdi dir="ltr" style="font-weight:800">v2.1</bdi> — فيه شات بالكود</p></section>';
   h+='<section class="card" id="installCard" style="margin-top:12px;display:none"><h2>ثبّت حِفظي على الشاشة</h2>'+
     '<p class="sub" style="margin-top:6px">أيقونة على شاشة الموبايل، وتشتغل من غير نت بعد أول فتح.</p>'+
     '<button class="btn mint block" id="installBtn" style="margin-top:10px">ثبّت التطبيق</button>'+
@@ -9805,7 +9805,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
     });
     var h = '';
     if (S.err) {
-      h += '<div class="hc-err"><span>الشات مش متصل دلوقتي — بنحاول تاني…</span><button type="button" id="hcRetry">حاول</button></div>';
+      h += '<div class="hc-err"><span>الشات مش متصل دلوقتي — بنحاول تاني…<small dir="ltr" style="display:block;opacity:.7;font-size:11px;word-break:break-all">' + esc(S.err) + '</small></span><button type="button" id="hcRetry">حاول</button></div>';
     }
     if (!rows.length) {
       h += '<p class="hc-empty">لسه مفيش محادثات. ابعِت كودك أو اكتب كود صاحبك فوق، وأول رسالة هتفتح الشات لوحدها.</p>';
@@ -9930,7 +9930,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
     var nearBottom = (body.scrollHeight - body.scrollTop - body.clientHeight) < 80;
     var h = '';
     if (S.err) {
-      h += '<div class="hc-err"><span>الشات مش متصل دلوقتي — بنحاول تاني…</span><button type="button" id="hcRetry2">حاول</button></div>';
+      h += '<div class="hc-err"><span>الشات مش متصل دلوقتي — بنحاول تاني…<small dir="ltr" style="display:block;opacity:.7;font-size:11px;word-break:break-all">' + esc(S.err) + '</small></span><button type="button" id="hcRetry2">حاول</button></div>';
     }
     if (dead) {
       h += '<div class="hc-err"><span>المحادثة دي اتقفلت. مفيش رسايل بتوصل من الطرف التاني.</span></div>';
@@ -9948,7 +9948,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
     pending.forEach(function (p) {
       h += '<div class="hc-bub ' + (p.err ? 'them' : 'me') + ' pend">' + esc(p.text) +
         '<span class="hc-t">' + esc(hhmm(p.at)) + (p.err ? '<span class="tk" style="color:#a33b28">✕</span>' : '<span class="tk">✓</span>') + '</span></div>';
-      if (p.err) h += '<div class="hc-err"><span>الرسالة ما اتبعتتش</span><button type="button" id="hcResend" data-t="' + esc(p.text) + '">جرب تاني</button></div>';
+      if (p.err) h += '<div class="hc-err"><span>الرسالة ما اتبعتتش<small dir="ltr" style="display:block;opacity:.7;font-size:11px;word-break:break-all">' + esc(p.err) + '</small></span><button type="button" id="hcResend" data-t="' + esc(p.text) + '">جرب تاني</button></div>';
     });
     body.innerHTML = h;
     var r2 = q1('#hcRetry2');
