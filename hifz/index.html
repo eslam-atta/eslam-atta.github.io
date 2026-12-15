@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="حِفظي">
 <meta name="description" content="حِفظي — تطبيق تحفيظ القرآن للأطفال. اسمع الآية، رددها بعد القارئ، سجّل صوتك واسمعه، وبعدها اختبر نفسك. جزء عمّ والسور القصيرة بترتيب الأسهل أولاً، ونجوم وتقدّم لكل سورة، وكل حاجة محفوظة على جهازك.">
+<meta name="app-version" content="2026-12-15-juz30-search">
 <title>حِفظي — تحفيظ القرآن للأطفال</title>
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" href="icon.svg">
@@ -2347,6 +2348,13 @@ html[data-theme="dark"] .hc-code b{background:#182c3b;border-color:#2b4a61;color
 (function(){
 'use strict';
 var SURAHS = [{"n":1,"name":"الفاتحة","ayat":7,"place":"مكية","level":1},{"n":108,"name":"الكوثر","ayat":3,"place":"مكية","level":1},{"n":103,"name":"العصر","ayat":3,"place":"مكية","level":1},{"n":110,"name":"النصر","ayat":3,"place":"مدنية","level":1},{"n":112,"name":"الإخلاص","ayat":4,"place":"مكية","level":2},{"n":113,"name":"الفلق","ayat":5,"place":"مكية","level":2},{"n":114,"name":"الناس","ayat":6,"place":"مكية","level":2},{"n":111,"name":"المسد","ayat":5,"place":"مكية","level":2},{"n":105,"name":"الفيل","ayat":5,"place":"مكية","level":2},{"n":106,"name":"قريش","ayat":4,"place":"مكية","level":2},{"n":109,"name":"الكافرون","ayat":6,"place":"مكية","level":3},{"n":107,"name":"الماعون","ayat":7,"place":"مكية","level":3},{"n":102,"name":"التكاثر","ayat":8,"place":"مكية","level":3},{"n":97,"name":"القدر","ayat":5,"place":"مكية","level":3},{"n":101,"name":"القارعة","ayat":11,"place":"مكية","level":3},{"n":100,"name":"العاديات","ayat":11,"place":"مكية","level":3},{"n":99,"name":"الزلزلة","ayat":8,"place":"مدنية","level":4},{"n":95,"name":"التين","ayat":8,"place":"مكية","level":4},{"n":94,"name":"الشرح","ayat":8,"place":"مكية","level":4},{"n":93,"name":"الضحى","ayat":11,"place":"مكية","level":4},{"n":104,"name":"الهمزة","ayat":9,"place":"مكية","level":4},{"n":98,"name":"البينة","ayat":8,"place":"مدنية","level":4},{"n":92,"name":"الليل","ayat":21,"place":"مكية","level":5},{"n":91,"name":"الشمس","ayat":15,"place":"مكية","level":5},{"n":90,"name":"البلد","ayat":20,"place":"مكية","level":5},{"n":89,"name":"الفجر","ayat":30,"place":"مكية","level":5},{"n":88,"name":"الغاشية","ayat":26,"place":"مكية","level":5},{"n":87,"name":"الأعلى","ayat":19,"place":"مكية","level":5},{"n":86,"name":"الطارق","ayat":17,"place":"مكية","level":5},{"n":96,"name":"العلق","ayat":19,"place":"مكية","level":5},{"n":85,"name":"البروج","ayat":22,"place":"مكية","level":6},{"n":84,"name":"الإنشقاق","ayat":25,"place":"مكية","level":6},{"n":83,"name":"المطففين","ayat":36,"place":"مكية","level":6},{"n":82,"name":"الإنفطار","ayat":19,"place":"مكية","level":6},{"n":81,"name":"التكوير","ayat":29,"place":"مكية","level":6},{"n":80,"name":"عبس","ayat":42,"place":"مكية","level":6},{"n":79,"name":"النازعات","ayat":46,"place":"مكية","level":6},{"n":78,"name":"النبإ","ayat":40,"place":"مكية","level":6}];
+/* بيانات التنقّل: أسماء السور وعدد آياتها، وتقسيم الـ٣٠ جزءًا، وفهرس القصص.
+   مش نص قرآني — النص كله في data/quran.json بس.
+   بدايات الأجزاء مطابقة لـ api.alquran.cloud/v1/meta (٣٠/٣٠ جزء، ٦٢٣٦ آية). */
+var SURAH_ALL=[[1, "الفاتحة", 7], [2, "البقرة", 286], [3, "آل عمران", 200], [4, "النساء", 176], [5, "المائدة", 120], [6, "الأنعام", 165], [7, "الأعراف", 206], [8, "الأنفال", 75], [9, "التوبة", 129], [10, "يونس", 109], [11, "هود", 123], [12, "يوسف", 111], [13, "الرعد", 43], [14, "ابراهيم", 52], [15, "الحجر", 99], [16, "النحل", 128], [17, "الإسراء", 111], [18, "الكهف", 110], [19, "مريم", 98], [20, "طه", 135], [21, "الأنبياء", 112], [22, "الحج", 78], [23, "المؤمنون", 118], [24, "النور", 64], [25, "الفرقان", 77], [26, "الشعراء", 227], [27, "النمل", 93], [28, "القصص", 88], [29, "العنكبوت", 69], [30, "الروم", 60], [31, "لقمان", 34], [32, "السجدة", 30], [33, "الأحزاب", 73], [34, "سبإ", 54], [35, "فاطر", 45], [36, "يس", 83], [37, "الصافات", 182], [38, "ص", 88], [39, "الزمر", 75], [40, "غافر", 85], [41, "فصلت", 54], [42, "الشورى", 53], [43, "الزخرف", 89], [44, "الدخان", 59], [45, "الجاثية", 37], [46, "الأحقاف", 35], [47, "محمد", 38], [48, "الفتح", 29], [49, "الحجرات", 18], [50, "ق", 45], [51, "الذاريات", 60], [52, "الطور", 49], [53, "النجم", 62], [54, "القمر", 55], [55, "الرحمن", 78], [56, "الواقعة", 96], [57, "الحديد", 29], [58, "المجادلة", 22], [59, "الحشر", 24], [60, "الممتحنة", 13], [61, "الصف", 14], [62, "الجمعة", 11], [63, "المنافقون", 11], [64, "التغابن", 18], [65, "الطلاق", 12], [66, "التحريم", 12], [67, "الملك", 30], [68, "القلم", 52], [69, "الحاقة", 52], [70, "المعارج", 44], [71, "نوح", 28], [72, "الجن", 28], [73, "المزمل", 20], [74, "المدثر", 56], [75, "القيامة", 40], [76, "الانسان", 31], [77, "المرسلات", 50], [78, "النبإ", 40], [79, "النازعات", 46], [80, "عبس", 42], [81, "التكوير", 29], [82, "الإنفطار", 19], [83, "المطففين", 36], [84, "الإنشقاق", 25], [85, "البروج", 22], [86, "الطارق", 17], [87, "الأعلى", 19], [88, "الغاشية", 26], [89, "الفجر", 30], [90, "البلد", 20], [91, "الشمس", 15], [92, "الليل", 21], [93, "الضحى", 11], [94, "الشرح", 8], [95, "التين", 8], [96, "العلق", 19], [97, "القدر", 5], [98, "البينة", 8], [99, "الزلزلة", 8], [100, "العاديات", 11], [101, "القارعة", 11], [102, "التكاثر", 8], [103, "العصر", 3], [104, "الهمزة", 9], [105, "الفيل", 5], [106, "قريش", 4], [107, "الماعون", 7], [108, "الكوثر", 3], [109, "الكافرون", 6], [110, "النصر", 3], [111, "المسد", 5], [112, "الإخلاص", 4], [113, "الفلق", 5], [114, "الناس", 6]];
+var JUZ=[[[1, 1, 7], [2, 1, 141]], [[2, 142, 252]], [[2, 253, 286], [3, 1, 92]], [[3, 93, 200], [4, 1, 23]], [[4, 24, 147]], [[4, 148, 176], [5, 1, 81]], [[5, 82, 120], [6, 1, 110]], [[6, 111, 165], [7, 1, 87]], [[7, 88, 206], [8, 1, 40]], [[8, 41, 75], [9, 1, 92]], [[9, 93, 129], [10, 1, 109], [11, 1, 5]], [[11, 6, 123], [12, 1, 52]], [[12, 53, 111], [13, 1, 43], [14, 1, 52]], [[15, 1, 99], [16, 1, 128]], [[17, 1, 111], [18, 1, 74]], [[18, 75, 110], [19, 1, 98], [20, 1, 135]], [[21, 1, 112], [22, 1, 78]], [[23, 1, 118], [24, 1, 64], [25, 1, 20]], [[25, 21, 77], [26, 1, 227], [27, 1, 55]], [[27, 56, 93], [28, 1, 88], [29, 1, 45]], [[29, 46, 69], [30, 1, 60], [31, 1, 34], [32, 1, 30], [33, 1, 30]], [[33, 31, 73], [34, 1, 54], [35, 1, 45], [36, 1, 27]], [[36, 28, 83], [37, 1, 182], [38, 1, 88], [39, 1, 31]], [[39, 32, 75], [40, 1, 85], [41, 1, 46]], [[41, 47, 54], [42, 1, 53], [43, 1, 89], [44, 1, 59], [45, 1, 37]], [[46, 1, 35], [47, 1, 38], [48, 1, 29], [49, 1, 18], [50, 1, 45], [51, 1, 30]], [[51, 31, 60], [52, 1, 49], [53, 1, 62], [54, 1, 55], [55, 1, 78], [56, 1, 96], [57, 1, 29]], [[58, 1, 22], [59, 1, 24], [60, 1, 13], [61, 1, 14], [62, 1, 11], [63, 1, 11], [64, 1, 18], [65, 1, 12], [66, 1, 12]], [[67, 1, 30], [68, 1, 52], [69, 1, 52], [70, 1, 44], [71, 1, 28], [72, 1, 28], [73, 1, 20], [74, 1, 56], [75, 1, 40], [76, 1, 31], [77, 1, 50]], [[78, 1, 40], [79, 1, 46], [80, 1, 42], [81, 1, 29], [82, 1, 19], [83, 1, 36], [84, 1, 25], [85, 1, 22], [86, 1, 17], [87, 1, 19], [88, 1, 26], [89, 1, 30], [90, 1, 20], [91, 1, 15], [92, 1, 21], [93, 1, 11], [94, 1, 8], [95, 1, 8], [96, 1, 19], [97, 1, 5], [98, 1, 8], [99, 1, 8], [100, 1, 11], [101, 1, 11], [102, 1, 8], [103, 1, 3], [104, 1, 9], [105, 1, 5], [106, 1, 4], [107, 1, 7], [108, 1, 3], [109, 1, 6], [110, 1, 3], [111, 1, 5], [112, 1, 4], [113, 1, 5], [114, 1, 6]]];
+var STORIES=[["musa", "موسى", [[20, 55, 89], [28, 14, 50]]], ["yusuf", "يوسف", [[12, 7, 29], [12, 69, 104]]], ["nuh", "نوح", [[11, 36, 49], [26, 105, 122], [71, 21, 28]]], ["ibrahim", "إبراهيم", [[11, 69, 83], [21, 51, 75], [37, 75, 113]]], ["kahf", "أصحاب الكهف", [[18, 9, 26]]], ["maryam", "مريم", [[19, 16, 40], [3, 42, 54], [5, 109, 120]]], ["sulayman", "سليمان", [[27, 15, 44], [38, 27, 40], [21, 78, 82]]], ["yunus", "يونس", [[37, 139, 148], [21, 87, 88], [68, 48, 50]]], ["sabr", "الصبر", [[2, 153, 157], [42, 30, 43], [18, 60, 82]]], ["rahma", "الرحمة", [[17, 23, 30], [28, 43, 50], [30, 28, 40]]], ["sadaqa", "الصدقة", [[2, 261, 273], [9, 100, 110], [58, 7, 13]]]];
+
 
 var ICONS={"beads": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"12\" cy=\"4\" r=\"1.6\"/><circle cx=\"12\" cy=\"20\" r=\"1.6\"/><circle cx=\"4\" cy=\"12\" r=\"1.6\"/><circle cx=\"20\" cy=\"12\" r=\"1.6\"/><circle cx=\"6.4\" cy=\"6.4\" r=\"1.6\"/><circle cx=\"17.6\" cy=\"17.6\" r=\"1.6\"/><circle cx=\"17.6\" cy=\"6.4\" r=\"1.6\"/><circle cx=\"6.4\" cy=\"17.6\" r=\"1.6\"/></svg>", "hands": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 20v-4.5L5.6 13a2 2 0 0 1 2.9-2.7L11 12.4V6.5a1.6 1.6 0 0 1 3.2 0V11\"/><path d=\"M14.2 11.4V9.6a1.6 1.6 0 0 1 3.2 0v4.9A5.5 5.5 0 0 1 12 20z\"/></svg>", "heart": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z\"/></svg>", "masjid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20V11a8 8 0 0 1 16 0v9\"/><path d=\"M4 20h16\"/><path d=\"M10 20v-4a2 2 0 0 1 4 0v4\"/><path d=\"M12 3v2\"/></svg>", "list": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 7h16M4 12h16M4 17h10\"/></svg>", "letter": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16v12H4z\"/><path d=\"M4 7l8 6 8-6\"/></svg>","book": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5a2 2 0 0 1 2-2h11v18H6a2 2 0 0 1-2-2z\"/><path d=\"M9 7h5M9 11h5\"/></svg>", "star": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4 6.2 20.4l1.1-6.4L2.6 9.4l6.5-.9z\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.2-6.8a1 1 0 0 0 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z\"/></svg>", "pause": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><rect x=\"7\" y=\"5\" width=\"4\" height=\"14\" rx=\"1.4\"/><rect x=\"13\" y=\"5\" width=\"4\" height=\"14\" rx=\"1.4\"/></svg>", "mic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11.5a6.5 6.5 0 0 0 13 0\"/><path d=\"M12 18v3\"/></svg>", "stop": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2.5\"/></svg>", "headphones": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 14v-2a8 8 0 0 1 16 0v2\"/><rect x=\"2.5\" y=\"13.5\" width=\"4.5\" height=\"7\" rx=\"2\"/><rect x=\"17\" y=\"13.5\" width=\"4.5\" height=\"7\" rx=\"2\"/></svg>", "eye": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "speaker": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M4 9.5h3.5L13 5v14L7.5 14.5H4z\"/><path d=\"M16 8.5a5 5 0 0 1 0 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "flag": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M6 21V3\"/><path d=\"M6 4h11l-2 4 2 4H6\"/></svg>", "close": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>", "arrow": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5l7 7-7 7\"/></svg>", "dice": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4\"/><circle cx=\"9\" cy=\"9\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"15\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"9\" r=\"1.2\" fill=\"currentColor\"/><circle cx=\"9\" cy=\"15\" r=\"1.2\" fill=\"currentColor\"/></svg>", "seed": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 21v-8\"/><path d=\"M12 13C12 8 8.5 5 4 5c0 5 3.5 8 8 8z\"/><path d=\"M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5z\"/></svg>", "party": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2l2 4.6 5 .7-3.6 3.5.9 5-4.3-2.3-4.3 2.3.9-5L4.8 7.3l5-.7z\"/></svg>", "quote": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 6h7v6a4 4 0 0 1-4 4H5\"/><path d=\"M13 6h7v6a4 4 0 0 1-4 4h-2\"/></svg>", "help": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.2A2.6 2.6 0 0 1 14.6 10c0 1.8-2.6 2.2-2.6 4\"/><circle cx=\"12\" cy=\"17.3\" r=\"1\" fill=\"currentColor\"/></svg>", "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2c1.6 3.2.4 4.8-1 6.2C9.4 9.9 8 11.4 8 14a4 4 0 0 0 8 0c0-1.6-.6-2.6-1.3-3.5-.9 1-1.7 1.4-2.4 1.4.8-2 .6-4.4-1.3-6.4A7 7 0 0 0 12 2z\"/><path d=\"M12 22a7 7 0 0 0 7-7c0-3-1.5-5-3-6.5.4 2.2-.6 3.6-1.6 4.3.2-2.4-1-4.4-2.4-5.8C10.4 9.4 9 11.4 9 14.5A3.5 3.5 0 0 0 12 18a2.6 2.6 0 0 1-2.6-2.6c0-.6.2-1.2.5-1.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg>", "sun": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><path d=\"M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7\"/></svg>", "puzzle": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M9 4.5a1.8 1.8 0 1 1 3.6 0V6h2.9a1.5 1.5 0 0 1 1.5 1.5v2.9h1.5a1.8 1.8 0 1 1 0 3.6H17v2.9a1.5 1.5 0 0 1-1.5 1.5h-2.9v1.5a1.8 1.8 0 1 1-3.6 0V18H6.5A1.5 1.5 0 0 1 5 16.5V13.6h1.5a1.8 1.8 0 1 0 0-3.6H5V7.5A1.5 1.5 0 0 1 6.5 6H9z\"/></svg>"};
 var DEDICATION=['هدية من','مس سحر حمدي توفيق','(أم عمرو علي)'];
@@ -2400,21 +2408,49 @@ var DB=(function(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
 function rec(n){if(!DB.s[n])DB.s[n]={m:[],sec:0,right:0,wrong:0,seen:null};return DB.s[n];}
 function surah(n){for(var i=0;i<SURAHS.length;i++)if(SURAHS[i].n===n)return SURAHS[i];return null;}
+ICONS.find='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/></svg>';
+function surahMeta(n){
+  for(var i=0;i<SURAHS.length;i++)if(SURAHS[i].n===n)return SURAHS[i];
+  for(var j=0;j<SURAH_ALL.length;j++)if(SURAH_ALL[j][0]===n)return {n:n,name:SURAH_ALL[j][1],ayat:SURAH_ALL[j][2],place:'',level:0};
+  return null;
+}
+function juzSegs(k){return JUZ[k-1]||[];}
+function juzOf(n,a){
+  for(var k=30;k>=1;k--){var st=JUZ[k-1][0];if(n>st[0]||(n===st[0]&&a>=st[1]))return k;}
+  return 1;
+}
+function juzTotal(k){var t=0;juzSegs(k).forEach(function(s){t+=s[2]-s[1]+1;});return t;}
+function juzDone(k){var d=0;juzSegs(k).forEach(function(s){d+=segDone(s[0],s[1],s[2]);});return d;}
+function juzPct(k){var t=juzTotal(k);return t?Math.round(juzDone(k)/t*100):0;}
+function juzLast(k){return (DB.jz&&DB.jz[k])||null;}
+function juzTouch(n,a){var k=juzOf(n,a);DB.jz=DB.jz||{};DB.jz[k]={n:n,a:a};}
+function segDone(n,f,t){var r=DB.s[n];if(!r||!r.m)return 0;var d=0;for(var i=0;i<r.m.length;i++){var a=+r.m[i];if(a>=f&&a<=t)d++;}return d;}
+function segFirstNew(n,f,t){var r=DB.s[n],m=(r&&r.m)||[];for(var a=f;a<=t;a++){if(m.indexOf(a)<0)return a;}return f;}
 function memorised(n){var r=DB.s[n];return r&&r.m?r.m.length:0;}
 function starCount(n){var s=surah(n);if(!s)return 0;var m=memorised(n);if(!m)return 0;if(m>=s.ayat)return 3;if(m>=Math.ceil(s.ayat*2/3))return 2;return 1;}
 function starStr(k){return '★★★☆☆☆'.slice(3-k,6-k);}
 function totalStars(){var t=0;for(var i=0;i<SURAHS.length;i++)t+=starCount(SURAHS[i].n);return t;}
-function totalMem(){var t=0;for(var i=0;i<SURAHS.length;i++)t+=memorised(SURAHS[i].n);return t;}
-var TOTAL_AYAT=SURAHS.reduce(function(a,s){return a+s.ayat;},0);
+function totalMem(){var t=0;for(var k in DB.s){var r=DB.s[k];if(r&&r.m)t+=r.m.length;}return t;}
+var TOTAL_AYAT=6236;
 
 /* ---------- تحميل نص السورة بالكامل عند الحاجة بس ---------- */
 var TEXT={};
+var DATA_BASE='data/';
 function loadText(n){
   if(TEXT[n])return Promise.resolve(TEXT[n]);
-  return fetch('data/'+pad3(n)+'.json',{cache:'no-cache'}).then(function(r){
-    if(!r.ok)throw new Error('http '+r.status);
-    return r.json();
-  }).then(function(j){TEXT[n]=j;return j;});
+  var p;
+  if(surah(n)){
+    p=fetch(DATA_BASE+pad3(n)+'.json',{cache:'no-cache'}).then(function(r){
+      if(!r.ok)throw new Error('http '+r.status);
+      return r.json();
+    });
+  }else{
+    p=mqLoad().then(function(d){
+      var s=d.s[n-1];
+      return {n:n,name:s.nm,ayat:s.ay.map(function(t,i){return {a:i+1,t:t};})};
+    });
+  }
+  return p.then(function(j){TEXT[n]=j;return j;});
 }
 
 /* ---------- عدّاد الوقت ---------- */
@@ -2441,7 +2477,7 @@ function setTab(t){
 /* ---------- الشاشة الرئيسية ---------- */
 function screenHome(){
   stopClock(); setTab('home');
-  var last=DB.last, s=last?surah(last.s):null;
+  var last=DB.last, s=last?surahMeta(last.s):null;
   var mem=totalMem();
   var html='';
   html+='<header class="top"><div class="brand"><div class="mark">'+markSVG(46)+'</div>'+
@@ -2481,20 +2517,34 @@ function screenHome(){
     '<button class="card" id="goHadith" style="text-align:center;padding:14px 10px"><span class="i lg" style="color:#8b6fe8">'+ICONS.quote+'</span><b class="disp" style="display:block;font-size:15px;margin-top:6px">الأحاديث</b><span class="sub" style="font-size:11.5px">أحاديث قصيرة بمصدرها</span></button>'+
     '<button class="card" id="goQuiz" style="text-align:center;padding:14px 10px"><span class="i lg" style="color:#2f9fe6">'+ICONS.help+'</span><b class="disp" style="display:block;font-size:15px;margin-top:6px">أسئلة دينية</b><span class="sub" style="font-size:11.5px">'+ar(80)+' سؤال في '+ar(3)+' مستويات</span></button></div>';
 
+  var mt=(DB.mt==='sura')?'sura':'juz';
+  var juzHTML='<div class="mq-grid">';
+  for(var jk=1;jk<=30;jk++){
+    var jp=juzPct(jk), jg=juzSegs(jk);
+    var jnm=jg.length?surahMeta(jg[0][0]).name:'';
+    var jsub=jnm+' · '+(jp>=100?'خلص ✓':(jp?(ar(jp)+'٪'):'لسه ما بدأتش'));
+    juzHTML+='<button class="mq-tile" type="button" data-j="'+jk+'"><b>الجزء '+ar(jk)+'</b><span>'+esc(jsub)+'</span>'+
+      '<span style="display:block;width:100%;height:6px;background:#e8f4fd;border-radius:999px;margin-top:7px;overflow:hidden"><span style="display:block;height:100%;width:'+Math.max(3,jp)+'%;background:linear-gradient(90deg,#7ed957,#2ec79b);border-radius:999px"></span></span></button>';
+  }
+  juzHTML+='</div>';
   var lvlNames={1:'المستوى الأول — أسهل ما في القرآن',2:'المستوى الثاني',3:'المستوى الثالث',4:'المستوى الرابع',5:'المستوى الخامس',6:'المستوى السادس — جزء عمّ كامل'};
-  var byLvl={};
+  var suraHTML='', byLvl={};
   SURAHS.forEach(function(x){(byLvl[x.level]=byLvl[x.level]||[]).push(x);});
   Object.keys(byLvl).sort().forEach(function(L){
-    html+='<div class="lvl"><b>'+lvlNames[L]+'</b><i></i></div><div class="surahs">';
+    suraHTML+='<div class="lvl"><b>'+lvlNames[L]+'</b><i></i></div><div class="surahs">';
     byLvl[L].forEach(function(x){
       var k=starCount(x.n), m=memorised(x.n);
-      html+='<button class="srow'+(k===3?' done':'')+'" data-s="'+x.n+'">'+
+      suraHTML+='<button class="srow'+(k===3?' done':'')+'" data-s="'+x.n+'">'+
         '<span class="num">'+ar(x.n)+'</span>'+
         '<span class="meta"><b>'+esc(x.name)+'</b><span>'+ar(x.ayat)+' آية · '+esc(x.place)+' · '+(m?('حفظت '+ar(m)):'لسه ما بدأتش')+'</span></span>'+
         '<span class="st" style="color:'+(k?'#ffb400':'#8fa9c0')+'">'+starStr(k)+'</span></button>';
     });
-    html+='</div>';
+    suraHTML+='</div>';
   });
+  html+='<div class="mq-seg" id="memSeg"><button type="button" data-t="juz">الأجزاء</button><button type="button" data-t="sura">السور</button></div>';
+  html+='<button class="btn ghost block" id="goFind" type="button" style="margin-top:10px">'+ICONS.find+' دوّر على آية</button>';
+  html+='<div id="memJuz"'+(mt==='juz'?'':' style="display:none"')+'>'+juzHTML+'</div>';
+  html+='<div id="memSura"'+(mt==='sura'?'':' style="display:none"')+'>'+suraHTML+'</div>';
 
   html+='<p class="tanzil">نص القرآن الكريم من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> — رسم عثماني، بلا تعديل، برخصة CC BY 3.0.<br>التلاوات من <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>.</p>';
   app.innerHTML=html;
@@ -2504,6 +2554,18 @@ function screenHome(){
   var gh=$('#goHadith'); if(gh)gh.onclick=function(){go('#/hadith');};
   var gq=$('#goQuiz'); if(gq)gq.onclick=function(){go('#/q');};
   $$('.srow').forEach(function(b){b.onclick=function(){go('#/s/'+b.getAttribute('data-s')+'/1');};});
+  $$('#memSeg button').forEach(function(b){
+    b.classList.toggle('on',b.getAttribute('data-t')===mt);
+    b.onclick=function(){
+      var t=b.getAttribute('data-t'); DB.mt=t; save();
+      $$('#memSeg button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-t')===t);});
+      var jz=$('#memJuz'), su=$('#memSura');
+      if(jz)jz.style.display=(t==='juz')?'':'none';
+      if(su)su.style.display=(t==='sura')?'':'none';
+    };
+  });
+  $$('#memJuz .mq-tile').forEach(function(b){b.onclick=function(){go('#/juz/'+b.getAttribute('data-j'));};});
+  var gfind=$('#goFind'); if(gfind)gfind.onclick=function(){go('#/find');};
 }
 
 function markSVG(sz){
@@ -5233,11 +5295,11 @@ function url(n,a){return 'https://everyayah.com/data/'+DB.reciter+'/'+pad3(n)+pa
 function stopAudio(){try{audio.pause();}catch(e){} clearInterval(L.countTimer); L.countTimer=null;}
 
 function screenListen(n,a){
-  var s=surah(n); if(!s){go('#/');return;}
+  var s=surahMeta(n); if(!s){go('#/');return;}
   if(a<1)a=1; if(a>s.ayat)a=s.ayat;
   var sameSura=(L.n===n); L.n=n; L.a=a; if(!sameSura){L.mode='listen';L.auto=false;}
   L.recToken=(L.recToken||0)+1; L.recMounted=true;
-  DB.last={s:n,a:a}; save();
+  DB.last={s:n,a:a}; juzTouch(n,a); save();
   startClock(n);
   var lv=level();
   var html='';
@@ -5329,10 +5391,10 @@ function paintAyah(blankIdx,hidden){
   el.innerHTML=html;
   el.classList.toggle('hide',!!hidden);
   var b=$('#badge'); if(b)b.textContent='آية '+ar(L.a);
-  var p=$('#pos'); if(p){var s=surah(L.n);p.textContent='الآية '+ar(L.a)+' من '+ar(s.ayat);}
+  var p=$('#pos'); if(p){var s=surahMeta(L.n);p.textContent='الآية '+ar(L.a)+' من '+ar(s.ayat);}
 }
 function renderDots(){
-  var s=surah(L.n); var el=$('#dots'); if(!el)return;
+  var s=surahMeta(L.n); var el=$('#dots'); if(!el)return;
   var h='';
   for(var i=1;i<=s.ayat;i++){
     var done=(DB.s[L.n]&&DB.s[L.n].m||[]).indexOf(i)>=0;
@@ -5358,7 +5420,7 @@ audio.addEventListener('ended',function(){
   setPlayUI(false);
   var ws=$$('#ayahText .w'); ws.forEach(function(w){w.classList.remove('hot');});
   if((location.hash||'').indexOf('#/s/')!==0)return;
-  var sr=surah(L.n); if(!sr)return;
+  var sr=surahMeta(L.n); if(!sr)return;
   if(L.mode==='repeat'){
     var secs=Math.max(3,Math.min(14,Math.round((audio.duration||3)*1.3)));
     startCountdown(secs); return;
@@ -5392,7 +5454,7 @@ function startCountdown(secs){
       clearInterval(L.countTimer); L.countTimer=null;
       var cb=$('#countBox'); if(cb)cb.style.display='none';
       if(L.repLeft>1){L.repLeft--; playAyah();}
-      else{ var s=surah(L.n); if(L.a<s.ayat){L.auto=true;L.pendingPlay=true;go('#/s/'+L.n+'/'+(L.a+1));} else {L.auto=false;} }
+      else{ var s=surahMeta(L.n); if(L.a<s.ayat){L.auto=true;L.pendingPlay=true;go('#/s/'+L.n+'/'+(L.a+1));} else {L.auto=false;} }
     }
   },1000);
 }
@@ -5507,7 +5569,7 @@ function screenTest(n){
     if(DB.last)n=DB.last.s;
     else{ n=SURAHS[0].n; }
   }
-  var s=surah(n);
+  var s=surahMeta(n);
   T.n=n; T.mode='hide'; T.i=0;
   startClock(n);
   var html='<div class="bar"><button class="iconbtn" id="back">→</button>'+
@@ -5528,7 +5590,7 @@ function screenTest(n){
 
 function paintQuestion(){
   var box=$('#qbox'); if(!box||!T.data)return;
-  var s=surah(T.n), ay=T.data.ayat, data=T.data;
+  var s=surahMeta(T.n), ay=T.data.ayat, data=T.data;
   if(T.mode==='hide'){
     if(T.i>=ay.length)T.i=0;
     var a=ay[T.i];
@@ -5600,7 +5662,7 @@ function markAyat(n,a){
   r.seen=new Date().toISOString(); save();
 }
 function nextHide(){
-  var s=surah(T.n);
+  var s=surahMeta(T.n);
   T.i=(T.i+1)%s.ayat;
   paintQuestion();
   if(T.i===0)toast('لفينا السورة كلها');
@@ -5935,6 +5997,8 @@ function dispatch(){
   if(typeof hikStop==='function')hikStop();
   if(typeof prStop==='function')prStop();
   if(p[0]==='surahs')return screenHome();
+  if(p[0]==='juz'){if(p[1])return screenJuz(+p[1]);DB.mt='juz';save();return screenHome();}
+  if(p[0]==='find')return screenFind();
   if(p[0]==='badges')return screenBadges();
   if(p[0]==='cert')return screenCert();
   if(p[0]==='mushaf')return p[1]?screenMushafPage(p[1].replace('p','')):screenMushafIndex();
@@ -5970,6 +6034,202 @@ function dispatch(){
   var st=(typeof stage==='function')?stage():null;
   if(st&&st.mode==='toddler')return screenToddler();
   return screenDay();
+}
+
+/* ---------- الجزء: السور والآيات جواه بالترتيب ---------- */
+function screenJuz(k){
+  stopClock(); setTab('surahs');
+  k=Math.max(1,Math.min(30,+k||1));
+  var g=juzSegs(k), tot=juzTotal(k), done=juzDone(k), pct=tot?Math.round(done/tot*100):0;
+  var last=juzLast(k), start=null;
+  if(last&&last.n)start=[last.n,last.a];
+  if(!start){
+    for(var i=0;i<g.length;i++){
+      if(segDone(g[i][0],g[i][1],g[i][2])<g[i][2]-g[i][1]+1){start=[g[i][0],segFirstNew(g[i][0],g[i][1],g[i][2])];break;}
+    }
+  }
+  if(!start)start=[g[0][0],g[0][1]];
+  var h='<div class="bar"><button class="iconbtn" id="back" aria-label="رجوع">'+ICONS.arrow+'</button><div class="ttl"><b>الجزء '+ar(k)+'</b><span>'+ar(g.length)+' سورة · '+ar(tot)+' آية</span></div><span style="width:44px"></span></div>';
+  h+='<section class="card"><div class="resume"><div class="ring">'+ringSVG(pct,58)+'</div>'+
+     '<div class="txt"><b>'+(done?('حفظت '+ar(done)+' من '+ar(tot)+' آية'):'لسه ما بدأتش الجزء ده')+'</b>'+
+     '<span>'+(last&&last.n?('وقفت عند '+esc(surahMeta(last.n).name)+' · آية '+ar(last.a)):'ابدأ من أول الجزء')+'</span></div>'+
+     '<button class="btn primary sm" id="jzGo" type="button">'+(done?'كمّل':'ابدأ')+'</button></div></section>';
+  h+='<div class="surahs" style="margin-top:12px">';
+  g.forEach(function(s){
+    var m=surahMeta(s[0]), sd=segDone(s[0],s[1],s[2]), sn=s[2]-s[1]+1, full=sd>=sn;
+    h+='<button class="srow'+(full?' done':'')+'" type="button" data-n="'+s[0]+'" data-a="'+s[1]+'">'+
+       '<span class="num">'+ar(s[0])+'</span>'+
+       '<span class="meta"><b>'+esc(m.name)+'</b><span>الآيات '+ar(s[1])+' إلى '+ar(s[2])+' · '+(sd?('حفظت '+ar(sd)+' من '+ar(sn)):(ar(sn)+' آية'))+'</span></span>'+
+       (full?'<span class="st" style="color:#2ec79b">✓</span>':'')+'</button>';
+  });
+  h+='</div>';
+  h+='<p class="tanzil">الجزء مقسّم على السور بالترتيب. دوس على أي سورة تبدأ تحفظ من أول آية لسه محفظتهاش، والتطبيق بيفتكر وقفت فين.</p>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/surahs');};
+  $('#jzGo').onclick=function(){go('#/s/'+start[0]+'/'+start[1]);};
+  $$('.srow').forEach(function(b){
+    b.onclick=function(){
+      var n=+b.getAttribute('data-n'), f=+b.getAttribute('data-a'), seg=null;
+      g.forEach(function(s){if(s[0]===n&&s[1]===f)seg=s;});
+      go('#/s/'+n+'/'+(seg?segFirstNew(n,seg[1],seg[2]):f));
+    };
+  });
+}
+/* ---------- دوّر على آية: بالاسم، بالكلام، بالقصة ---------- */
+var FIND={q:'',built:null,building:null,rec:null};
+var MIC=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+function fDigits(s){return String(s||'').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-1632);}).replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-1776);});}
+function fNrm(s){
+  s=String(s||'');
+  s=s.replace(/[\u064B-\u0652\u0640\u06D6-\u06ED\u0653-\u0655]/g,'');
+  s=s.replace(/\u0670/g,'\u0627');
+  s=s.replace(/[\u0622\u0623\u0625\u0671\u0672\u0673]/g,'\u0627');
+  s=s.replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A');
+  s=s.replace(/[^\u0621-\u064A0-9a-zA-Z\s]/g,' ');
+  return s.replace(/\s+/g,' ').trim();
+}
+function fKey(s){return fNrm(s).replace(/\u0627/g,'');}
+function surahByName(t){
+  var q=fKey(t).replace(/^(سوره|سورة)\s*/,'').trim();
+  if(!q)return null;
+  var qs=[q]; if(q.charAt(0)==='\u0644')qs.push(q.slice(1));
+  var pref=null;
+  for(var i=0;i<SURAH_ALL.length;i++){
+    var k=fKey(SURAH_ALL[i][1]);
+    for(var j=0;j<qs.length;j++){
+      if(!qs[j])continue;
+      if(k===qs[j])return SURAH_ALL[i];
+      if(!pref&&k.indexOf(qs[j])===0)pref=SURAH_ALL[i];
+    }
+  }
+  return pref;
+}
+function parseRef(raw){
+  var t=fDigits(raw).trim();
+  if(!t)return null;
+  var m=t.match(/^(\d{1,3})\s*[:\u060C\/\-\.\s]\s*(\d{1,3})$/);
+  if(m){
+    var n=+m[1],a=+m[2],sm=(n>=1&&n<=114)?surahMeta(n):null;
+    if(sm&&a>=1&&a<=sm.ayat)return {n:n,a:a};
+  }
+  var m2=t.match(/^(.*?)(\d{1,3})\s*$/);
+  if(m2){
+    var nm=m2[1].replace(/[\s:\u060C\-\/]+$/,'').replace(/\s*(ال)?(آية|ايه|اية)\s*$/,'').replace(/^\s*(سورة|سوره)\s*/,'').trim();
+    if(nm.length>1){
+      var s2=surahByName(nm);
+      if(s2){var a2=+m2[2];if(a2>=1&&a2<=s2[2])return {n:s2[0],a:a2};}
+    }
+  }
+  return null;
+}
+function findIndex(){
+  if(FIND.built)return Promise.resolve(FIND.built);
+  if(FIND.building)return FIND.building;
+  FIND.building=mqLoad().then(function(d){
+    var idx=[];
+    d.s.forEach(function(s){s.ay.forEach(function(t,i){idx.push([s.n,i+1,fKey(t)]);});});
+    FIND.built=idx; FIND.building=null; return idx;
+  });
+  return FIND.building;
+}
+function findText(q,limit){
+  var k=fKey(q); if(!k)return [];
+  var toks=k.split(' ').filter(function(x){return x.length>=2;});
+  if(!toks.length)toks=[k];
+  var idx=FIND.built||[], out=[];
+  for(var i=0;i<idx.length;i++){
+    var t=idx[i][2], hit=0, ok=true;
+    for(var j=0;j<toks.length;j++){if(t.indexOf(toks[j])<0){ok=false;break;}hit++;}
+    if(ok)out.push([idx[i][0],idx[i][1],hit*10+(t.indexOf(k)>=0?5:0)]);
+  }
+  out.sort(function(x,y){return y[2]-x[2]||x[0]-y[0]||x[1]-y[1];});
+  return out.slice(0,limit||40);
+}
+function findSnip(n,a,max){
+  var t=mqAya(n,a)||''; max=max||140;
+  return t.length>max?t.slice(0,max)+'…':t;
+}
+function findRows(list){
+  if(!list.length)return '<div class="card"><p class="sub" style="margin:0">مفيش آية طالعة بكده. جرّب كلمة تانية أو اكتب رقم السورة والآية.</p></div>';
+  var h='<div class="surahs" style="margin-top:10px">';
+  list.forEach(function(x){
+    var s=surahMeta(x[0]); if(!s)return;
+    h+='<button class="srow" type="button" data-n="'+x[0]+'" data-a="'+x[1]+'">'+
+       '<span class="num">'+ar(x[1])+'</span>'+
+       '<span class="meta"><b>'+esc(s.name)+' · آية '+ar(x[1])+'</b><span>'+esc(findSnip(x[0],x[1]))+'</span></span></button>';
+  });
+  return h+'</div>';
+}
+function findStoryRows(i){
+  var st=STORIES[i], h='<div class="surahs" style="margin-top:10px">';
+  st[2].forEach(function(r){
+    var s=surahMeta(r[0]); if(!s)return;
+    h+='<button class="srow" type="button" data-n="'+r[0]+'" data-a="'+r[1]+'">'+
+       '<span class="num">'+ar(r[0])+'</span>'+
+       '<span class="meta"><b>'+esc(s.name)+' · من آية '+ar(r[1])+' لآية '+ar(r[2])+'</b><span>'+ar(r[2]-r[1]+1)+' آية · '+esc(findSnip(r[0],r[1]))+'</span></span></button>';
+  });
+  return h+'</div>';
+}
+function findBind(box){
+  $$('.srow',box).forEach(function(b){b.onclick=function(){go('#/s/'+b.getAttribute('data-n')+'/'+b.getAttribute('data-a'));};});
+}
+function screenFind(){
+  stopClock(); setTab('surahs');
+  var h='<div class="bar"><button class="iconbtn" id="back" aria-label="رجوع">'+ICONS.arrow+'</button><div class="ttl"><b>دوّر على آية</b><span>بالاسم، بالكلام، أو بالقصة</span></div><span style="width:44px"></span></div>';
+  h+='<section class="card"><div style="display:flex;gap:8px;align-items:center">'+
+     '<input class="sel" id="findQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="٢:٢٥٥ · البقرة ٢٥٥ · كلمة من الآية" value="'+esc(FIND.q)+'" style="flex:1;min-width:0">'+
+     (MIC?'<button class="btn sun sm" id="findMic" type="button" aria-label="اتكلم">'+ICONS.mic+'</button>':'')+'</div>'+
+     '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" id="findGo" type="button" style="flex:1">دوّر</button></div>'+
+     '<p class="mini" id="findHint" style="margin:8px 2px 0">'+(MIC?'اكتب أو دوس الميكروفون واتكلم، والكلام هيظهر في الخانة قبل البحث.':'اكتب رقم السورة والآية، أو اسم السورة ورقم الآية، أو كلمة من الآية.')+'</p></section>';
+  h+='<section class="card"><b class="disp" style="font-size:15px">قصص</b><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:9px" id="findStories">'+
+     STORIES.map(function(s,i){return '<button class="chip2" type="button" data-st="'+i+'">'+esc(s[1])+'</button>';}).join('')+'</div></section>';
+  h+='<div id="findOut"></div>';
+  app.innerHTML=h;
+  $('#back').onclick=function(){go('#/surahs');};
+  var inp=$('#findQ'), out=$('#findOut');
+  function run(){
+    var q=(inp&&inp.value||'').trim(); FIND.q=q;
+    if(!q){out.innerHTML='';return;}
+    var ref=parseRef(q);
+    if(ref){go('#/s/'+ref.n+'/'+ref.a);return;}
+    out.innerHTML='<p class="mq-load">بدوّر…</p>';
+    findIndex().then(function(){
+      var list=findText(q,40);
+      out.innerHTML='<p class="sub" style="margin:12px 2px 0">'+(list.length?ar(list.length)+' آية فيها «'+esc(q)+'»':'مفيش نتيجة')+'</p>'+findRows(list);
+      findBind(out);
+    }).catch(function(){out.innerHTML='<p class="mq-load">مش قادر أحمّل النص. اتأكد من النت وجرّب تاني.</p>';});
+  }
+  $('#findGo').onclick=run;
+  if(inp)inp.onkeydown=function(e){if(e.key==='Enter'||e.keyCode===13){e.preventDefault();run();}};
+  $$('#findStories .chip2').forEach(function(b){
+    b.onclick=function(){
+      $$('#findStories .chip2').forEach(function(x){x.classList.remove('on');}); b.classList.add('on');
+      var i=+b.getAttribute('data-st');
+      out.innerHTML='<p class="mq-load">لحظة…</p>';
+      mqLoad().then(function(){
+        out.innerHTML='<p class="sub" style="margin:12px 2px 0">'+esc(STORIES[i][1])+'</p>'+findStoryRows(i);
+        findBind(out);
+      }).catch(function(){out.innerHTML='<p class="mq-load">مش قادر أحمّل النص.</p>';});
+    };
+  });
+  var mb=$('#findMic');
+  if(mb)mb.onclick=function(){
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR)return;
+    if(FIND.rec){try{FIND.rec.stop();}catch(e){}return;}
+    var r=new SR(); FIND.rec=r; r.lang='ar-EG'; r.interimResults=true; r.maxAlternatives=1; r.continuous=false;
+    mb.classList.add('on');
+    var hint=$('#findHint'); if(hint)hint.textContent='اتكلم… بسمعك';
+    r.onresult=function(e){
+      var txt='';
+      for(var i=e.resultIndex;i<e.results.length;i++)txt+=e.results[i][0].transcript;
+      if(txt&&inp)inp.value=txt;
+      if(hint)hint.textContent='سمعت: '+(txt||'…')+' — عدّلها لو محتاجة وبعدها دوس دوّر';
+    };
+    r.onerror=function(){if(hint)hint.textContent='مش سامعك. جرّب تاني أو اكتب.';mb.classList.remove('on');};
+    r.onend=function(){FIND.rec=null;mb.classList.remove('on');};
+    try{r.start();}catch(e){if(hint)hint.textContent='الميكروفون مش متاح.';mb.classList.remove('on');}
+  };
 }
 
 /* ---------- المصحف: القرآن كامل ٣٠ جزءًا ---------- */
@@ -6770,6 +7030,7 @@ function screenDay(){
      '<button class="card" id="goSurahs" style="text-align:center;padding:14px 10px"><span class="i lg" style="color:#2f9fe6">'+ICONS.book+'</span><b class="disp" style="display:block;font-size:15px;margin-top:6px">السور</b><span class="sub" style="font-size:11.5px">'+ar(totalMem())+' آية محفوظة</span></button>'+
      '<button class="card" id="goGames" style="text-align:center;padding:14px 10px"><span class="i lg" style="color:#ff7d6b">'+ICONS.puzzle+'</span><b class="disp" style="display:block;font-size:15px;margin-top:6px">ألعاب</b><span class="sub" style="font-size:11.5px">ذاكرة وترتيب وسرعة</span></button></div>';
 
+  h+='<button class="card" id="goFindHome" type="button" style="margin-top:12px;width:100%;text-align:start;display:flex;gap:12px;align-items:center"><span class="i lg" style="color:#8b6fe8">'+ICONS.find+'</span><span style="flex:1"><b class="disp" style="display:block;font-size:16px">دوّر على آية</b><span class="sub" style="display:block">بالاسم، بالكلام، أو بالقصة</span></span></button>';
   h+='<button class="card" id="goBadges" type="button" style="margin-top:12px;text-align:start;display:block;width:100%"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><h2>شاراتي</h2><p class="sub" style="margin:2px 0 0">'+ar(BADGES.filter(function(b){return DB.badges&&DB.badges[b.id];}).length)+' من '+ar(BADGES.length)+' شارة اتفتحت</p></div><span class="i lg" style="color:#ffb400">'+ICONS.star+'</span></div></button>';
 
   h+='<p class="tanzil">نص القرآن من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> (CC BY 3.0)، والتلاوات من <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>.</p>';
@@ -6782,6 +7043,7 @@ function screenDay(){
   bind('goSurahs',function(){go('#/surahs');});
   bind('goBadges',function(){go('#/badges');});
   bind('goGames',function(){go('#/games');});
+  bind('goFindHome',function(){go('#/find');});
   bind('wirdGo',function(){go('#/wird');});
   var wSk=document.getElementById('wirdSkip');
   if(wSk)wSk.onclick=function(){var ww=wirdCfg();ww.skip=dkey();save();toast('تمام — النهارده بس');screenDay();};
