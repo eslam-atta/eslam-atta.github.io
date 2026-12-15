@@ -203,7 +203,7 @@ def cinema_pages_for(country_code):
             if tid not in found:
                 found[tid] = (tid, name, city)
                 new += 1
-        nums = {int(x) for x in re.findall(r"[?&]page=(\d+)", html)}
+        nums = {int(x) for x in re.findall(r"page=(\d+)", html)}
         nxt = [n for n in sorted(nums) if n > page and n not in seen_pages]
         polite_sleep()
         if not nxt:
