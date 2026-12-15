@@ -1,6 +1,13 @@
 name: hifz unpack
+# Manual only (was: every push).
+# This job unpacks a gzip bundle into hifz/. Nothing produces that bundle any more: the app is
+# edited directly in hifz/ and published by the push itself. On 12 Dec 2026 the committed bundle
+# stopped being base64 text and became the raw .tgz bytes, so from then on every push in this
+# repo (all projects) started a run that died in the decode step with
+# "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8b in position 1".
+# Fixes: no longer triggers on push; accepts either the base64 blob or the raw .tgz; exits
+# cleanly instead of failing when there is nothing to unpack.
 on:
-  push:
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,32 +22,45 @@ jobs:
         with:
           fetch-depth: 0
       - name: Decode the last bundle blob
+        id: decode
         run: |
           SRC=hifz_src.b64/hifz_src.b64
           [ -f "$SRC" ] || SRC=hifz_src.b64
           if [ ! -f "$SRC" ]; then echo "no bundle"; exit 0; fi
           python3 - "$SRC" <<'PY'
-          import base64,re,sys
-          p=sys.argv[1]
-          s=re.sub(r'[^A-Za-z0-9+/=]','',open(p).read())
-          i=s.rfind('H4sI')
-          if i<0:
-              print('no gzip header found'); sys.exit(1)
-          blob=s[i:]
-          blob=blob[:len(blob)-(len(blob)%4)]
-          raw=base64.b64decode(blob)
-          open('/tmp/hifz.tgz','wb').write(raw)
-          open('/tmp/hifz_last.b64','w').write(blob)
-          print('blob chars',len(blob),'bytes',len(raw))
+          import base64, gzip, re, sys
+          raw = open(sys.argv[1], 'rb').read()
+          if raw[:2] == b'\x1f\x8b':
+              blob = raw
+          else:
+              s = re.sub(r'[^A-Za-z0-9+/=]', '', raw.decode('utf-8', 'ignore'))
+              i = s.rfind('H4sI')
+              if i < 0:
+                  print('no gzip header in the bundle: nothing to unpack')
+                  sys.exit(0)
+              s = s[i:]
+              s = s[:len(s) - (len(s) % 4)]
+              blob = base64.b64decode(s)
+              open('/tmp/hifz_last.b64', 'w').write(s)
+          try:
+              gzip.decompress(blob)
+          except Exception:
+              print('bundle is not a gzip stream: nothing to unpack')
+              sys.exit(0)
+          open('/tmp/hifz.tgz', 'wb').write(blob)
+          print('bundle bytes', len(blob))
           PY
+          if [ -f /tmp/hifz.tgz ]; then echo "found=1" >> "$GITHUB_OUTPUT"; else echo "found=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Extract
+        if: steps.decode.outputs.found == '1'
+        run: |
           tar -xzf /tmp/hifz.tgz -C hifz --strip-components=1
           find hifz -type f | wc -l
       - name: Commit
+        if: steps.decode.outputs.found == '1'
         run: |
           git config user.name "hifz-bot"
           git config user.email "actions@users.noreply.github.com"
-          SRC=hifz_src.b64/hifz_src.b64
-          [ -f "$SRC" ] || SRC=hifz_src.b64
-          cp /tmp/hifz_last.b64 "$SRC"
-          git add -A hifz "$SRC"
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "hifz: تطبيق تحفيظ القرآن للأطفال" && git push; fi
+          if [ -f /tmp/hifz_last.b64 ]; then cp /tmp/hifz_last.b64 hifz_src.b64/hifz_src.b64; fi
+          git add -A hifz hifz_src.b64
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "hifz: unpack bundle" && git push; fi
