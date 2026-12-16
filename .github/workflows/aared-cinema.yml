@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -30,7 +32,18 @@ jobs:
           git add aared/cinema
           if git diff --cached --quiet; then
             echo "no change"
-          else
-            git commit -m "chore(aared): تحديث مواعيد السينما"
-            git push
+            exit 0
           fi
+          git commit -m "chore(aared): تحديث مواعيد السينما"
+          # التحديث بياخد نص ساعة والووركفلو بتاع الأخبار بيبعت كل ربع ساعة،
+          # فالدفع بيترفض لو الفروع اتقدمت. بنسحب ونجرب تاني زي ما بيحصل في aared-news.
+          n=0
+          while [ $n -lt 6 ]; do
+            n=$((n+1))
+            if git push; then echo "pushed on attempt $n"; exit 0; fi
+            echo "push rejected, syncing and retrying ($n)"
+            git pull --rebase --autostash origin main || git rebase --abort || true
+            sleep $((n * 4))
+          done
+          echo "could not push after 6 attempts; the previous pack stays as it is"
+          exit 1
